@@ -69,3 +69,10 @@ through the speaker could stop the pooja. Settings (top bar):
 - **पुश-टू-टॉक**: the mic listens only while Space (or the mic button) is held. Best for a noisy room or during aarti.
 - After a false stop with no clear command, the pooja resumes by itself in about 4 seconds (`AUTO_RESUME_MS` in `index.html`).
 - Headphones remove echo completely.
+
+## पुस्तक से विधि-खोज (RAG)
+स्कैन की हुई पुस्तक (कॉपीराइट; `knowledge-src/` gitignored है) से प्रश्नों के उत्तर:
+1. `node tools/ocr-book.js <book.pdf>` — हर पृष्ठ का OCR → `knowledge-src/ocr/pNNN.json` (API key हो तो API, वरना Claude Code लॉगिन; दोबारा चलाने पर पूरे पृष्ठ छूट जाते हैं)
+2. `node tools/build-kb.js` — शीर्षक-आधारित अंश + अलग मंत्र-अंश → `knowledge-src/kb.json`
+3. `node tools/book-search.js "संध्या कैसे करें"` — खोज की जाँच
+4. सर्वर चालू होने पर `kb.json` मिलते ही अपने-आप प्रश्नों के साथ संबंधित अंश (`book.js`: BM25 + मंत्र-अंश का खंड में मेल + शीर्षक पर बढ़त) मॉडल को जाते हैं; `kb.json` न हो तो कुछ नहीं बदलता।

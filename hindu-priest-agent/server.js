@@ -6,6 +6,7 @@ const path = require('path');
 const POOJAS = require('./public/poojas.js');
 const MANTRAS = require('./public/mantras.js');
 const RAG = require('./public/rag.js');
+const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
 
 // हॉस्टेड आवाज़ (वैकल्पिक): आचार्य जी की बोली इससे बनती है। कुंजी केवल पर्यावरण-चर में रखें, कोड या चैट में नहीं।
@@ -213,6 +214,11 @@ async function chat({ messages, image, state }) {
     const ctx = hits.filter(Boolean).map((c) => `[${c.title}] ${c.text}`).join('\n');
     last.content = '## विधि के अंश (केवल इन्हीं के आधार पर लक्ष्मी पूजन की बात बताओ)\n' + (ctx || '(इस प्रश्न से मेल खाता कोई अंश नहीं मिला)')
       + '\n\n## पूजा का पूरा क्रम (इसी विधि के अनुसार)\n' + lakshmiOverview + '\n\n' + last.content;
+  }
+  // सामान्य विधि-प्रश्न: पुस्तक से सबसे संबंधित अंश संदेश के साथ देना (स्रोत का नाम मॉडल को नहीं बताया जाता)
+  if (BOOK.enabled && userText.length >= 6) {
+    const ctx = BOOK.context(userText, 3);
+    if (ctx) last.content = '## शास्त्रीय विधि के अंश (प्रश्न से संबंधित हों तभी इनके आधार पर बताओ; स्रोत, पुस्तक या पृष्ठ का नाम कभी मत लो)\n' + ctx + '\n\n' + last.content;
   }
   let convo = msgs;
   for (let attempt = 0; attempt < 2; attempt++) {
