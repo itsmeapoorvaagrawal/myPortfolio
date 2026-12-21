@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>आचार्य जी</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+/* Landing page, Kesar system: token names match the design system (tokens.json). Layout: toran edge, menu top left, wordmark and a pill search centred, four topic tiles below. */
+:root{
+  --surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;
+  --saffron:#F28C28;--on-saffron:#3A130C;--kumkum:#A4161A;--focus:#2457C5;
+  --shadow-search:0 2px 10px rgba(58,19,12,.16);--scrim:rgba(58,19,12,.45);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:8px;--radius-md:14px;--radius-full:999px;--touch-min:44px;--glyph-chip:40px;--toran-height:10px;
+  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;--font-body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:26px;min-height:100dvh;display:flex;flex-direction:column;
+  padding-left:max(var(--space-4),env(safe-area-inset-left,0px));padding-right:max(var(--space-4),env(safe-area-inset-right,0px))}
+.toran{position:fixed;inset:0 0 auto 0;height:var(--toran-height);background:var(--kumkum);z-index:20;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:flex;align-items:center;padding-top:calc(var(--toran-height) + var(--space-3));padding-bottom:var(--space-2)}
+.iconbtn{display:grid;place-items:center;width:var(--touch-min);height:var(--touch-min);border-radius:var(--radius-full);border:0;background:transparent;color:var(--ink);cursor:pointer}
+.iconbtn:hover{background:var(--surface-300)}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding-top:clamp(var(--space-4),9vh,96px);padding-bottom:var(--space-7)}
+.mark{color:var(--kumkum);margin-bottom:var(--space-2)}
+h1{margin:0;font:400 clamp(44px,9vw,64px)/1.25 var(--font-display);text-align:center}
+.tag{margin:var(--space-1) 0 var(--space-5);font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
+.searchwrap{position:relative;width:100%;max-width:640px}
+.search{display:flex;align-items:center;gap:var(--space-2);min-height:54px;padding:0 var(--space-2) 0 var(--space-4);background:var(--surface-200);border:1px solid var(--border-strong);border-radius:var(--radius-full);color:var(--ink-soft)}
+.search:hover,.search:focus-within{box-shadow:var(--shadow-search)}
+.searchwrap.open .search{border-bottom-left-radius:0;border-bottom-right-radius:0;border-radius:26px 26px 0 0;box-shadow:var(--shadow-search)}
+.search input{flex:1;min-width:0;height:52px;border:0;background:transparent;color:var(--ink);font:400 16px/26px var(--font-body);outline:none}
+.search input::placeholder{color:var(--ink-soft);opacity:1}
+.search input::-webkit-search-cancel-button{display:none}
+.search:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:10;margin:0;padding:var(--space-2) 0;list-style:none;background:var(--surface-200);border:1px solid var(--border-strong);border-top:1px solid var(--line);border-radius:0 0 26px 26px;box-shadow:var(--shadow-search);max-height:min(60vh,420px);overflow-y:auto}
+.sugg li{display:flex;align-items:center;gap:var(--space-3);min-height:var(--touch-min);padding:var(--space-1) var(--space-4);cursor:pointer;color:var(--ink)}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--surface-300)}
+.sugg .kind{flex:none;min-width:52px;text-align:center;padding:0 var(--space-2);border-radius:var(--radius-full);background:var(--surface-300);color:var(--ink);font-size:12px;line-height:20px}
+.sugg li[aria-selected="true"] .kind,.sugg li:hover .kind{background:var(--surface-200)}
+.sugg .lbl{flex:1;min-width:0;overflow-wrap:anywhere}
+.sugg small{color:var(--ink-soft);font-size:12px}
+.hint{margin:var(--space-3) 0 0;font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
+.tiles{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-6);padding:0;list-style:none}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:var(--space-2);height:100%;min-width:0;padding:var(--space-4) var(--space-3);background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);text-decoration:none}
+a.tile:hover{border-color:var(--border-strong)}
+.tile .chip{display:grid;place-items:center;width:var(--glyph-chip);height:var(--glyph-chip);border-radius:var(--radius-full);background:var(--saffron);color:var(--on-saffron)}
+.tile b{font-weight:600;font-size:17px;line-height:26px}
+.tile span.cap{font-size:14px;line-height:22px;color:var(--ink-soft)}
+.tile .soon{align-self:flex-start;margin-top:auto;padding:0 var(--space-2);border-radius:var(--radius-full);background:var(--surface-300);color:var(--ink);font-size:12px;line-height:20px}
+.tile.is-soon{cursor:default}
+.note{min-height:22px;margin:var(--space-3) 0 0;font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
+/* drawer */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;opacity:0;pointer-events:none;transition:opacity .18s}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:40;background:var(--surface-200);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .18s;display:flex;flex-direction:column;padding:calc(var(--toran-height) + var(--space-3)) var(--space-4) var(--space-4);visibility:hidden}
+body.menu-open .scrim{opacity:1;pointer-events:auto}
+body.menu-open .drawer{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.scrim,.drawer{transition:none}}
+.drawer header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+.drawer h2{margin:0;font:400 22px/32px var(--font-display)}
+.drawer nav{display:flex;flex-direction:column;gap:var(--space-1)}
+.drawer nav a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--touch-min);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;font-weight:600}
+.drawer nav a:hover{background:var(--surface-300)}
+.drawer nav a small{font-weight:400;color:var(--ink-soft);font-size:12px}
+.drawer hr{border:0;border-top:1px solid var(--line);margin:var(--space-3) 0;width:100%}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+
+<div class="top">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="मेनू खोलें" aria-expanded="false" aria-controls="drawer">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+</div>
+
+<main>
+  <svg class="mark" width="52" height="26" viewBox="0 0 48 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 22C18 18 16 11 24 3c8 8 6 15 0 19z"/><path d="M24 22C14 21 8 14 10 8c8 1 13 6 14 14z"/><path d="M24 22c10-1 16-8 14-14-8 1-13 6-14 14z"/></g></svg>
+  <h1>आचार्य जी</h1>
+  <p class="tag">आपके साथ, हर विधि, धीरे-धीरे।</p>
+
+  <div class="searchwrap" id="searchwrap">
+    <form class="search" id="searchform" role="search" autocomplete="off">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" name="q" placeholder="पूजा, मंत्र या कोई प्रश्न खोजिए" aria-label="खोजिए" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+      <button class="iconbtn" id="clear" type="button" aria-label="मिटाइए" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="iconbtn" id="mic" type="button" aria-label="बोलकर खोजिए" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+    </form>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="सुझाव" hidden></ul>
+  </div>
+  <p class="hint" id="hint">जैसे: गणेश पूजा, महामृत्युंजय मंत्र</p>
+
+  <ul class="tiles" aria-label="मुख्य विषय">
+    <li><a class="tile" href="index.html">
+      <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5c0 4 4 6 8.5 6s8.500-2 8.500-6z" fill="currentColor"/><path d="M12 2.500c2.500 3.500 3.700 5.200 3.700 7.200a3.700 3.700 0 0 1-7.400 0c0-2 1.200-3.700 3.700-7.200z" fill="currentColor"/></svg></span>
+      <b>पूजा विधि</b><span class="cap" id="capPooja">चरण-दर-चरण पूजा</span></a></li>
+    <li><div class="tile is-soon" id="tPanchang" tabindex="0" role="button" aria-describedby="note">
+      <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.500 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.500 17.500a3 3 0 1 1-2-5 2.300 2.300 0 0 0 2 5z" fill="currentColor"/></svg></span>
+      <b>पंचांग</b><span class="cap">आज की तिथि और शुभ मुहूर्त</span><span class="soon">जल्द आ रहा है</span></div></li>
+    <li><div class="tile is-soon" id="tBhajan" tabindex="0" role="button" aria-describedby="note">
+      <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.500l10-2V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.500" cy="18" rx="3" ry="2.500" fill="currentColor"/><ellipse cx="16.500" cy="16" rx="3" ry="2.500" fill="currentColor"/></svg></span>
+      <b>भजन कीर्तन</b><span class="cap">सुनिए और साथ गाइए</span><span class="soon">जल्द आ रहा है</span></div></li>
+    <li><a class="tile" href="index.html#library">
+      <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="3.500" r="2"/><circle cx="18.400" cy="6.200" r="2"/><circle cx="21" cy="12.500" r="2"/><circle cx="18.400" cy="18.800" r="2"/><circle cx="12" cy="21.500" r="2"/><circle cx="5.600" cy="18.800" r="2"/><circle cx="3" cy="12.500" r="2"/><circle cx="5.600" cy="6.200" r="2"/></g></svg></span>
+      <b>मंत्र जाप</b><span class="cap" id="capMantra">मंत्र और श्लोक सुनिए</span></a></li>
+  </ul>
+  <p class="note" id="note" role="status" aria-live="polite"></p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="मेनू" aria-hidden="true">
+  <header><h2>आचार्य जी</h2>
+    <button class="iconbtn" id="closeBtn" type="button" aria-label="मेनू बंद करें"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+  <nav>
+    <a href="home.html">होम</a>
+    <a href="index.html">पूजा विधि</a>
+    <a href="#" data-soon="पंचांग">पंचांग <small>जल्द</small></a>
+    <a href="#" data-soon="भजन कीर्तन">भजन कीर्तन <small>जल्द</small></a>
+    <a href="index.html#library">मंत्र जाप</a>
+    <hr>
+    <a href="index.html">आचार्य जी से बात करें</a>
+  </nav>
+</aside>
+
+<script src="knowledge/lakshmi.js"></script>
+<script src="poojas.js"></script>
+<script src="mantras.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
+const POOJA_LIST = safe(() => (Array.isArray(POOJAS) ? POOJAS : []), []);
+const MANTRA_LIST = safe(() => (Array.isArray(MANTRAS) ? MANTRAS : []), []);
+if (POOJA_LIST.length) $('capPooja').textContent = POOJA_LIST.length + ' पूजा, चरण-दर-चरण';
+const mantraCount = MANTRA_LIST.reduce((n, d) => n + d.items.length, 0);
+if (mantraCount) $('capMantra').textContent = mantraCount + ' मंत्र और श्लोक';
+
+// ---- search data: poojas, mantras and the two sections still to come ----
+const ALIAS = { ganesh: 'गणेश', ganpati: 'गणेश', ganesha: 'गणेश', shiv: 'शिव', shiva: 'शिव', hanuman: 'हनुमान', laxmi: 'लक्ष्मी', lakshmi: 'लक्ष्मी', durga: 'दुर्गा', vishnu: 'विष्णु', ram: 'राम', krishna: 'कृष्ण', saraswati: 'सरस्वती', surya: 'सूर्य', gayatri: 'गायत्री', satyanarayan: 'सत्यनारायण', diwali: 'दीपावली', pooja: 'पूजा', puja: 'पूजा', mantra: 'मंत्र', panchang: 'पंचांग', bhajan: 'भजन', kirtan: 'कीर्तन', om: 'ॐ' };
+const norm = (t) => String(t || '').toLowerCase().replace(/[॥।,.!?;:'"()\-–]/g, ' ').replace(/\s+/g, ' ').trim();
+const expand = (t) => norm(t).split(' ').map((w) => ALIAS[w] || w).join(' ');
+const ENTRIES = [];
+POOJA_LIST.forEach((p) => ENTRIES.push({ kind: 'पूजा', label: p.name, hay: norm(p.name + ' ' + (p.desc || '')), ask: p.name + ' करवानी है' }));
+MANTRA_LIST.forEach((d) => d.items.forEach((i) => ENTRIES.push({ kind: 'मंत्र', label: i.title, sub: d.name, hay: norm(d.name + ' ' + i.title + ' ' + i.text + ' ' + (i.meaning || '') + ' ' + (i.use || '')), ask: i.title + ' सुनाइए' })));
+[['पंचांग', 'आज की तिथि और शुभ मुहूर्त'], ['भजन कीर्तन', 'सुनिए और साथ गाइए']].forEach(([n, s]) => ENTRIES.push({ kind: 'जल्द', label: n, sub: s, hay: norm(n + ' ' + s), soon: n }));
+
+function find(q) {
+  const words = expand(q).split(' ').filter(Boolean);
+  if (!words.length) return [];
+  const out = [];
+  ENTRIES.forEach((e) => {
+    if (!words.every((w) => e.hay.includes(w))) return;
+    const lab = norm(e.label);
+    const score = (e.kind === 'पूजा' ? 0 : e.kind === 'मंत्र' ? 10 : 20) + (lab.startsWith(words[0]) ? 0 : lab.includes(words[0]) ? 1 : 2);   // पूजा पहले, फिर मंत्र
+    out.push([score, e]);
+  });
+  return out.sort((a, b) => a[0] - b[0]).slice(0, 7).map((x) => x[1]);
+}
+
+const input = $('q'), list = $('sugg'), wrap = $('searchwrap'), note = $('note');
+let shown = [], active = -1;
+const say = (t) => { note.textContent = t || ''; };
+function render() {
+  list.innerHTML = '';
+  shown.forEach((e, i) => {
+    const li = document.createElement('li');
+    li.id = 'opt' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === active));
+    li.innerHTML = '<span class="kind"></span><span class="lbl"></span>';
+    li.querySelector('.kind').textContent = e.kind;
+    const lbl = li.querySelector('.lbl'); lbl.textContent = e.label;
+    if (e.sub) { const s = document.createElement('small'); s.textContent = ' · ' + e.sub; lbl.appendChild(s); }
+    li.addEventListener('mousedown', (ev) => { ev.preventDefault(); choose(e); });
+    list.appendChild(li);
+  });
+  const open = shown.length > 0;
+  list.hidden = !open; wrap.classList.toggle('open', open);
+  input.setAttribute('aria-expanded', String(open));
+  if (active >= 0) input.setAttribute('aria-activedescendant', 'opt' + active); else input.removeAttribute('aria-activedescendant');
+}
+function update() {
+  shown = find(input.value); active = -1; render();
+  $('clear').hidden = !input.value;
+}
+function go(text) { location.href = 'index.html#ask=' + encodeURIComponent(text); }
+function choose(e) {
+  if (e.soon) { shown = []; render(); say(e.soon + ' जल्द आ रहा है।'); return; }
+  go(e.ask);
+}
+input.addEventListener('input', update);
+input.addEventListener('focus', update);
+input.addEventListener('blur', () => { shown = []; active = -1; render(); });
+input.addEventListener('keydown', (ev) => {
+  if (ev.key === 'ArrowDown' && shown.length) { ev.preventDefault(); active = (active + 1) % shown.length; render(); }
+  else if (ev.key === 'ArrowUp' && shown.length) { ev.preventDefault(); active = (active - 1 + shown.length) % shown.length; render(); }
+  else if (ev.key === 'Escape') { shown = []; active = -1; render(); }
+});
+$('searchform').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (active >= 0 && shown[active]) return choose(shown[active]);
+  const t = input.value.trim();
+  if (t) go(t);
+});
+$('clear').addEventListener('click', () => { input.value = ''; update(); input.focus(); });
+
+// ---- voice search (only where the browser has speech recognition) ----
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  $('mic').hidden = false;
+  let rec = null;
+  $('mic').addEventListener('click', () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = false;
+    say('सुन रहा हूँ…');
+    rec.onresult = (e) => { const r = e.results[e.results.length - 1]; input.value = r[0].transcript; update(); if (r.isFinal) { rec = null; const t = input.value.trim(); if (t) go(t); } };
+    rec.onerror = () => { say('माइक की अनुमति नहीं मिली या आवाज़ नहीं सुनी।'); rec = null; };
+    rec.onend = () => { if (rec) { rec = null; say(''); } };
+    try { rec.start(); } catch (e) { rec = null; }
+  });
+}
+
+// ---- sections still to come ----
+['tPanchang', 'tBhajan'].forEach((id) => {
+  const el = $(id), name = el.querySelector('b').textContent;
+  const tell = () => say(name + ' जल्द आ रहा है।');
+  el.addEventListener('click', tell);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tell(); } });
+});
+
+// ---- menu drawer ----
+const body = document.body, drawer = $('drawer'), menuBtn = $('menuBtn');
+function setMenu(open) {
+  body.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  drawer.setAttribute('aria-hidden', String(!open));
+  if (open) $('closeBtn').focus(); else menuBtn.focus();
+}
+menuBtn.addEventListener('click', () => setMenu(true));
+$('closeBtn').addEventListener('click', () => setMenu(false));
+$('scrim').addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false); });
+drawer.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); say(a.dataset.soon + ' जल्द आ रहा है।'); }));
+</script>
+</body>
+</html>

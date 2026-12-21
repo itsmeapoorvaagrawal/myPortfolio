@@ -1184,13 +1184,26 @@ $('bNo').onclick = () => { if (S.ask) S.ask.finish('no'); };
 $('bStop').onclick = () => { stopPooja(); add('acharya', 'ठीक है यजमान, पूजा यहीं समाप्त करते हैं। क्षमा प्रार्थना: क्षमस्व परमेश्वर। ॐ शांतिः। कोई और पूजा करवानी हो तो बताइए।'); };
 
 // ---------- आरंभ ----------
-$('enter').onclick = async () => {
+async function enterApp(greet = true) {
   $('gate').style.display = 'none'; initMic();
+  if (!greet) return;
   const g = 'नमस्ते यजमान, मैं आचार्य जी हूँ। मैं आपके लिए विधिपूर्वक पूजा करवाऊँगा और मंत्र तथा श्लोक का पाठ करूँगा। आज आप कौन-सी पूजा करवाना चाहते हैं? जैसे आप कह सकते हैं: मुझे गणेश पूजन करवाना है। आप इनके अलावा कोई भी और हिंदू पूजा बता सकते हैं। पूजा के बीच में आप कभी भी मुझे रोक सकते हैं।';
   add('acharya', g); showMenu();
   S.hist.push({ role: 'assistant', text: g });
   await say(++S.token, g);
-};
+}
+$('enter').onclick = () => enterApp(true);
+// होम पेज (home.html) से आने पर गेट अपने-आप खुलता है: #ask=<पाठ> वही बात आचार्य जी से पूछता है, #library मंत्र-संग्रह खोलता है
+(() => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return;
+  const run = async () => {
+    await enterApp(false);
+    if (h.startsWith('ask=')) handleUser(h.slice(4));
+    else if (h === 'library') openLibrary();
+  };
+  if (h.startsWith('ask=') || h === 'library') setTimeout(run, 0);
+})();
 </script>
 </body>
 </html>
