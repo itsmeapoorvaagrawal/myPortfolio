@@ -31,11 +31,11 @@
   :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
   svg { flex:none; }
   button { font:inherit; color:inherit; }
-  header { position:relative; flex:none; min-height:calc(var(--toran-height) + var(--safe-t) + 56px); padding:calc(var(--toran-height) + var(--safe-t) + 6px) 60px 6px; display:flex; align-items:center; justify-content:center; text-align:center; border-bottom:1px solid var(--line); background:var(--surface-200); }
+  header { position:relative; flex:none; min-height:calc(var(--toran-height) + var(--safe-t) + 64px); padding:calc(var(--toran-height) + var(--safe-t) + 12px) 60px 6px; display:flex; align-items:center; justify-content:center; text-align:center; border-bottom:1px solid var(--line); background:var(--surface-200); }
   header h1 { margin:0; display:flex; align-items:center; gap:var(--space-2); font:400 22px/32px var(--font-display); color:var(--ink); }
   header h1 svg { color:var(--kumkum); }
   header small { color:var(--muted); }
-  .hbtn { position:absolute; top:calc(var(--toran-height) + var(--safe-t) + 6px); width:var(--touch-min); height:var(--touch-min); display:grid; place-items:center; border:0; border-radius:var(--radius-full); background:transparent; color:var(--ink); cursor:pointer; text-decoration:none; }
+  .hbtn { position:absolute; z-index:65; top:calc(var(--toran-height) + var(--safe-t) + 12px); width:var(--touch-min); height:var(--touch-min); display:grid; place-items:center; border:0; border-radius:var(--radius-full); background:transparent; color:var(--ink); cursor:pointer; text-decoration:none; }
   .hbtn:hover { background:var(--surface-300); }
   #menuBtn { left:max(8px, var(--safe-l)); }
   #homeBtn { right:max(8px, var(--safe-r)); }
