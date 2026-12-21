@@ -218,7 +218,7 @@ const bija = (id) => BIJA[id] || 'ॐ';   // देवता की पहचा
 // देवता की फ़ोटो: img/deities/<id>.jpg (या .webp/.png); न मिले तो बीज-अक्षर दिखता है
 function deityPic(id){
   const w = document.createElement('span'); w.className = 'bj'; w.textContent = bija(id);
-  const img = new Image(); img.alt = ''; img.loading = 'lazy';
+  const img = new Image(); img.alt = '';
   const ext = ['jpg','webp','png']; let i = 0;
   img.onerror = () => { if (++i < ext.length) img.src = 'img/deities/' + id + '.' + ext[i]; };
   img.onload = () => { w.classList.add('pic'); w.textContent = ''; w.appendChild(img); };
