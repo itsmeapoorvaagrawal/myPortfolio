@@ -8,3 +8,6 @@ tools/*.bak
 public/knowledge/
 tools/local-tts/venv/
 .tts-cache/
+
+# पुस्तक का OCR (कॉपीराइट सामग्री, commit न करें)
+knowledge-src/
