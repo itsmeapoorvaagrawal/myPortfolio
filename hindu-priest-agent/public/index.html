@@ -2,103 +2,144 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <title>आचार्य जी</title>
 <style>
-  :root { --bg:#fff8ec; --card:#ffffff; --ink:#3a2412; --muted:#7a6350; --saffron:#e8730c; --deep:#a8430a; --line:#f0d9b5; --gold:#c99a2e; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1d140c; --card:#2a1d12; --ink:#f7e6cf; --muted:#c1a688; --line:#4a3320; } }
+  /* Kesar look, mobile first. Token names match the design system (tokens.json). The older names this file's rules use (--bg, --card, --muted, --deep, --gold) are aliases. */
+  :root {
+    --surface-100:#FFF9F1; --surface-200:#FFFFFF; --surface-300:#FFE9CF; --ink:#3A130C; --ink-soft:#7B4B3A; --line:#F0CFA6; --border-strong:#A9714A;
+    --saffron:#F28C28; --on-saffron:#3A130C; --kumkum:#A4161A; --danger:#B42318; --on-danger:#FFFFFF; --focus:#2457C5;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+    --radius-sm:8px; --radius-md:14px; --radius-full:999px; --touch-min:44px; --toran-height:10px; --bar-height:6px; --scrim:rgba(58,19,12,.45);
+    --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif; --font-body:"Mukta","Noto Sans Devanagari","Mangal",system-ui,sans-serif;
+    --bg:var(--surface-100); --card:var(--surface-200); --muted:var(--ink-soft); --deep:var(--ink); --gold:var(--kumkum);
+    --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
+  }
+  @media (prefers-color-scheme: dark) { :root { --surface-100:#1F0E0A; --surface-200:#2D1711; --surface-300:#3C2018; --ink:#FFEBD6; --ink-soft:#E2B596; --line:#5A3322; --border-strong:#B58566;
+    --saffron:#F5A04A; --on-saffron:#2A0E08; --kumkum:#FF7A6B; --danger:#FF9B8E; --on-danger:#2A0E08; --focus:#8FB4FF; --scrim:rgba(0,0,0,.6); color-scheme:dark; } }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:"Noto Sans Devanagari","Mangal",system-ui,sans-serif; background:var(--bg); color:var(--ink); height:100dvh; display:flex; flex-direction:column; }
-  header { padding:10px 16px; text-align:center; border-bottom:1px solid var(--line); background:linear-gradient(var(--card),var(--bg)); }
-  header h1 { margin:0; font-size:1.3rem; color:var(--deep); }
+  [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { margin:0; font:400 16px/26px var(--font-body); background:var(--bg); color:var(--ink); height:100dvh; display:flex; flex-direction:column; overscroll-behavior:none; }
+  body::before { content:""; position:fixed; top:var(--safe-t); left:0; right:0; height:var(--toran-height); z-index:60; background:var(--kumkum); pointer-events:none;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  svg { flex:none; }
+  button { font:inherit; color:inherit; }
+  header { position:relative; flex:none; min-height:calc(var(--toran-height) + var(--safe-t) + 56px); padding:calc(var(--toran-height) + var(--safe-t) + 6px) 60px 6px; display:flex; align-items:center; justify-content:center; text-align:center; border-bottom:1px solid var(--line); background:var(--surface-200); }
+  header h1 { margin:0; display:flex; align-items:center; gap:var(--space-2); font:400 22px/32px var(--font-display); color:var(--ink); }
+  header h1 svg { color:var(--kumkum); }
   header small { color:var(--muted); }
-  #voicebar { display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:6px; font-size:.82rem; color:var(--muted); }
-  #voicebar select, #voicebar input { font:inherit; max-width:230px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:2px 6px; }
-  main { flex:1; overflow-y:auto; padding:12px 16px; max-width:820px; width:100%; margin:0 auto; }
-  .msg { margin:8px 0; padding:10px 14px; border-radius:14px; max-width:88%; line-height:1.6; white-space:pre-wrap; }
-  .acharya { background:var(--card); border:1px solid var(--line); }
-  .yajman { background:var(--saffron); color:#fff; margin-left:auto; }
-  .msg img { max-width:200px; border-radius:8px; display:block; margin-bottom:6px; }
-  .menu { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin:10px 0; }
-  .menu button { text-align:left; padding:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; cursor:pointer; font:inherit; }
-  .menu button:hover { border-color:var(--saffron); }
-  .menu b { display:block; color:var(--deep); }
-  .menu span { font-size:.85rem; color:var(--muted); }
-  #stage { display:none; margin:10px 0; padding:14px; border:2px solid var(--gold); border-radius:14px; background:var(--card); }
-  #stage h2 { margin:0 0 4px; font-size:1.05rem; color:var(--deep); }
-  #bar { height:6px; background:var(--line); border-radius:3px; margin:6px 0 10px; }
-  #bar i { display:block; height:100%; width:0; background:var(--saffron); border-radius:3px; transition:width .3s; }
-  #sloka { font-size:1.2rem; line-height:1.9; color:var(--deep); }
-  #meaning { margin-top:6px; color:var(--muted); font-size:.92rem; }
+  .hbtn { position:absolute; top:calc(var(--toran-height) + var(--safe-t) + 6px); width:var(--touch-min); height:var(--touch-min); display:grid; place-items:center; border:0; border-radius:var(--radius-full); background:transparent; color:var(--ink); cursor:pointer; text-decoration:none; }
+  .hbtn:hover { background:var(--surface-300); }
+  #menuBtn { left:max(8px, var(--safe-l)); }
+  #homeBtn { right:max(8px, var(--safe-r)); }
+  #voicebar { display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:6px; font-size:.875rem; color:var(--muted); }
+  #voicebar select, #voicebar input { font:inherit; max-width:230px; min-height:var(--touch-min); background:var(--card); color:var(--ink); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:2px 8px; }
+  main { flex:1; min-height:0; overflow-y:auto; padding:var(--space-3) max(var(--space-4), var(--safe-r)) var(--space-3) max(var(--space-4), var(--safe-l)); max-width:820px; width:100%; margin:0 auto; -webkit-overflow-scrolling:touch; }
+  .msg { margin:var(--space-2) 0; padding:var(--space-3); border-radius:var(--radius-md); max-width:88%; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .acharya { background:var(--surface-300); color:var(--ink); border-bottom-left-radius:var(--radius-sm); }
+  .yajman { background:var(--saffron); color:var(--on-saffron); margin-left:auto; border-bottom-right-radius:var(--radius-sm); }
+  .msg img { max-width:200px; border-radius:var(--radius-sm); display:block; margin-bottom:6px; }
+  .menu { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--space-3); margin:var(--space-3) 0; }
+  .menu button { text-align:left; min-height:var(--touch-min); padding:var(--space-3); border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); cursor:pointer; font:inherit; }
+  .menu button:hover { border-color:var(--border-strong); }
+  .menu .bj, .deity .bj { display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:var(--radius-full); background:var(--saffron); color:var(--on-saffron); font:400 18px/1 var(--font-display); margin-bottom:var(--space-2); }
+  .deity .bj { margin-bottom:0; }
+  .menu b { display:block; color:var(--ink); font-weight:600; }
+  .menu span { font-size:.875rem; color:var(--muted); line-height:1.4; display:block; }
+  #stage { display:none; margin:var(--space-3) 0; padding:var(--space-4); border:1px solid var(--line); border-radius:var(--radius-md); background:var(--card); }
+  #stage h2 { margin:0 0 var(--space-1); font:400 20px/30px var(--font-display); color:var(--ink); }
+  #bar { height:var(--bar-height); background:var(--line); border-radius:var(--radius-full); margin:var(--space-2) 0 var(--space-3); overflow:hidden; }
+  #bar i { display:block; height:100%; width:0; background:var(--kumkum); border-radius:var(--radius-full); transition:width .3s; }
+  #stInstr { font-size:1rem; line-height:1.7; }
+  #sloka { margin:var(--space-3) 3px; padding:var(--space-4) var(--space-3) var(--space-3); border:1.5px solid var(--kumkum); outline:1px solid var(--kumkum); outline-offset:3px; border-radius:var(--radius-md); background:var(--card); text-align:center; font:400 22px/38px var(--font-display); color:var(--ink); overflow-wrap:anywhere; }
+  #sloka:empty { display:none; }
+  #sloka:not(:empty)::before { content:""; display:block; width:44px; height:22px; margin:0 auto var(--space-2); background:var(--kumkum);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M24 22C18 18 16 11 24 3c8 8 6 15 0 19z'/%3E%3Cpath d='M24 22C14 21 8 14 10 8c8 1 13 6 14 14z'/%3E%3Cpath d='M24 22c10-1 16-8 14-14-8 1-13 6-14 14z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M24 22C18 18 16 11 24 3c8 8 6 15 0 19z'/%3E%3Cpath d='M24 22C14 21 8 14 10 8c8 1 13 6 14 14z'/%3E%3Cpath d='M24 22c10-1 16-8 14-14-8 1-13 6-14 14z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; }
+  #meaning { margin-top:var(--space-2); color:var(--muted); font-size:.875rem; line-height:1.6; }
   #samagri { display:none; }
-  #samagri label { display:block; padding:4px 0; font-size:1.02rem; }
-  #samagri h3 { margin:10px 0 2px; font-size:.95rem; color:var(--deep); }
-  #samagri ul { margin:0 0 4px 18px; padding:0; color:var(--muted); font-size:.95rem; }
-  #echoBox { display:none; margin-top:10px; padding:10px 12px; border:2px dashed var(--saffron); border-radius:10px; }
-  #echoBox b { display:block; font-size:1.3rem; color:var(--deep); margin:4px 0; }
-  .ctrl { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .ctrl button, #inputbar button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:8px 12px; cursor:pointer; font:inherit; }
-  .primary { background:var(--saffron) !important; color:#fff !important; border-color:var(--saffron) !important; }
-  #inputbar { display:flex; gap:8px; padding:10px 16px; border-top:1px solid var(--line); max-width:820px; width:100%; margin:0 auto; align-items:center; }
-  #inputbar input[type=text] { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--card); color:var(--ink); min-width:0; }
-  #mic.on { background:#c0392b; color:#fff; }
-  #status { text-align:center; color:var(--muted); font-size:.85rem; min-height:1.2em; }
-  #gate { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:5; text-align:center; padding:20px; }
-  #gate button { font:inherit; font-size:1.2rem; padding:14px 28px; border:0; border-radius:14px; background:var(--saffron); color:#fff; cursor:pointer; }
-  #gate p { max-width:420px; color:var(--muted); }
-  header { position:relative; }
-  #menuBtn { position:absolute; left:10px; top:8px; width:42px; height:42px; border:1px solid var(--line); background:var(--card); color:var(--deep); border-radius:10px; font-size:1.4rem; cursor:pointer; }
-  #scrim { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:20; }
-  #drawer { position:fixed; top:0; bottom:0; left:0; width:min(420px,92vw); background:var(--bg); border-right:2px solid var(--gold); z-index:21; transform:translateX(-102%); transition:transform .25s; display:flex; flex-direction:column; }
-  body.libopen #drawer { transform:none; } body.libopen #scrim { display:block; }
-  #drawer .dh { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); }
-  #drawer .dh b { flex:1; color:var(--deep); }
-  #drawer button.x { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
-  #libSearch { margin:8px 12px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--card); color:var(--ink); }
-  #settingsView { display:none; flex:1; overflow-y:auto; padding:4px 14px 18px; font-size:.95rem; }
-  #settingsView h3 { margin:8px 0 10px; color:var(--deep); font-size:1rem; }
-  #settingsView #voicebar { display:flex; flex-direction:column; align-items:stretch; gap:12px; margin:0; font-size:.95rem; color:var(--ink); }
-  #settingsView #voicebar label { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  #settingsView #voicebar input[type=range] { flex:1; max-width:55%; }
-  #settingsView #voicebar select { flex:1; max-width:60%; }
-  #settingsView #voicebar label.opt { justify-content:flex-start; color:var(--ink); font-size:.95rem; }
-  #settingsView #voicebar b { min-width:3.2em; text-align:right; color:var(--deep); }
-  #libBody { flex:1; overflow-y:auto; padding:0 12px 14px; }
-  .deity { display:flex; width:100%; align-items:center; gap:10px; text-align:left; padding:11px 12px; margin:6px 0; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; cursor:pointer; font:inherit; }
-  .deity span.n { color:var(--muted); font-size:.85rem; margin-left:auto; }
-  .mcard { margin:8px 0; padding:10px 12px; border:1px solid var(--line); background:var(--card); border-radius:12px; }
-  .mcard.playing { border-color:var(--saffron); box-shadow:0 0 0 2px var(--saffron) inset; }
-  .mcard h4 { margin:0 0 4px; color:var(--deep); font-size:1rem; }
-  .mcard .t { white-space:pre-wrap; line-height:1.8; color:var(--deep); }
-  .mcard .m { margin-top:4px; color:var(--muted); font-size:.9rem; }
-  .mcard .u { font-size:.8rem; color:var(--muted); }
-  .mcard .ctrl { margin-top:6px; }
-  .chips { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; font-size:.85rem; color:var(--muted); }
-  .chips button { border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:999px; padding:3px 11px; cursor:pointer; font:inherit; }
-  .chips button:hover { border-color:var(--saffron); }
-  #japaBar { display:none; align-items:center; gap:10px; padding:8px 16px; background:var(--saffron); color:#fff; font-size:.92rem; flex-wrap:wrap; }
-  #japaBar b { flex:1; min-width:140px; } #japaBar button { border:0; border-radius:8px; padding:5px 10px; cursor:pointer; font:inherit; background:#fff; color:var(--deep); }
-  label.opt { font-size:.85rem; color:var(--muted); display:flex; gap:4px; align-items:center; }
+  #samagri label { display:flex; align-items:center; gap:var(--space-2); min-height:var(--touch-min); font-size:1rem; }
+  #samagri h3 { margin:var(--space-3) 0 var(--space-1); font-size:1rem; color:var(--ink); }
+  #samagri ul { margin:0 0 var(--space-1) 18px; padding:0; color:var(--muted); font-size:.9375rem; }
+  #samagri input[type=checkbox], label.opt input, #libMeaning { width:22px; height:22px; accent-color:var(--kumkum); flex:none; }
+  #echoBox { display:none; margin-top:var(--space-3); padding:var(--space-3); border:1.5px solid var(--border-strong); border-radius:var(--radius-md); }
+  #echoBox b { display:block; font:400 22px/36px var(--font-display); color:var(--ink); margin:var(--space-1) 0; }
+  .ctrl { display:flex; gap:var(--space-2); flex-wrap:wrap; margin-top:var(--space-3); }
+  .ctrl button, #inputbar button { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--touch-min); border:1.5px solid var(--border-strong); background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:600 15px/22px var(--font-body); }
+  .primary { background:var(--saffron) !important; color:var(--on-saffron) !important; border-color:var(--saffron) !important; }
+  #stage > .ctrl:last-child { position:sticky; bottom:calc(-1 * var(--space-4)); margin:var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding:var(--space-3) var(--space-4); background:var(--card); border-top:1px solid var(--line); border-radius:0 0 var(--radius-md) var(--radius-md); }
+  @media (max-width:520px) { #stage > .ctrl:last-child button { flex:1 1 calc(50% - var(--space-2)); } #stage > .ctrl:last-child label.opt { flex:1 1 100%; } }
+  #inputbar { flex:none; display:flex; gap:var(--space-2); padding:var(--space-2) max(var(--space-4), var(--safe-r)) calc(var(--space-2) + var(--safe-b)) max(var(--space-4), var(--safe-l)); border-top:1px solid var(--line); background:var(--surface-200); max-width:820px; width:100%; margin:0 auto; align-items:center; }
+  #inputbar input[type=text] { flex:1; min-width:0; min-height:var(--touch-min); padding:0 var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-full); font:400 16px/24px var(--font-body); background:var(--card); color:var(--ink); }
+  #inputbar input[type=text]::placeholder { color:var(--ink-soft); opacity:1; }
+  #photo, #mic { width:var(--touch-min); padding:0 !important; border-radius:var(--radius-full) !important; flex:none; }
+  #mic.on { background:var(--danger); color:var(--on-danger); border-color:var(--danger); }
+  #status { flex:none; text-align:center; color:var(--muted); font-size:.875rem; line-height:20px; min-height:20px; padding:2px var(--space-4); }
+  #gate { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-3); z-index:50; text-align:center; padding:calc(var(--space-5) + var(--safe-t)) max(var(--space-5), var(--safe-r)) calc(var(--space-5) + var(--safe-b)) max(var(--space-5), var(--safe-l)); }
+  #gate h1 { margin:0; font:400 clamp(40px,11vw,56px)/1.3 var(--font-display); color:var(--ink); }
+  #gate svg.mark { color:var(--kumkum); }
+  #gate button { min-height:52px; font:600 18px/26px var(--font-body); padding:0 var(--space-6); border:0; border-radius:var(--radius-sm); background:var(--saffron); color:var(--on-saffron); cursor:pointer; }
+  #gate p { max-width:420px; color:var(--muted); margin:0 0 var(--space-2); font-size:.9375rem; }
+  #scrim { display:none; position:fixed; inset:0; background:var(--scrim); z-index:70; }
+  #drawer { position:fixed; top:0; bottom:0; left:0; width:min(420px,100vw); background:var(--bg); border-right:1px solid var(--line); z-index:71; transform:translateX(-102%); transition:transform .25s; display:flex; flex-direction:column; padding-top:calc(var(--toran-height) + var(--safe-t)); visibility:hidden; }
+  body.libopen #drawer { transform:none; visibility:visible; } body.libopen #scrim { display:block; }
+  @media (prefers-reduced-motion: reduce) { #drawer, #bar i { transition:none; } }
+  #drawer .dh { display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #drawer .dh b { flex:1; min-width:120px; font:400 20px/30px var(--font-display); color:var(--ink); }
+  #drawer button.x { min-width:var(--touch-min); min-height:var(--touch-min); border:1px solid var(--border-strong); background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:inherit; }
+  #voiceTest { min-height:var(--touch-min); border:1.5px solid var(--border-strong); background:var(--card); border-radius:var(--radius-sm); cursor:pointer; padding:0 var(--space-3); }
+  #libSearch { margin:var(--space-2) var(--space-3); min-height:var(--touch-min); padding:0 var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-full); font:400 16px/24px var(--font-body); background:var(--card); color:var(--ink); }
+  #settingsView { display:none; flex:1; overflow-y:auto; padding:var(--space-1) var(--space-4) calc(var(--space-5) + var(--safe-b)); font-size:.9375rem; }
+  #settingsView h3 { margin:var(--space-2) 0 var(--space-3); color:var(--ink); font:400 20px/30px var(--font-display); }
+  #settingsView #voicebar { display:flex; flex-direction:column; align-items:stretch; gap:var(--space-3); margin:0; font-size:.9375rem; color:var(--ink); }
+  #settingsView #voicebar label { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); flex-wrap:wrap; min-height:var(--touch-min); }
+  #settingsView #voicebar input[type=range] { flex:1 1 140px; max-width:100%; min-width:120px; accent-color:var(--kumkum); }
+  #settingsView #voicebar select { flex:1 1 160px; max-width:100%; }
+  #settingsView #voicebar label.opt { justify-content:flex-start; flex-wrap:nowrap; color:var(--ink); font-size:.9375rem; }
+  #settingsView #voicebar b { min-width:3.2em; text-align:right; color:var(--ink); }
+  #libBody { flex:1; overflow-y:auto; padding:0 var(--space-3) calc(var(--space-4) + var(--safe-b)); }
+  .deity { display:flex; width:100%; align-items:center; gap:var(--space-3); text-align:left; min-height:var(--touch-min); padding:var(--space-3); margin:var(--space-2) 0; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); cursor:pointer; font:inherit; }
+  .deity span.n { color:var(--muted); font-size:.875rem; margin-left:auto; }
+  .mcard { margin:var(--space-2) 0; padding:var(--space-3); border:1px solid var(--line); background:var(--card); border-radius:var(--radius-md); }
+  .mcard.playing { border-color:var(--kumkum); box-shadow:0 0 0 2px var(--kumkum) inset; }
+  .mcard h4 { margin:0 0 var(--space-1); color:var(--ink); font:600 1rem/1.5 var(--font-body); }
+  .mcard .t { white-space:pre-wrap; font:400 20px/34px var(--font-display); color:var(--ink); overflow-wrap:anywhere; }
+  .mcard .m { margin-top:var(--space-1); color:var(--muted); font-size:.875rem; line-height:1.6; }
+  .mcard .u { font-size:.8125rem; color:var(--muted); }
+  .mcard .ctrl { margin-top:var(--space-2); }
+  .chips { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-top:var(--space-2); font-size:.875rem; color:var(--muted); }
+  .chips button { min-height:36px; border:1px solid var(--border-strong); background:var(--bg); color:var(--ink); border-radius:var(--radius-full); padding:0 var(--space-3); cursor:pointer; font:inherit; }
+  .chips button:hover { background:var(--surface-300); }
+  #japaBar { display:none; align-items:center; gap:var(--space-3); padding:var(--space-2) max(var(--space-4), var(--safe-r)) var(--space-2) max(var(--space-4), var(--safe-l)); background:var(--saffron); color:var(--on-saffron); font-size:.9375rem; flex-wrap:wrap; }
+  #japaBar b { flex:1; min-width:140px; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:600 15px var(--font-body); background:var(--surface-200); color:var(--ink); }
+  label.opt { font-size:.875rem; color:var(--muted); display:flex; gap:var(--space-2); align-items:center; min-height:var(--touch-min); }
+  @media (min-width:700px) { header h1 { font-size:26px; } .msg { max-width:78%; } }
 </style>
 </head>
 <body>
 <div id="gate">
-  <div style="font-size:3rem">🕉️</div>
-  <h1 style="color:var(--deep);margin:0">आचार्य जी</h1>
+  <svg class="mark" width="72" height="36" viewBox="0 0 48 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 22C18 18 16 11 24 3c8 8 6 15 0 19z"/><path d="M24 22C14 21 8 14 10 8c8 1 13 6 14 14z"/><path d="M24 22c10-1 16-8 14-14-8 1-13 6-14 14z"/></g></svg>
+  <h1>आचार्य जी</h1>
   <p>पूजा करवाने के लिए आगे बढ़ें। आवाज़ सुनने के लिए ध्वनि चालू रखें। बीच में रोकने और मंत्र दोहराने के लिए माइक का उपयोग करें, और हेडफ़ोन लगाएँ तो बेहतर रहेगा।</p>
-  <button id="enter">🙏 प्रवेश करें</button>
+  <button id="enter">प्रवेश करें</button>
 </div>
 
 <div id="scrim"></div>
 <aside id="drawer" aria-label="मंत्र और श्लोक संग्रह">
-  <div class="dh"><b id="libTitle">📖 मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button><button class="x" id="libSettings">⚙ सेटिंग</button><button class="x" id="libClose" aria-label="बंद करें">✕</button></div>
+  <div class="dh"><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button><button class="x" id="libSettings">सेटिंग</button><button class="x" id="libClose" aria-label="बंद करें">✕</button></div>
   <input id="libSearch" type="search" placeholder="खोजें: जैसे गणेश, गायत्री, चालीसा…" autocomplete="off">
   <label class="opt" style="padding:0 12px 4px"><input type="checkbox" id="libMeaning"> सुनाते समय अर्थ भी बोलें</label>
   <div id="libBody"></div>
-  <div id="settingsView"><h3>⚙ आवाज़ की सेटिंग</h3>
+  <div id="settingsView"><h3>आवाज़ की सेटिंग</h3>
     <div id="voicebar">
       <label>आवाज़: <select id="voiceSel"></select></label>
-      <button id="voiceTest" type="button" title="चुनी हुई आवाज़ सुनें">🔊 सुनें</button>
+      <button id="voiceTest" type="button" title="चुनी हुई आवाज़ सुनें">सुनें</button>
       <label>शैली: <select id="style">
         <option value="">अपनी पसंद</option>
         <option value="0.6,0.75">गुरुजी: गहरा और धीमा</option>
@@ -123,10 +164,11 @@
   </div>
 </aside>
 <header>
-  <button id="menuBtn" aria-label="मंत्र और श्लोक संग्रह खोलें" title="मंत्र और श्लोक संग्रह">☰</button>
-  <h1>🕉️ आचार्य जी</h1>
+  <button id="menuBtn" class="hbtn" aria-label="मंत्र और श्लोक संग्रह खोलें" title="मंत्र और श्लोक संग्रह"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h1><svg width="30" height="15" viewBox="0 0 48 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 22C18 18 16 11 24 3c8 8 6 15 0 19z"/><path d="M24 22C14 21 8 14 10 8c8 1 13 6 14 14z"/><path d="M24 22c10-1 16-8 14-14-8 1-13 6-14 14z"/></g></svg>आचार्य जी</h1>
+  <a id="homeBtn" class="hbtn" href="/" aria-label="होम पर जाएँ" title="होम"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 11.500L12 4l8 7.500V20h-5v-5.500H9V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
-<div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"></span><button id="japaPause">⏸ रोकें</button><button id="japaStop">⏹ समाप्त</button></div>
+<div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"></span><button id="japaPause">रोकें</button><button id="japaStop">समाप्त</button></div>
 <main id="chat">
   <div id="stage">
     <h2 id="stTitle"></h2>
@@ -135,28 +177,28 @@
     <div id="samagri"></div>
     <div id="sloka"></div>
     <div id="meaning"></div>
-    <div id="echoBox">आप मेरे पीछे दोहराइए (बोलकर या लिखकर):<b id="echoText"></b><button id="bEcho" class="ctrl-btn">✅ मैंने दोहरा दिया</button></div>
+    <div id="echoBox">आप मेरे पीछे दोहराइए (बोलकर या लिखकर):<b id="echoText"></b><button id="bEcho" class="ctrl-btn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> मैंने दोहरा दिया</button></div>
     <div id="askBox" style="display:none;margin-top:10px;padding:10px 12px;border:2px dashed var(--saffron);border-radius:10px">
       <b id="askText"></b>
-      <div class="ctrl"><button id="bYes" class="primary">✅ हाँ, सुनाइए</button><button id="bNo">⏭ नहीं, आगे बढ़ें</button></div>
+      <div class="ctrl"><button id="bYes" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> हाँ, सुनाइए</button><button id="bNo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M6 5l9 7-9 7z" fill="currentColor"/><rect x="17" y="5" width="2.500" height="14" rx="1" fill="currentColor"/></svg> नहीं, आगे बढ़ें</button></div>
     </div>
     <div class="ctrl">
-      <button id="bReady" class="primary" style="display:none">✅ सामग्री तैयार है, पूजा आरंभ करें</button>
-      <button id="bPause">⏸ रोकें</button>
-      <button id="bResume">▶ आगे बढ़ें</button>
-      <button id="bRepeat">↻ दोहराएँ</button>
-      <button id="bNext">⏭ अगला चरण</button>
-      <button id="bStop">⏹ समाप्त</button>
+      <button id="bReady" class="primary" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> सामग्री तैयार है, पूजा आरंभ करें</button>
+      <button id="bPause"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg> रोकें</button>
+      <button id="bResume"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg> आगे बढ़ें</button>
+      <button id="bRepeat"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 12a8 8 0 0 1 13.500-5.800L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.500 5.800L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> दोहराएँ</button>
+      <button id="bNext"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><path d="M6 5l9 7-9 7z" fill="currentColor"/><rect x="17" y="5" width="2.500" height="14" rx="1" fill="currentColor"/></svg> अगला चरण</button>
+      <button id="bStop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" ><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg> समाप्त</button>
       <label class="opt"><input type="checkbox" id="oMeaning"> अर्थ भी सुनाएँ</label>
     </div>
   </div>
 </main>
 <div id="status"></div>
 <div id="inputbar">
-  <button id="photo" title="चित्र भेजें">📷</button>
+  <button id="photo" title="चित्र भेजें" aria-label="चित्र भेजें"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <input id="file" type="file" accept="image/*" capture="environment" hidden>
-  <input id="text" type="text" placeholder="यहाँ लिखें या माइक दबाकर बोलें…" autocomplete="off">
-  <button id="mic" title="बोलें">🎤</button>
+  <input id="text" type="text" placeholder="यहाँ लिखें या बोलें…" autocomplete="off">
+  <button id="mic" title="बोलें" aria-label="बोलें"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" ><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button id="send" class="primary">भेजें</button>
 </div>
 
@@ -167,6 +209,9 @@
 <script src="audiokey.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
+const BIJA = { ganesh: 'गं', lakshmi: 'श्रीं', satyanarayan: 'ॐ', shiv: 'नमः', hanuman: 'हं', durga: 'दुं', ram: 'रां', krishna: 'क्लीं', saraswati: 'ऐं', surya: 'ह्रां', vishnu: 'ॐ', general: 'ॐ' };
+const bija = (id) => BIJA[id] || 'ॐ';   // देवता की पहचान बीज अक्षर से (चित्र या इमोजी नहीं)
+const IC = {"camera": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"3.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "check": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M5 12.500l4.500 4.500L19 7.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "speaker": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 9.500h3.500L12 6v12l-4.500-3.500H4z\" fill=\"currentColor\"/><path d=\"M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "stop": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\"/></svg>"};   // छोटे आइकन, जो स्क्रिप्ट बटनों में डालती है
 const S = { intro: false, asked: -1, ask: null, yajman: { name: '', gotra: '', place: '' }, pooja: null, pending: null, step: 0, phase: 'idle', hist: [], token: 0, req: 0, image: null, done: [], echo: null };
 const synth = window.speechSynthesis;
 const poojaById = (id) => POOJAS.find((p) => p.id === id);
@@ -193,7 +238,7 @@ function loadVoices() {
   sel.innerHTML = hiVoices.length ? '' : '<option>हिंदी आवाज़ नहीं मिली</option>';
   hiVoices.forEach((v) => {
     const o = document.createElement('option'); o.value = v.name;
-    o.textContent = (isMale(v) ? '♂ ' : isFemale(v) ? '♀ ' : '? ') + v.name + ' (' + v.lang + ')';
+    o.textContent = (isMale(v) ? 'पुरुष · ' : isFemale(v) ? 'स्त्री · ' : '') + v.name + ' (' + v.lang + ')';
     sel.appendChild(o);
   });
   const males = hiVoices.filter(isMale).length;
@@ -258,7 +303,7 @@ function showMenu() {
   const m = document.createElement('div'); m.className = 'menu';
   rest.forEach((p) => {
     const b = document.createElement('button');
-    b.innerHTML = `<b>${p.icon} ${p.name}</b><span>${p.desc}</span>`;
+    b.innerHTML = `<span class="bj">${bija(p.id)}</span><b>${p.name}</b><span>${p.desc}</span>`;
     b.onclick = () => handleUser(`मुझे ${p.name} करवानी है`);
     m.appendChild(b);
   });
@@ -415,12 +460,12 @@ async function gapWait(tok, ms) { for (let t = 0; t < ms && tok === S.token; t +
 // ताकि Aryan की रिकॉर्डिंग शुरू से बज सके। नतीजा: 'done' | 'stopped' | 'none' | {rest: बाकी पाठ}
 async function playHostedLines(tok, text) {
   const lines = chunks(text);
-  setStatus('🔊 ' + lines[0]);
-  const urls = await Promise.all(lines.map((l) => ttsUrl(l).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('⚠ हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; })));
+  setStatus('' + lines[0]);
+  const urls = await Promise.all(lines.map((l) => ttsUrl(l).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; })));
   if (tok !== S.token) return 'stopped';
   if (!urls.every(Boolean)) return 'none';
   for (let i = 0; i < urls.length; i++) {
-    setStatus('🔊 ' + lines[i]);
+    setStatus('' + lines[i]);
     const r = await playClip(tok, urls[i], 1);
     if (r === 'err') return i === 0 ? 'none' : { rest: lines.slice(i).join(' ') };
     if (!r) return 'stopped';
@@ -476,7 +521,7 @@ function scheduleAutoResume() {
     if (S.pooja && S.phase === 'interrupted') { setStatus('कोई स्पष्ट आदेश नहीं सुना, पूजा जारी है'); run(); }
   }, AUTO_RESUME_MS);
 }
-function pttPress() { if (!S.ptt || S.pttDown || !rec) return; S.pttDown = true; try { rec.start(); } catch (e) {} setStatus('🎙 बोलिए… (छोड़ने पर भेजा जाएगा)'); }
+function pttPress() { if (!S.ptt || S.pttDown || !rec) return; S.pttDown = true; try { rec.start(); } catch (e) {} setStatus('बोलिए… (छोड़ने पर भेजा जाएगा)'); }
 function pttRelease() { if (!S.ptt || !S.pttDown) return; try { rec.stop(); } catch (e) {} setTimeout(() => { S.pttDown = false; setStatus(''); }, 1500); }
 
 // यजमान का नाम पता हो तो बोलते समय "यजमान" की जगह अधिकतर "नाम जी" (हर तीन में से दो बार); एक बार बोले गए वाक्य में एक ही बार।
@@ -514,7 +559,7 @@ function sayInner(tok, text, kind, slow, recFirst) {
         if (h !== 'none') rest0 = h.rest;                 // बीच से टूटा: बाकी हिस्सा ब्राउज़र की आवाज़ में
       }
       if (url && rest0 === null) {
-        setStatus('🎵 रिकॉर्डिंग');
+        setStatus('रिकॉर्डिंग');
         const segs = $('oEven').checked ? await segmentsFor(url) : null;
         let r = segs ? await playSegments(tok, url, segs, text) : 'err';
         if (r === 'err') r = await playClip(tok, url);
@@ -527,13 +572,13 @@ function sayInner(tok, text, kind, slow, recFirst) {
       let rest = rest0 !== null ? rest0 : text;
       if (ttsOn && !hostedTried) {
         const lines = chunks(text);
-        const nextH = (i) => (lines[i] ? ttsUrl(lines[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('⚠ हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
+        const nextH = (i) => (lines[i] ? ttsUrl(lines[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
         let pend = nextH(0), i = 0;
         for (; i < lines.length; i++) {
           if (tok !== S.token) return resolve(false);
           const u = await pend; pend = nextH(i + 1);
           if (!u) break;
-          setStatus('🔊 ' + lines[i]);
+          setStatus('' + lines[i]);
           const r = await playClip(tok, u, 1);
           if (r === 'err') break;
           if (!r) return resolve(false);
@@ -545,14 +590,14 @@ function sayInner(tok, text, kind, slow, recFirst) {
       const rate = parseFloat($('chantRate').value), p0 = Math.max(0.3, pitch - 0.1);
       for (const seg of chantChunks(rest)) {
         if (tok !== S.token) return resolve(false);
-        setStatus('🔊 ' + seg.t);
+        setStatus('' + seg.t);
         await speakOne(spokenForm(seg.t), rate, Math.min(2, Math.max(0.1, p0 + seg.delta)));
         await gapWait(tok, Math.round(seg.gap * parseFloat($('pauseScale').value)));
       }
       return resolve(tok === S.token);
     }
     const parts = chunks(text);
-    const nextUrl = (i) => (ttsOn && parts[i] ? ttsUrl(parts[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल, ब्राउज़र की आवाज़ चलेगी:', e.message); setStatus('⚠ हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
+    const nextUrl = (i) => (ttsOn && parts[i] ? ttsUrl(parts[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल, ब्राउज़र की आवाज़ चलेगी:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
     let pending = nextUrl(0);
     for (let i = 0; i < parts.length; i++) {
       if (tok !== S.token) return resolve(false);
@@ -615,7 +660,7 @@ async function sayWordsInner(tok, text) {
     if (tok !== S.token) return false;
     for (let k = i; k < Math.min(chunks.length, i + 4); k++) fetchAt(k);       // आगे के कुछ टुकड़े पहले से
     const c = chunks[i];
-    setStatus('🗣 दोहराइए: ' + c); noteSpoken(c);
+    setStatus('दोहराइए: ' + c); noteSpoken(c);
     const url = await fetchAt(i);
     if (tok !== S.token) return false;
     let r = url ? await playClip(tok, url, 1) : 'err';
@@ -649,7 +694,7 @@ async function actWait(tok, secs) {
   const end = Date.now() + secs * 1000;
   try {
     while (tok === S.token && Date.now() < end) {
-      setStatus(`⏳ क्रिया कीजिए… ${Math.ceil((end - Date.now()) / 1000)} सेकंड`);
+      setStatus(`क्रिया कीजिए… ${Math.ceil((end - Date.now()) / 1000)} सेकंड`);
       await new Promise((r) => setTimeout(r, 200));
     }
   } finally { setStatus(''); }
@@ -661,6 +706,7 @@ function interrupt() { S.token++; synth.cancel(); if (S.echo) S.echo.finish('int
 // ---------- मंच (स्टेज) के रूप ----------
 function stageMode(mode) {
   $('stage').style.display = mode === 'off' ? 'none' : 'block';
+  if (mode !== 'off') $('stage').scrollIntoView({ block: 'start' });     // छोटी स्क्रीन पर हर चरण पर पैनल सामने आ जाए
   const sam = mode === 'samagri';
   $('samagri').style.display = sam ? 'block' : 'none';
   $('bReady').style.display = sam ? '' : 'none';
@@ -670,7 +716,7 @@ function stageMode(mode) {
 function renderStep() {
   const p = S.pooja, st = p.steps[S.step];
   stageMode('run');
-  $('stTitle').textContent = `${p.icon} ${p.name}: चरण ${S.step + 1}/${p.steps.length}, ${st.title}`;
+  $('stTitle').textContent = `${p.name}: चरण ${S.step + 1}/${p.steps.length}, ${st.title}`;
   $('bar').firstElementChild.style.width = ((S.step) / p.steps.length * 100) + '%';
   $('stInstr').textContent = fill(st.instruction);
   $('sloka').textContent = fill(st.sloka);
@@ -682,7 +728,7 @@ async function beginPooja(p) {
   const tok = ++S.token; synth.cancel();
   S.pooja = p; S.pending = null; S.step = 0; S.phase = 'samagri'; S.intro = false; S.asked = -1;
   stageMode('samagri');
-  $('stTitle').textContent = `${p.icon} ${p.name}: पहले सामग्री एकत्र कीजिए`;
+  $('stTitle').textContent = `${p.name}: पहले सामग्री एकत्र कीजिए`;
   $('bar').firstElementChild.style.width = '0%';
   $('stInstr').textContent = 'पूजा आरंभ करने से पहले तैयारी कर लीजिए और नीचे की सब सामग्री अपने पास रख लीजिए।';
   const prep = p.prep || [];
@@ -745,7 +791,7 @@ async function echoCheckInner(tok, phrase) {
   const gap = Math.round((1200 + 60 * letters) * (parseFloat($('pauseScale').value) / 1.5));
   for (let n = 1; n <= REPEAT_TIMES; n++) {
     if (tok !== S.token) return false;
-    setStatus(`🗣 साथ दोहराइए (${n}/${REPEAT_TIMES})`);
+    setStatus(`साथ दोहराइए (${n}/${REPEAT_TIMES})`);
     if (!await say(tok, phrase, 'sloka')) return false;
     if (n < REPEAT_TIMES && !await wait(tok, gap)) return false;
   }
@@ -784,7 +830,7 @@ async function introRules(tok, p) {
   if (p.do && p.do.length) lines.push('ध्यान रखने योग्य: ' + p.do.join(' '));
   if (!lines.length) return true;
   $('stInstr').textContent = lines.join('\n');
-  stageMode('run'); $('stTitle').textContent = `${p.icon} ${p.name}: आरंभ से पहले`;
+  stageMode('run'); $('stTitle').textContent = `${p.name}: आरंभ से पहले`;
   $('sloka').textContent = ''; $('meaning').textContent = '';
   if (!await say(tok, lines.join(' '))) return false;
   return wait(tok, 1500);
@@ -942,8 +988,8 @@ function showSettings(on) {
   $('settingsView').style.display = on ? 'block' : 'none';
   $('libSearch').style.display = $('libBody').style.display = on ? 'none' : '';
   $('libMeaning').parentElement.style.display = on ? 'none' : '';
-  $('libSettings').textContent = on ? '← मंत्र' : '⚙ सेटिंग';
-  if (on) { $('libTitle').textContent = '⚙ सेटिंग'; $('libBack').style.display = 'none'; } else renderLibrary();
+  $('libSettings').textContent = on ? '← मंत्र' : 'सेटिंग';
+  if (on) { $('libTitle').textContent = 'सेटिंग'; $('libBack').style.display = 'none'; } else renderLibrary();
 }
 function openLibrary(deityId, mantraId) {
   if ($('settingsView').style.display !== 'none') showSettings(false);
@@ -957,7 +1003,7 @@ function openLibrary(deityId, mantraId) {
 function closeLibrary() { document.body.classList.remove('libopen'); }
 function mantraCard(it, deityName) {
   const d = document.createElement('div'); d.className = 'mcard'; d.dataset.mid = it.id;
-  d.innerHTML = '<h4></h4><div class="u"></div><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">🔊 एक बार सुनें</button><button data-a="stop">⏹ रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
+  d.innerHTML = '<h4></h4><div class="u"></div><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
   d.querySelector('h4').textContent = it.title;
   d.querySelector('.u').textContent = [deityName, it.use].filter(Boolean).join(' · ');
   d.querySelector('.t').textContent = it.text;
@@ -989,9 +1035,9 @@ const fmt = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return String
 function japaUpdate() {
   if (!japa) return;
   const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : 0;
-  $('japaTitle').textContent = '🪔 ' + japa.it.title;
+  $('japaTitle').textContent = japa.it.title;
   $('japaInfo').textContent = (japa.target ? japa.count + ' / ' + japa.target + ' बार' : japa.count + ' बार · शेष ' + fmt(left)) + (japa.paused ? ' · रुका है' : '');
-  $('japaPause').textContent = japa.paused ? '▶ आगे बढ़ें' : '⏸ रोकें';
+  $('japaPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
 }
 function japaDone() { return japa.target ? japa.count >= japa.target : Date.now() >= japa.endAt; }
 function stopJapa() { japa = null; clearInterval(japaTick); $('japaBar').style.display = 'none'; markPlaying(null); }
@@ -1035,7 +1081,7 @@ function renderLibrary() {
   body.innerHTML = '';
   const deity = libDeity ? MANTRAS.find(libDeity) : null;
   $('libBack').style.display = deity || q ? '' : 'none';
-  $('libTitle').textContent = deity ? deity.icon + ' ' + deity.name : '📖 मंत्र और श्लोक संग्रह';
+  $('libTitle').textContent = deity ? deity.name : 'मंत्र और श्लोक संग्रह';
   if (q) {                                          // सब देवताओं में खोज
     const hits = MANTRAS.flatMap((d) => d.items.filter((i) => (i.title + i.text + i.meaning + i.use + d.name).includes(q)).map((i) => ({ i, d })));
     if (!hits.length) body.textContent = 'कुछ नहीं मिला। दूसरा शब्द आज़माइए।';
@@ -1045,7 +1091,7 @@ function renderLibrary() {
   if (deity) { deity.items.forEach((i) => body.appendChild(mantraCard(i, ''))); return; }
   MANTRAS.forEach((d) => {
     const b = document.createElement('button'); b.className = 'deity';
-    b.innerHTML = '<span>' + d.icon + '</span><b></b><span class="n">' + d.items.length + ' मंत्र</span>';
+    b.innerHTML = '<span class="bj">' + bija(d.id) + '</span><b></b><span class="n">' + d.items.length + ' मंत्र</span>';
     b.querySelector('b').textContent = d.name;
     b.onclick = () => { libDeity = d.id; renderLibrary(); };
     body.appendChild(b);
@@ -1150,7 +1196,7 @@ function send() {
       return;
     }                                               // प्रश्न है: नीचे सामान्य संवाद की तरह जाएगा
   }
-  $('text').value = ''; S.image = null; $('photo').textContent = '📷';
+  $('text').value = ''; S.image = null; $('photo').innerHTML = IC.camera;
   handleUser(t, img);
 }
 $('send').onclick = send;
@@ -1166,7 +1212,7 @@ $('file').onchange = () => {
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     const data = c.toDataURL('image/jpeg', 0.85);
     S.image = { url: data, media_type: 'image/jpeg', data: data.split(',')[1] };
-    $('photo').textContent = '✅'; setStatus('चित्र जुड़ गया। संदेश लिखें या सीधे भेजें दबाएँ।');
+    $('photo').innerHTML = IC.check; setStatus('चित्र जुड़ गया। संदेश लिखें या सीधे भेजें दबाएँ।');
     if (S.phase === 'running') { interrupt(); S.phase = 'interrupted'; }
   };
   img.src = url; $('file').value = '';

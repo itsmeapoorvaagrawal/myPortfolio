@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <title>आचार्य जी</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +30,10 @@
 html,body{margin:0}
 body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:26px;min-height:100dvh;display:flex;flex-direction:column;
   padding-left:max(var(--space-4),env(safe-area-inset-left,0px));padding-right:max(var(--space-4),env(safe-area-inset-right,0px))}
-.toran{position:fixed;inset:0 0 auto 0;height:var(--toran-height);background:var(--kumkum);z-index:20;
+.toran{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height);background:var(--kumkum);z-index:20;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.top{display:flex;align-items:center;padding-top:calc(var(--toran-height) + var(--space-3));padding-bottom:var(--space-2)}
+.top{display:flex;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + var(--toran-height) + var(--space-3));padding-bottom:var(--space-2)}
 .iconbtn{display:grid;place-items:center;width:var(--touch-min);height:var(--touch-min);border-radius:var(--radius-full);border:0;background:transparent;color:var(--ink);cursor:pointer}
 .iconbtn:hover{background:var(--surface-300)}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding-top:clamp(var(--space-4),9vh,96px);padding-bottom:var(--space-7)}
@@ -66,7 +68,7 @@ a.tile:hover{border-color:var(--border-strong)}
 .note{min-height:22px;margin:var(--space-3) 0 0;font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
 /* drawer */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;opacity:0;pointer-events:none;transition:opacity .18s}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:40;background:var(--surface-200);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .18s;display:flex;flex-direction:column;padding:calc(var(--toran-height) + var(--space-3)) var(--space-4) var(--space-4);visibility:hidden}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:40;background:var(--surface-200);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .18s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + var(--toran-height) + var(--space-3)) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));visibility:hidden}
 body.menu-open .scrim{opacity:1;pointer-events:auto}
 body.menu-open .drawer{transform:none;visibility:visible}
 @media (prefers-reduced-motion:reduce){.scrim,.drawer{transition:none}}
@@ -126,7 +128,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
   <header><h2>आचार्य जी</h2>
     <button class="iconbtn" id="closeBtn" type="button" aria-label="मेनू बंद करें"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
   <nav>
-    <a href="home.html">होम</a>
+    <a href="/">होम</a>
     <a href="index.html">पूजा विधि</a>
     <a href="#" data-soon="पंचांग">पंचांग <small>जल्द</small></a>
     <a href="#" data-soon="भजन कीर्तन">भजन कीर्तन <small>जल्द</small></a>

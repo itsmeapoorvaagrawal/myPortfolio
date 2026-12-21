@@ -272,7 +272,7 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify(out));
     }
-    const file = path.join(__dirname, 'public', req.url === '/' ? 'index.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, ''));
+    const file = path.join(__dirname, 'public', req.url.split('?')[0] === '/' ? 'home.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, ''));
     if (!file.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
     const size = fs.statSync(file).size, type = MIME[path.extname(file)] || 'application/octet-stream';
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
