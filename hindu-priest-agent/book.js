@@ -21,6 +21,29 @@ try {
   index = RAG.build(KB.chunks.map((c) => ({ ...c, title: [c.title, c.crumb, c.topics || ''].join(' '), text: c.text })));
 } catch (e) { KB = null; }
 
+// ---- सार (बिना मॉडल): प्रश्न से सबसे मेल खाते वाक्य चुनना, मंत्र और पाद-टिप्पणी के अंक हटाकर, विभक्ति अलग करके ----
+const vocab = new Map();   // पुस्तक में हर शब्द कितनी बार आया; चिपकी विभक्ति (जपकी → जप की) अलग करने के लिए
+if (KB) KB.chunks.filter((c) => c.kind === 'vidhi').forEach((c) => (c.text.match(/[\u0900-\u097F]+/g) || []).forEach((w) => vocab.set(w, (vocab.get(w) || 0) + 1)));
+const POSTS = ['का', 'की', 'के', 'को', 'से', 'में', 'पर', 'ने', 'तक'].sort((a, b) => b.length - a.length);
+function splitPost(word) {
+  for (const p of POSTS) if (word.length - p.length >= 3 && word.endsWith(p)) { const stem = word.slice(0, -p.length); if ((vocab.get(stem) || 0) >= 2 && (vocab.get(word) || 0) <= (vocab.get(stem) || 0)) return stem + ' ' + p; }
+  return word;
+}
+const modernise = (s) => s.replace(/[\u0900-\u097F]+/g, splitPost).replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, '').replace(/(?<=[।?!.])[०-९]+/g, '').replace(/\s+/g, ' ').trim();
+const looksMantra = (l) => /॥/.test(l) || (l.length < 110 && /[।]\s*$/.test(l) && !/(है|हैं|करे|करें|चाहिये|चाहिए|जाय|जाता|होता|होती|तो |और |के |की |का )/.test(l));
+function summarize(query, chunk, maxChars = 340) {
+  const qw = RAG.tokens(expand(HING.convert(query).output)).filter((t) => t[0] !== '#' && t.length >= 3).map((w) => w.slice(0, Math.max(3, Math.ceil(w.length * 0.7))));
+  const lines = chunk.text.split('\n').map((l) => l.trim()).filter((l) => l && !looksMantra(l));
+  const sents = lines.join(' ').split(/(?<=[।?!])\s+/).map((s) => s.trim()).filter((s) => s.length >= 18);
+  if (!sents.length) return { text: '', sentences: [], mode: 'चुने हुए वाक्य', note: 'इस खंड में केवल मंत्र है; सार के लिए गद्य नहीं' };
+  const scored = sents.map((s, i) => { const n = RAG.norm(s); return { s, i, sc: qw.filter((w) => n.includes(w)).length * 2 + (i === 0 ? 1 : 0) + (s.length > 220 ? -1 : 0) }; });
+  const pick = []; let len = 0;
+  for (const x of [...scored].sort((a, b) => b.sc - a.sc || a.i - b.i)) { if (len + x.s.length > maxChars && pick.length) continue; pick.push(x); len += x.s.length; if (pick.length >= 3) break; }
+  pick.sort((a, b) => a.i - b.i);
+  return { text: modernise(pick.map((x) => x.s).join(' ')), sentences: pick.map((x) => ({ i: x.i, score: x.sc })), mode: 'चुने हुए वाक्य', note: 'पुस्तक के अपने वाक्य, बिना मॉडल; सरल भाषा या अनुवाद के लिए "AI सार" चालू कीजिए' };
+}
+const get = (id) => byId.get(id);
+
 const MIN_SCORE = 2.5, MIN_RATIO = 0.2;
 // कच्चे अंश-अंकों को खंड-स्तर पर जोड़ना: मंत्र-अंश अपने खंड में मिलते हैं, शीर्षक-मेल पर बढ़त
 function aggregate(raw, query) {
@@ -79,4 +102,4 @@ function context(query, k = 3, pre) {
   return hits.map(({ chunk: c }) => `[${c.title}]\n${c.text}${c.notes ? '\n(प्रमाण: ' + c.notes.replace(/\n/g, ' ') + ')' : ''}`).join('\n\n');
 }
 const lastMeta = () => ({ expanded: lastExpanded, ...(RAG.search.last || {}) });
-module.exports = { enabled: !!index, search, audit, context, lastMeta, size: KB ? KB.chunks.length : 0 };
+module.exports = { enabled: !!index, search, audit, summarize, get, modernise, context, lastMeta, size: KB ? KB.chunks.length : 0 };

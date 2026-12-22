@@ -93,6 +93,23 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
 .rcard details{margin-top:var(--space-2)} .rcard summary{cursor:pointer;min-height:var(--touch-min);display:flex;align-items:center;color:var(--ink-soft);font-size:14px}
 .rcard pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/20px ui-monospace,Consolas,monospace;background:var(--surface-100);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-3)}
 .rnone{padding:var(--space-4);text-align:center;color:var(--ink-soft)}
+
+.sum{background:var(--surface-300);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:0 0 var(--space-3)}
+.sum .sh{display:flex;align-items:center;gap:var(--space-2);color:var(--ink-soft);font-size:13px;line-height:20px}
+.sum .sh b{color:var(--kumkum);font:400 16px/24px var(--font-display)}
+.sum .sh .badge{margin-left:auto;font-size:12px;border:1px solid var(--border-strong);border-radius:var(--radius-full);padding:0 var(--space-2)}
+.sum p{margin:var(--space-1) 0 0;font-size:17px;line-height:28px;white-space:pre-wrap;overflow-wrap:anywhere}
+.spk{flex:none;width:var(--touch-min);height:var(--touch-min);display:inline-grid;place-items:center;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);cursor:pointer;padding:0}
+.spk:hover{background:var(--surface-300)} .spk[aria-pressed="true"]{background:var(--saffron);color:var(--on-saffron);border-color:var(--saffron)}
+.spk:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.passage-h{margin:var(--space-3) 0 var(--space-2);color:var(--ink-soft);font-size:13px;line-height:20px;text-transform:none}
+.rt .mrow{display:flex;gap:var(--space-2);align-items:flex-start;margin:0 0 var(--space-2)}
+.rt .mrow p.m{flex:1;margin:0}
+.rt .mrow .spk{width:36px;height:36px;min-width:36px;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:center;margin:0 0 var(--space-3);font-size:14px}
+.opts label{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--touch-min)}
+.opts select{min-height:var(--touch-min);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);padding:0 var(--space-3);font:inherit}
+.opts input[type=checkbox]{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -217,8 +234,77 @@ const RAG_ONLY = true;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let lastTrace = null;
 function traceEv(ev) { if (!lastTrace) return; try { fetch('/api/trace/event', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ trace_id: lastTrace, ev }) }).catch(() => {}); } catch (e) {} }
-function showResults(on) { $('results').hidden = !on; document.body.classList.toggle('has-results', on); }
+function showResults(on) { if (!on) { try { stopSpeech(); } catch (e) {} } $('results').hidden = !on; document.body.classList.toggle('has-results', on); }
+// ---- पसंद (AI सार, भाषा) और आवाज़ ----
+let PREF = { ai: false, lang: 'hi' };
+try { PREF = Object.assign(PREF, JSON.parse(localStorage.getItem('acharya.sumPref') || '{}')); } catch (e) {}
+const savePref = () => { try { localStorage.setItem('acharya.sumPref', JSON.stringify(PREF)); } catch (e) {} };
+let ttsHosted = null;
+fetch('/api/tts-mode').then((r) => r.json()).then((m) => { ttsHosted = !!(m && m.enabled); }).catch(() => { ttsHosted = false; });
+let cur = null;   // अभी चल रही आवाज़
+function stopSpeech() { if (cur) { cur.stop(); cur = null; } try { speechSynthesis.cancel(); } catch (e) {} document.querySelectorAll('.spk[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false')); }
+const sentences = (t) => String(t).replace(/ॐ/g, 'ओम').split(/(?<=[।?!.])\s+/).flatMap((s) => { const out = []; while (s.length > 170) { let k = s.lastIndexOf(' ', 170); if (k < 60) k = 170; out.push(s.slice(0, k)); s = s.slice(k).trim(); } if (s) out.push(s); return out; });
+function browserSpeak(text, lang, slow) {
+  return new Promise((res) => {
+    const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'en' ? 'en-IN' : 'hi-IN'; u.rate = slow ? 0.8 : 0.95;
+    const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang === 'en' ? 'en' : 'hi'));
+    if (v) u.voice = v;
+    u.onend = () => res(true); u.onerror = () => res(false); speechSynthesis.speak(u);
+  });
+}
+async function speak(text, { lang = 'hi', slow = false, rid, kind, btn }) {
+  stopSpeech();
+  const stopped = { v: false }, audio = new Audio();
+  cur = { stop() { stopped.v = true; try { audio.pause(); } catch (e) {} } };
+  btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', 'रोकिए');
+  const parts = sentences(text), useHosted = ttsHosted && lang !== 'en';
+  traceEv({ kind: 'ui', action: 'सुनना शुरू', result: rid, पाठ_का_प्रकार: kind, भाषा: lang, तरीका: useHosted ? 'हॉस्टेड आवाज़ (सर्वर TTS)' : 'ब्राउज़र की आवाज़', अक्षर: text.length, टुकड़े: parts.length });
+  let fell = false;
+  const url = (p) => fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: p, trace_id: lastTrace }) }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('tts ' + r.status)))).then((b) => URL.createObjectURL(b));
+  let next = useHosted ? url(parts[0]).catch(() => null) : null;
+  for (let i = 0; i < parts.length && !stopped.v; i++) {
+    let played = false;
+    if (useHosted && !fell) {
+      const u = await next; next = parts[i + 1] ? url(parts[i + 1]).catch(() => null) : null;
+      if (stopped.v) break;
+      if (u) { audio.src = u; played = await new Promise((res) => { audio.onended = () => res(true); audio.onerror = () => res(false); audio.play().catch(() => res(false)); }); }
+      if (!played && !stopped.v) { fell = true; traceEv({ kind: 'audio', src: 'हॉस्टेड नहीं चली → ब्राउज़र की आवाज़', text: parts[i], result: rid }); }
+    }
+    if (!played && !stopped.v) { await browserSpeak(parts[i], lang, slow); if (!fell && !useHosted && i === 0) traceEv({ kind: 'audio', src: 'ब्राउज़र की आवाज़', text: parts[i], result: rid }); }
+  }
+  if (cur && cur.stop && !stopped.v) { cur = null; }
+  btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', kind === 'मंत्र' ? 'इस मंत्र को सुनिए' : 'सार सुनिए');
+  traceEv({ kind: 'ui', action: stopped.v ? 'सुनना रोका' : 'सुनना पूरा', result: rid, पाठ_का_प्रकार: kind });
+}
+function wireResults(r, q) {
+  const res = $('results');
+  res.querySelectorAll('.spk').forEach((btn) => btn.addEventListener('click', () => {
+    if (btn.getAttribute('aria-pressed') === 'true') { stopSpeech(); traceEv({ kind: 'ui', action: 'सुनना रोका', result: btn.dataset.rid }); return; }
+    const el = document.getElementById(btn.dataset.say); if (!el) return;
+    speak(el.textContent, { lang: btn.dataset.kind === 'सार' && PREF.ai ? PREF.lang : 'hi', slow: btn.dataset.kind === 'मंत्र', rid: btn.dataset.rid, kind: btn.dataset.kind, btn });
+  }));
+  const ai = $('aiSum'), lg = $('sumLang');
+  if (!ai) return;
+  const run = () => {
+    PREF.ai = ai.checked; PREF.lang = lg.value; savePref();
+    lg.disabled = !ai.checked;
+    r.results.slice(0, 3).forEach(async (x) => {
+      const p = document.getElementById('st-' + x.id), badge = document.getElementById('badge-' + x.id);
+      if (!p) return;
+      if (!PREF.ai) { p.textContent = (x.summary && (x.summary.text || x.summary.note)) || ''; badge.textContent = (x.summary && x.summary.mode) || ''; return; }
+      badge.textContent = 'AI सार बन रहा है…';
+      try {
+        const rr = await fetch(`/api/summary?rid=${encodeURIComponent(x.id)}&q=${encodeURIComponent(q)}&lang=${PREF.lang}&trace_id=${r.trace_id}`);
+        if (!rr.ok) throw new Error(await rr.text());
+        const j = await rr.json(); p.textContent = j.text; badge.textContent = 'AI सार · ' + (PREF.lang === 'en' ? 'English' : 'हिन्दी') + ' · ' + (j.ms / 1000).toFixed(1) + ' से.';
+      } catch (e) { badge.textContent = 'AI सार नहीं बना (चुने हुए वाक्य दिख रहे हैं)'; p.textContent = (x.summary && x.summary.text) || ''; }
+    });
+  };
+  ai.addEventListener('change', () => { stopSpeech(); run(); }); lg.addEventListener('change', () => { stopSpeech(); if (PREF.ai) run(); else { PREF.lang = lg.value; savePref(); } });
+  if (PREF.ai) run();
+}
 async function ragSearch(text, via) {
+  stopSpeech();
   const res = $('results'); showResults(true); shown = []; render();
   res.innerHTML = '<p class="rnone">खोज रहा हूँ…</p>';
   let r;
@@ -227,21 +313,31 @@ async function ragSearch(text, via) {
   lastTrace = r.trace_id;
   const head = `<div class="testbar"><span>परीक्षण मोड: उत्तर <b>केवल RAG</b> से, कोई मॉडल नहीं</span><span>"${esc(text)}"</span><span>${r.results.length} परिणाम · ${r.ms} ms</span><a href="/trace#${r.trace_id}">पूरा ऑडिट (ट्रेस #${r.trace_id})</a></div>`;
   if (!r.bookEnabled) { res.innerHTML = head + '<p class="rnone">पुस्तक की खोज बंद है: knowledge-src/kb.json नहीं मिली। पहले node tools/build-kb.js चलाइए।</p>'; return; }
+  const SPK = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 010 6M17.800 6.800a7.200 7.200 0 010 10.400" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>';
   const card = (x, i) => {
     const mset = new Set((x.mantras || []).flatMap((m) => m.split('\n').map((l) => l.trim())).filter(Boolean));
-    const paras = String(x.text || '').split('\n').map((l) => `<p class="${mset.has(l.trim()) ? 'm' : ''}">${esc(l)}</p>`).join('');
+    const paras = String(x.text || '').split('\n').map((l, j) => mset.has(l.trim())
+      ? `<div class="mrow"><p class="m" id="m-${esc(x.id)}-${j}">${esc(l)}</p><button class="spk" type="button" data-say="m-${esc(x.id)}-${j}" data-kind="मंत्र" data-rid="${esc(x.id)}" aria-pressed="false" aria-label="इस मंत्र को सुनिए">${SPK}</button></div>`
+      : `<p>${esc(l)}</p>`).join('');
     const w = x.why ? `क्यों ${x.score} अंक: ` + (x.why.words || []).map((y) => `${y.t} +${y.s} (${y.tf} बार)`).join(', ') + ` · अक्षर-समूह ${x.why.grams} (+${x.why.gramScore})` : '';
+    const sm = x.summary || {};
     return `<article class="rcard" data-id="${esc(x.id)}"><h2>${i + 1}. ${esc(x.title)}</h2>
       <div class="rm"><span>${esc(x.crumb || '')}</span>${x.page ? `<span>पृ. ${esc(x.page)}</span>` : ''}<span>अंक ${x.score}</span>${x.mantras && x.mantras.length ? `<span>${x.mantras.length} मंत्र</span>` : ''}</div>
+      <div class="sum" id="sum-${esc(x.id)}"><div class="sh"><b>सार</b><span class="badge" id="badge-${esc(x.id)}">${esc(sm.mode || '')}</span>
+        <button class="spk" type="button" data-say="st-${esc(x.id)}" data-kind="सार" data-rid="${esc(x.id)}" aria-pressed="false" aria-label="सार सुनिए" ${sm.text ? '' : 'disabled'}>${SPK}</button></div>
+        <p id="st-${esc(x.id)}">${esc(sm.text || sm.note || '')}</p></div>
+      <div class="passage-h">पुस्तक का अंश</div>
       <div class="rt">${paras}</div>
       ${x.notes ? `<details data-a="प्रमाण"><summary>प्रमाण / टिप्पणियाँ</summary><pre>${esc(x.notes)}</pre></details>` : ''}
       <details data-a="क्यों"><summary>यह परिणाम क्यों आया</summary><pre>${esc(w)}\n${esc(JSON.stringify(x.via))}</pre></details></article>`;
   };
-  let out = head;
+  const opts = `<div class="opts"><label><input type="checkbox" id="aiSum" ${PREF.ai ? 'checked' : ''}> AI सार (सरल भाषा/अनुवाद; केवल सार के लिए मॉडल बुलाएगा, खोज और अंश फिर भी RAG से)</label><label>भाषा <select id="sumLang"><option value="hi" ${PREF.lang !== 'en' ? 'selected' : ''}>हिन्दी</option><option value="en" ${PREF.lang === 'en' ? 'selected' : ''}>English</option></select></label></div>`;
+  let out = head + (r.results.length ? opts : '');
   if (r.results.length) out += r.results.map(card).join('');
   else out += `<p class="rnone">इस खोज पर पुस्तक में कुछ नहीं मिला।${r.dropped && r.dropped.length ? '<br>बस कटे: ' + r.dropped.map((d) => esc(d.title) + ' (' + d.score + ')').join(' · ') : ''}<br>कारण ट्रेस में देखिए।</p>`;
   if (r.lakshmi && r.lakshmi.length) out += '<h3>लक्ष्मी पूजन की विधि में</h3>' + r.lakshmi.map((x) => `<article class="rcard"><h2>${esc(x.title)}</h2><div class="rm"><span>चरण ${x.step}</span><span>अंक ${x.score}</span></div><div class="rt"><p>${esc(x.text)}</p></div></article>`).join('');
   res.innerHTML = out;
+  wireResults(r, text);
   res.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) traceEv({ kind: 'ui', action: d.dataset.a + ' खोला', result: d.closest('.rcard') && d.closest('.rcard').dataset.id }); }));
   res.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }

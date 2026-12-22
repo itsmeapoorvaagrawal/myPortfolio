@@ -157,8 +157,9 @@ let warmP = null;
 const spawnWarm = () => { warmP = sdk.startup({ options: sdkOptions(STATIC_SYSTEM) }).catch(() => null); };
 async function openQuery(options, prompt) {
   let w = null;
-  if (warmP) { w = await warmP; warmP = null; }
-  spawnWarm();
+  const useWarm = options.systemPrompt === STATIC_SYSTEM;   // तैयार प्रक्रिया आचार्य जी के निर्देश के साथ बनी है; सार जैसे दूसरे काम के लिए नहीं
+  if (useWarm && warmP) { w = await warmP; warmP = null; }
+  if (useWarm) spawnWarm();
   if (w) { try { return w.query(prompt); } catch (e) { /* तैयार प्रक्रिया नहीं चली: नीचे सीधे चलाएँगे */ } }
   return sdk.query({ prompt, options });
 }
@@ -306,7 +307,7 @@ http.createServer(async (req, res) => {
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);   // trace में यजमान के प्रश्न और पुस्तक के अंश हैं: केवल इसी कंप्यूटर से
-    if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag') || req.url.startsWith('/api/search')) {
+    if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag') || req.url.startsWith('/api/search') || req.url.startsWith('/api/summary')) {
       if (!local) { res.writeHead(403); return res.end('local only'); }
       const u = new URL(req.url, 'http://x'), json = (o) => { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
       if (req.method === 'GET' && u.pathname === '/api/trace') return json({ mode: API_KEY ? 'API key' : 'Claude Code लॉगिन', bookEnabled: BOOK.enabled, bookChunks: BOOK.size, lakshmiEnabled: !!lakshmiIndex, items: TRACE.list(Math.min(+u.searchParams.get('limit') || 100, 200)) });
@@ -336,7 +337,8 @@ http.createServer(async (req, res) => {
             TRACE.ev(T, 'खोज के शब्द', a.meta.queryTokens);
             TRACE.ev(T, 'BM25 अंक निकाले', { उम्मीदवार: a.meta.candidates, सर्वोच्च: a.meta.top, कटने_की_सीमा: a.meta.cutoff, न्यूनतम_अंक: a.meta.minScore, न्यूनतम_अनुपात: a.meta.minRatio });
             a.considered.slice(0, 10).forEach((c) => TRACE.ev(T, `#${c.rank} ${c.status}`, { खंड: c.title, पृष्ठ: c.page, अंक: c.score, bm25: c.bm25, शीर्षक_बढ़त: c.titleBoost, मंत्र_अंश: c.mantras }));
-            results = a.results.map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), text: h.chunk.text, notes: h.chunk.notes, mantras: h.mantras, why: h.why, via: h.via }));
+            results = a.results.map((h) => { const sm = BOOK.summarize(q, h.chunk); return { id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), text: h.chunk.text, notes: h.chunk.notes, mantras: h.mantras, why: h.why, via: h.via, summary: sm }; });
+            results.forEach((r) => TRACE.ev(T, 'सार बना (बिना मॉडल)', { खंड: r.title, वाक्य: r.summary.sentences.length, अक्षर: r.summary.text.length, सार: r.summary.text }));
             T.rag.book = results.map((r) => ({ id: r.id, title: r.title, crumb: r.crumb, page: r.page, score: r.score, mantras: r.mantras.length, why: r.why, via: r.via, preview: r.text.slice(0, 160) }));
             TRACE.ev(T, 'परिणाम चुने', { गिनती: results.length, खंड: results.map((r) => r.title) });
           } else TRACE.ev(T, 'पुस्तक की खोज बंद', 'knowledge-src/kb.json नहीं मिली');
@@ -351,6 +353,20 @@ http.createServer(async (req, res) => {
         } catch (e) { T.error = String(e.message).slice(0, 300); TRACE.ev(T, 'त्रुटि', T.error); }
         const id = T.id; TRACE.finish(T);
         return json({ trace_id: id, q, ms: T.totalMs, bookEnabled: BOOK.enabled, meta: T.rag.meta || null, results, lakshmi: lak, dropped: (T.rag.audit || []).filter((c) => c.status !== 'चुना').slice(0, 5) });
+      }
+      if (req.method === 'GET' && u.pathname === '/api/summary') {         // वैकल्पिक AI सार: सरल भाषा/अनुवाद (यहीं मॉडल बुलाया जाता है; डिफ़ॉल्ट बंद)
+        const id = u.searchParams.get('rid'), q = (u.searchParams.get('q') || '').slice(0, 300), lang = u.searchParams.get('lang') === 'en' ? 'en' : 'hi', tid = +u.searchParams.get('trace_id') || null;
+        const c = BOOK.get(id); if (!c) { res.writeHead(404); return res.end('not found'); }
+        const t0 = Date.now();
+        const system = lang === 'en'
+          ? 'You summarise a passage from a Hindu ritual manual for a layperson. Answer only from the passage. 2 to 4 short plain sentences in simple English. Do not repeat Sanskrit verses (you may name the mantra). Never mention a book, document, source or page. Output only the summary text.'
+          : 'तुम हिंदू विधि-ग्रंथ के एक अंश का सार सामान्य यजमान के लिए सरल हिंदी में बनाते हो। केवल दिए अंश के आधार पर, 2 से 4 छोटे वाक्य। संस्कृत श्लोक मत दोहराओ (मंत्र का नाम ले सकते हो)। पुस्तक, दस्तावेज़, स्रोत या पृष्ठ का नाम कभी मत लो। केवल सार का पाठ दो, देवनागरी में, रोमन अक्षरों के बिना।';
+        try {
+          const text = (await callClaude(system, [{ role: 'user', content: `प्रश्न: ${q}\n\nअंश (${c.title}):\n${c.text}` }])).trim();
+          const ms = Date.now() - t0;
+          if (tid) TRACE.clientEvent(tid, { kind: 'summary', mode: 'AI सार', lang, rid: id, ms, model: API_KEY ? MODEL : (process.env.CLAUDE_MODEL || 'sonnet'), chars: text.length, text });
+          return json({ text, ms, mode: 'AI सार', lang });
+        } catch (e) { if (tid) TRACE.clientEvent(tid, { kind: 'summary', mode: 'AI सार', rid: id, error: String(e.message).slice(0, 200) }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(String(e.message).slice(0, 200)); }
       }
       if (req.method === 'GET' && u.pathname === '/api/trace/audit') {       // सारी घटनाएँ समय-क्रम में, एक सपाट सूची
         const rows = [];
