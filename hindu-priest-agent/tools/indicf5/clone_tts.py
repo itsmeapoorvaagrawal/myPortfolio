@@ -142,7 +142,8 @@ def load_jobs(only=None):
 def cmd_prep(a):
     os.makedirs(REF_DIR, exist_ok=True)
     out = os.path.join(REF_DIR, 'ref.wav')
-    cmd = ['ffmpeg', '-y', '-i', a.input, '-ac', '1', '-ar', str(SR), '-t', str(a.seconds), '-af', 'highpass=f=60,loudnorm=I=-20', out]
+    dur = (a.end - a.start) if a.end else a.seconds
+    cmd = ['ffmpeg', '-y', '-ss', str(a.start), '-i', a.input, '-t', str(dur), '-ac', '1', '-ar', str(SR), '-af', f'highpass=f=60,afade=t=in:d=0.03,afade=t=out:st={max(0, dur - 0.25):.2f}:d=0.2,loudnorm=I=-20', out]
     try:
         subprocess.run(cmd, check=True, capture_output=True)
     except FileNotFoundError:
@@ -152,8 +153,8 @@ def cmd_prep(a):
     import soundfile as sf
     d, sr = sf.read(out)
     print(f'बन गया: {out} ({len(d) / sr:.1f} सेकंड, {sr} Hz). इसे सुनकर देखिए: साफ़, एक ही व्यक्ति, बिना संगीत/गूँज।')
-    if len(d) / sr > 15:
-        print('चेतावनी: 15 सेकंड से लंबा संदर्भ मॉडल के लिए भारी है; --seconds 10 से छोटा करें।')
+    if len(d) / sr > 13:
+        print('चेतावनी: 13 सेकंड से लंबा संदर्भ मॉडल के लिए भारी है; --end घटाइए।')
 
 
 def cmd_check(a):
@@ -227,7 +228,7 @@ def cmd_batch(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('prep'); p.add_argument('--in', dest='input', required=True); p.add_argument('--seconds', type=float, default=10)
+    p = sub.add_parser('prep'); p.add_argument('--in', dest='input', required=True); p.add_argument('--seconds', type=float, default=10); p.add_argument('--start', type=float, default=0, help='क्लिप में कहाँ से काटना (सेकंड)'); p.add_argument('--end', type=float, default=0, help='कहाँ तक (सेकंड); 0 = start+seconds')
     for name in ('check', 'test', 'batch'):
         q = sub.add_parser(name)
         q.add_argument('--ref', help='संदर्भ WAV (डिफ़ॉल्ट tools/indicf5/ref/ref.wav)')

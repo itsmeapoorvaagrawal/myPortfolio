@@ -9,6 +9,9 @@
 - 8-12 सेकंड, एक ही व्यक्ति, शांत कमरा, बिना संगीत/गूँज, मंत्र **उसी गति और शैली में** जैसी आप चाहते हैं (मॉडल गति और लय भी नकल करता है)।
 - **उसमें बोले शब्द ठीक-ठीक देवनागरी में** लिखिए (`--ref-text`)। एक शब्द भी अलग हुआ तो आवाज़ बिगड़ती है।
 
+## 1.5 मॉडल की अनुमति (एक बार)
+IndicF5 **गेटेड** है: https://huggingface.co/ai4bharat/IndicF5 पर उसी Hugging Face खाते से लॉग-इन करके "Agree / Request access" दबाइए (जिस खाते का `HF_TOKEN` है)। बिना इसके `403 Cannot access gated repo` आता है।
+
 ## 2. एक बार की तैयारी (अलग venv)
 ```
 python -m venv tools/indicf5/venv
@@ -21,7 +24,7 @@ GPU न हो तो CPU पर बहुत धीमा हो सकता �
 
 ## 3. चलाइए
 ```
-python tools/indicf5/clone_tts.py prep --in मेरी_क्लिप.m4a             # ref/ref.wav (ffmpeg चाहिए; या खुद 24 kHz मोनो WAV रखिए)
+python tools/indicf5/clone_tts.py prep --in मेरी_क्लिप.m4a --start 12.05 --end 24.7   # ref/ref.wav; --start/--end से केवल वही हिस्सा (ffmpeg चाहिए; या खुद 24 kHz मोनो WAV रखिए)
 python tools/indicf5/clone_tts.py check --ref-text "संदर्भ का पाठ"      # मॉडल लोड + छोटा वाक्य
 python tools/indicf5/clone_tts.py test  --ref-text "संदर्भ का पाठ"      # 5 मंत्र, फिर out/test/audition.html खोलकर Aryan से तुलना
 python tools/indicf5/clone_tts.py batch --ref-text "संदर्भ का पाठ"      # बाकी सब (रुककर फिर चलाने पर वहीं से); --only library, --limit 10
