@@ -78,22 +78,35 @@ def save_audio(path_no_ext, audio, kbps):
 
 
 class Engine:
+    """IndicF5 के वज़न सीधे f5_tts में लोड करता है (मॉडल का अपना trust_remote_code वाला कोड नहीं चलाता)।
+    कारण: transformers लोड करते समय नाम में "gamma/beta" वाले पैरामीटर (GRN और vocoder की layer-scale) को "weight/bias" समझकर
+    छोड़ देता है; वे बिना-प्रशिक्षित रह जाते हैं और आवाज़ बकवास बनती है। सीधे लोड करने पर सारी कुंजियाँ ठीक मिलती हैं।"""
+
     def __init__(self, ref_audio, ref_text, dummy=False, device=None, nfe=None):
         self.ref_audio, self.ref_text, self.dummy = ref_audio, prep_text(ref_text or ''), dummy
         if dummy:
             print('--dummy: मॉडल नहीं लोड होगा; सरल स्वर बनेंगे (केवल पाइपलाइन जाँचने के लिए)')
             return
         import torch
-        from transformers import AutoModel
+        from huggingface_hub import hf_hub_download
+        from safetensors.torch import load_file
+        from f5_tts.infer.utils_infer import infer_process, load_model, load_vocoder, preprocess_ref_audio_text
+        from f5_tts.model import DiT
+        self._infer, self._prep = infer_process, preprocess_ref_audio_text
         self.device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
         t0 = time.time()
-        # low_cpu_mem_usage=False: नए transformers मॉडल को "meta" डिवाइस पर बनाते हैं, जिस पर IndicF5 का अपना कोड (model.py) अटक जाता है
-        self.model = AutoModel.from_pretrained(MODEL, trust_remote_code=True, low_cpu_mem_usage=False)
-        try:
-            self.model = self.model.to(self.device)
-        except Exception as e:  # noqa: BLE001
-            print('  (डिवाइस बदलना नहीं हो पाया, डिफ़ॉल्ट पर चल रहा है):', str(e)[:100])
-        print(f'IndicF5 लोड हुआ ({self.device}) {time.time() - t0:.0f} सेकंड में', flush=True)
+        sd = load_file(hf_hub_download(MODEL, 'model.safetensors'))
+        vocab = hf_hub_download(MODEL, 'checkpoints/vocab.txt')
+        self.model = load_model(DiT, dict(dim=1024, depth=22, heads=16, ff_mult=2, text_dim=512, conv_layers=4),
+                                mel_spec_type='vocos', vocab_file=vocab, device=self.device)
+        self.vocoder = load_vocoder('vocos', is_local=False, device=self.device)
+        for obj, pre in ((self.model, 'ema_model._orig_mod.'), (self.vocoder, 'vocoder._orig_mod.')):
+            sub = {k[len(pre):]: v for k, v in sd.items() if k.startswith(pre)}
+            r = obj.load_state_dict(sub, strict=False)
+            if r.missing_keys or r.unexpected_keys:      # एक भी कुंजी न मिले तो रुक जाइए: वरना आवाज़ बकवास बनेगी
+                sys.exit(f'वज़न की कुंजियाँ नहीं मिलीं: missing {r.missing_keys[:3]}, unexpected {r.unexpected_keys[:3]}')
+        self.model.to(self.device).eval(); self.vocoder.to(self.device).eval()
+        print(f'IndicF5 लोड हुआ ({self.device}) {time.time() - t0:.0f} सेकंड में, सारे वज़न मिले', flush=True)
 
     def say(self, text):
         text = prep_text(text)
@@ -101,11 +114,9 @@ class Engine:
             n = int(SR * (0.4 + 0.045 * len(text)))
             t = np.arange(n) / SR
             return (0.12 * np.sin(2 * np.pi * 180 * t) * np.minimum(1, np.minimum(t * 20, (n / SR - t) * 20))).astype(np.float32)
-        audio = self.model(text, ref_audio_path=self.ref_audio, ref_text=self.ref_text)
-        audio = np.asarray(audio)
-        if audio.dtype == np.int16:
-            audio = audio.astype(np.float32) / 32768.0
-        audio = audio.astype(np.float32).squeeze()
+        ref_audio, ref_text = self._prep(self.ref_audio, self.ref_text)
+        audio, _sr, _ = self._infer(ref_audio, ref_text, text, self.model, self.vocoder, mel_spec_type='vocos', speed=1.0, device=self.device)
+        audio = np.asarray(audio).astype(np.float32).squeeze()
         peak = float(np.max(np.abs(audio))) if audio.size else 0
         return audio / peak * 0.89 if peak > 0 else audio     # आवाज़ का स्तर बराबर (-1 dB)
 
