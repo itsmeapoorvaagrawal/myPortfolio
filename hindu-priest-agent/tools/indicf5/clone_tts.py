@@ -87,7 +87,8 @@ class Engine:
         from transformers import AutoModel
         self.device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
         t0 = time.time()
-        self.model = AutoModel.from_pretrained(MODEL, trust_remote_code=True)
+        # low_cpu_mem_usage=False: नए transformers मॉडल को "meta" डिवाइस पर बनाते हैं, जिस पर IndicF5 का अपना कोड (model.py) अटक जाता है
+        self.model = AutoModel.from_pretrained(MODEL, trust_remote_code=True, low_cpu_mem_usage=False)
         try:
             self.model = self.model.to(self.device)
         except Exception as e:  # noqa: BLE001
