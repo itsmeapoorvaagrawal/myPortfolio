@@ -62,6 +62,7 @@ function toText(T) {
     rows.forEach((r, i) => { line(`   ${i + 1}. [${r.score}] ${r.title}${r.crumb ? ' › ' + r.crumb : ''}${r.page ? ' (पृ. ' + r.page + ')' : ''}`); if (r.why) line('      क्यों: ' + JSON.stringify(r.why)); });
   }
   if (T.rag.meta) line('   खोज का विवरण: ' + JSON.stringify(T.rag.meta));
+  if (T.rag.audit) { line('   सभी उम्मीदवार (चुने और कटे):'); T.rag.audit.forEach((c) => line(`   #${c.rank} [${c.score}] ${c.status} · ${c.title} (पृ. ${c.page || '?'}) · bm25 ${c.bm25} · शीर्षक-बढ़त ${c.titleBoost} · मंत्र-अंश ${c.mantras}${c.why ? ' · ' + JSON.stringify(c.why.words) : ''}`)); }
   hr(); line('४. मॉडल को गया पूरा संदेश'); line(T.prompt || '(नहीं गया)'); hr();
   line('५. मॉडल के प्रयास');
   (T.attempts || []).forEach((a) => { line(`   प्रयास ${a.n} · ${a.ms} ms · JSON ${a.parsed ? 'ठीक' : 'नहीं'}${a.rejected ? ' · अस्वीकार: ' + a.rejected : ''}`); line(a.raw); });

@@ -306,7 +306,7 @@ http.createServer(async (req, res) => {
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);   // trace में यजमान के प्रश्न और पुस्तक के अंश हैं: केवल इसी कंप्यूटर से
-    if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag')) {
+    if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag') || req.url.startsWith('/api/search')) {
       if (!local) { res.writeHead(403); return res.end('local only'); }
       const u = new URL(req.url, 'http://x'), json = (o) => { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
       if (req.method === 'GET' && u.pathname === '/api/trace') return json({ mode: API_KEY ? 'API key' : 'Claude Code लॉगिन', bookEnabled: BOOK.enabled, bookChunks: BOOK.size, lakshmiEnabled: !!lakshmiIndex, items: TRACE.list(Math.min(+u.searchParams.get('limit') || 100, 200)) });
@@ -321,6 +321,52 @@ http.createServer(async (req, res) => {
         return res.end(asJson ? JSON.stringify(T, null, 1) : TRACE.toText(T));
       }
       if (req.method === 'POST' && u.pathname === '/api/trace/clear') { TRACE.clear(); return json({ ok: true }); }
+      if (req.method === 'GET' && u.pathname === '/api/search') {          // होम पेज की खोज (परीक्षण): केवल RAG, कोई मॉडल नहीं
+        const q = (u.searchParams.get('q') || '').trim().slice(0, 300), k = Math.min(+u.searchParams.get('k') || 5, 10);
+        const T = TRACE.start({ type: 'rag-search', query: q, hasImage: false, mode: 'केवल RAG (कोई मॉडल नहीं)', model: '-', state: { source: 'होम पेज की खोज' } });
+        TRACE.clientEvent(T.id, { kind: 'input', via: u.searchParams.get('via') || 'टाइप', text: q });
+        TRACE.ev(T, 'अनुरोध मिला', { खोज: q, k, पुस्तक_चालू: BOOK.enabled, लक्ष्मी_चालू: !!lakshmiIndex, पुस्तक_के_अंश: BOOK.size });
+        let results = [], lak = [];
+        try {
+          if (BOOK.enabled) {
+            const a = BOOK.audit(q, k);
+            T.rag.meta = a.meta; T.rag.audit = a.considered;
+            TRACE.ev(T, 'सामान्यीकरण', { मूल: q, एक_रूप: a.meta.normalized, विस्तारित: a.meta.expanded });
+            TRACE.ev(T, 'खोज के शब्द', a.meta.queryTokens);
+            TRACE.ev(T, 'BM25 अंक निकाले', { उम्मीदवार: a.meta.candidates, सर्वोच्च: a.meta.top, कटने_की_सीमा: a.meta.cutoff, न्यूनतम_अंक: a.meta.minScore, न्यूनतम_अनुपात: a.meta.minRatio });
+            a.considered.slice(0, 10).forEach((c) => TRACE.ev(T, `#${c.rank} ${c.status}`, { खंड: c.title, पृष्ठ: c.page, अंक: c.score, bm25: c.bm25, शीर्षक_बढ़त: c.titleBoost, मंत्र_अंश: c.mantras }));
+            results = a.results.map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), text: h.chunk.text, notes: h.chunk.notes, mantras: h.mantras, why: h.why, via: h.via }));
+            T.rag.book = results.map((r) => ({ id: r.id, title: r.title, crumb: r.crumb, page: r.page, score: r.score, mantras: r.mantras.length, why: r.why, via: r.via, preview: r.text.slice(0, 160) }));
+            TRACE.ev(T, 'परिणाम चुने', { गिनती: results.length, खंड: results.map((r) => r.title) });
+          } else TRACE.ev(T, 'पुस्तक की खोज बंद', 'knowledge-src/kb.json नहीं मिली');
+          if (lakshmiIndex) {
+            const lh = RAG.search(lakshmiIndex, q, 4, { explain: true });
+            lak = lh.map((h) => ({ title: h.chunk.title, step: h.chunk.step, score: +h.score.toFixed(2), text: h.chunk.text, why: h.why }));
+            T.rag.lakshmi = lak.map((x) => ({ title: x.title, step: x.step, score: x.score, why: x.why }));
+            TRACE.ev(T, 'लक्ष्मी विधि में खोज', { मिले: lak.length });
+          }
+          T.result = { intent: 'rag-only', reply: results.length ? results.map((r) => r.title).join(' | ') : '(कुछ नहीं मिला)', rag_results: results.length };
+          TRACE.ev(T, 'उत्तर भेजा', { मॉडल_बुलाया: false });
+        } catch (e) { T.error = String(e.message).slice(0, 300); TRACE.ev(T, 'त्रुटि', T.error); }
+        const id = T.id; TRACE.finish(T);
+        return json({ trace_id: id, q, ms: T.totalMs, bookEnabled: BOOK.enabled, meta: T.rag.meta || null, results, lakshmi: lak, dropped: (T.rag.audit || []).filter((c) => c.status !== 'चुना').slice(0, 5) });
+      }
+      if (req.method === 'GET' && u.pathname === '/api/trace/audit') {       // सारी घटनाएँ समय-क्रम में, एक सपाट सूची
+        const rows = [];
+        TRACE.list(200).forEach((T) => {
+          const base = new Date(T.ts).getTime();
+          (T.events || []).forEach((e) => rows.push({ ts: new Date(base + e.ms).toISOString(), tx: T.id, query: T.query, source: 'सर्वर', step: e.step, detail: e.detail === undefined ? '' : e.detail }));
+          (T.client || []).forEach((c) => { const { at, kind, ...rest } = c; rows.push({ ts: at, tx: T.id, query: T.query, source: 'ब्राउज़र', step: kind, detail: rest }); });
+        });
+        rows.sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
+        const f = u.searchParams.get('format') || 'json';
+        if (f === 'json') return json({ rows });
+        const cell = (v) => '"' + (typeof v === 'string' ? v : JSON.stringify(v)).replace(/"/g, '""') + '"';
+        const body = f === 'csv' ? '\ufeffसमय,लेन-देन,प्रश्न,स्रोत,चरण,विवरण\n' + rows.map((r) => [r.ts, r.tx, r.query, r.source, r.step, r.detail].map(cell).join(',')).join('\n')
+          : rows.map((r) => JSON.stringify(r)).join('\n');
+        res.writeHead(200, { 'content-type': f === 'csv' ? 'text/csv; charset=utf-8' : 'application/x-ndjson; charset=utf-8', 'content-disposition': `attachment; filename="acharya-audit.${f === 'csv' ? 'csv' : 'jsonl'}"` });
+        return res.end(body);
+      }
       if (req.method === 'GET' && u.pathname === '/api/rag') {      // केवल खोज, मॉडल के बिना
         const q = u.searchParams.get('q') || '';
         return json({ q, book: BOOK.search(q, 5).map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), mantras: h.mantras.length, preview: h.chunk.text.slice(0, 200) })),

@@ -79,6 +79,20 @@ body.menu-open .drawer{transform:none;visibility:visible}
 .drawer nav a:hover{background:var(--surface-300)}
 .drawer nav a small{font-weight:400;color:var(--ink-soft);font-size:12px}
 .drawer hr{border:0;border-top:1px solid var(--line);margin:var(--space-3) 0;width:100%}
+
+/* RAG-only परीक्षण: खोज के परिणाम */
+body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:none}
+.results{scroll-margin-top:84px;width:100%;max-width:760px;margin:var(--space-4) 0 var(--space-6);text-align:left}
+.testbar{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center;color:var(--ink-soft);font-size:14px;line-height:20px;margin:0 0 var(--space-3)}
+.testbar b{color:var(--ink)} .testbar a{color:var(--kumkum);min-height:var(--touch-min);display:inline-flex;align-items:center}
+.rcard{background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-3)}
+.rcard h2{margin:0;font:400 20px/30px var(--font-display);color:var(--ink)}
+.rcard .rm{color:var(--ink-soft);font-size:13px;line-height:20px;margin:2px 0 var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3)}
+.rcard .rt p{margin:0 0 var(--space-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.rcard .rt p.m{border-left:3px solid var(--kumkum);padding-left:var(--space-3);font-weight:600;background:var(--surface-300);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding-top:var(--space-1);padding-bottom:var(--space-1)}
+.rcard details{margin-top:var(--space-2)} .rcard summary{cursor:pointer;min-height:var(--touch-min);display:flex;align-items:center;color:var(--ink-soft);font-size:14px}
+.rcard pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/20px ui-monospace,Consolas,monospace;background:var(--surface-100);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-3)}
+.rnone{padding:var(--space-4);text-align:center;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -104,6 +118,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
     </form>
     <ul class="sugg" id="sugg" role="listbox" aria-label="सुझाव" hidden></ul>
   </div>
+  <section class="results" id="results" aria-live="polite" hidden></section>
   <p class="hint" id="hint">जैसे: गणेश पूजा, महामृत्युंजय मंत्र</p>
 
   <ul class="tiles" aria-label="मुख्य विषय">
@@ -195,10 +210,45 @@ function render() {
 function update() {
   shown = find(input.value); active = -1; render();
   $('clear').hidden = !input.value;
+  if (!input.value && RAG_ONLY) showResults(false);
 }
-function go(text) { location.href = 'index.html#ask=' + encodeURIComponent(text); }
+// परीक्षण मोड: खोज का उत्तर केवल RAG (पुस्तक) से, कोई मॉडल नहीं। पुराना व्यवहार (आचार्य जी से पूछना) चाहिए तो false कीजिए।
+const RAG_ONLY = true;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let lastTrace = null;
+function traceEv(ev) { if (!lastTrace) return; try { fetch('/api/trace/event', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ trace_id: lastTrace, ev }) }).catch(() => {}); } catch (e) {} }
+function showResults(on) { $('results').hidden = !on; document.body.classList.toggle('has-results', on); }
+async function ragSearch(text, via) {
+  const res = $('results'); showResults(true); shown = []; render();
+  res.innerHTML = '<p class="rnone">खोज रहा हूँ…</p>';
+  let r;
+  try { r = await (await fetch('/api/search?q=' + encodeURIComponent(text) + '&via=' + encodeURIComponent(via || 'टाइप'), { cache: 'no-store' })).json(); }
+  catch (e) { res.innerHTML = '<p class="rnone">खोज नहीं हो पाई। सर्वर चल रहा है? (यह खोज केवल इसी कंप्यूटर पर चलती है)</p>'; return; }
+  lastTrace = r.trace_id;
+  const head = `<div class="testbar"><span>परीक्षण मोड: उत्तर <b>केवल RAG</b> से, कोई मॉडल नहीं</span><span>"${esc(text)}"</span><span>${r.results.length} परिणाम · ${r.ms} ms</span><a href="/trace#${r.trace_id}">पूरा ऑडिट (ट्रेस #${r.trace_id})</a></div>`;
+  if (!r.bookEnabled) { res.innerHTML = head + '<p class="rnone">पुस्तक की खोज बंद है: knowledge-src/kb.json नहीं मिली। पहले node tools/build-kb.js चलाइए।</p>'; return; }
+  const card = (x, i) => {
+    const mset = new Set((x.mantras || []).flatMap((m) => m.split('\n').map((l) => l.trim())).filter(Boolean));
+    const paras = String(x.text || '').split('\n').map((l) => `<p class="${mset.has(l.trim()) ? 'm' : ''}">${esc(l)}</p>`).join('');
+    const w = x.why ? `क्यों ${x.score} अंक: ` + (x.why.words || []).map((y) => `${y.t} +${y.s} (${y.tf} बार)`).join(', ') + ` · अक्षर-समूह ${x.why.grams} (+${x.why.gramScore})` : '';
+    return `<article class="rcard" data-id="${esc(x.id)}"><h2>${i + 1}. ${esc(x.title)}</h2>
+      <div class="rm"><span>${esc(x.crumb || '')}</span>${x.page ? `<span>पृ. ${esc(x.page)}</span>` : ''}<span>अंक ${x.score}</span>${x.mantras && x.mantras.length ? `<span>${x.mantras.length} मंत्र</span>` : ''}</div>
+      <div class="rt">${paras}</div>
+      ${x.notes ? `<details data-a="प्रमाण"><summary>प्रमाण / टिप्पणियाँ</summary><pre>${esc(x.notes)}</pre></details>` : ''}
+      <details data-a="क्यों"><summary>यह परिणाम क्यों आया</summary><pre>${esc(w)}\n${esc(JSON.stringify(x.via))}</pre></details></article>`;
+  };
+  let out = head;
+  if (r.results.length) out += r.results.map(card).join('');
+  else out += `<p class="rnone">इस खोज पर पुस्तक में कुछ नहीं मिला।${r.dropped && r.dropped.length ? '<br>बस कटे: ' + r.dropped.map((d) => esc(d.title) + ' (' + d.score + ')').join(' · ') : ''}<br>कारण ट्रेस में देखिए।</p>`;
+  if (r.lakshmi && r.lakshmi.length) out += '<h3>लक्ष्मी पूजन की विधि में</h3>' + r.lakshmi.map((x) => `<article class="rcard"><h2>${esc(x.title)}</h2><div class="rm"><span>चरण ${x.step}</span><span>अंक ${x.score}</span></div><div class="rt"><p>${esc(x.text)}</p></div></article>`).join('');
+  res.innerHTML = out;
+  res.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) traceEv({ kind: 'ui', action: d.dataset.a + ' खोला', result: d.closest('.rcard') && d.closest('.rcard').dataset.id }); }));
+  res.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function go(text, via) { if (RAG_ONLY) return ragSearch(text, via); location.href = 'index.html#ask=' + encodeURIComponent(text); }
 function choose(e) {
   if (e.soon) { shown = []; render(); say(e.soon + ' जल्द आ रहा है।'); return; }
+  if (RAG_ONLY) { input.value = e.label; $('clear').hidden = false; return go(e.label + (e.sub ? ' ' + e.sub : ''), 'सुझाव चुना'); }
   go(e.ask);
 }
 input.addEventListener('input', update);
@@ -213,9 +263,9 @@ $('searchform').addEventListener('submit', (ev) => {
   ev.preventDefault();
   if (active >= 0 && shown[active]) return choose(shown[active]);
   const t = input.value.trim();
-  if (t) go(t);
+  if (t) go(t, 'टाइप');
 });
-$('clear').addEventListener('click', () => { input.value = ''; update(); input.focus(); });
+$('clear').addEventListener('click', () => { input.value = ''; update(); showResults(false); input.focus(); });
 
 // ---- voice search (only where the browser has speech recognition) ----
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -226,7 +276,7 @@ if (SR) {
     if (rec) { rec.stop(); return; }
     rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = false;
     say('सुन रहा हूँ…');
-    rec.onresult = (e) => { const r = e.results[e.results.length - 1]; input.value = r[0].transcript; update(); if (r.isFinal) { rec = null; const t = input.value.trim(); if (t) go(t); } };
+    rec.onresult = (e) => { const r = e.results[e.results.length - 1]; input.value = r[0].transcript; update(); if (r.isFinal) { rec = null; const t = input.value.trim(); if (t) go(t, 'आवाज़ (भरोसा ' + (r[0].confidence != null ? (+r[0].confidence).toFixed(2) : '?') + ')'); } };
     rec.onerror = () => { say('माइक की अनुमति नहीं मिली या आवाज़ नहीं सुनी।'); rec = null; };
     rec.onend = () => { if (rec) { rec = null; say(''); } };
     try { rec.start(); } catch (e) { rec = null; }

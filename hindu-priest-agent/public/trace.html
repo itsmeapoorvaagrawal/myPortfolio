@@ -68,6 +68,8 @@ pre{margin:0;background:var(--surface-100);border:1px solid var(--line);border-r
   <a class="home" href="/" aria-label="होम">←</a>
   <h1>ट्रेस: प्रश्न से उत्तर तक</h1>
   <label style="display:flex;align-items:center;gap:6px;min-height:var(--touch-min)"><input type="checkbox" id="auto" checked style="width:20px;height:20px"> अपने-आप ताज़ा करें</label>
+  <button class="btn" id="tabTx" type="button" aria-pressed="true">लेन-देन</button>
+  <button class="btn" id="tabAudit" type="button" aria-pressed="false">पूरा ऑडिट लॉग</button>
   <button class="btn" id="exp" type="button">JSON सहेजें</button>
   <button class="btn" id="clr" type="button">साफ़ करें</button>
   <div class="status" id="status" role="status"></div>
@@ -83,6 +85,7 @@ pre{margin:0;background:var(--surface-100);border:1px solid var(--line);border-r
     <div id="list"></div>
   </section>
   <section id="detailPane" aria-label="विवरण"><div id="detail"><p class="empty">बाईं सूची से कोई प्रश्न चुनिए। नया प्रश्न पूछने पर वह यहाँ अपने-आप आएगा।</p></div></section>
+  <section id="auditPane" aria-label="ऑडिट लॉग" hidden style="grid-column:1/-1"></section>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -158,8 +161,9 @@ function renderDetail(t, keepOpen) {
       ${meta ? `<dl class="kv"><dt>खोजा गया रूप</dt><dd>${esc(meta.expanded)}</dd><dt>शब्द (रोक-शब्द हटाकर)</dt><dd>${esc((meta.queryTokens || []).join(' · '))}</dd><dt>उम्मीदवार / कटाव</dt><dd>${meta.candidates} अंशों में अंक मिला · सर्वोच्च ${(meta.top || 0).toFixed(1)} · कटने की सीमा ${(meta.cutoff || 0).toFixed(1)}</dd>${(meta.dropped || []).length ? `<dt>बस कटे</dt><dd>${meta.dropped.map((x) => esc(x.title) + ' (' + x.score + ')').join(' · ')}</dd>` : ''}</dl>` : `<p style="margin:0;color:var(--ink-soft)">पुस्तक की खोज ${t.rag.bookEnabled ? 'चालू, पर इस प्रश्न पर नहीं चली (प्रश्न बहुत छोटा)' : 'बंद'}.</p>`}
       ${t.rag.lakshmi ? '<b>लक्ष्मी पूजन की विधि</b>' + ragTable(t.rag.lakshmi, LAKCOLS) : ''}
       ${t.rag.book ? '<b>पुस्तक</b>' + ragTable(t.rag.book, BOOKCOLS2) : ''}
+      ${t.rag.audit ? d('audit', 'सभी उम्मीदवार (चुने और कटे) — ' + t.rag.audit.length, `<table><thead><tr><th>#</th><th>खंड</th><th>अंक</th><th>स्थिति</th></tr></thead><tbody>${t.rag.audit.map((c) => `<tr><td>${c.rank}</td><td><b>${esc(c.title)}</b><br><small>${esc(c.crumb || '')} · पृ. ${esc(c.page || '?')} · bm25 ${c.bm25} · शीर्षक-बढ़त ${c.titleBoost} · मंत्र-अंश ${c.mantras}</small>${whyRow(c.why)}</td><td>${c.score}</td><td><span class="chip ${c.status === 'चुना' ? 'good' : ''}">${esc(c.status)}</span></td></tr>`).join('')}</tbody></table>`) : ''}
       ${d('prompt', 'मॉडल को गया पूरा संदेश (संदर्भ सहित)', `<pre>${esc(t.prompt || '')}</pre>`)}</div>
-    <div class="card"><h2>4. मॉडल के प्रयास</h2>${(t.attempts || []).map((a) => `<div style="margin-bottom:var(--space-3)"><span class="chip">प्रयास ${a.n}</span> <span class="chip">${sec(a.ms)}</span> ${a.parsed ? '<span class="chip good">JSON ठीक</span>' : '<span class="chip bad">JSON नहीं</span>'} ${a.rejected ? `<span class="chip bad">अस्वीकार: ${esc(a.rejected)}</span>` : ''}
+    <div class="card"><h2>4. मॉडल के प्रयास</h2>${t.type === 'rag-search' ? '<p class="empty" style="padding:var(--space-2)">इस खोज में मॉडल (LLM) बुलाया ही नहीं गया: परीक्षण मोड, उत्तर केवल RAG से।</p>' : ''}${(t.attempts || []).map((a) => `<div style="margin-bottom:var(--space-3)"><span class="chip">प्रयास ${a.n}</span> <span class="chip">${sec(a.ms)}</span> ${a.parsed ? '<span class="chip good">JSON ठीक</span>' : '<span class="chip bad">JSON नहीं</span>'} ${a.rejected ? `<span class="chip bad">अस्वीकार: ${esc(a.rejected)}</span>` : ''}
       ${d('raw' + a.n, 'कच्चा उत्तर', `<pre>${esc(a.raw)}</pre>`)}</div>`).join('') || '<p class="empty">मॉडल तक बात नहीं पहुँची।</p>'}
       ${t.error ? `<p><span class="chip bad">त्रुटि</span> ${esc(t.error)}</p>` : ''}</div>
     <div class="card"><h2>5. निर्णय और उसका कारण</h2>
@@ -174,6 +178,23 @@ function renderDetail(t, keepOpen) {
   const b = $('back'); if (b) b.onclick = () => $('layout').classList.remove('detail-open');
 }
 
+let view = 'tx';
+function setView(v) { view = v; $('tabTx').setAttribute('aria-pressed', v === 'tx'); $('tabAudit').setAttribute('aria-pressed', v === 'audit'); $('listPane').hidden = $('detailPane').hidden = v === 'audit'; $('auditPane').hidden = v !== 'audit'; if (v === 'audit') loadAudit(); }
+let AUD = [];
+async function loadAudit() {
+  const r = await (await fetch('/api/trace/audit', { cache: 'no-store' })).json(); AUD = r.rows; drawAudit();
+}
+function drawAudit() {
+  const f = ($('aFilter') && $('aFilter').value || '').trim(), src = $('aSrc') ? $('aSrc').value : '';
+  const rows = AUD.filter((x) => (!src || x.source === src) && (!f || (x.step + ' ' + x.query + ' ' + JSON.stringify(x.detail)).includes(f)));
+  $('auditPane').innerHTML = `<div class="tools"><input id="aFilter" type="search" placeholder="घटना में खोजें" value="${esc(f)}"><select id="aSrc"><option value="">सर्वर + ब्राउज़र</option><option ${src === 'सर्वर' ? 'selected' : ''}>सर्वर</option><option ${src === 'ब्राउज़र' ? 'selected' : ''}>ब्राउज़र</option></select>
+    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/trace/audit?format=csv">CSV उतारें</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/trace/audit?format=jsonl">JSONL उतारें</a></div>
+    <p style="color:var(--ink-soft);margin:0 0 var(--space-2)">${rows.length} घटनाएँ (कुल ${AUD.length}) · हर लेन-देन की हर घटना समय-क्रम में: ब्राउज़र का इनपुट, खोज के चरण, अंक, कटे हुए उम्मीदवार, मॉडल, आवाज़।</p>
+    <table><thead><tr><th>समय</th><th>#</th><th>स्रोत</th><th>चरण</th><th>विवरण</th></tr></thead><tbody>${rows.map((x) => `<tr><td style="white-space:nowrap">${new Date(x.ts).toLocaleTimeString('hi-IN')}.${String(new Date(x.ts).getMilliseconds()).padStart(3, '0')}</td><td>${x.tx}</td><td>${esc(x.source)}</td><td><b>${esc(x.step)}</b><br><small style="color:var(--ink-soft)">${esc((x.query || '').slice(0, 40))}</small></td><td><small>${esc(typeof x.detail === 'string' ? x.detail : JSON.stringify(x.detail))}</small></td></tr>`).join('')}</tbody></table>`;
+  $('aFilter').oninput = drawAudit; $('aSrc').onchange = drawAudit;
+  if (f) { const el = $('aFilter'); el.focus(); el.setSelectionRange(f.length, f.length); }
+}
+$('tabTx').onclick = () => setView('tx'); $('tabAudit').onclick = () => setView('audit');
 $('list').onclick = (e) => {
   const row = e.target.closest('.row'); if (!row) return;
   sel = +row.dataset.id; lastSig = ''; renderList();
@@ -189,7 +210,8 @@ async function ragGo() {
   $('ragOut').innerHTML = `<h2>"${esc(q)}" की खोज</h2>${ragTable(r.book, BOOKCOLS)}${r.lakshmi.length ? '<b>लक्ष्मी</b>' + ragTable(r.lakshmi, LAKCOLS) : ''}`;
 }
 $('ragGo').onclick = ragGo; $('ragQ').onkeydown = (e) => { if (e.key === 'Enter') ragGo(); };
-load(); setInterval(() => { if ($('auto').checked && !document.hidden) load(); }, 3000);
+load().then(() => { const id = +location.hash.slice(1); if (id) { sel = id; renderList(); const t = DATA.items.find((x) => x.id === id); if (t) { renderDetail(t); $('layout').classList.add('detail-open'); } } });
+setInterval(() => { if ($('auto').checked && !document.hidden) { if (view === 'audit') loadAudit(); else load(); } }, 3000);
 </script>
 </body>
 </html>

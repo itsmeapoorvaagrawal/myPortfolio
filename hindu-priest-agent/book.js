@@ -20,11 +20,10 @@ try {
   index = RAG.build(KB.chunks.map((c) => ({ ...c, title: [c.title, c.crumb, c.topics || ''].join(' '), text: c.text })));
 } catch (e) { KB = null; }
 
-function search(query, k = 3, explain = false) {
-  if (!index) return [];
-  const raw = RAG.search(index, expand(query), 12, { minScore: 2.5, minRatio: 0.2, explain });
-  const qn = RAG.norm(query);
-  const agg = new Map();
+const MIN_SCORE = 2.5, MIN_RATIO = 0.2;
+// कच्चे अंश-अंकों को खंड-स्तर पर जोड़ना: मंत्र-अंश अपने खंड में मिलते हैं, शीर्षक-मेल पर बढ़त
+function aggregate(raw, query) {
+  const qn = RAG.norm(query), agg = new Map();
   for (const h of raw) {
     const c = h.chunk, pid = c.kind === 'mantra' ? c.parent : c.id;
     const e = agg.get(pid) || { score: 0, mantras: [], why: h.why, via: [] };
@@ -33,14 +32,42 @@ function search(query, k = 3, explain = false) {
     if (c.kind === 'mantra') e.mantras.push(c.text);
     agg.set(pid, e);
   }
-  lastExpanded = expand(query);
-  const out = [...agg].map(([id, e]) => {
+  return [...agg].map(([id, e]) => {
     const p = byId.get(id); if (!p) return null;
     const t = RAG.norm(p.title);
     const titleHit = t.split(' ').filter((w) => w.length > 2 && qn.includes(w)).length;
     return { chunk: p, mantras: e.mantras, score: e.score * (1 + 0.15 * Math.min(titleHit, 3)), bm25: +e.score.toFixed(2), titleBoost: titleHit, why: e.why, via: e.via };
   }).filter(Boolean).sort((a, b) => b.score - a.score);
-  return out.slice(0, k);
+}
+// केवल अक्षर-समूह (3-ग्राम) के संयोग से आए परिणाम हटाना: प्रश्न का कोई शब्द (या उसका ≥70% आरंभ) अंश के पाठ में वास्तव में हो
+function lexOk(expanded, chunk) {
+  const hay = RAG.norm([chunk.title, chunk.crumb, chunk.topics, chunk.text].join(' '));
+  return RAG.tokens(expanded).filter((t) => t[0] !== '#' && t.length >= 3).some((w) => hay.includes(w.slice(0, Math.max(3, Math.ceil(w.length * 0.7)))));
+}
+function search(query, k = 3, explain = false) {
+  if (!index) return [];
+  const raw = RAG.search(index, expand(query), 12, { minScore: MIN_SCORE, minRatio: MIN_RATIO, explain });
+  lastExpanded = expand(query);
+  return aggregate(raw, query).filter((r) => lexOk(lastExpanded, r.chunk)).slice(0, k);
+}
+// पूरा ऑडिट: हर उम्मीदवार का अंक और उसके चुने/कटने का कारण (मॉडल के बिना सीधे खोज-परीक्षण के लिए)
+function audit(query, k = 5) {
+  if (!index) return null;
+  const t0 = Date.now(), expanded = expand(query);
+  const all = RAG.search(index, expanded, 100000, { minScore: 0, minRatio: 0, explain: true });
+  const top = all.length ? all[0].score : 0, cutoff = Math.max(MIN_SCORE, top * MIN_RATIO);
+  const passRaw = new Set(all.filter((h) => h.score >= cutoff).slice(0, 12).map((h) => h.chunk.id));
+  const rows = aggregate(all, query);
+  const considered = rows.map((r, i) => {
+    const lex = lexOk(expanded, r.chunk), passed = lex && r.via.some((v) => passRaw.has(v.id));
+    return { rank: i + 1, id: r.chunk.id, title: r.chunk.title, crumb: r.chunk.crumb, page: r.chunk.page, score: +r.score.toFixed(2), bm25: r.bm25, titleBoost: r.titleBoost, mantras: r.mantras.length, via: r.via, why: r.why,
+      status: !lex ? 'कटा: प्रश्न का कोई शब्द अंश में नहीं (केवल अक्षर-समूह का संयोग)' : passed && i < k ? 'चुना' : passed ? 'कटा: शीर्ष-' + k + ' के बाहर' : 'कटा: अंक सीमा (' + cutoff.toFixed(1) + ') से कम' };
+  });
+  const results = rows.filter((r) => lexOk(expanded, r.chunk) && r.via.some((v) => passRaw.has(v.id))).slice(0, k);
+  return {
+    results, considered: considered.slice(0, 25), ms: Date.now() - t0,
+    meta: { query, normalized: RAG.norm(query), expanded, queryTokens: RAG.tokens(expanded).filter((t) => t[0] !== '#').filter((t, i, a) => a.indexOf(t) === i), candidates: all.length, top: +top.toFixed(2), cutoff: +cutoff.toFixed(2), minScore: MIN_SCORE, minRatio: MIN_RATIO, k, chunks: KB.chunks.length },
+  };
 }
 // मॉडल को देने योग्य पाठ: स्रोत/पृष्ठ का नाम नहीं, केवल शीर्षक + सामग्री
 function context(query, k = 3, pre) {
@@ -49,4 +76,4 @@ function context(query, k = 3, pre) {
   return hits.map(({ chunk: c }) => `[${c.title}]\n${c.text}${c.notes ? '\n(प्रमाण: ' + c.notes.replace(/\n/g, ' ') + ')' : ''}`).join('\n\n');
 }
 const lastMeta = () => ({ expanded: lastExpanded, ...(RAG.search.last || {}) });
-module.exports = { enabled: !!index, search, context, lastMeta, size: KB ? KB.chunks.length : 0 };
+module.exports = { enabled: !!index, search, audit, context, lastMeta, size: KB ? KB.chunks.length : 0 };
