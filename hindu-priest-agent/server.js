@@ -331,6 +331,7 @@ http.createServer(async (req, res) => {
           if (BOOK.enabled) {
             const a = BOOK.audit(q, k);
             T.rag.meta = a.meta; T.rag.audit = a.considered;
+            if (a.meta.hinglish) TRACE.ev(T, 'हिंग्लिश → देवनागरी', { मूल: q, रूपांतरित: a.meta.query, शब्द: a.meta.hinglish.map((t) => ({ रोमन: t.roman, तरीका: t.how, रूप: t.out.slice(0, 6) })) });
             TRACE.ev(T, 'सामान्यीकरण', { मूल: q, एक_रूप: a.meta.normalized, विस्तारित: a.meta.expanded });
             TRACE.ev(T, 'खोज के शब्द', a.meta.queryTokens);
             TRACE.ev(T, 'BM25 अंक निकाले', { उम्मीदवार: a.meta.candidates, सर्वोच्च: a.meta.top, कटने_की_सीमा: a.meta.cutoff, न्यूनतम_अंक: a.meta.minScore, न्यूनतम_अनुपात: a.meta.minRatio });

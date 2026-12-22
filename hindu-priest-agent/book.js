@@ -2,6 +2,7 @@
 // रैंकिंग: BM25 (शब्द + 3-ग्राम) → मंत्र-अंश को उनके खंड में मिलाना → शीर्षक/शीर्ष-पथ मेल पर बढ़त → सर्वश्रेष्ठ k खंड।
 const fs = require('fs'), path = require('path');
 const RAG = require('./public/rag.js');
+const HING = require('./hinglish.js');
 const FILE = path.join(__dirname, 'knowledge-src', 'kb.json');
 
 // प्रचलित पर्यायवाची: प्रश्न के शब्द को पुस्तक के शब्द से जोड़ना
@@ -46,13 +47,15 @@ function lexOk(expanded, chunk) {
 }
 function search(query, k = 3, explain = false) {
   if (!index) return [];
+  query = HING.convert(query).output;
   const raw = RAG.search(index, expand(query), 12, { minScore: MIN_SCORE, minRatio: MIN_RATIO, explain });
   lastExpanded = expand(query);
   return aggregate(raw, query).filter((r) => lexOk(lastExpanded, r.chunk)).slice(0, k);
 }
 // पूरा ऑडिट: हर उम्मीदवार का अंक और उसके चुने/कटने का कारण (मॉडल के बिना सीधे खोज-परीक्षण के लिए)
-function audit(query, k = 5) {
+function audit(origQuery, k = 5) {
   if (!index) return null;
+  const hing = HING.convert(origQuery), query = hing.output;
   const t0 = Date.now(), expanded = expand(query);
   const all = RAG.search(index, expanded, 100000, { minScore: 0, minRatio: 0, explain: true });
   const top = all.length ? all[0].score : 0, cutoff = Math.max(MIN_SCORE, top * MIN_RATIO);
@@ -66,7 +69,7 @@ function audit(query, k = 5) {
   const results = rows.filter((r) => lexOk(expanded, r.chunk) && r.via.some((v) => passRaw.has(v.id))).slice(0, k);
   return {
     results, considered: considered.slice(0, 25), ms: Date.now() - t0,
-    meta: { query, normalized: RAG.norm(query), expanded, queryTokens: RAG.tokens(expanded).filter((t) => t[0] !== '#').filter((t, i, a) => a.indexOf(t) === i), candidates: all.length, top: +top.toFixed(2), cutoff: +cutoff.toFixed(2), minScore: MIN_SCORE, minRatio: MIN_RATIO, k, chunks: KB.chunks.length },
+    meta: { original: origQuery, hinglish: hing.changed ? hing.tokens : null, query, normalized: RAG.norm(query), expanded, queryTokens: RAG.tokens(expanded).filter((t) => t[0] !== '#').filter((t, i, a) => a.indexOf(t) === i), candidates: all.length, top: +top.toFixed(2), cutoff: +cutoff.toFixed(2), minScore: MIN_SCORE, minRatio: MIN_RATIO, k, chunks: KB.chunks.length },
   };
 }
 // मॉडल को देने योग्य पाठ: स्रोत/पृष्ठ का नाम नहीं, केवल शीर्षक + सामग्री
