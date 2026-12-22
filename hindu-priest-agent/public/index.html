@@ -89,19 +89,18 @@
   #gate button { min-height:52px; font:600 18px/26px var(--font-body); padding:0 var(--space-6); border:0; border-radius:var(--radius-sm); background:var(--saffron); color:var(--on-saffron); cursor:pointer; }
   #gate p { max-width:420px; color:var(--muted); margin:0 0 var(--space-2); font-size:.9375rem; }
   /* मंत्र और श्लोक संग्रह: साइड-ओवरले नहीं, पूरा पेज */
-  #drawer { display:none; position:fixed; inset:0; background:var(--bg); z-index:50; flex-direction:column; padding-top:calc(var(--toran-height) + var(--safe-t)); padding-bottom:var(--safe-b); overflow:hidden; }
+  #drawer { display:none; position:fixed; inset:0; background:var(--bg); z-index:50; flex-direction:column; padding-top:calc(var(--toran-height) + var(--safe-t)); padding-bottom:var(--safe-b); overflow-y:auto; -webkit-overflow-scrolling:touch; }
   body.libopen #drawer { display:flex; }
   body.libopen > header { visibility:hidden; }   /* संग्रह का अपना शीर्ष है; ऊपर का होम-बटन उसके गियर पर न चढ़े */
-  #drawer > #libSearch { width:calc(100% - var(--space-3) * 2); box-sizing:border-box; }
-  #drawer > * { width:100%; max-width:820px; margin-left:auto; margin-right:auto; }
-  #libBody { flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:var(--space-5); }
+  #drawer > * { width:100%; max-width:960px; margin-left:auto; margin-right:auto; flex:none; }
   @media (prefers-reduced-motion: reduce) { #bar i { transition:none; } }
-  #drawer .dh { display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #drawer > .dh { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:var(--space-2); max-width:none; margin:0; padding:var(--space-2) max(var(--space-3), calc((100% - 960px) / 2 + var(--space-3))); background:var(--bg); border-bottom:1px solid var(--line); }
+  #drawer .dh .lbl { margin-left:var(--space-2); font-size:.9375rem; }
+  @media (max-width:420px) { #drawer .dh .lbl { display:none; } }
   #drawer .dh b { flex:1; min-width:120px; font:400 20px/30px var(--font-display); color:var(--ink); }
-  #drawer button.x { min-width:var(--touch-min); min-height:var(--touch-min); border:1px solid var(--border-strong); background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:inherit; }
+  #drawer button.x { display:inline-flex; align-items:center; justify-content:center; min-width:var(--touch-min); min-height:var(--touch-min); border:1px solid var(--border-strong); background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:inherit; }
   #voiceTest { min-height:var(--touch-min); border:1.5px solid var(--border-strong); background:var(--card); border-radius:var(--radius-sm); cursor:pointer; padding:0 var(--space-3); }
-  #libSearch { margin:var(--space-2) var(--space-3); min-height:var(--touch-min); padding:0 var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-full); font:400 16px/24px var(--font-body); background:var(--card); color:var(--ink); }
-  #settingsView { display:none; flex:1; overflow-y:auto; padding:var(--space-1) var(--space-4) calc(var(--space-5) + var(--safe-b)); font-size:.9375rem; }
+  #settingsView { display:none; flex:none; padding:var(--space-1) var(--space-4) calc(var(--space-5) + var(--safe-b)); font-size:.9375rem; }
   #settingsView h3 { margin:var(--space-2) 0 var(--space-3); color:var(--ink); font:400 20px/30px var(--font-display); }
   #settingsView #voicebar { display:flex; flex-direction:column; align-items:stretch; gap:var(--space-3); margin:0; font-size:.9375rem; color:var(--ink); }
   #settingsView #voicebar label { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); flex-wrap:wrap; min-height:var(--touch-min); }
@@ -109,13 +108,21 @@
   #settingsView #voicebar select { flex:1 1 160px; max-width:100%; }
   #settingsView #voicebar label.opt { justify-content:flex-start; flex-wrap:nowrap; color:var(--ink); font-size:.9375rem; }
   #settingsView #voicebar b { min-width:3.2em; text-align:right; color:var(--ink); }
-  #libBody { flex:1; overflow-y:auto; padding:0 var(--space-3) calc(var(--space-4) + var(--safe-b)); }
-  .deity { display:flex; width:100%; align-items:center; gap:var(--space-3); text-align:left; min-height:var(--touch-min); padding:var(--space-3); margin:var(--space-2) 0; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); cursor:pointer; font:inherit; }
-  .deity span.n { color:var(--muted); font-size:.875rem; margin-left:auto; }
-  .mcard { margin:var(--space-2) 0; padding:var(--space-3); border:1px solid var(--line); background:var(--card); border-radius:var(--radius-md); }
+  #libBody { padding:var(--space-4) var(--space-3) calc(var(--space-6) + var(--safe-b)); }
+  #libBody .dgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--space-3); }
+  #libBody .mgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:var(--space-3); align-items:start; }
+  .deity { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-2); text-align:center; min-height:156px; padding:var(--space-4) var(--space-3); margin:0; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); box-shadow:0 1px 2px rgba(58,19,12,.06); cursor:pointer; font:inherit; transition:transform .12s, box-shadow .12s, border-color .12s; }
+  .deity:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(58,19,12,.12); border-color:var(--border-strong); }
+  .deity b { font:400 18px/26px var(--font-display); }
+  .deity .bj, .deity .bj.pic { width:72px; height:72px; font-size:26px; margin:0; }
+  @media (prefers-reduced-motion: reduce) { .deity { transition:none; } .deity:hover { transform:none; } }
+  .deity span.n { color:var(--muted); font-size:.8125rem; line-height:18px; margin:0; }
+  .mcard { margin:0; padding:var(--space-4); border:1px solid var(--line); background:var(--card); border-radius:var(--radius-md); box-shadow:0 1px 2px rgba(58,19,12,.06); }
   .mcard.playing { border-color:var(--kumkum); box-shadow:0 0 0 2px var(--kumkum) inset; }
   .mcard h4 { margin:0 0 var(--space-1); color:var(--ink); font:600 1rem/1.5 var(--font-body); }
-  .mcard .t { white-space:pre-wrap; font:400 20px/34px var(--font-display); color:var(--ink); overflow-wrap:anywhere; }
+  .mcard .t { white-space:pre-wrap; font:400 20px/34px var(--font-display); color:var(--ink); overflow-wrap:anywhere; margin-top:var(--space-3); padding:var(--space-3) var(--space-4); background:var(--surface-300); border-left:4px solid var(--kumkum); border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
+  .mcard .ctrl { display:flex; gap:var(--space-2); flex-wrap:wrap; }
+  .mcard .ctrl [data-a=play] { background:var(--saffron); color:var(--on-saffron); border-color:var(--saffron); }
   .mcard .m { margin-top:var(--space-1); color:var(--muted); font-size:.875rem; line-height:1.6; }
   .mcard .u { font-size:.8125rem; color:var(--muted); }
   .mcard .ctrl { margin-top:var(--space-2); }
@@ -139,11 +146,10 @@
 </div>
 
 <aside id="drawer" role="region" aria-label="मंत्र और श्लोक संग्रह">
-  <div class="dh"><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button><button class="x" id="libSettings" aria-label="सेटिंग"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-  <input id="libSearch" type="search" placeholder="खोजें: जैसे गणेश, गायत्री, चालीसा…" autocomplete="off">
-  <label class="opt" style="padding:0 12px 4px"><input type="checkbox" id="libMeaning"> सुनाते समय अर्थ भी बोलें</label>
+  <div class="dh"><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button><button class="x" id="libSettings" aria-label="अनुकूलन (आवाज़ और सुनने की पसंद)"></button></div>
   <div id="libBody"></div>
-  <div id="settingsView"><h3>आवाज़ की सेटिंग</h3>
+  <div id="settingsView">
+    <label class="opt"><input type="checkbox" id="libMeaning"> मंत्र सुनाते समय अर्थ भी बोलें</label>
     <div id="voicebar">
       <label>आवाज़: <select id="voiceSel"></select></label>
       <button id="voiceTest" type="button" title="चुनी हुई आवाज़ सुनें">सुनें</button>
@@ -1026,16 +1032,14 @@ let libDeity = null;
 const libOpen = () => document.body.classList.contains('libopen');
 function showSettings(on) {
   $('settingsView').style.display = on ? 'block' : 'none';
-  $('libSearch').style.display = $('libBody').style.display = on ? 'none' : '';
-  $('libMeaning').parentElement.style.display = on ? 'none' : '';
-  $('libSettings').innerHTML = on ? '← मंत्र' : GEAR; $('libSettings').setAttribute('aria-label', on ? 'मंत्र पर लौटें' : 'सेटिंग');
-  if (on) { $('libTitle').textContent = 'सेटिंग'; $('libBack').style.display = 'none'; } else renderLibrary();
+  $('libBody').style.display = on ? 'none' : '';
+  $('libSettings').innerHTML = on ? '← मंत्र' : GEAR + '<span class="lbl">अनुकूलन</span>'; $('libSettings').setAttribute('aria-label', on ? 'मंत्र पर लौटें' : 'अनुकूलन (आवाज़ और सुनने की पसंद)');
+  if (on) { $('libTitle').textContent = 'अनुकूलन'; $('libBack').style.display = 'none'; } else renderLibrary();
 }
 function openLibrary(deityId, mantraId) {
   if ($('settingsView').style.display !== 'none') showSettings(false);
   if (S.phase === 'running') { interrupt(); S.phase = 'paused'; setStatus('पूजा रुकी है। संग्रह बंद करके "आगे बढ़ें" दबाइए।'); }
   libDeity = deityId || null;
-  $('libSearch').value = '';
   document.body.classList.add('libopen');
   renderLibrary();
   if (mantraId) { const el = document.querySelector('[data-mid="' + mantraId + '"]'); if (el) el.scrollIntoView({ block: 'center' }); }
@@ -1043,8 +1047,8 @@ function openLibrary(deityId, mantraId) {
 function closeLibrary() { document.body.classList.remove('libopen'); }
 // संग्रह अब पूरा पेज है। होम से आए हों तो पीछे का तीर होम ले जाता है; आचार्य जी की बातचीत से खुला हो तो बातचीत पर लौटता है।
 function leaveLibrary() {
-  if (S.libFromHome) { stopJapa(); synth.cancel(); location.href = '/'; return; }
   if ($('settingsView').style.display !== 'none') { showSettings(false); return; }
+  if (S.libFromHome) { stopJapa(); synth.cancel(); location.href = '/'; return; }
   closeLibrary();
 }
 function mantraCard(it, deityName) {
@@ -1123,30 +1127,25 @@ $('japaPause').onclick = toggleJapa;
 $('japaStop').onclick = () => { stopJapa(); interrupt(); };
 
 function renderLibrary() {
-  const body = $('libBody'), q = $('libSearch').value.trim();
+  const body = $('libBody');
   body.innerHTML = '';
   const deity = libDeity ? MANTRAS.find(libDeity) : null;
-  $('libBack').style.display = deity || q ? '' : 'none';
+  $('libBack').style.display = deity ? '' : 'none';
   $('libTitle').textContent = deity ? deity.name : 'मंत्र और श्लोक संग्रह';
-  if (q) {                                          // सब देवताओं में खोज
-    const hits = MANTRAS.flatMap((d) => d.items.filter((i) => (i.title + i.text + i.meaning + i.use + d.name).includes(q)).map((i) => ({ i, d })));
-    if (!hits.length) body.textContent = 'कुछ नहीं मिला। दूसरा शब्द आज़माइए।';
-    hits.forEach(({ i, d }) => body.appendChild(mantraCard(i, d.name)));
-    return;
-  }
-  if (deity) { deity.items.forEach((i) => body.appendChild(mantraCard(i, ''))); return; }
+  if (deity) { const g = document.createElement('div'); g.className = 'mgrid'; deity.items.forEach((i) => g.appendChild(mantraCard(i, ''))); body.appendChild(g); return; }
+  const grid = document.createElement('div'); grid.className = 'dgrid'; body.appendChild(grid);
   MANTRAS.forEach((d) => {
     const b = document.createElement('button'); b.className = 'deity';
     b.innerHTML = '<b></b><span class="n">' + d.items.length + ' मंत्र</span>'; b.prepend(deityPic(d.id));
     b.querySelector('b').textContent = d.name;
     b.onclick = () => { libDeity = d.id; renderLibrary(); };
-    body.appendChild(b);
+    grid.appendChild(b);
   });
 }
+$('libSettings').innerHTML = GEAR + '<span class="lbl">अनुकूलन</span>';
 $('libSettings').onclick = () => showSettings($('settingsView').style.display === 'none');
 $('libClose').onclick = leaveLibrary;
-$('libBack').onclick = () => { libDeity = null; $('libSearch').value = ''; renderLibrary(); };
-$('libSearch').oninput = renderLibrary;
+$('libBack').onclick = () => { libDeity = null; renderLibrary(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && libOpen()) leaveLibrary(); });
 
 // आचार्य जी से माँगने पर: सूची बोलना या सीधे मंत्र सुनाना
