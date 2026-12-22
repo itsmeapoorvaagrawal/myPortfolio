@@ -1,0 +1,9 @@
+# एक अलग venv में लगाइए (Parler वाले venv से अलग): python -m venv tools/indicf5/venv
+torch
+torchaudio
+transformers
+soundfile
+numpy
+lameenc
+# IndicF5 का अपना कोड: मॉडल-कार्ड (https://huggingface.co/ai4bharat/IndicF5) के अनुसार; आम तौर पर:
+git+https://github.com/ai4bharat/IndicF5.git

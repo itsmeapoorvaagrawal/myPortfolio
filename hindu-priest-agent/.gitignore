@@ -14,3 +14,11 @@ knowledge-src/
 
 # trace में यजमान के प्रश्न और पुस्तक के अंश हैं
 .trace/
+
+# IndicF5 क्लोन: संदर्भ आवाज़, बनी फ़ाइलें, पुराने की प्रतियाँ
+tools/indicf5/ref/*.wav
+tools/indicf5/ref/*.m4a
+tools/indicf5/ref/*.mp3
+tools/indicf5/out/
+tools/indicf5/backup/
+tools/indicf5/venv/
