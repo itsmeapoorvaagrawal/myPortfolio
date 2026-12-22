@@ -127,7 +127,7 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
 <div class="toran" aria-hidden="true"></div>
 
 <div class="top">
-  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false" aria-controls="drawer">
+  <button class="iconbtn" id="menuBtn" type="button" data-i18n-scope="menu" aria-label="Open menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false" aria-controls="drawer">
     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
   </button>
 </div>
@@ -167,7 +167,7 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu" data-i18n-attr="aria-label:menu.label" aria-hidden="true">
+<aside class="drawer" id="drawer" data-i18n-scope="menu" aria-label="Menu" data-i18n-attr="aria-label:menu.label" aria-hidden="true">
   <header>
     <a class="me" href="profile.html" aria-label="Open profile" data-i18n-attr="aria-label:me.open">
       <span class="avatar" id="avatar" aria-hidden="true"></span>
@@ -182,7 +182,7 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
     <hr>
     <a href="profile.html" data-i18n="nav.profile">Profile</a>
     <a href="contact.html" data-i18n="nav.contact">Contact us</a>
-    <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><span class="seg"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></span></div>
+    <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><span class="seg"><button type="button" data-lang="en" data-lang-scope="menu" aria-pressed="true">English</button><button type="button" data-lang="hi" data-lang-scope="menu" aria-pressed="false">हिन्दी</button></span></div>
   </nav>
   <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="nav.signout">Sign out</span></button></div>
 </aside>
@@ -411,14 +411,14 @@ if (SR) {
 // ---- प्रोफ़ाइल (इसी डिवाइस पर) ----
 function paintMe() {
   const p = PROFILE.get(); PROFILE.paint($('avatar'));
-  $('meName').textContent = p.name || I18N.t('me.guest');
-  $('meSub').textContent = p.name ? I18N.t('me.view') : I18N.t('me.create');
+  $('meName').textContent = p.name || I18N.t('me.guest', null, 'menu');
+  $('meSub').textContent = p.name ? I18N.t('me.view', null, 'menu') : I18N.t('me.create', null, 'menu');
 }
 I18N.apply(); paintMe(); paintCaps();
 document.addEventListener('langchange', () => { paintMe(); paintCaps(); });
 $('signOut').addEventListener('click', () => {
-  if (!confirm(I18N.t('signout.confirm'))) return;
-  PROFILE.signOut(); paintMe(); setMenu(false); I18N.apply(); paintCaps(); say(I18N.t('signout.done'));
+  if (!confirm(I18N.t('signout.confirm', null, 'menu'))) return;
+  PROFILE.signOut(); paintMe(); setMenu(false); I18N.apply(); paintCaps(); say(I18N.t('signout.done', null, 'menu'));
 });
 // ---- menu drawer ----
 const body = document.body, drawer = $('drawer'), menuBtn = $('menuBtn');

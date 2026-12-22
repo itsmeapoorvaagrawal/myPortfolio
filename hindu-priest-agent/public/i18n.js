@@ -1,5 +1,5 @@
-// इंटरफ़ेस की भाषा: डिफ़ॉल्ट English, हैमबर्गर/प्रोफ़ाइल/संपर्क/होम की चुनी हुई भाषा localStorage 'acharya.lang' में।
-// (आचार्य जी की बातचीत, पूजा और मंत्र संग्रह की भाषा हिंदी ही रहती है।)
+// इंटरफ़ेस की भाषा: पेज (होम, प्रोफ़ाइल, संपर्क, ऐप, मंत्र संग्रह) की भाषा 'acharya.lang' (डिफ़ॉल्ट हिन्दी, प्रोफ़ाइल से बदलती है);
+// हैमबर्गर मेनू की भाषा अलग 'acharya.menuLang' (डिफ़ॉल्ट English)। पूजा/मंत्र की सामग्री और आचार्य जी की बातचीत हिंदी ही रहती है।
 (function (root) {
   const D = {
     en: {
@@ -61,20 +61,24 @@
       'err.rate': 'बहुत जल्दी-जल्दी संदेश आए; एक मिनट बाद फिर कोशिश कीजिए।', 'err.invalid': 'नाम और कम से कम 5 अक्षर का संदेश लिखिए।',
     },
   };
-  const KEY = 'acharya.lang';
-  const lang = () => { try { const l = localStorage.getItem(KEY); return l === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } };
-  const t = (k, v) => { let s = (D[lang()] || D.en)[k]; if (s == null) s = D.en[k]; if (s == null) return k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+  // दो अलग भाषाएँ: पेज की भाषा (प्रोफ़ाइल से; डिफ़ॉल्ट हिन्दी) और हैमबर्गर मेनू की भाषा (डिफ़ॉल्ट English; मेनू की अपनी पट्टी से)
+  const KEY = 'acharya.lang', MKEY = 'acharya.menuLang';
+  const lang = () => { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'hi'; } catch (e) { return 'hi'; } };
+  const menuLang = () => { try { return localStorage.getItem(MKEY) === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } };
+  const langOf = (scope) => (scope === 'menu' ? menuLang() : lang());
+  const t = (k, v, scope) => { const L = langOf(scope); let s = (D[L] || D.en)[k]; if (s == null) s = D.en[k]; if (s == null) return k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+  const scopeOf = (el) => (el.closest && el.closest('[data-i18n-scope="menu"]') ? 'menu' : 'page');
   function apply(scope) {
     const r = scope || document;
-    r.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    r.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(';').forEach((p) => { const i = p.indexOf(':'); if (i > 0) el.setAttribute(p.slice(0, i), t(p.slice(i + 1))); }));
+    r.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n, null, scopeOf(el)); });
+    r.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(';').forEach((p) => { const i = p.indexOf(':'); if (i > 0) el.setAttribute(p.slice(0, i), t(p.slice(i + 1), null, scopeOf(el))); }));
     document.documentElement.lang = lang();
     const tk = document.documentElement.dataset.titleKey; if (tk) document.title = t(tk);
-    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang())));
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === (b.dataset.langScope === 'menu' ? menuLang() : lang()))));
   }
-  function set(l) { try { localStorage.setItem(KEY, l === 'hi' ? 'hi' : 'en'); } catch (e) {} apply(); document.dispatchEvent(new CustomEvent('langchange')); }
-  // भाषा-बटन: कोई भी [data-lang] बटन दबाने पर भाषा बदलती है
-  if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b) set(b.dataset.lang); });
-  const api = { t, lang, set, apply };
+  function set(l, scope) { try { localStorage.setItem(scope === 'menu' ? MKEY : KEY, l === 'hi' ? 'hi' : 'en'); } catch (e) {} apply(); document.dispatchEvent(new CustomEvent('langchange', { detail: { scope: scope || 'page' } })); }
+  // भाषा-बटन: [data-lang] दबाने पर बदलती है; data-lang-scope="menu" हो तो केवल मेनू की भाषा
+  if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b) set(b.dataset.lang, b.dataset.langScope); });
+  const api = { t, lang, menuLang, set, apply };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.I18N = api;
 })(typeof self !== 'undefined' ? self : this);
