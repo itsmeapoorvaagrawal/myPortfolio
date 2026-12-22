@@ -40,8 +40,8 @@ function search(query, k = 3) {
   return out.slice(0, k);
 }
 // मॉडल को देने योग्य पाठ: स्रोत/पृष्ठ का नाम नहीं, केवल शीर्षक + सामग्री
-function context(query, k = 3) {
-  const hits = search(query, k);
+function context(query, k = 3, pre) {
+  const hits = pre || search(query, k);
   if (!hits.length) return '';
   return hits.map(({ chunk: c }) => `[${c.title}]\n${c.text}${c.notes ? '\n(प्रमाण: ' + c.notes.replace(/\n/g, ' ') + ')' : ''}`).join('\n\n');
 }

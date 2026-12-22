@@ -11,3 +11,6 @@ tools/local-tts/venv/
 
 # पुस्तक का OCR (कॉपीराइट सामग्री, commit न करें)
 knowledge-src/
+
+# trace में यजमान के प्रश्न और पुस्तक के अंश हैं
+.trace/

@@ -6,6 +6,7 @@ const path = require('path');
 const POOJAS = require('./public/poojas.js');
 const MANTRAS = require('./public/mantras.js');
 const RAG = require('./public/rag.js');
+const TRACE = require('./trace.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
 
@@ -198,7 +199,16 @@ function parse(text) {
   try { return JSON.parse(text.slice(a, b + 1)); } catch { return null; }
 }
 
-async function chat({ messages, image, state }) {
+async function chat(req) {
+  const last = [...(req.messages || [])].reverse().find((m) => m.role === 'user');
+  const st = req.state || {};
+  const T = TRACE.start({ query: last ? (last.text || '(चित्र)') : '', hasImage: !!req.image, mode: API_KEY ? 'API key' : 'Claude Code लॉगिन', model: API_KEY ? MODEL : (process.env.CLAUDE_MODEL || 'sonnet'),
+    state: { phase: st.phase, pooja: st.pooja, pending: st.pending, step: st.step, yajman: st.yajman } });
+  try { const out = await chatInner(req, T); T.result = { intent: out.intent, pooja_id: out.pooja_id, library: out.library, yajman: out.yajman, reply: out.reply, custom: !!out.custom }; return out; }
+  catch (e) { T.error = String(e.message).slice(0, 400); throw e; }
+  finally { TRACE.finish(T); }
+}
+async function chatInner({ messages, image, state }, T) {
   const system = STATIC_SYSTEM;
   const msgs = messages.slice(-16).map((m) => ({ role: m.role, content: m.text || '(चित्र)' }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
@@ -209,21 +219,30 @@ async function chat({ messages, image, state }) {
   // लक्ष्मी पूजन: विधि में खोजकर सबसे संबंधित अंश संदेश के साथ देना (RAG)
   if (lakshmiIndex && (state.pooja === 'lakshmi' || state.pending === 'lakshmi' || /लक्ष्मी|दिवाली|दीवाली|दीपावली/.test(userText))) {
     const cur = state.pooja === 'lakshmi' && LKB.steps[state.step] ? { n: state.step + 1, st: LKB.steps[state.step] } : null;
-    const hits = RAG.search(lakshmiIndex, userText + (cur ? ' ' + cur.st.title : ''), 4).map((h) => h.chunk);
-    if (cur && !hits.some((c) => c.step === cur.n)) hits.unshift(lakshmiChunks.find((c) => c.step === cur.n));   // चल रहा चरण हमेशा
+    const lh = RAG.search(lakshmiIndex, userText + (cur ? ' ' + cur.st.title : ''), 4);
+    const hits = lh.map((h) => h.chunk);
+    T.rag.lakshmi = lh.map((h) => ({ title: h.chunk.title, step: h.chunk.step, score: +h.score.toFixed(2) }));
+    if (cur && !hits.some((c) => c.step === cur.n)) { hits.unshift(lakshmiChunks.find((c) => c.step === cur.n)); T.rag.lakshmi.unshift({ title: cur.st.title, step: cur.n, score: null, forced: true }); }   // चल रहा चरण हमेशा
     const ctx = hits.filter(Boolean).map((c) => `[${c.title}] ${c.text}`).join('\n');
     last.content = '## विधि के अंश (केवल इन्हीं के आधार पर लक्ष्मी पूजन की बात बताओ)\n' + (ctx || '(इस प्रश्न से मेल खाता कोई अंश नहीं मिला)')
       + '\n\n## पूजा का पूरा क्रम (इसी विधि के अनुसार)\n' + lakshmiOverview + '\n\n' + last.content;
   }
   // सामान्य विधि-प्रश्न: पुस्तक से सबसे संबंधित अंश संदेश के साथ देना (स्रोत का नाम मॉडल को नहीं बताया जाता)
   if (BOOK.enabled && userText.length >= 6) {
-    const ctx = BOOK.context(userText, 3);
+    const bh = BOOK.search(userText, 3);
+    T.rag.book = bh.map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), mantras: h.mantras.length, preview: h.chunk.text.slice(0, 160) }));
+    const ctx = BOOK.context(userText, 3, bh);
     if (ctx) last.content = '## शास्त्रीय विधि के अंश (प्रश्न से संबंधित हों तभी इनके आधार पर बताओ; स्रोत, पुस्तक या पृष्ठ का नाम कभी मत लो)\n' + ctx + '\n\n' + last.content;
   }
+  T.rag.bookEnabled = BOOK.enabled; T.rag.lakshmiEnabled = !!lakshmiIndex;
+  T.prompt = last.content;
   let convo = msgs;
   for (let attempt = 0; attempt < 2; attempt++) {
+    const tm = Date.now();
     const text = await callClaude(system, convo, image);
     const out = parse(text);
+    const A = { n: attempt + 1, ms: Date.now() - tm, raw: text, parsed: !!out };
+    T.attempts.push(A);
     if (out && out.reply && ![out.reply, ...values(out.custom)].some(hasLatin)) {
       const ids = POOJAS.map((p) => p.id);
       if (!ids.includes(out.pooja_id)) out.pooja_id = null;
@@ -233,11 +252,13 @@ async function chat({ messages, image, state }) {
       out.library = { deity: found ? found.deity.id : (MANTRAS.find(lib.deity) ? lib.deity : null), mantra: found ? lib.mantra : null,
         count: found ? num(lib.count, 1008) : null, minutes: found && !lib.count ? num(lib.minutes, 60) : null };
       if (!['chat', 'clarify', 'start', 'ready', 'library', 'resume', 'repeat', 'next', 'stop'].includes(out.intent)) out.intent = 'chat';
-      if (state.phase === 'interrupted' && out.intent === 'clarify' && !/[?？]/.test(out.reply)) out.intent = 'resume';
+      if (state.phase === 'interrupted' && out.intent === 'clarify' && !/[?？]/.test(out.reply)) { out.intent = 'resume'; T.note = 'intent clarify→resume (टोकने के बाद प्रश्न-चिह्न नहीं था)'; }
       return out;
     }
+    A.rejected = !out ? 'JSON नहीं बना' : !out.reply ? 'reply खाली' : 'उत्तर में रोमन अक्षर';
     convo = [...msgs, { role: 'assistant', content: text }, { role: 'user', content: 'तुमने नियम तोड़ा। केवल देवनागरी हिंदी में, बिना किसी रोमन अक्षर के, वही JSON दोबारा दो।' }];
   }
+  T.note = 'दोनों प्रयास विफल: FALLBACK उत्तर';
   return { reply: FALLBACK, intent: 'chat' };
 }
 
@@ -271,6 +292,18 @@ http.createServer(async (req, res) => {
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
+    const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);   // trace में यजमान के प्रश्न और पुस्तक के अंश हैं: केवल इसी कंप्यूटर से
+    if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag')) {
+      if (!local) { res.writeHead(403); return res.end('local only'); }
+      const u = new URL(req.url, 'http://x'), json = (o) => { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
+      if (req.method === 'GET' && u.pathname === '/api/trace') return json({ mode: API_KEY ? 'API key' : 'Claude Code लॉगिन', bookEnabled: BOOK.enabled, bookChunks: BOOK.size, lakshmiEnabled: !!lakshmiIndex, items: TRACE.list(Math.min(+u.searchParams.get('limit') || 100, 200)) });
+      if (req.method === 'POST' && u.pathname === '/api/trace/clear') { TRACE.clear(); return json({ ok: true }); }
+      if (req.method === 'GET' && u.pathname === '/api/rag') {      // केवल खोज, मॉडल के बिना
+        const q = u.searchParams.get('q') || '';
+        return json({ q, book: BOOK.search(q, 5).map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), mantras: h.mantras.length, preview: h.chunk.text.slice(0, 200) })),
+          lakshmi: lakshmiIndex ? RAG.search(lakshmiIndex, q, 4).map((h) => ({ title: h.chunk.title, step: h.chunk.step, score: +h.score.toFixed(2) })) : [] });
+      }
+    }
     if (req.method === 'POST' && req.url === '/api/chat') {
       let body = '';
       for await (const c of req) { body += c; if (body.length > 12e6) throw new Error('too large'); }
@@ -278,7 +311,7 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify(out));
     }
-    const file = path.join(__dirname, 'public', req.url.split('?')[0] === '/' ? 'home.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, ''));
+    const file = path.join(__dirname, 'public', req.url.split('?')[0] === '/' ? 'home.html' : req.url.split('?')[0] === '/trace' ? 'trace.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, ''));
     if (!file.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
     const size = fs.statSync(file).size, type = MIME[path.extname(file)] || 'application/octet-stream';
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
