@@ -17,7 +17,7 @@ const clean = (s) => String(s || '').replace(/॥।/g, '॥').replace(/\s+\n/g,
 const isBookTitle = (h) => !h || /नित्यकर्म|पूजाप्रकाश/.test(h) || /^\s*विषय\s*$/.test(h);
 
 const chunks = []; const toc = [];
-let cur = null, crumb = '', n = 0, lastOnPage = null, lastPage = null, lastPdf = null;
+let cur = null, crumb = '', n = 0, lastOnPage = null, lastPage = null, lastPdf = null, skipped = 0;
 const open = (title, page, header) => {
   cur = { id: 'c' + (++n), title: title || crumb || header || '', crumb: [header, title].filter((x, i, a) => x && a.indexOf(x) === i).join(' › '), page, paras: [], notes: [], kind: 'vidhi' };
   chunks.push(cur); return cur;
@@ -26,6 +26,9 @@ const sizeOf = (c) => c.paras.reduce((s, p) => s + p.text.length, 0);
 
 for (const f of files) {
   const pg = JSON.parse(fs.readFileSync(path.join(DIR, 'ocr', f), 'utf8'));
+  // विषय-सूची / अनुक्रमणिका वाले पृष्ठ अंश नहीं बनते (वरना उनकी शीर्षक-पंक्तियाँ असली खंडों से ऊपर आ जाती हैं)
+  const bl = pg.blocks || [];
+  if (/^\s*विषय\s*$/.test(pg.header || '') || bl.filter((b) => b.type === 'toc').length >= Math.max(3, bl.length / 2)) { bl.filter((b) => b.type === 'toc').forEach((b) => { const m = clean(b.text).split('|'); toc.push({ title: clean(m[0]), page: m[1] ? dig(m[1].trim()) : null }); }); skipped++; lastPdf = pg.pdf_page || lastPdf; continue; }
   let page = pg.printed_page ? dig(pg.printed_page) : null;
   if (pg.pdf_page && lastPdf && pg.pdf_page !== lastPdf + 1) lastPage = null;
   if (!page && lastPage) page = String(+lastPage + 1);   // अध्याय के पहले पृष्ठ पर संख्या नहीं छपती
@@ -65,5 +68,5 @@ for (const c of chunks) {
 }
 fs.writeFileSync(path.join(DIR, 'kb.json'), JSON.stringify({ built: new Date().toISOString(), pages: files.length, toc, chunks: out }, null, 1));
 const v = out.filter((c) => c.kind === 'vidhi');
-console.log(`${files.length} पृष्ठ → ${v.length} खंड + ${out.length - v.length} मंत्र-अंश; विषय-सूची की ${toc.length} पंक्तियाँ`);
+console.log(`${files.length} पृष्ठ (${skipped} विषय-सूची के छोड़े) → ${v.length} खंड + ${out.length - v.length} मंत्र-अंश; विषय-सूची की ${toc.length} पंक्तियाँ`);
 console.log('खंड की लंबाई (अक्षर): औसत', Math.round(v.reduce((s, c) => s + c.text.length, 0) / Math.max(1, v.length)), ', अधिकतम', Math.max(...v.map((c) => c.text.length)));

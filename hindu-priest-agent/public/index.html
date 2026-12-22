@@ -318,7 +318,7 @@ function showMenu() {
   rest.forEach((p) => {
     const b = document.createElement('button');
     b.innerHTML = `<b>${p.name}</b><span>${p.desc}</span>`; b.prepend(deityPic(p.id));
-    b.onclick = () => handleUser(`मुझे ${p.name} करवानी है`);
+    b.onclick = () => handleUser(`मुझे ${p.name} करवानी है`, undefined, 'पूजा-मेनू बटन');
     m.appendChild(b);
   });
   const o = document.createElement('div'); o.className = 'msg acharya';
@@ -365,10 +365,20 @@ synth.cancel = () => { _cancel(); stopClip(); };           // बोलना �
 let ttsOn = false;
 // true: श्लोक पहले हॉस्टेड आवाज़ (Google) में, वह न चले तो Aryan की रिकॉर्डिंग, फिर ब्राउज़र की आवाज़। false: पहले रिकॉर्डिंग।
 const HOSTED_FIRST = true;
-fetch('api/tts-mode').then((r) => r.json()).then((m) => { ttsOn = !!(m && m.enabled); }).catch(() => {});
+let ttsInfo = '';
+fetch('api/tts-mode').then((r) => r.json()).then((m) => { ttsOn = !!(m && m.enabled); if (m && m.provider) ttsInfo = m.provider + ' · ' + m.voice; }).catch(() => {});
+// ट्रेस: ब्राउज़र की घटनाएँ (इनपुट, आवाज़ का स्रोत) सर्वर के /trace पेज पर जाती हैं। इससे पूजा के काम पर कोई असर नहीं।
+S.traceId = null;
+function traceEv(e) {
+  try {
+    fetch('/api/trace/event', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true, body: JSON.stringify({ trace_id: S.traceId, ev: e }) })
+      .then((r) => r.json()).then((j) => { if (e.kind === 'turn' && j && j.id) S.traceId = j.id; }).catch(() => {});
+  } catch (x) { /* ट्रेस विफल हो तो चुपचाप */ }
+}
+const aud = (src, text, extra) => traceEv({ kind: 'audio', src, text: String(text || '').slice(0, 100), ...extra });
 const ttsCache = new Map();
 function ttsUrl(text) {
-  if (!ttsCache.has(text)) ttsCache.set(text, fetch('api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) })
+  if (!ttsCache.has(text)) ttsCache.set(text, fetch('api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, trace_id: S.traceId }) })
     .then(async (r) => { if (!r.ok) throw new Error('tts ' + r.status + ' ' + (await r.text()).slice(0, 160)); return r.blob(); }).then((b) => URL.createObjectURL(b))
     .catch((e) => { ttsCache.delete(text); throw e; }));
   return ttsCache.get(text);
@@ -477,12 +487,13 @@ async function playHostedLines(tok, text) {
   setStatus('' + lines[0]);
   const urls = await Promise.all(lines.map((l) => ttsUrl(l).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; })));
   if (tok !== S.token) return 'stopped';
-  if (!urls.every(Boolean)) return 'none';
+  if (!urls.every(Boolean)) { aud('हॉस्टेड बना नहीं: आगे Aryan रिकॉर्डिंग/ब्राउज़र', text, { बने: urls.filter(Boolean).length + '/' + urls.length }); return 'none'; }
   for (let i = 0; i < urls.length; i++) {
     setStatus('' + lines[i]);
     const r = await playClip(tok, urls[i], 1);
-    if (r === 'err') return i === 0 ? 'none' : { rest: lines.slice(i).join(' ') };
+    if (r === 'err') { aud('हॉस्टेड: ऑडियो बजी नहीं', lines[i], { provider: ttsInfo }); return i === 0 ? 'none' : { rest: lines.slice(i).join(' ') }; }
     if (!r) return 'stopped';
+    aud('हॉस्टेड ' + ttsInfo, lines[i], { kind: 'श्लोक' });
     if (i < urls.length - 1) await gapWait(tok, Math.round(LINE_GAP * (parseFloat($('clipPause').value) || 1)));
   }
   return 'done';
@@ -554,6 +565,7 @@ function addressYajman(text) {
 async function say(tok, text, kind = 'talk', slow = false, recFirst = false) {
   if (kind === 'talk') text = addressYajman(text);
   noteSpoken(text);
+  traceEv({ kind: 'say', mode: kind, slow, recFirst, text: text.slice(0, 120) });
   const prevDeaf = S.deaf;
   if (kind === 'sloka') S.deaf = true;
   try { return await sayInner(tok, text, kind, slow, recFirst); } finally { S.deaf = prevDeaf; }
@@ -578,6 +590,7 @@ function sayInner(tok, text, kind, slow, recFirst) {
         let r = segs ? await playSegments(tok, url, segs, text) : 'err';
         if (r === 'err') r = await playClip(tok, url);
         if (r !== 'err') {
+          aud('रिकॉर्डिंग (Aryan)', text, { file: url, खंडों_में: !!segs });
           if (r) await gapWait(tok, Math.round(segs ? LINE_GAP * (parseFloat($('clipPause').value) || 1) : 500 * parseFloat($('pauseScale').value)));
           return resolve(tok === S.token);
         }
@@ -596,11 +609,13 @@ function sayInner(tok, text, kind, slow, recFirst) {
           const r = await playClip(tok, u, 1);
           if (r === 'err') break;
           if (!r) return resolve(false);
+          aud('हॉस्टेड ' + ttsInfo, lines[i], { kind: 'श्लोक' });
           if (i < lines.length - 1) await gapWait(tok, Math.round(LINE_GAP * (parseFloat($('clipPause').value) || 1)));
         }
         if (i >= lines.length) return resolve(tok === S.token);
         rest = lines.slice(i).join(' ');
       }
+      aud('ब्राउज़र की आवाज़ (श्लोक)', rest, { कारण: ttsOn ? 'हॉस्टेड और रिकॉर्डिंग दोनों नहीं चले' : 'हॉस्टेड बंद, रिकॉर्डिंग नहीं' });
       const rate = parseFloat($('chantRate').value), p0 = Math.max(0.3, pitch - 0.1);
       for (const seg of chantChunks(rest)) {
         if (tok !== S.token) return resolve(false);
@@ -620,9 +635,10 @@ function sayInner(tok, text, kind, slow, recFirst) {
       if (tok !== S.token) return resolve(false);
       if (url) {
         const r = await playClip(tok, url, slow ? 0.88 : 1);
-        if (r !== 'err') { if (!r) return resolve(false); continue; }
+        if (r !== 'err') { if (!r) return resolve(false); aud('हॉस्टेड ' + ttsInfo, parts[i], { kind: 'बातचीत', slow }); continue; }
         console.warn('हॉस्टेड आवाज़ की ऑडियो फ़ाइल नहीं चली (शायद ब्राउज़र ने आवाज़ रोकी)');
       }
+      aud('ब्राउज़र की आवाज़', parts[i], { kind: 'बातचीत', कारण: !ttsOn ? 'हॉस्टेड बंद' : url ? 'ऑडियो नहीं चली' : 'हॉस्टेड बना नहीं' });
       await speakOne(parts[i], base, pitch);
     }
     resolve(tok === S.token);
@@ -907,7 +923,7 @@ function quickCommand(text) {
   if (/^(समाप्त|समाप्त करो|समाप्त कीजिए|बंद करो|पूजा समाप्त करो)$/.test(q)) return 'stop';
   return null;
 }
-async function handleUser(text, image) {
+async function handleUser(text, image, via) {
   text = (text || '').trim();
   if (!text && !image) return;
   clearTimeout(S.autoTimer); S.autoTimer = null;
@@ -921,17 +937,18 @@ async function handleUser(text, image) {
   const quick = image ? null : quickCommand(text);
   setStatus(quick ? '' : 'आचार्य जी सुन रहे हैं…');
   let out;
-  if (quick) out = { reply: '', intent: quick, pooja_id: null, yajman: {} };
-  else if (S.offline) out = localReply(text);
+  if (quick) { out = { reply: '', intent: quick, pooja_id: null, yajman: {} }; traceEv({ kind: 'turn', text, intent: quick, via: via || 'टाइप/बटन', source: 'त्वरित आदेश (सर्वर/मॉडल के बिना)', state: { phase: S.phase, pooja: S.pooja && S.pooja.id, step: S.step } }); }
+  else if (S.offline) { out = localReply(text); traceEv({ kind: 'turn', text, intent: out.intent, reply: out.reply, via: via || 'टाइप/बटन', source: 'ऑफ़लाइन कीवर्ड मोड', state: { phase: S.phase, pooja: S.pooja && S.pooja.id } }); }
   else try {
     const r = await fetch('/api/chat', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        messages: S.hist, image: image ? { media_type: image.media_type, data: image.data } : null,
+        messages: S.hist, image: image ? { media_type: image.media_type, data: image.data } : null, via: via || 'टाइप/बटन',
         state: { yajman: S.yajman, pooja: S.pooja && S.pooja.id, pending: S.pending, step: S.step, phase: S.phase, done: S.done },
       }),
     });
     out = await r.json();
+    if (out.trace_id) S.traceId = out.trace_id;
     if (out.offline) { S.offline = true; setStatus('ऑफ़लाइन मोड: Claude से संपर्क नहीं हो पाया'); out = localReply(text); }
   } catch { S.offline = true; out = localReply(text); }
   if (myReq !== S.req) return;       // इस बीच यजमान ने फिर कुछ कहा; पुराना उत्तर छोड़ दें
@@ -1146,7 +1163,7 @@ function onSpeechResult(e) {
     setStatus('सुन रहा हूँ: ' + said);
     if (!r.isFinal) return;
     const j = judgeYesNo(said);
-    if (j === 'yes') S.ask.finish('yes'); else if (j === 'no') S.ask.finish('no'); else handleUser(said);
+    if (j === 'yes') S.ask.finish('yes'); else if (j === 'no') S.ask.finish('no'); else handleUser(said, undefined, 'आवाज़');
     return;
   }
   if (S.echo) {                                    // मंत्र दोहराने की प्रतीक्षा
@@ -1154,7 +1171,7 @@ function onSpeechResult(e) {
     if (!r.isFinal) return;
     const j = judgeEcho(said);
     if (j === 'ok') S.echo.finish('ok');
-    else if (j === 'ask') handleUser(said);        // यह दोहराना नहीं, कोई प्रश्न है
+    else if (j === 'ask') handleUser(said, undefined, 'आवाज़');        // यह दोहराना नहीं, कोई प्रश्न है
     else S.echo.finish('miss');
     return;
   }
@@ -1166,7 +1183,7 @@ function onSpeechResult(e) {
   }
   if (S.pooja && S.phase === 'interrupted') scheduleAutoResume();   // शोर थी तो थोड़ी देर में अपने-आप आगे
   setStatus('सुन रहा हूँ: ' + said);
-  if (r.isFinal) handleUser(said);
+  if (r.isFinal) handleUser(said, undefined, 'आवाज़ (पहचान-भरोसा ' + (r[0].confidence != null ? (+r[0].confidence).toFixed(2) : '?') + ')');
 }
 let rec = null, micOn = false, micTemp = false;
 function initMic() {
@@ -1259,7 +1276,7 @@ $('enter').onclick = () => enterApp(true);
   if (!h) return;
   const run = async () => {
     await enterApp(false);
-    if (h.startsWith('ask=')) handleUser(h.slice(4));
+    if (h.startsWith('ask=')) handleUser(h.slice(4), undefined, 'होम पेज की खोज');
     else if (h === 'library') openLibrary();
   };
   if (h.startsWith('ask=') || h === 'library') setTimeout(run, 0);

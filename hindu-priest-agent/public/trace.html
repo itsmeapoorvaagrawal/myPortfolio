@@ -87,7 +87,7 @@ pre{margin:0;background:var(--surface-100);border:1px solid var(--line);border-r
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let DATA = { items: [] }, sel = null;
+let DATA = { items: [] }, sel = null, lastSig = '';
 const INTENT_HELP = { chat: 'सामान्य बातचीत', clarify: 'स्पष्टीकरण/जानकारी', start: 'पूजा शुरू', resume: 'पूजा फिर चालू', repeat: 'चरण दोहराना', next: 'अगला चरण', ready: 'सामग्री तैयार', stop: 'पूजा समाप्त', library: 'मंत्र संग्रह' };
 const hm = (iso) => new Date(iso).toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const sec = (ms) => (ms / 1000).toFixed(1) + ' से.';
@@ -103,6 +103,7 @@ async function load() {
   const cur = $('fIntent').value;
   $('fIntent').innerHTML = '<option value="">सभी intent</option>' + intents.map((i) => `<option ${i === cur ? 'selected' : ''}>${esc(i)}</option>`).join('');
   renderList();
+  if (sel != null) { const t = DATA.items.find((x) => x.id === sel); if (t) { const sig = (t.client || []).length + ':' + (t.events || []).length; if (sig !== lastSig) { lastSig = sig; renderDetail(t, true); } } }
   
 }
 
@@ -126,40 +127,56 @@ function ragTable(rows, cols) {
 const BOOKCOLS = [['खंड', (r) => `<b>${esc(r.title)}</b><br><small>${esc(r.crumb || '')}${r.page ? ' · पृ. ' + esc(r.page) : ''}${r.mantras ? ' · ' + r.mantras + ' मंत्र मिले' : ''}</small>${r.preview ? `<br><small style="color:var(--ink-soft)">${esc(r.preview)}…</small>` : ''}`]];
 const LAKCOLS = [['चरण', (r) => `<b>${esc(r.title)}</b> <small>(चरण ${r.step})</small>`]];
 
+function whyRow(w) {
+  if (!w) return '';
+  return `<br><small style="color:var(--ink-soft)">क्यों इतने अंक: ${(w.words || []).map((x) => `<b>${esc(x.t)}</b> +${x.s} (अंश में ${x.tf} बार)`).join(' · ') || 'कोई पूरा शब्द नहीं'} · अक्षर-समूह (3-ग्राम) ${w.grams} मिले +${w.gramScore}</small>`;
+}
+const BOOKCOLS2 = [['खंड', (r) => `<b>${esc(r.title)}</b><br><small>${esc(r.crumb || '')}${r.page ? ' · पृ. ' + esc(r.page) : ''}${r.mantras ? ' · ' + r.mantras + ' मंत्र-अंश भी मिले' : ''}${r.titleBoost ? ' · शीर्षक-मेल बढ़त ×' + (1 + 0.15 * Math.min(r.titleBoost, 3)).toFixed(2) : ''}</small>${whyRow(r.why)}${r.preview ? `<br><small style="color:var(--ink-soft)">${esc(r.preview)}…</small>` : ''}`]];
+const SERVER_STEP_NAMES = {};
 function renderDetail(t, keepOpen) {
   const open = keepOpen ? [...document.querySelectorAll('#detail details[open]')].map((d) => d.dataset.k) : [];
   const r = t.result || {};
   const usedBook = t.rag && t.rag.book && t.rag.book.length, usedLak = t.rag && t.rag.lakshmi && t.rag.lakshmi.length;
-  const steps = [['प्रश्न', true], ['RAG खोज', usedBook || usedLak], ['मॉडल', t.attempts && t.attempts.length], ['intent', r.intent], ['उत्तर', r.reply]];
+  const inp = (t.client || []).find((c) => c.kind === 'input' || c.kind === 'turn');
+  const auds = (t.client || []).filter((c) => c.kind === 'audio' || c.kind === 'tts' || c.kind === 'say');
+  const steps = [['इनपुट', true], ['RAG खोज', usedBook || usedLak], ['मॉडल', t.attempts && t.attempts.length], ['intent', r.intent], ['उत्तर', r.reply], ['आवाज़', auds.length]];
   const d = (k, title, body) => `<details data-k="${k}" ${open.includes(k) ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
+  const meta = t.rag && t.rag.meta;
   $('detail').innerHTML = `
     <button class="btn back" id="back" type="button">← सूची</button>
+    <div style="display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)">
+      <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/trace/log?id=${t.id}&format=txt">पूरा लॉग (.txt)</a>
+      <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="/api/trace/log?id=${t.id}&format=json">पूरा लॉग (.json)</a></div>
     <div class="flow">${steps.map((s, i) => `<span class="s ${s[1] ? 'on' : ''}">${s[0]}</span>${i < steps.length - 1 ? '→' : ''}`).join('')}</div>
-    <div class="card"><h2>1. यजमान का प्रश्न</h2><div class="big">${esc(t.query || '(चित्र)')}</div>
-      <dl class="kv" style="margin-top:var(--space-2)"><dt>समय</dt><dd>${esc(new Date(t.ts).toLocaleString('hi-IN'))} · कुल ${sec(t.totalMs)}</dd>
+    <div class="card"><h2>1. इनपुट: यजमान ने क्या कहा</h2><div class="big">${esc(t.query || '(चित्र)')}</div>
+      <dl class="kv" style="margin-top:var(--space-2)"><dt>माध्यम</dt><dd>${esc((inp && (inp.via || inp.source)) || '—')}${inp && inp.source ? ' · ' + esc(inp.source) : ''}</dd>
+      <dt>समय</dt><dd>${esc(new Date(t.ts).toLocaleString('hi-IN'))} · कुल ${sec(t.totalMs)}</dd>
       <dt>स्थिति</dt><dd>phase <b>${esc(t.state.phase || '-')}</b> · पूजा <b>${esc(t.state.pooja || t.state.pending || '-')}</b>${t.state.step != null ? ' · चरण ' + (t.state.step + 1) : ''}${t.hasImage ? ' · चित्र साथ में' : ''}</dd>
       <dt>रास्ता</dt><dd>${esc(t.mode)} · ${esc(t.model)}</dd></dl></div>
-    <div class="card"><h2>2. RAG: मिले हुए अंश</h2>
-      <p style="margin:0 0 var(--space-2);color:var(--ink-soft)">पुस्तक की खोज ${t.rag.bookEnabled ? 'चालू' : 'बंद'}${t.rag.book ? '' : ' — इस प्रश्न पर नहीं चली (छोटा प्रश्न या बंद)'}.</p>
+    <div class="card"><h2>2. सर्वर की समय-रेखा</h2>${(t.events && t.events.length) ? `<table><thead><tr><th>+ms</th><th>चरण</th><th>विवरण</th></tr></thead><tbody>${t.events.map((e) => `<tr><td>${e.ms}</td><td><b>${esc(e.step)}</b></td><td><small>${esc(typeof e.detail === 'string' ? e.detail : e.detail === undefined ? '' : JSON.stringify(e.detail))}</small></td></tr>`).join('')}</tbody></table>` : '<p class="empty">सर्वर तक बात नहीं गई (त्वरित/ऑफ़लाइन)।</p>'}</div>
+    <div class="card"><h2>3. RAG: क्या खोजा, क्या मिला, क्यों</h2>
+      ${meta ? `<dl class="kv"><dt>खोजा गया रूप</dt><dd>${esc(meta.expanded)}</dd><dt>शब्द (रोक-शब्द हटाकर)</dt><dd>${esc((meta.queryTokens || []).join(' · '))}</dd><dt>उम्मीदवार / कटाव</dt><dd>${meta.candidates} अंशों में अंक मिला · सर्वोच्च ${(meta.top || 0).toFixed(1)} · कटने की सीमा ${(meta.cutoff || 0).toFixed(1)}</dd>${(meta.dropped || []).length ? `<dt>बस कटे</dt><dd>${meta.dropped.map((x) => esc(x.title) + ' (' + x.score + ')').join(' · ')}</dd>` : ''}</dl>` : `<p style="margin:0;color:var(--ink-soft)">पुस्तक की खोज ${t.rag.bookEnabled ? 'चालू, पर इस प्रश्न पर नहीं चली (प्रश्न बहुत छोटा)' : 'बंद'}.</p>`}
       ${t.rag.lakshmi ? '<b>लक्ष्मी पूजन की विधि</b>' + ragTable(t.rag.lakshmi, LAKCOLS) : ''}
-      ${t.rag.book ? '<b>पुस्तक</b>' + ragTable(t.rag.book, BOOKCOLS) : ''}
+      ${t.rag.book ? '<b>पुस्तक</b>' + ragTable(t.rag.book, BOOKCOLS2) : ''}
       ${d('prompt', 'मॉडल को गया पूरा संदेश (संदर्भ सहित)', `<pre>${esc(t.prompt || '')}</pre>`)}</div>
-    <div class="card"><h2>3. मॉडल के प्रयास</h2>${(t.attempts || []).map((a) => `<div style="margin-bottom:var(--space-3)"><span class="chip">प्रयास ${a.n}</span> <span class="chip">${sec(a.ms)}</span> ${a.parsed ? '<span class="chip good">JSON ठीक</span>' : '<span class="chip bad">JSON नहीं</span>'} ${a.rejected ? `<span class="chip bad">अस्वीकार: ${esc(a.rejected)}</span>` : ''}
+    <div class="card"><h2>4. मॉडल के प्रयास</h2>${(t.attempts || []).map((a) => `<div style="margin-bottom:var(--space-3)"><span class="chip">प्रयास ${a.n}</span> <span class="chip">${sec(a.ms)}</span> ${a.parsed ? '<span class="chip good">JSON ठीक</span>' : '<span class="chip bad">JSON नहीं</span>'} ${a.rejected ? `<span class="chip bad">अस्वीकार: ${esc(a.rejected)}</span>` : ''}
       ${d('raw' + a.n, 'कच्चा उत्तर', `<pre>${esc(a.raw)}</pre>`)}</div>`).join('') || '<p class="empty">मॉडल तक बात नहीं पहुँची।</p>'}
       ${t.error ? `<p><span class="chip bad">त्रुटि</span> ${esc(t.error)}</p>` : ''}</div>
-    <div class="card"><h2>4. पहचाना गया intent</h2>
+    <div class="card"><h2>5. निर्णय और उसका कारण</h2>
       <p style="margin:0 0 var(--space-2)"><span class="chip i-${esc(r.intent)}" style="font-size:16px;line-height:30px;padding:0 var(--space-3)">${esc(r.intent || '—')}</span> ${esc(INTENT_HELP[r.intent] || '')}</p>
+      <div class="card" style="background:var(--surface-300);margin:0 0 var(--space-2)"><b>क्यों (मॉडल का बताया कारण):</b><div class="big" style="font-size:16px">${esc(r.why || 'मॉडल ने कारण नहीं दिया')}</div><small style="color:var(--ink-soft)">यह मॉडल का लिखा हुआ स्पष्टीकरण है, उसके भीतर की सोच का रिकॉर्ड नहीं (सोचना गति के लिए बंद है)।</small></div>
       <dl class="kv"><dt>pooja_id</dt><dd>${esc(r.pooja_id || '—')}</dd>
       <dt>library</dt><dd>${r.library && (r.library.deity || r.library.mantra) ? esc(JSON.stringify(r.library)) : '—'}</dd>
       <dt>यजमान की जानकारी</dt><dd>${r.yajman && (r.yajman.name || r.yajman.gotra || r.yajman.place) ? esc(JSON.stringify(r.yajman)) : '—'}</dd>
       ${t.note ? `<dt>टिप्पणी</dt><dd>${esc(t.note)}</dd>` : ''}</dl></div>
-    <div class="card"><h2>5. आचार्य जी का उत्तर</h2><div class="big">${esc(r.reply || '—')}</div></div>`;
+    <div class="card"><h2>6. आचार्य जी का उत्तर</h2><div class="big">${esc(r.reply || '—')}</div></div>
+    <div class="card"><h2>7. आवाज़: किस स्रोत से बजी</h2>${auds.length ? `<table><thead><tr><th>समय</th><th>घटना</th><th>पाठ</th><th>विवरण</th></tr></thead><tbody>${auds.map((c) => { const { at, kind, text, src, ...rest } = c; return `<tr><td>${new Date(at).toLocaleTimeString('hi-IN')}</td><td>${kind === 'audio' ? '<span class="chip ' + (/विफल|नहीं|ब्राउज़र/.test(src || '') ? 'bad' : 'good') + '">' + esc(src) + '</span>' : kind === 'tts' ? '<span class="chip">सर्वर TTS</span>' : '<span class="chip">बोलना शुरू</span>'}</td><td>${esc(text || '')}</td><td><small>${esc(Object.keys(rest).length ? JSON.stringify(rest) : '')}</small></td></tr>`; }).join('')}</tbody></table>` : '<p class="empty">इस लेन-देन के लिए आवाज़ की कोई घटना नहीं आई (ब्राउज़र ने नहीं भेजी, या उत्तर बोला नहीं गया)।</p>'}</div>`;
   const b = $('back'); if (b) b.onclick = () => $('layout').classList.remove('detail-open');
 }
 
 $('list').onclick = (e) => {
   const row = e.target.closest('.row'); if (!row) return;
-  sel = +row.dataset.id; renderList();
+  sel = +row.dataset.id; lastSig = ''; renderList();
   const t = DATA.items.find((x) => x.id === sel); if (t) { renderDetail(t); $('layout').classList.add('detail-open'); }
 };
 $('fIntent').onchange = $('fText').oninput = renderList;
