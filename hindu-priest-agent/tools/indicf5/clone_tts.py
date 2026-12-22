@@ -179,6 +179,16 @@ def cmd_check(a):
     print(f'ठीक: {len(audio) / SR:.1f} सेकंड की आवाज़, {time.time() - t0:.0f} सेकंड में -> {p}')
 
 
+def cmd_say(a):
+    ref = need_ref(a)
+    eng = Engine(ref, a.ref_text, a.dummy)
+    os.makedirs(OUT, exist_ok=True)
+    t0 = time.time()
+    audio = eng.make(a.text)
+    p = save_audio(os.path.join(OUT, a.name), audio, a.kbps)
+    print(f'ठीक: {len(audio) / SR:.1f} सेकंड की आवाज़, {time.time() - t0:.0f} सेकंड में -> {p}')
+
+
 def audition_html(rows, path):
     esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;')  # noqa: E731
     cards = []
@@ -241,16 +251,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('prep'); p.add_argument('--in', dest='input', required=True); p.add_argument('--seconds', type=float, default=10); p.add_argument('--start', type=float, default=0, help='क्लिप में कहाँ से काटना (सेकंड)'); p.add_argument('--end', type=float, default=0, help='कहाँ तक (सेकंड); 0 = start+seconds')
-    for name in ('check', 'test', 'batch'):
+    for name in ('check', 'test', 'batch', 'say'):
         q = sub.add_parser(name)
         q.add_argument('--ref', help='संदर्भ WAV (डिफ़ॉल्ट tools/indicf5/ref/ref.wav)')
         q.add_argument('--ref-text', help='संदर्भ में बोले गए शब्द, ठीक-ठीक देवनागरी में')
         q.add_argument('--dummy', action='store_true', help='मॉडल के बिना पाइपलाइन जाँचना')
         q.add_argument('--kbps', type=int, default=96)
+        if name == 'say':
+            q.add_argument('--text', required=True, help='जो बुलवाना है'); q.add_argument('--name', default='say', help='फ़ाइल का नाम (out/ में)')
         if name == 'batch':
             q.add_argument('--only', choices=['library', 'poojas', 'lakshmi']); q.add_argument('--limit', type=int, default=0)
     a = ap.parse_args()
-    {'prep': cmd_prep, 'check': cmd_check, 'test': cmd_test, 'batch': cmd_batch}[a.cmd](a)
+    {'prep': cmd_prep, 'check': cmd_check, 'test': cmd_test, 'batch': cmd_batch, 'say': cmd_say}[a.cmd](a)
 
 
 if __name__ == '__main__':
