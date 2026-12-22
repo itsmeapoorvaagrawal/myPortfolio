@@ -99,3 +99,6 @@ through the speaker could stop the pooja. Settings (top bar):
 
 ## आवाज़ों की तुलना (Google)
 `GOOGLE_TTS_API_KEY=... node tools/voice-audition.js` सारी Chirp 3 HD हिंदी आवाज़ों में वही 5 मंत्र (+ एकदन्तं श्लोक, और `--text` से अपना) बनाकर `tools/samples/voice-audition/audition.html` में एक तालिका देता है (पहली पंक्ति अभी की Aryan रिकॉर्डिंग)। हर आवाज़ को अंक/टिप्पणी दीजिए; "क्रम दिखाइए" जीतने वाली आवाज़ का `GOOGLE_TTS_VOICE` बताता है। विकल्प: `--voices Charon,Aoede,Kore`, `--family all` (Neural2/Wavenet भी), `--rate 0.85` (धीमी गति), `--dry` (केवल गिनती)। बनी फ़ाइलें कैश रहती हैं।
+
+## आवाज़ का क्रम
+`public/index.html` में `GOOGLE_EVERYWHERE = true`: बातचीत, पूजा के श्लोक और **मेनू (मंत्र संग्रह) के मंत्र**, सब पहले Google Charon से; वह न चले तो Aryan की रिकॉर्डिंग, फिर ब्राउज़र की आवाज़। मेनू के मंत्र फिर से रिकॉर्डिंग-पहले चाहिए तो `false`।

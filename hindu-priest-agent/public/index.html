@@ -365,6 +365,8 @@ synth.cancel = () => { _cancel(); stopClip(); };           // बोलना �
 let ttsOn = false;
 // true: श्लोक पहले हॉस्टेड आवाज़ (Google) में, वह न चले तो Aryan की रिकॉर्डिंग, फिर ब्राउज़र की आवाज़। false: पहले रिकॉर्डिंग।
 const HOSTED_FIRST = true;
+// true: मेनू के मंत्र भी पहले हॉस्टेड आवाज़ (Google Charon) में; Aryan की रिकॉर्डिंग केवल तब जब हॉस्टेड न चले। false: मेनू के मंत्र पहले रिकॉर्डिंग से।
+const GOOGLE_EVERYWHERE = true;
 let ttsInfo = '';
 fetch('api/tts-mode').then((r) => r.json()).then((m) => { ttsOn = !!(m && m.enabled); if (m && m.provider) ttsInfo = m.provider + ' · ' + m.voice; }).catch(() => {});
 // ट्रेस: ब्राउज़र की घटनाएँ (इनपुट, आवाज़ का स्रोत) सर्वर के /trace पेज पर जाती हैं। इससे पूजा के काम पर कोई असर नहीं।
@@ -577,7 +579,7 @@ function sayInner(tok, text, kind, slow, recFirst) {
     if (kind === 'sloka') {
       const url = clipFor(text);
       let hostedTried = false, rest0 = null;
-      if (HOSTED_FIRST && !recFirst && ttsOn) {
+      if (HOSTED_FIRST && (!recFirst || GOOGLE_EVERYWHERE) && ttsOn) {
         hostedTried = true;
         const h = await playHostedLines(tok, text);
         if (h === 'done') return resolve(tok === S.token);
