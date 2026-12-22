@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en" data-title-key="c.title">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>संपर्क करें</title>
+<title>Contact us</title>
 <meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,38 +44,40 @@ textarea{min-height:140px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="top"><a class="iconbtn" href="/" aria-label="होम पर लौटें"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>संपर्क करें</h1></div>
+<div class="top"><a class="iconbtn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 data-i18n="c.title">Contact us</h1></div>
 <main>
-  <section class="card" id="info" hidden aria-label="संपर्क की जानकारी"></section>
+  <section class="card" id="info" hidden aria-label="Contact details" data-i18n-attr="aria-label:c.info"></section>
   <form class="card" id="form" autocomplete="off">
-    <p style="margin:0 0 var(--space-4)">कोई प्रश्न, सुझाव या सुधार हो तो लिखिए।</p>
-    <div class="field"><label for="name">आपका नाम</label><input type="text" id="name" maxlength="60" required></div>
-    <div class="field"><label for="reach">फ़ोन या ईमेल (उत्तर के लिए, चाहें तो)</label><input type="text" id="reach" maxlength="80" inputmode="email"></div>
-    <div class="field"><label for="msg">संदेश</label><textarea id="msg" maxlength="2000" required minlength="5"></textarea><div class="cnt"><span id="n">0</span>/2000</div></div>
-    <div class="hp" aria-hidden="true"><label>इसे खाली छोड़ें <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
-    <div class="row"><button class="btn primary" id="send" type="submit">भेजिए</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+    <p style="margin:0 0 var(--space-4)" data-i18n="c.intro">Have a question, suggestion or correction? Write to us.</p>
+    <div class="field"><label for="name" data-i18n="c.name">Your name</label><input type="text" id="name" maxlength="60" required></div>
+    <div class="field"><label for="reach" data-i18n="c.reach">Phone or email (optional, for a reply)</label><input type="text" id="reach" maxlength="80" inputmode="email"></div>
+    <div class="field"><label for="msg" data-i18n="c.msg">Message</label><textarea id="msg" maxlength="2000" required minlength="5"></textarea><div class="cnt"><span id="n">0</span>/2000</div></div>
+    <div class="hp" aria-hidden="true"><label><span data-i18n="c.hp">Leave this empty</span> <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+    <div class="row"><button class="btn primary" id="send" type="submit" data-i18n="c.send">Send</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
   </form>
 </main>
+<script src="i18n.js"></script>
 <script src="profile-store.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 // अपने संपर्क यहाँ भरिए; खाली पंक्ति दिखती ही नहीं
 const CONTACT = { email: '', phone: '', whatsapp: '', address: '' };
-const rows = [['ईमेल', CONTACT.email, 'mailto:' + CONTACT.email], ['फ़ोन', CONTACT.phone, 'tel:' + CONTACT.phone], ['WhatsApp', CONTACT.whatsapp, 'https://wa.me/' + String(CONTACT.whatsapp).replace(/\D/g, '')], ['पता', CONTACT.address, '']].filter((r) => r[1]);
-if (rows.length) {
-  $('info').hidden = false;
-  rows.forEach(([k, v, href]) => { const d = document.createElement('div'); d.className = 'crow'; const b = document.createElement('b'); b.textContent = k + ':'; d.appendChild(b); if (href) { const a = document.createElement('a'); a.href = href; a.textContent = v; d.appendChild(a); } else d.appendChild(document.createTextNode(' ' + v)); $('info').appendChild(d); });
-}
+const rows = [['c.email', CONTACT.email, 'mailto:' + CONTACT.email], ['c.phone', CONTACT.phone, 'tel:' + CONTACT.phone], ['c.whatsapp', CONTACT.whatsapp, 'https://wa.me/' + String(CONTACT.whatsapp).replace(/\D/g, '')], ['c.address', CONTACT.address, '']].filter((r) => r[1]);
+const paintInfo = () => {
+  $('info').textContent = ''; $('info').hidden = !rows.length;
+  rows.forEach(([kk, v, href]) => { const k = I18N.t(kk); const d = document.createElement('div'); d.className = 'crow'; const b = document.createElement('b'); b.textContent = k + ':'; d.appendChild(b); if (href) { const a = document.createElement('a'); a.href = href; a.textContent = v; d.appendChild(a); } else d.appendChild(document.createTextNode(' ' + v)); $('info').appendChild(d); });
+};
+I18N.apply(); paintInfo(); document.addEventListener('langchange', paintInfo);
 $('name').value = PROFILE.get().name || '';
 $('msg').oninput = () => { $('n').textContent = $('msg').value.length; };
 const flash = (t, err) => { const s = $('status'); s.textContent = t; s.classList.toggle('err', !!err); };
 $('form').onsubmit = async (e) => {
-  e.preventDefault(); flash('भेज रहा हूँ…'); $('send').disabled = true;
+  e.preventDefault(); flash(I18N.t('c.sending')); $('send').disabled = true;
   try {
     const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('name').value, reach: $('reach').value, message: $('msg').value, site: $('site').value }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(j.error || 'संदेश नहीं जा पाया');
-    flash('धन्यवाद! आपका संदेश मिल गया।'); $('msg').value = ''; $('n').textContent = '0';
+    if (!r.ok || !j.ok) throw new Error(j.code ? I18N.t('err.' + j.code) : I18N.t('c.fail'));
+    flash(I18N.t('c.thanks')); $('msg').value = ''; $('n').textContent = '0';
   } catch (err) { flash(err.message, true); }
   $('send').disabled = false;
 };

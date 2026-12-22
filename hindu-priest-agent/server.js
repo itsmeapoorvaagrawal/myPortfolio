@@ -398,9 +398,9 @@ http.createServer(async (req, res) => {
       if (j.site) return say(200, { ok: true });                                   // छिपे खाने में कुछ हो = बॉट: चुपचाप छोड़ दें
       const ip = req.socket.remoteAddress || '?', now = Date.now();
       contactHits.set(ip, (contactHits.get(ip) || []).filter((t) => now - t < 60000).concat(now));
-      if (contactHits.get(ip).length > 5) return say(429, { ok: false, error: 'बहुत जल्दी-जल्दी संदेश आए; एक मिनट बाद फिर कोशिश कीजिए।' });
+      if (contactHits.get(ip).length > 5) return say(429, { ok: false, code: 'rate', error: 'बहुत जल्दी-जल्दी संदेश आए; एक मिनट बाद फिर कोशिश कीजिए।' });
       const m = { ts: new Date().toISOString(), name: clip(j.name, 60), reach: clip(j.reach, 80), message: clip(j.message, 2000) };
-      if (!m.name || m.message.length < 5) return say(400, { ok: false, error: 'नाम और कम से कम 5 अक्षर का संदेश लिखिए।' });
+      if (!m.name || m.message.length < 5) return say(400, { ok: false, code: 'invalid', error: 'नाम और कम से कम 5 अक्षर का संदेश लिखिए।' });
       fs.mkdirSync(path.join(__dirname, '.contact'), { recursive: true });
       fs.appendFileSync(path.join(__dirname, '.contact', 'messages.jsonl'), JSON.stringify(m) + '\n');
       console.log('संपर्क संदेश मिला:', m.name);

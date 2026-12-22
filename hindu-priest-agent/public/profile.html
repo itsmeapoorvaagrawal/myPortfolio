@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en" data-title-key="p.title">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>प्रोफ़ाइल</title>
+<title>Profile</title>
 <meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,46 +41,52 @@ textarea{min-height:140px;resize:vertical}
 .avatar{width:112px;height:112px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);display:grid;place-items:center;font:400 48px/1 var(--font-display);overflow:hidden;border:3px solid var(--kumkum);flex:none}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .photo{display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-full);overflow:hidden}
+.seg button{min-height:var(--touch-min);min-width:var(--touch-min);padding:0 var(--space-4);border:0;background:transparent;color:var(--ink);font:600 15px var(--font-body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--saffron);color:var(--on-saffron)}
 </style>
 </head>
 <body>
-<div class="top"><a class="iconbtn" href="/" aria-label="होम पर लौटें"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>प्रोफ़ाइल</h1></div>
+<div class="top"><a class="iconbtn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 data-i18n="p.title">Profile</h1></div>
 <main>
-  <section class="card photo" aria-label="फ़ोटो">
+  <section class="card photo" aria-label="Photo" data-i18n-attr="aria-label:p.photo">
     <span class="avatar" id="avatar" aria-hidden="true"></span>
     <div>
-      <div class="row"><button class="btn primary" id="pick" type="button">फ़ोटो चुनिए</button><button class="btn" id="rm" type="button" hidden>हटाइए</button></div>
-      <p class="help">फ़ोटो केवल इसी डिवाइस पर रहती है, कहीं भेजी नहीं जाती।</p>
+      <div class="row"><button class="btn primary" id="pick" type="button" data-i18n="p.pick">Choose photo</button><button class="btn" id="rm" type="button" hidden data-i18n="p.remove">Remove</button></div>
+      <p class="help" data-i18n="p.photoHelp">The photo stays on this device only and is never sent anywhere.</p>
       <input type="file" id="file" accept="image/*" hidden>
     </div>
   </section>
   <form class="card" id="form" autocomplete="off">
-    <div class="field"><label for="name">नाम</label><input type="text" id="name" maxlength="60" placeholder="जैसे: कविश"></div>
-    <div class="field"><label for="gotra">गोत्र</label><input type="text" id="gotra" maxlength="40" placeholder="पता न हो तो खाली छोड़िए"></div>
-    <div class="field"><label for="place">नगर या गाँव</label><input type="text" id="place" maxlength="60"></div>
-    <p class="help" style="margin-top:0">आचार्य जी पूजा में आपका नाम, गोत्र और नगर याद रखेंगे ताकि बार-बार न पूछें। यह जानकारी इसी डिवाइस पर रहती है।</p>
-    <div class="row" style="margin-top:var(--space-4)"><button class="btn primary" type="submit">सहेजिए</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+    <div class="field"><label for="name" data-i18n="p.name">Name</label><input type="text" id="name" maxlength="60" placeholder="e.g. Kavish" data-i18n-attr="placeholder:p.name.ph"></div>
+    <div class="field"><label for="gotra" data-i18n="p.gotra">Gotra</label><input type="text" id="gotra" maxlength="40" placeholder="Leave blank if you do not know" data-i18n-attr="placeholder:p.gotra.ph"></div>
+    <div class="field"><label for="place" data-i18n="p.place">Town or village</label><input type="text" id="place" maxlength="60"></div>
+    <p class="help" style="margin-top:0" data-i18n="p.help">AcharyaJi will remember your name, gotra and town during the pooja so he does not ask every time. This information stays on this device.</p>
+    <div class="row" style="margin-top:var(--space-4)"><button class="btn primary" type="submit" data-i18n="p.save">Save</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
   </form>
-  <section class="card"><button class="btn danger" id="signOut" type="button">साइन आउट</button>
-    <p class="help">साइन आउट करने पर इस डिवाइस से प्रोफ़ाइल, फ़ोटो और सेटिंग मिट जाती हैं।</p></section>
+  <section class="card"><div class="field"><label data-i18n="nav.language">Language</label><span class="seg"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></span></div>
+    <button class="btn danger" id="signOut" type="button" data-i18n="nav.signout">Sign out</button>
+    <p class="help" data-i18n="p.signoutHelp">Signing out erases the profile, photo and settings from this device.</p></section>
 </main>
+<script src="i18n.js"></script>
 <script src="profile-store.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
+I18N.apply();
 function paint() { PROFILE.paint($('avatar')); $('rm').hidden = !PROFILE.photo(); }
 const p = PROFILE.get(); $('name').value = p.name || ''; $('gotra').value = p.gotra || ''; $('place').value = p.place || ''; paint();
 const flash = (t, err) => { const s = $('status'); s.textContent = t; s.classList.toggle('err', !!err); };
 $('pick').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
-  try { const d = await PROFILE.fileToAvatar(f); if (!PROFILE.setPhoto(d)) throw new Error('फ़ोटो सहेजी नहीं जा सकी (ब्राउज़र की जगह भरी?)'); paint(); flash('फ़ोटो लग गई।'); }
+  try { const d = await PROFILE.fileToAvatar(f); if (!PROFILE.setPhoto(d)) throw new Error(I18N.t('p.photoStore')); paint(); flash(I18N.t('p.photoSet')); }
   catch (err) { flash(err.message, true); }
   e.target.value = '';
 };
-$('rm').onclick = () => { PROFILE.setPhoto(''); paint(); flash('फ़ोटो हटा दी।'); };
-$('form').onsubmit = (e) => { e.preventDefault(); flash(PROFILE.save({ name: $('name').value, gotra: $('gotra').value, place: $('place').value }) ? 'सहेज लिया।' : 'सहेजा नहीं जा सका।', false); paint(); };
+$('rm').onclick = () => { PROFILE.setPhoto(''); paint(); flash(I18N.t('p.photoGone')); };
+$('form').onsubmit = (e) => { e.preventDefault(); flash(PROFILE.save({ name: $('name').value, gotra: $('gotra').value, place: $('place').value }) ? I18N.t('p.saved') : I18N.t('p.saveFail'), false); paint(); };
 $('signOut').onclick = () => {
-  if (!confirm('साइन आउट करने पर इस डिवाइस से आपकी प्रोफ़ाइल (नाम, गोत्र, फ़ोटो) और सेटिंग मिट जाएँगी। जारी रखें?')) return;
+  if (!confirm(I18N.t('signout.confirm'))) return;
   PROFILE.signOut(); location.href = '/';
 };
 </script>

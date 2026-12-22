@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en" data-title-key="brand">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -80,6 +80,10 @@ body.menu-open .drawer{transform:none;visibility:visible}
 .drawer .foot{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--line)}
 .signout{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--touch-min);padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--kumkum);font:600 16px/24px var(--font-body);cursor:pointer}
 .signout:hover{background:var(--surface-300)}
+.langrow{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--touch-min);padding:0 var(--space-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-full);overflow:hidden}
+.seg button{min-height:40px;min-width:44px;padding:0 var(--space-3);border:0;background:transparent;color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--saffron);color:var(--on-saffron)}
 .drawer h2{margin:0;font:400 22px/32px var(--font-display)}
 .drawer nav{display:flex;flex-direction:column;gap:var(--space-1)}
 .drawer nav a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--touch-min);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;font-weight:600}
@@ -123,77 +127,81 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
 <div class="toran" aria-hidden="true"></div>
 
 <div class="top">
-  <button class="iconbtn" id="menuBtn" type="button" aria-label="मेनू खोलें" aria-expanded="false" aria-controls="drawer">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Open menu" data-i18n-attr="aria-label:menu.open" aria-expanded="false" aria-controls="drawer">
     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
   </button>
 </div>
 
 <main>
   <svg class="mark" width="52" height="26" viewBox="0 0 48 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 22C18 18 16 11 24 3c8 8 6 15 0 19z"/><path d="M24 22C14 21 8 14 10 8c8 1 13 6 14 14z"/><path d="M24 22c10-1 16-8 14-14-8 1-13 6-14 14z"/></g></svg>
-  <h1>आचार्य जी</h1>
-  <p class="tag">आपके अपने पंडित जी</p>
+  <h1 data-i18n="brand">AcharyaJi</h1>
+  <p class="tag" data-i18n="tagline">Your own Pandit Ji</p>
 
   <div class="searchwrap" id="searchwrap">
     <form class="search" id="searchform" role="search" autocomplete="off">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" name="q" placeholder="पूजा, मंत्र या कोई प्रश्न खोजिए" aria-label="खोजिए" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" enterkeyhint="search" autocapitalize="off" spellcheck="false">
-      <button class="iconbtn" id="clear" type="button" aria-label="मिटाइए" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button class="iconbtn" id="mic" type="button" aria-label="बोलकर खोजिए" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+      <input id="q" type="search" name="q" placeholder="Search a pooja or mantra, or ask a question" aria-label="Search" data-i18n-attr="placeholder:search.ph;aria-label:search.label" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+      <button class="iconbtn" id="clear" type="button" aria-label="Clear" data-i18n-attr="aria-label:search.clear" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="iconbtn" id="mic" type="button" aria-label="Search by voice" data-i18n-attr="aria-label:search.mic" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
     </form>
-    <ul class="sugg" id="sugg" role="listbox" aria-label="सुझाव" hidden></ul>
+    <ul class="sugg" id="sugg" role="listbox" aria-label="Suggestions" data-i18n-attr="aria-label:search.sugg" hidden></ul>
   </div>
   <section class="results" id="results" aria-live="polite" hidden></section>
-  <p class="hint" id="hint">जैसे: गणेश पूजा, महामृत्युंजय मंत्र</p>
+  <p class="hint" id="hint" data-i18n="hint">For example: Ganesh pooja, Mahamrityunjaya mantra</p>
 
-  <ul class="tiles" aria-label="मुख्य विषय">
+  <ul class="tiles" aria-label="Main topics" data-i18n-attr="aria-label:tiles.label">
     <li><a class="tile" href="index.html">
       <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 14.5c0 4 4 6 8.5 6s8.500-2 8.500-6z" fill="currentColor"/><path d="M12 2.500c2.500 3.500 3.700 5.200 3.700 7.200a3.700 3.700 0 0 1-7.400 0c0-2 1.200-3.700 3.700-7.200z" fill="currentColor"/></svg></span>
-      <b>पूजा विधि</b><span class="cap" id="capPooja">चरण-दर-चरण पूजा</span></a></li>
+      <b data-i18n="tile.pooja">Pooja Vidhi</b><span class="cap" id="capPooja" data-i18n="cap.pooja">Step-by-step pooja</span></a></li>
     <li><div class="tile is-soon" id="tPanchang" tabindex="0" role="button" aria-describedby="note">
       <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.500 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.500 17.500a3 3 0 1 1-2-5 2.300 2.300 0 0 0 2 5z" fill="currentColor"/></svg></span>
-      <b>पंचांग</b><span class="cap">आज की तिथि और शुभ मुहूर्त</span><span class="soon">जल्द आ रहा है</span></div></li>
+      <b data-i18n="tile.panchang">Panchang</b><span class="cap" data-i18n="cap.panchang">Today's tithi and auspicious time</span><span class="soon" data-i18n="soon">Coming soon</span></div></li>
     <li><div class="tile is-soon" id="tBhajan" tabindex="0" role="button" aria-describedby="note">
       <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.500l10-2V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.500" cy="18" rx="3" ry="2.500" fill="currentColor"/><ellipse cx="16.500" cy="16" rx="3" ry="2.500" fill="currentColor"/></svg></span>
-      <b>भजन कीर्तन</b><span class="cap">सुनिए और साथ गाइए</span><span class="soon">जल्द आ रहा है</span></div></li>
+      <b data-i18n="tile.bhajan">Bhajan Kirtan</b><span class="cap" data-i18n="cap.bhajan">Listen and sing along</span><span class="soon" data-i18n="soon">Coming soon</span></div></li>
     <li><a class="tile" href="index.html#library">
       <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="3.500" r="2"/><circle cx="18.400" cy="6.200" r="2"/><circle cx="21" cy="12.500" r="2"/><circle cx="18.400" cy="18.800" r="2"/><circle cx="12" cy="21.500" r="2"/><circle cx="5.600" cy="18.800" r="2"/><circle cx="3" cy="12.500" r="2"/><circle cx="5.600" cy="6.200" r="2"/></g></svg></span>
-      <b>मंत्र जाप</b><span class="cap" id="capMantra">मंत्र और श्लोक सुनिए</span></a></li>
+      <b data-i18n="tile.mantra">Mantra Jaap</b><span class="cap" id="capMantra" data-i18n="cap.mantra">Listen to mantras and shlokas</span></a></li>
   </ul>
   <p class="note" id="note" role="status" aria-live="polite"></p>
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="मेनू" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Menu" data-i18n-attr="aria-label:menu.label" aria-hidden="true">
   <header>
-    <a class="me" href="profile.html" aria-label="प्रोफ़ाइल खोलें">
+    <a class="me" href="profile.html" aria-label="Open profile" data-i18n-attr="aria-label:me.open">
       <span class="avatar" id="avatar" aria-hidden="true"></span>
-      <span class="who"><b id="meName">अतिथि</b><small id="meSub">प्रोफ़ाइल बनाइए</small></span>
+      <span class="who"><b id="meName">Guest</b><small id="meSub">Create your profile</small></span>
     </a>
-    <button class="iconbtn" id="closeBtn" type="button" aria-label="मेनू बंद करें"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+    <button class="iconbtn" id="closeBtn" type="button" aria-label="Close menu" data-i18n-attr="aria-label:menu.close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
   <nav>
-    <a href="index.html">पूजा विधि</a>
-    <a href="#" data-soon="पंचांग">पंचांग <small>जल्द</small></a>
-    <a href="#" data-soon="भजन कीर्तन">भजन कीर्तन <small>जल्द</small></a>
-    <a href="index.html#library">मंत्र जाप</a>
+    <a href="index.html" data-i18n="tile.pooja">Pooja Vidhi</a>
+    <a href="#" data-soon="tile.panchang"><span data-i18n="tile.panchang">Panchang</span> <small data-i18n="soon.short">soon</small></a>
+    <a href="#" data-soon="tile.bhajan"><span data-i18n="tile.bhajan">Bhajan Kirtan</span> <small data-i18n="soon.short">soon</small></a>
+    <a href="index.html#library" data-i18n="tile.mantra">Mantra Jaap</a>
     <hr>
-    <a href="profile.html">प्रोफ़ाइल</a>
-    <a href="contact.html">संपर्क करें</a>
+    <a href="profile.html" data-i18n="nav.profile">Profile</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact us</a>
+    <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><span class="seg"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></span></div>
   </nav>
-  <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> साइन आउट</button></div>
+  <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="nav.signout">Sign out</span></button></div>
 </aside>
 
 <script src="knowledge/lakshmi.js"></script>
 <script src="poojas.js"></script>
 <script src="mantras.js"></script>
+<script src="i18n.js"></script>
 <script src="profile-store.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
 const POOJA_LIST = safe(() => (Array.isArray(POOJAS) ? POOJAS : []), []);
 const MANTRA_LIST = safe(() => (Array.isArray(MANTRAS) ? MANTRAS : []), []);
-if (POOJA_LIST.length) $('capPooja').textContent = POOJA_LIST.length + ' पूजा, चरण-दर-चरण';
 const mantraCount = MANTRA_LIST.reduce((n, d) => n + d.items.length, 0);
-if (mantraCount) $('capMantra').textContent = mantraCount + ' मंत्र और श्लोक';
+const paintCaps = () => {
+  if (POOJA_LIST.length) $('capPooja').textContent = I18N.t('cap.pooja.n', { n: POOJA_LIST.length });
+  if (mantraCount) $('capMantra').textContent = I18N.t('cap.mantra.n', { n: mantraCount });
+};
 
 // ---- search data: poojas, mantras and the two sections still to come ----
 const ALIAS = { ganesh: 'गणेश', ganpati: 'गणेश', ganesha: 'गणेश', shiv: 'शिव', shiva: 'शिव', hanuman: 'हनुमान', laxmi: 'लक्ष्मी', lakshmi: 'लक्ष्मी', durga: 'दुर्गा', vishnu: 'विष्णु', ram: 'राम', krishna: 'कृष्ण', saraswati: 'सरस्वती', surya: 'सूर्य', gayatri: 'गायत्री', satyanarayan: 'सत्यनारायण', diwali: 'दीपावली', pooja: 'पूजा', puja: 'पूजा', mantra: 'मंत्र', panchang: 'पंचांग', bhajan: 'भजन', kirtan: 'कीर्तन', om: 'ॐ' };
@@ -356,7 +364,7 @@ async function ragSearch(text, via) {
 }
 function go(text, via) { if (RAG_ONLY) return ragSearch(text, via); location.href = 'index.html#ask=' + encodeURIComponent(text); }
 function choose(e) {
-  if (e.soon) { shown = []; render(); say(e.soon + ' जल्द आ रहा है।'); return; }
+  if (e.soon) { shown = []; render(); say(I18N.t('soon.say', { name: e.soon })); return; }
   if (RAG_ONLY) { input.value = e.label; $('clear').hidden = false; return go(e.label + (e.sub ? ' ' + e.sub : ''), 'सुझाव चुना'); }
   go(e.ask);
 }
@@ -384,9 +392,9 @@ if (SR) {
   $('mic').addEventListener('click', () => {
     if (rec) { rec.stop(); return; }
     rec = new SR(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = false;
-    say('सुन रहा हूँ…');
+    say(I18N.t('mic.listening'));
     rec.onresult = (e) => { const r = e.results[e.results.length - 1]; input.value = r[0].transcript; update(); if (r.isFinal) { rec = null; const t = input.value.trim(); if (t) go(t, 'आवाज़ (भरोसा ' + (r[0].confidence != null ? (+r[0].confidence).toFixed(2) : '?') + ')'); } };
-    rec.onerror = () => { say('माइक की अनुमति नहीं मिली या आवाज़ नहीं सुनी।'); rec = null; };
+    rec.onerror = () => { say(I18N.t('mic.denied')); rec = null; };
     rec.onend = () => { if (rec) { rec = null; say(''); } };
     try { rec.start(); } catch (e) { rec = null; }
   });
@@ -394,8 +402,8 @@ if (SR) {
 
 // ---- sections still to come ----
 ['tPanchang', 'tBhajan'].forEach((id) => {
-  const el = $(id), name = el.querySelector('b').textContent;
-  const tell = () => say(name + ' जल्द आ रहा है।');
+  const el = $(id);
+  const tell = () => say(I18N.t('soon.say', { name: el.querySelector('b').textContent }));
   el.addEventListener('click', tell);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tell(); } });
 });
@@ -403,13 +411,14 @@ if (SR) {
 // ---- प्रोफ़ाइल (इसी डिवाइस पर) ----
 function paintMe() {
   const p = PROFILE.get(); PROFILE.paint($('avatar'));
-  $('meName').textContent = p.name || 'अतिथि';
-  $('meSub').textContent = p.name ? 'प्रोफ़ाइल देखें' : 'प्रोफ़ाइल बनाइए';
+  $('meName').textContent = p.name || I18N.t('me.guest');
+  $('meSub').textContent = p.name ? I18N.t('me.view') : I18N.t('me.create');
 }
-paintMe();
+I18N.apply(); paintMe(); paintCaps();
+document.addEventListener('langchange', () => { paintMe(); paintCaps(); });
 $('signOut').addEventListener('click', () => {
-  if (!confirm('साइन आउट करने पर इस डिवाइस से आपकी प्रोफ़ाइल (नाम, गोत्र, फ़ोटो) और सेटिंग मिट जाएँगी। जारी रखें?')) return;
-  PROFILE.signOut(); paintMe(); setMenu(false); say('साइन आउट हो गया। यह डिवाइस अब अतिथि मोड में है।');
+  if (!confirm(I18N.t('signout.confirm'))) return;
+  PROFILE.signOut(); paintMe(); setMenu(false); I18N.apply(); paintCaps(); say(I18N.t('signout.done'));
 });
 // ---- menu drawer ----
 const body = document.body, drawer = $('drawer'), menuBtn = $('menuBtn');
@@ -423,7 +432,7 @@ menuBtn.addEventListener('click', () => setMenu(true));
 $('closeBtn').addEventListener('click', () => setMenu(false));
 $('scrim').addEventListener('click', () => setMenu(false));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false); });
-drawer.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); say(a.dataset.soon + ' जल्द आ रहा है।'); }));
+drawer.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); say(I18N.t('soon.say', { name: I18N.t(a.dataset.soon) })); }));
 </script>
 </body>
 </html>

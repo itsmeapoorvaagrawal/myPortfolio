@@ -1,0 +1,74 @@
+// इंटरफ़ेस की भाषा: डिफ़ॉल्ट English, हैमबर्गर/प्रोफ़ाइल/संपर्क/होम की चुनी हुई भाषा localStorage 'acharya.lang' में।
+// (आचार्य जी की बातचीत, पूजा और मंत्र संग्रह की भाषा हिंदी ही रहती है।)
+(function (root) {
+  const D = {
+    en: {
+      brand: 'AcharyaJi', tagline: 'Your own Pandit Ji',
+      'search.ph': 'Search a pooja or mantra, or ask a question', 'search.label': 'Search', 'search.clear': 'Clear', 'search.mic': 'Search by voice', 'search.sugg': 'Suggestions',
+      hint: 'For example: Ganesh pooja, Mahamrityunjaya mantra', 'tiles.label': 'Main topics',
+      'tile.pooja': 'Pooja Vidhi', 'cap.pooja': 'Step-by-step pooja', 'cap.pooja.n': '{n} poojas, step by step',
+      'tile.panchang': 'Panchang', 'cap.panchang': "Today's tithi and auspicious time",
+      'tile.bhajan': 'Bhajan Kirtan', 'cap.bhajan': 'Listen and sing along',
+      'tile.mantra': 'Mantra Jaap', 'cap.mantra': 'Listen to mantras and shlokas', 'cap.mantra.n': '{n} mantras and shlokas',
+      soon: 'Coming soon', 'soon.short': 'soon', 'soon.say': '{name} is coming soon.',
+      'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.label': 'Menu',
+      'me.guest': 'Guest', 'me.create': 'Create your profile', 'me.view': 'View profile', 'me.open': 'Open profile',
+      'nav.profile': 'Profile', 'nav.contact': 'Contact us', 'nav.language': 'Language', 'nav.signout': 'Sign out',
+      'mic.listening': 'Listening…', 'mic.denied': 'Microphone permission was not granted, or nothing was heard.',
+      'signout.confirm': 'Signing out will erase your profile (name, gotra, photo) and settings from this device. Continue?',
+      'signout.done': 'Signed out. This device is now in guest mode.',
+      back: 'Back to home',
+      'p.title': 'Profile', 'p.photo': 'Photo', 'p.pick': 'Choose photo', 'p.remove': 'Remove', 'p.photoHelp': 'The photo stays on this device only and is never sent anywhere.',
+      'p.name': 'Name', 'p.name.ph': 'e.g. Kavish', 'p.gotra': 'Gotra', 'p.gotra.ph': 'Leave blank if you do not know', 'p.place': 'Town or village',
+      'p.help': 'AcharyaJi will remember your name, gotra and town during the pooja so he does not ask every time. This information stays on this device.',
+      'p.save': 'Save', 'p.saved': 'Saved.', 'p.saveFail': 'Could not save.', 'p.photoSet': 'Photo added.', 'p.photoGone': 'Photo removed.', 'p.photoErr': 'The picture could not be read.', 'p.photoStore': 'Could not save the photo (browser storage full?).',
+      'p.signoutHelp': 'Signing out erases the profile, photo and settings from this device.',
+      'c.title': 'Contact us', 'c.info': 'Contact details', 'c.intro': 'Have a question, suggestion or correction? Write to us.', 'c.name': 'Your name', 'c.reach': 'Phone or email (optional, for a reply)', 'c.msg': 'Message',
+      'c.send': 'Send', 'c.sending': 'Sending…', 'c.thanks': 'Thank you! Your message has been received.', 'c.fail': 'The message could not be sent.', 'c.hp': 'Leave this empty',
+      'c.email': 'Email', 'c.phone': 'Phone', 'c.whatsapp': 'WhatsApp', 'c.address': 'Address',
+      'err.rate': 'Too many messages too quickly; please try again in a minute.', 'err.invalid': 'Please enter your name and a message of at least 5 characters.',
+    },
+    hi: {
+      brand: 'आचार्य जी', tagline: 'आपके अपने पंडित जी',
+      'search.ph': 'पूजा, मंत्र या कोई प्रश्न खोजिए', 'search.label': 'खोजिए', 'search.clear': 'मिटाइए', 'search.mic': 'बोलकर खोजिए', 'search.sugg': 'सुझाव',
+      hint: 'जैसे: गणेश पूजा, महामृत्युंजय मंत्र', 'tiles.label': 'मुख्य विषय',
+      'tile.pooja': 'पूजा विधि', 'cap.pooja': 'चरण-दर-चरण पूजा', 'cap.pooja.n': '{n} पूजा, चरण-दर-चरण',
+      'tile.panchang': 'पंचांग', 'cap.panchang': 'आज की तिथि और शुभ मुहूर्त',
+      'tile.bhajan': 'भजन कीर्तन', 'cap.bhajan': 'सुनिए और साथ गाइए',
+      'tile.mantra': 'मंत्र जाप', 'cap.mantra': 'मंत्र और श्लोक सुनिए', 'cap.mantra.n': '{n} मंत्र और श्लोक',
+      soon: 'जल्द आ रहा है', 'soon.short': 'जल्द', 'soon.say': '{name} जल्द आ रहा है।',
+      'menu.open': 'मेनू खोलें', 'menu.close': 'मेनू बंद करें', 'menu.label': 'मेनू',
+      'me.guest': 'अतिथि', 'me.create': 'प्रोफ़ाइल बनाइए', 'me.view': 'प्रोफ़ाइल देखें', 'me.open': 'प्रोफ़ाइल खोलें',
+      'nav.profile': 'प्रोफ़ाइल', 'nav.contact': 'संपर्क करें', 'nav.language': 'भाषा', 'nav.signout': 'साइन आउट',
+      'mic.listening': 'सुन रहा हूँ…', 'mic.denied': 'माइक की अनुमति नहीं मिली या आवाज़ नहीं सुनी।',
+      'signout.confirm': 'साइन आउट करने पर इस डिवाइस से आपकी प्रोफ़ाइल (नाम, गोत्र, फ़ोटो) और सेटिंग मिट जाएँगी। जारी रखें?',
+      'signout.done': 'साइन आउट हो गया। यह डिवाइस अब अतिथि मोड में है।',
+      back: 'होम पर लौटें',
+      'p.title': 'प्रोफ़ाइल', 'p.photo': 'फ़ोटो', 'p.pick': 'फ़ोटो चुनिए', 'p.remove': 'हटाइए', 'p.photoHelp': 'फ़ोटो केवल इसी डिवाइस पर रहती है, कहीं भेजी नहीं जाती।',
+      'p.name': 'नाम', 'p.name.ph': 'जैसे: कविश', 'p.gotra': 'गोत्र', 'p.gotra.ph': 'पता न हो तो खाली छोड़िए', 'p.place': 'नगर या गाँव',
+      'p.help': 'आचार्य जी पूजा में आपका नाम, गोत्र और नगर याद रखेंगे ताकि बार-बार न पूछें। यह जानकारी इसी डिवाइस पर रहती है।',
+      'p.save': 'सहेजिए', 'p.saved': 'सहेज लिया।', 'p.saveFail': 'सहेजा नहीं जा सका।', 'p.photoSet': 'फ़ोटो लग गई।', 'p.photoGone': 'फ़ोटो हटा दी।', 'p.photoErr': 'तस्वीर पढ़ी नहीं जा सकी।', 'p.photoStore': 'फ़ोटो सहेजी नहीं जा सकी (ब्राउज़र की जगह भरी?)।',
+      'p.signoutHelp': 'साइन आउट करने पर इस डिवाइस से प्रोफ़ाइल, फ़ोटो और सेटिंग मिट जाती हैं।',
+      'c.title': 'संपर्क करें', 'c.info': 'संपर्क की जानकारी', 'c.intro': 'कोई प्रश्न, सुझाव या सुधार हो तो लिखिए।', 'c.name': 'आपका नाम', 'c.reach': 'फ़ोन या ईमेल (उत्तर के लिए, चाहें तो)', 'c.msg': 'संदेश',
+      'c.send': 'भेजिए', 'c.sending': 'भेज रहा हूँ…', 'c.thanks': 'धन्यवाद! आपका संदेश मिल गया।', 'c.fail': 'संदेश नहीं जा पाया।', 'c.hp': 'इसे खाली छोड़ें',
+      'c.email': 'ईमेल', 'c.phone': 'फ़ोन', 'c.whatsapp': 'WhatsApp', 'c.address': 'पता',
+      'err.rate': 'बहुत जल्दी-जल्दी संदेश आए; एक मिनट बाद फिर कोशिश कीजिए।', 'err.invalid': 'नाम और कम से कम 5 अक्षर का संदेश लिखिए।',
+    },
+  };
+  const KEY = 'acharya.lang';
+  const lang = () => { try { const l = localStorage.getItem(KEY); return l === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } };
+  const t = (k, v) => { let s = (D[lang()] || D.en)[k]; if (s == null) s = D.en[k]; if (s == null) return k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+  function apply(scope) {
+    const r = scope || document;
+    r.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    r.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(';').forEach((p) => { const i = p.indexOf(':'); if (i > 0) el.setAttribute(p.slice(0, i), t(p.slice(i + 1))); }));
+    document.documentElement.lang = lang();
+    const tk = document.documentElement.dataset.titleKey; if (tk) document.title = t(tk);
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang())));
+  }
+  function set(l) { try { localStorage.setItem(KEY, l === 'hi' ? 'hi' : 'en'); } catch (e) {} apply(); document.dispatchEvent(new CustomEvent('langchange')); }
+  // भाषा-बटन: कोई भी [data-lang] बटन दबाने पर भाषा बदलती है
+  if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b) set(b.dataset.lang); });
+  const api = { t, lang, set, apply };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.I18N = api;
+})(typeof self !== 'undefined' ? self : this);
