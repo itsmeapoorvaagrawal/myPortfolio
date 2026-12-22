@@ -274,6 +274,7 @@ async function chatInner({ messages, image, state }, T) {
   return { reply: FALLBACK, intent: 'chat' };
 }
 
+const contactHits = new Map();
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 http.createServer(async (req, res) => {
@@ -389,6 +390,21 @@ http.createServer(async (req, res) => {
         return json({ q, book: BOOK.search(q, 5).map((h) => ({ id: h.chunk.id, title: h.chunk.title, crumb: h.chunk.crumb, page: h.chunk.page, score: +h.score.toFixed(2), mantras: h.mantras.length, preview: h.chunk.text.slice(0, 200) })),
           lakshmi: lakshmiIndex ? RAG.search(lakshmiIndex, q, 4).map((h) => ({ title: h.chunk.title, step: h.chunk.step, score: +h.score.toFixed(2) })) : [] });
       }
+    }
+    if (req.method === 'POST' && req.url === '/api/contact') {        // "संपर्क करें" का संदेश: .contact/messages.jsonl में जुड़ता है (gitignored); ईमेल नहीं भेजता
+      let body = ''; for await (const c of req) { body += c; if (body.length > 20000) throw new Error('too large'); }
+      const j = JSON.parse(body || '{}'), clip = (v, n) => String(v || '').replace(/[\u0000-\u001F]+/g, ' ').trim().slice(0, n);
+      const say = (code, o) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify(o)); };
+      if (j.site) return say(200, { ok: true });                                   // छिपे खाने में कुछ हो = बॉट: चुपचाप छोड़ दें
+      const ip = req.socket.remoteAddress || '?', now = Date.now();
+      contactHits.set(ip, (contactHits.get(ip) || []).filter((t) => now - t < 60000).concat(now));
+      if (contactHits.get(ip).length > 5) return say(429, { ok: false, error: 'बहुत जल्दी-जल्दी संदेश आए; एक मिनट बाद फिर कोशिश कीजिए।' });
+      const m = { ts: new Date().toISOString(), name: clip(j.name, 60), reach: clip(j.reach, 80), message: clip(j.message, 2000) };
+      if (!m.name || m.message.length < 5) return say(400, { ok: false, error: 'नाम और कम से कम 5 अक्षर का संदेश लिखिए।' });
+      fs.mkdirSync(path.join(__dirname, '.contact'), { recursive: true });
+      fs.appendFileSync(path.join(__dirname, '.contact', 'messages.jsonl'), JSON.stringify(m) + '\n');
+      console.log('संपर्क संदेश मिला:', m.name);
+      return say(200, { ok: true });
     }
     if (req.method === 'POST' && req.url === '/api/chat') {
       let body = '';

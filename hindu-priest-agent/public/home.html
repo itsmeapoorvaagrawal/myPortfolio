@@ -72,7 +72,14 @@ a.tile:hover{border-color:var(--border-strong)}
 body.menu-open .scrim{opacity:1;pointer-events:auto}
 body.menu-open .drawer{transform:none;visibility:visible}
 @media (prefers-reduced-motion:reduce){.scrim,.drawer{transition:none}}
-.drawer header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+.drawer header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)}
+.me{display:flex;align-items:center;gap:var(--space-3);min-width:0;flex:1;min-height:var(--touch-min);color:var(--ink);text-decoration:none;border-radius:var(--radius-md)}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);display:grid;place-items:center;font:400 24px/1 var(--font-display);overflow:hidden;border:2px solid var(--kumkum)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.who{display:flex;flex-direction:column;min-width:0}.who b{font:400 18px/26px var(--font-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who small{color:var(--ink-soft);font-size:13px;line-height:18px}
+.drawer .foot{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--line)}
+.signout{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--touch-min);padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--kumkum);font:600 16px/24px var(--font-body);cursor:pointer}
+.signout:hover{background:var(--surface-300)}
 .drawer h2{margin:0;font:400 22px/32px var(--font-display)}
 .drawer nav{display:flex;flex-direction:column;gap:var(--space-1)}
 .drawer nav a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--touch-min);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;font-weight:600}
@@ -157,19 +164,28 @@ body.has-results .tiles,body.has-results .hint,body.has-results .tag{display:non
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="मेनू" aria-hidden="true">
-  <header><h2>आचार्य जी</h2>
+  <header>
+    <a class="me" href="profile.html" aria-label="प्रोफ़ाइल खोलें">
+      <span class="avatar" id="avatar" aria-hidden="true"></span>
+      <span class="who"><b id="meName">अतिथि</b><small id="meSub">प्रोफ़ाइल बनाइए</small></span>
+    </a>
     <button class="iconbtn" id="closeBtn" type="button" aria-label="मेनू बंद करें"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
   <nav>
     <a href="index.html">पूजा विधि</a>
     <a href="#" data-soon="पंचांग">पंचांग <small>जल्द</small></a>
     <a href="#" data-soon="भजन कीर्तन">भजन कीर्तन <small>जल्द</small></a>
     <a href="index.html#library">मंत्र जाप</a>
+    <hr>
+    <a href="profile.html">प्रोफ़ाइल</a>
+    <a href="contact.html">संपर्क करें</a>
   </nav>
+  <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> साइन आउट</button></div>
 </aside>
 
 <script src="knowledge/lakshmi.js"></script>
 <script src="poojas.js"></script>
 <script src="mantras.js"></script>
+<script src="profile-store.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
@@ -384,6 +400,17 @@ if (SR) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tell(); } });
 });
 
+// ---- प्रोफ़ाइल (इसी डिवाइस पर) ----
+function paintMe() {
+  const p = PROFILE.get(); PROFILE.paint($('avatar'));
+  $('meName').textContent = p.name || 'अतिथि';
+  $('meSub').textContent = p.name ? 'प्रोफ़ाइल देखें' : 'प्रोफ़ाइल बनाइए';
+}
+paintMe();
+$('signOut').addEventListener('click', () => {
+  if (!confirm('साइन आउट करने पर इस डिवाइस से आपकी प्रोफ़ाइल (नाम, गोत्र, फ़ोटो) और सेटिंग मिट जाएँगी। जारी रखें?')) return;
+  PROFILE.signOut(); paintMe(); setMenu(false); say('साइन आउट हो गया। यह डिवाइस अब अतिथि मोड में है।');
+});
 // ---- menu drawer ----
 const body = document.body, drawer = $('drawer'), menuBtn = $('menuBtn');
 function setMenu(open) {
