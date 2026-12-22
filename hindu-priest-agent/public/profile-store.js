@@ -5,7 +5,7 @@
   const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
   const api = {
     get: () => safe(() => JSON.parse(localStorage.getItem(KP) || '{}') || {}, {}),
-    save: (p) => safe(() => { localStorage.setItem(KP, JSON.stringify({ name: (p.name || '').trim(), gotra: (p.gotra || '').trim(), place: (p.place || '').trim() })); return true; }, false),
+    save: (p) => safe(() => { localStorage.setItem(KP, JSON.stringify({ name: (p.name || '').trim(), gotra: (p.gotra || '').trim(), place: (p.place || '').trim(), dob: (p.dob || '').trim(), rashi: (p.rashi || '').trim() })); return true; }, false),
     photo: () => safe(() => localStorage.getItem(KF) || '', ''),
     setPhoto: (d) => safe(() => { if (d) localStorage.setItem(KF, d); else localStorage.removeItem(KF); return true; }, false),
     // चुनी हुई तस्वीर को बीच से वर्गाकार काटकर 256 px की छोटी JPEG बनाना (localStorage में कम जगह लगे)
