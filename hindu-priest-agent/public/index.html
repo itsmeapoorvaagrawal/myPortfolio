@@ -235,13 +235,17 @@ const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 const BIJA = { ganesh: 'गं', lakshmi: 'श्रीं', satyanarayan: 'ॐ', shiv: 'नमः', hanuman: 'हं', durga: 'दुं', ram: 'रां', krishna: 'क्लीं', saraswati: 'ऐं', surya: 'ह्रां', vishnu: 'ॐ', general: 'ॐ' };
 const bija = (id) => BIJA[id] || 'ॐ';   // देवता की पहचान बीज अक्षर से (चित्र या इमोजी नहीं)
 // देवता की फ़ोटो: img/deities/<id>.jpg (या .webp/.png); न मिले तो बीज-अक्षर दिखता है
+// देवता की फ़ोटो: सर्वर बताता है कि फ़ोल्डर (img/deities) में उसकी कौन-सी फ़ाइल है (नाम/एक्सटेंशन कुछ भी हो); न मिले तो बीज-अक्षर
+let deityImgs = null;
+const deityImgMap = () => (deityImgs = deityImgs || fetch('/api/deity-images', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})));
 function deityPic(id){
   const w = document.createElement('span'); w.className = 'bj'; w.textContent = bija(id);
-  const img = new Image(); img.alt = '';
-  const ext = ['jpg','webp','png']; let i = 0;
-  img.onerror = () => { if (++i < ext.length) img.src = 'img/deities/' + id + '.' + ext[i]; };
-  img.onload = () => { w.classList.add('pic'); w.textContent = ''; w.appendChild(img); };
-  img.src = 'img/deities/' + id + '.' + ext[0];
+  deityImgMap().then((m) => {
+    const f = m[id]; if (!f) return;
+    const img = new Image(); img.alt = '';
+    img.onload = () => { w.classList.add('pic'); w.textContent = ''; w.appendChild(img); };
+    img.src = 'img/deities/' + encodeURIComponent(f);
+  });
   return w;
 }
 const IC = {"camera": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"3.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "check": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M5 12.500l4.500 4.500L19 7.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "speaker": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 9.500h3.500L12 6v12l-4.500-3.500H4z\" fill=\"currentColor\"/><path d=\"M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "stop": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\"/></svg>"};   // छोटे आइकन, जो स्क्रिप्ट बटनों में डालती है
