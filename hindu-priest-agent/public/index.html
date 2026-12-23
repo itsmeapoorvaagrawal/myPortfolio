@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* होम से सीधे मंत्र पेज/खोज खुलने पर बीच में "प्रवेश करें" वाला पन्ना न दिखे: पहली झलक से पहले ही गेट छिपाना */(function(){var h=location.hash;if(h==='#library'||h.indexOf('#ask=')===0)document.documentElement.classList.add(h==='#library'?'boot-lib':'boot');})();</script>
+<style>html.boot #gate,html.boot-lib #gate{display:none!important}html.boot-lib #drawer{display:flex}</style>
 <meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1306,6 +1308,7 @@ $('enter').onclick = () => enterApp(true);
     await enterApp(false);
     if (h.startsWith('ask=')) handleUser(h.slice(4), undefined, 'होम पेज की खोज');
     else if (h === 'library') { S.libFromHome = true; openLibrary(); }
+    document.documentElement.classList.remove('boot', 'boot-lib');   // अब सामान्य नियम चलें (गेट छिपा रहता है; संग्रह body.libopen से)
   };
   if (h.startsWith('ask=') || h === 'library') setTimeout(run, 0);
 })();
