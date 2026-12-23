@@ -1068,9 +1068,8 @@ function leaveLibrary() {
 }
 function mantraCard(it, deityName) {
   const d = document.createElement('div'); d.className = 'mcard'; d.dataset.mid = it.id;
-  d.innerHTML = '<h4></h4><div class="u"></div><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
+  d.innerHTML = '<h4></h4><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
   d.querySelector('h4').textContent = it.title;
-  d.querySelector('.u').textContent = [deityName, it.use].filter(Boolean).join(' · ');
   d.querySelector('.t').textContent = it.text;
   d.querySelector('.m').textContent = 'अर्थ: ' + it.meaning;
   d.querySelector('[data-a=play]').onclick = () => playMantra(it);
