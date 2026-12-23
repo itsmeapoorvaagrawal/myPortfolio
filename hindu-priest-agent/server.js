@@ -283,6 +283,22 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ offline: false }));
     }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/deity-images') {     // फ़ोल्डर की फ़ाइलों को देवता-id से जोड़ना: shiv = shiv/shiva/Shiva.jpeg..., ram = ram/rama, general = general/gayatri/gayathri
+      const ALIAS = { ganesh: ['ganesh', 'ganesha', 'ganapati', 'ganpati', 'vinayak'], shiv: ['shiv', 'shiva', 'shivji', 'mahadev', 'shankar'], vishnu: ['vishnu', 'narayan', 'narayana'], lakshmi: ['lakshmi', 'laxmi', 'lakshmiji'], durga: ['durga', 'maadurga'], hanuman: ['hanuman', 'hanumanji', 'bajrang'], ram: ['ram', 'rama', 'shriram', 'sriram', 'ramji'], krishna: ['krishna', 'krishn', 'kanha', 'govind'], saraswati: ['saraswati', 'sarswati', 'sharda'], surya: ['surya', 'suryadev', 'sun'], general: ['general', 'gayatri', 'gayathri', 'gayatrimata', 'gayatridevi', 'om'], satyanarayan: ['satyanarayan', 'satyanarayana'] };
+      const dir = path.join(__dirname, 'public', 'img', 'deities'), map = {};
+      try {
+        const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f));
+        const key = (f) => f.replace(/\.[^.]+$/, '').toLowerCase();
+        for (const [id, al] of Object.entries(ALIAS)) {
+          const hit = files.filter((f) => { const k = key(f), toks = k.split(/[^a-z0-9]+/).filter(Boolean); return k.replace(/[^a-z0-9]/g, '') === id || al.includes(k.replace(/[^a-z0-9]/g, '')) || toks.some((t) => al.includes(t)); });
+          // अपनी रखी फ़ाइल (हाल में बदली) को वरना सही-नाम वाली को प्राथमिकता
+          hit.sort((a, b) => (key(b) === id) - (key(a) === id) || fs.statSync(path.join(dir, b)).mtimeMs - fs.statSync(path.join(dir, a)).mtimeMs);
+          if (hit[0]) map[id] = hit[0];
+        }
+      } catch (e) { /* फ़ोल्डर न हो तो खाली */ }
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+      return res.end(JSON.stringify(map));
+    }
     if (req.method === 'GET' && req.url === '/api/tts-mode') {
       res.writeHead(200, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ enabled: ttsEnabled(), provider: ttsEnabled() ? TTS.name : null, voice: ttsEnabled() ? TTS.voice : null }));
