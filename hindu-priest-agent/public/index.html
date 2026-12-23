@@ -53,12 +53,13 @@
   .yajman { background:var(--saffron); color:var(--on-saffron); margin-left:auto; border-bottom-right-radius:var(--radius-sm); }
   .msg img { max-width:200px; border-radius:var(--radius-sm); display:block; margin-bottom:6px; }
   .menu { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:var(--space-3); margin:var(--space-3) 0; }
-  .menu button { text-align:left; min-height:var(--touch-min); padding:var(--space-3); border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); cursor:pointer; font:inherit; }
+  .menu { align-items:stretch; grid-auto-rows:1fr; }   /* सारी टाइलें बराबर ऊँचाई की */
+  .menu button { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; text-align:left; min-height:var(--touch-min); padding:var(--space-3); border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:var(--radius-md); cursor:pointer; font:inherit; }
   .menu button:hover { border-color:var(--border-strong); }
   .menu .bj, .deity .bj { display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:var(--radius-full); background:var(--saffron); color:var(--on-saffron); font:400 18px/1 var(--font-display); margin-bottom:var(--space-2); }
   .deity .bj { margin-bottom:0; }
   .menu .bj.pic, .deity .bj.pic { background:var(--saffron); overflow:hidden; border:0; padding:0; box-sizing:border-box; }   /* फ़ोटो पूरे केसरिया गोले जितनी बड़ी: न लाल घेरा, न भीतरी किनारा */   /* केसरिया गोला (लाल घेरा नहीं), उसके भीतर फ़ोटो */
-  .menu .bj.pic { width:64px; height:64px; } .deity .bj.pic { width:52px; height:52px; }
+  .menu .bj, .menu .bj.pic { width:64px; height:64px; font-size:24px; flex:none; } .deity .bj.pic { width:52px; height:52px; }   /* मेनू के सारे गोले एक-से (फ़ोटो हो या बीज-अक्षर), सब टाइल में सबसे ऊपर-बाईं ओर */
   .bj.pic { display:block; }
   .bj.pic img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 25%; display:block; }
   .menu b { display:block; color:var(--ink); font-weight:600; }
@@ -229,12 +230,30 @@ const bija = (id) => BIJA[id] || 'ॐ';   // देवता की पहचा
 // देवता की फ़ोटो: सर्वर बताता है कि फ़ोल्डर (img/deities) में उसकी कौन-सी फ़ाइल है (नाम/एक्सटेंशन कुछ भी हो); न मिले तो बीज-अक्षर
 let deityImgs = null;
 const deityImgMap = () => (deityImgs = deityImgs || fetch('/api/deity-images', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})));
+// फ़ोटो के चारों ओर सफ़ेद खाली जगह हो तो उसे काटकर चौकोर बनाना (ताकि हर देवता का गोला एक-सा बड़ा दिखे)
+function trimWhite(img) {
+  try {
+    const n = 96, c = document.createElement('canvas'); c.width = c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, n, n);
+    const d = g.getImageData(0, 0, n, n).data; let x0 = n, y0 = n, x1 = -1, y1 = -1;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (d[i + 3] > 10 && (d[i] < 238 || d[i + 1] < 238 || d[i + 2] < 238)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < 0) return null;
+    const side = Math.max(x1 - x0 + 1, y1 - y0 + 1); if (side > n * 0.94) return null;   // पहले से कसी हुई
+    const k = img.naturalWidth / n, cx = (x0 + x1 + 1) / 2 * k, cy = (y0 + y1 + 1) / 2 * k, sz = side * k;
+    const o = document.createElement('canvas'); o.width = o.height = 256;
+    o.getContext('2d').drawImage(img, cx - sz / 2, cy - sz / 2, sz, sz, 0, 0, 256, 256);
+    return o.toDataURL('image/jpeg', 0.9);
+  } catch (e) { return null; }
+}
 function deityPic(id){
   const w = document.createElement('span'); w.className = 'bj'; w.textContent = bija(id);
   deityImgMap().then((m) => {
     const f = m[id]; if (!f) return;
     const img = new Image(); img.alt = '';
-    img.onload = () => { w.classList.add('pic'); w.textContent = ''; w.appendChild(img); };
+    img.onload = () => {
+      if (!img.dataset.t) { const t = trimWhite(img); if (t) { img.dataset.t = '1'; img.src = t; return; } }   // सफ़ेद किनारे वाली फ़ोटो अपने-आप गोले जितनी कस जाती है
+      w.classList.add('pic'); w.textContent = ''; w.appendChild(img);
+    };
     img.src = 'img/deities/' + encodeURIComponent(f);
   });
   return w;
