@@ -155,7 +155,7 @@
 </div>
 
 <aside id="drawer" role="region" aria-label="मंत्र और श्लोक संग्रह">
-  <div class="dh"><a class="logo-link" id="libLogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button></div>
+  <div class="dh"><a class="logo-link" id="libLogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="x" id="libBack" style="display:none" aria-label="सभी देवता" title="सभी देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libPrev" style="display:none" aria-label="पिछले देवता" title="पिछले देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="x" id="libNext" style="display:none" aria-label="अगले देवता" title="अगले देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div id="libBody"></div>
   <!-- ब्राउज़र-आवाज़ की सेटिंग अब उपयोगकर्ता को नहीं दिखतीं (आवाज़ = रिकॉर्डिंग + Google Charon); ये खाने केवल डिफ़ॉल्ट/भंडारित मान रखने के लिए छिपे हैं -->
   <div id="settingsView" hidden aria-hidden="true">
@@ -1138,6 +1138,7 @@ function renderLibrary() {
   body.innerHTML = '';
   const deity = libDeity ? MANTRAS.find(libDeity) : null;
   $('libBack').style.display = deity ? '' : 'none';
+  $('libPrev').style.display = $('libNext').style.display = deity ? '' : 'none';
   $('libTitle').textContent = deity ? deity.name : 'मंत्र और श्लोक संग्रह';
   if (deity) { const g = document.createElement('div'); g.className = 'mgrid'; deity.items.forEach((i) => g.appendChild(mantraCard(i, ''))); body.appendChild(g); return; }
   const grid = document.createElement('div'); grid.className = 'dgrid'; body.appendChild(grid);
@@ -1151,6 +1152,15 @@ function renderLibrary() {
 }
 $('libClose').onclick = leaveLibrary;
 $('libBack').onclick = () => { libDeity = null; renderLibrary(); };
+// एक देवता के मंत्रों से सीधे पिछले/अगले देवता पर (बीच में सूची में लौटे बिना); अंत में घूमकर शुरू/आख़िर पर
+function stepDeity(dir) {
+  const ids = MANTRAS.map((d) => d.id), i = ids.indexOf(libDeity); if (i < 0) return;
+  stopJapa(); interrupt(); markPlaying(null);
+  libDeity = ids[(i + dir + ids.length) % ids.length];
+  renderLibrary(); $('drawer').scrollTop = 0;
+}
+$('libPrev').onclick = () => stepDeity(-1); $('libNext').onclick = () => stepDeity(1);
+document.addEventListener('keydown', (e) => { if (libOpen() && libDeity && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepDeity(e.key === 'ArrowRight' ? 1 : -1); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && libOpen()) leaveLibrary(); });
 
 // आचार्य जी से माँगने पर: सूची बोलना या सीधे मंत्र सुनाना
