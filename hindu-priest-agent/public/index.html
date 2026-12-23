@@ -104,7 +104,6 @@
   @media (prefers-reduced-motion: reduce) { #bar i { transition:none; } }
   #drawer > .dh { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:var(--space-2); max-width:none; margin:0; padding:var(--space-2) max(var(--space-3), calc((100% - 960px) / 2 + var(--space-3))); background:var(--bg); border-bottom:1px solid var(--line); }
   #drawer .logo-link { display:inline-flex; flex:none; padding:2px; border-radius:12px; } #drawer .logo-link .logo { width:var(--logo-size); height:var(--logo-size); border-radius:10px; display:block; }
-  #libSettings { display:none !important; }   /* मंत्र पेज से सेटिंग/अनुकूलन हटाया; वापस चाहिए तो यह पंक्ति हटाइए */
   #drawer .dh .lbl { margin-left:var(--space-2); font-size:.9375rem; }
   @media (max-width:420px) { #drawer .dh .lbl { display:none; } }
   #drawer .dh b { flex:1; min-width:120px; font:400 20px/30px var(--font-display); color:var(--ink); }
@@ -156,9 +155,10 @@
 </div>
 
 <aside id="drawer" role="region" aria-label="मंत्र और श्लोक संग्रह">
-  <div class="dh"><a class="logo-link" id="libLogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button><button class="x" id="libSettings" aria-label="अनुकूलन (आवाज़ और सुनने की पसंद)"></button></div>
+  <div class="dh"><a class="logo-link" id="libLogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libBack" style="display:none">← सभी देवता</button></div>
   <div id="libBody"></div>
-  <div id="settingsView">
+  <!-- ब्राउज़र-आवाज़ की सेटिंग अब उपयोगकर्ता को नहीं दिखतीं (आवाज़ = रिकॉर्डिंग + Google Charon); ये खाने केवल डिफ़ॉल्ट/भंडारित मान रखने के लिए छिपे हैं -->
+  <div id="settingsView" hidden aria-hidden="true">
     <label class="opt"><input type="checkbox" id="libMeaning"> मंत्र सुनाते समय अर्थ भी बोलें</label>
     <div id="voicebar">
       <label>आवाज़: <select id="voiceSel"></select></label>
@@ -1045,14 +1045,7 @@ fetch('/api/mode').then((r) => r.json()).then((m) => { S.offline = !!m.offline; 
 // ---------- मंत्र और श्लोक संग्रह ----------
 let libDeity = null;
 const libOpen = () => document.body.classList.contains('libopen');
-function showSettings(on) {
-  $('settingsView').style.display = on ? 'block' : 'none';
-  $('libBody').style.display = on ? 'none' : '';
-  $('libSettings').innerHTML = on ? '← मंत्र' : GEAR + '<span class="lbl">अनुकूलन</span>'; $('libSettings').setAttribute('aria-label', on ? 'मंत्र पर लौटें' : 'अनुकूलन (आवाज़ और सुनने की पसंद)');
-  if (on) { $('libTitle').textContent = 'अनुकूलन'; $('libBack').style.display = 'none'; } else renderLibrary();
-}
 function openLibrary(deityId, mantraId) {
-  if ($('settingsView').style.display !== 'none') showSettings(false);
   if (S.phase === 'running') { interrupt(); S.phase = 'paused'; setStatus('पूजा रुकी है। संग्रह बंद करके "आगे बढ़ें" दबाइए।'); }
   libDeity = deityId || null;
   document.body.classList.add('libopen');
@@ -1063,7 +1056,6 @@ function openLibrary(deityId, mantraId) {
 function closeLibrary() { document.body.classList.remove('libopen'); }
 // संग्रह अब पूरा पेज है। होम से आए हों तो पीछे का तीर होम ले जाता है; आचार्य जी की बातचीत से खुला हो तो बातचीत पर लौटता है।
 function leaveLibrary() {
-  if ($('settingsView').style.display !== 'none') { showSettings(false); return; }
   if (S.libFromHome) { stopJapa(); synth.cancel(); location.href = '/'; return; }
   closeLibrary();
 }
@@ -1157,8 +1149,6 @@ function renderLibrary() {
     grid.appendChild(b);
   });
 }
-$('libSettings').innerHTML = GEAR + '<span class="lbl">अनुकूलन</span>';
-$('libSettings').onclick = () => showSettings($('settingsView').style.display === 'none');
 $('libClose').onclick = leaveLibrary;
 $('libBack').onclick = () => { libDeity = null; renderLibrary(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && libOpen()) leaveLibrary(); });
