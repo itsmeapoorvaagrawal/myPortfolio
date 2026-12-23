@@ -8,8 +8,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>/* होम से सीधे मंत्र पेज/खोज खुलने पर बीच में "प्रवेश करें" वाला पन्ना न दिखे: पहली झलक से पहले ही गेट छिपाना */(function(){var h=location.hash;if(h==='#library'||h.indexOf('#ask=')===0)document.documentElement.classList.add(h==='#library'?'boot-lib':'boot');})();</script>
-<style>html.boot #gate,html.boot-lib #gate{display:none!important}html.boot-lib #drawer{display:flex}</style>
 <meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,11 +91,6 @@
   #photo, #mic { width:var(--touch-min); padding:0 !important; border-radius:var(--radius-full) !important; flex:none; }
   #mic.on { background:var(--danger); color:var(--on-danger); border-color:var(--danger); }
   #status { flex:none; text-align:center; color:var(--muted); font-size:.875rem; line-height:20px; min-height:20px; padding:2px var(--space-4); }
-  #gate { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-3); z-index:50; text-align:center; padding:calc(var(--space-5) + var(--safe-t)) max(var(--space-5), var(--safe-r)) calc(var(--space-5) + var(--safe-b)) max(var(--space-5), var(--safe-l)); }
-  #gate h1 { margin:0; font:400 clamp(40px,11vw,56px)/1.3 var(--font-display); color:var(--ink); }
-  #gate svg.mark { color:var(--kumkum); }
-  #gate button { min-height:52px; font:600 18px/26px var(--font-body); padding:0 var(--space-6); border:0; border-radius:var(--radius-sm); background:var(--saffron); color:var(--on-saffron); cursor:pointer; }
-  #gate p { max-width:420px; color:var(--muted); margin:0 0 var(--space-2); font-size:.9375rem; }
   /* मंत्र और श्लोक संग्रह: साइड-ओवरले नहीं, पूरा पेज */
   #drawer { display:none; position:fixed; inset:0; background:var(--bg); z-index:50; flex-direction:column; padding-top:calc(var(--toran-height) + var(--safe-t)); padding-bottom:var(--safe-b); overflow-y:auto; -webkit-overflow-scrolling:touch; }
   body.libopen #drawer { display:flex; }
@@ -149,12 +142,6 @@
 </style>
 </head>
 <body>
-<div id="gate">
-  <svg class="mark" width="72" height="36" viewBox="0 0 48 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 22C18 18 16 11 24 3c8 8 6 15 0 19z"/><path d="M24 22C14 21 8 14 10 8c8 1 13 6 14 14z"/><path d="M24 22c10-1 16-8 14-14-8 1-13 6-14 14z"/></g></svg>
-  <h1>आचार्य जी</h1>
-  <p>पूजा करवाने के लिए आगे बढ़ें। आवाज़ सुनने के लिए ध्वनि चालू रखें। बीच में रोकने और मंत्र दोहराने के लिए माइक का उपयोग करें, और हेडफ़ोन लगाएँ तो बेहतर रहेगा।</p>
-  <button id="enter">प्रवेश करें</button>
-</div>
 
 <aside id="drawer" role="region" aria-label="मंत्र और श्लोक संग्रह">
   <div class="dh"><a class="logo-link" id="libLogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><button class="x" id="libClose" aria-label="होम पर लौटें"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="x" id="libBack" style="display:none" aria-label="सभी देवता" title="सभी देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b id="libTitle">मंत्र और श्लोक संग्रह</b><button class="x" id="libPrev" style="display:none" aria-label="पिछले देवता" title="पिछले देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="x" id="libNext" style="display:none" aria-label="अगले देवता" title="अगले देवता"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -1292,25 +1279,29 @@ $('bStop').onclick = () => { stopPooja(); add('acharya', 'ठीक है य�
 
 // ---------- आरंभ ----------
 async function enterApp(greet = true) {
-  $('gate').style.display = 'none'; initMic();
+  initMic();
   if (!greet) return;
   const g = 'नमस्ते यजमान, मैं आचार्य जी हूँ। मैं आपके लिए विधिपूर्वक पूजा करवाऊँगा और मंत्र तथा श्लोक का पाठ करूँगा। आज आप कौन-सी पूजा करवाना चाहते हैं? जैसे आप कह सकते हैं: मुझे गणेश पूजन करवाना है। आप इनके अलावा कोई भी और हिंदू पूजा बता सकते हैं। पूजा के बीच में आप कभी भी मुझे रोक सकते हैं।';
   add('acharya', g); showMenu();
   S.hist.push({ role: 'assistant', text: g });
-  await say(++S.token, g);
+  // "प्रवेश करें" वाला पन्ना अब नहीं है। ब्राउज़र बिना टैप के आवाज़ नहीं चलने देता, इसलिए टैप न हुआ हो तो स्वागत की आवाज़ पहले टैप/कुंजी पर बोली जाती है
+  const speak = () => say(++S.token, g);
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
+    let done = false;
+    const once = () => { if (done) return; done = true; ['pointerdown', 'keydown'].forEach((ev) => removeEventListener(ev, once, true)); speak(); };
+    ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, once, { capture: true, passive: true }));
+  } else await speak();
 }
-$('enter').onclick = () => enterApp(true);
 // होम पेज (home.html) से आने पर गेट अपने-आप खुलता है: #ask=<पाठ> वही बात आचार्य जी से पूछता है, #library मंत्र-संग्रह खोलता है
+// होम से आने पर: #ask=<पाठ> वही बात आचार्य जी से पूछती है, #library मंत्र संग्रह खोलता है; वरना सीधे आचार्य जी (कोई बीच का पन्ना नहीं)
 (() => {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!h) return;
   const run = async () => {
-    await enterApp(false);
-    if (h.startsWith('ask=')) handleUser(h.slice(4), undefined, 'होम पेज की खोज');
-    else if (h === 'library') { S.libFromHome = true; openLibrary(); }
-    document.documentElement.classList.remove('boot', 'boot-lib');   // अब सामान्य नियम चलें (गेट छिपा रहता है; संग्रह body.libopen से)
+    if (h.startsWith('ask=')) { await enterApp(false); handleUser(h.slice(4), undefined, 'होम पेज की खोज'); }
+    else if (h === 'library') { await enterApp(false); S.libFromHome = true; openLibrary(); }
+    else enterApp(true);
   };
-  if (h.startsWith('ask=') || h === 'library') setTimeout(run, 0);
+  setTimeout(run, 0);
 })();
 </script>
 <script src="i18n-app.js"></script>

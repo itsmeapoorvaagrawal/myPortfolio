@@ -296,6 +296,7 @@ http.createServer(async (req, res) => {
           if (hit[0]) map[id] = hit[0];
         }
       } catch (e) { /* फ़ोल्डर न हो तो खाली */ }
+      if (!map.satyanarayan && map.vishnu) map.satyanarayan = map.vishnu;   // सत्यनारायण = विष्णु: अलग फ़ोटो न हो तो वही
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(JSON.stringify(map));
     }
