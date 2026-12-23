@@ -118,3 +118,9 @@ through the speaker could stop the pooja. Settings (top bar):
 - साइन आउट दोनों को डिफ़ॉल्ट पर लौटा देता है।
 - `public/i18n.js`: होम/प्रोफ़ाइल/संपर्क के कुंजी-आधारित शब्दकोश (`data-i18n`); `public/i18n-app.js`: ऐप के हिंदी UI-शब्दों का अंग्रेज़ी शब्दकोश + पैटर्न, जो DOM में अपने-आप लगता है (नया UI-शब्द हो तो वहाँ जोड़िए)।
 - **हमेशा हिंदी रहता है**: पूजा के नाम, श्लोक, निर्देश, अर्थ, देवताओं के नाम और आचार्य जी की बातचीत/आवाज़ (पुरोहित हिंदी-केवल हैं)।
+
+## ऐप-आइकन और लोगो
+`public/icons/` में दिया हुआ आइकन अलग-अलग आकारों में: ब्राउज़र-टैब (`favicon.ico`, `favicon-16/32/48.png`), होम-स्क्रीन/ऐप (`icon-192.png`, `icon-512.png`, Android `icon-maskable-512.png`, iOS `apple-touch-icon.png`) और पेजों के ऊपर-बाएँ का लोगो (`logo.png`, `logo-96.png`)। `public/manifest.webmanifest` ब्राउज़र में "ऐप जोड़ें/इंस्टॉल" और Android पैकेजिंग के लिए है। होम पेज का तीन-पत्ती कमल जस-का-तस है।
+
+## देवताओं की फ़ोटो (मंत्र पेज)
+`public/img/deities/<id>.jpg|png|webp`: मंत्र पेज के हर देवता की गोल फ़ोटो (id: ganesh, shiv, vishnu, lakshmi, durga, hanuman, ram, krishna, saraswati, surya, general, satyanarayan); जो फ़ाइल न हो वहाँ बीज-अक्षर वाला गोला दिखता है। अपनी फ़ोटो उसी नाम से रख दीजिए (पुरानी का दूसरा एक्सटेंशन हो तो उसे हटाइए)। `tools/fetch-deity-images.js` विकिमीडिया कॉमन्स से फ़ोटो उतार सकती है, पर उनके लाइसेंस (कुछ CC BY-SA) में साभार देना होता है।
