@@ -130,11 +130,7 @@
   .mcard.playing { border-color:var(--kumkum); box-shadow:0 0 0 2px var(--kumkum) inset; }
   .mcard h4 { margin:0 0 var(--space-1); color:var(--ink); font:600 1rem/1.5 var(--font-body); }
   .mcard .t { white-space:pre-wrap; font:400 20px/34px var(--font-display); color:var(--ink); overflow-wrap:anywhere; margin-top:var(--space-3); padding:var(--space-3) var(--space-4); background:var(--surface-300); border-left:4px solid var(--kumkum); border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
-  .mcard .acts { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3) var(--space-4); flex-wrap:wrap; margin-top:var(--space-2); }   /* बाईं ओर सुनें/रोकें, दाईं ओर जप-संख्या और समय */
-  .mcard .acts .ctrl { display:flex; gap:var(--space-2); flex-wrap:wrap; margin:0; }
-  .mcard .opts { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:var(--space-2); }
-  .mcard .opts .chips { margin:0; justify-content:flex-end; }
-  @media (max-width:560px) { .mcard .acts { flex-direction:column; align-items:stretch; } .mcard .opts { margin-left:0; align-items:flex-start; } .mcard .opts .chips { justify-content:flex-start; } }
+  .mcard .ctrl { display:flex; gap:var(--space-2); flex-wrap:wrap; }
   .mcard .ctrl [data-a=play] { background:var(--saffron); color:var(--on-saffron); border-color:var(--saffron); }
   .mcard .m { margin-top:var(--space-1); color:var(--muted); font-size:.875rem; line-height:1.6; }
   .mcard .u { font-size:.8125rem; color:var(--muted); }
@@ -1072,7 +1068,7 @@ function leaveLibrary() {
 }
 function mantraCard(it, deityName) {
   const d = document.createElement('div'); d.className = 'mcard'; d.dataset.mid = it.id;
-  d.innerHTML = '<h4></h4><div class="t"></div><div class="m"></div><div class="acts"><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="opts"><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div></div></div>';
+  d.innerHTML = '<h4></h4><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
   d.querySelector('h4').textContent = it.title;
   d.querySelector('.t').textContent = it.text;
   d.querySelector('.m').textContent = 'अर्थ: ' + it.meaning;
