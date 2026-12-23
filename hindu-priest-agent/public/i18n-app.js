@@ -29,7 +29,7 @@
     'पूजा रुकी है।': 'The pooja is paused.', 'पूजा रुकी है। संग्रह बंद करके "आगे बढ़ें" दबाइए।': 'The pooja is paused. Close the collection and press "Continue".',
     'इस ब्राउज़र में आवाज़ पहचान नहीं है (Chrome या Edge उपयोग करें)': 'Speech recognition is not available in this browser (use Chrome or Edge)', 'माइक की अनुमति नहीं मिली।': 'Microphone permission was not granted.', 'माइक चालू है, बोलिए…': 'The mic is on, please speak…',
     'पुश-टू-टॉक चालू: Space या माइक बटन दबाकर रखिए और बोलिए': 'Push-to-talk on: hold Space or the mic button and speak', 'आपने रोका है, लिखकर भेजिए…': 'You interrupted; type and send…', 'चित्र जुड़ गया। संदेश लिखें या सीधे भेजें दबाएँ।': 'Picture attached. Write a message or just press Send.',
-    'रुका है': 'paused',
+    'रुका है': 'paused', 'फ़ोटो साभार': 'Image credits',
   };
   // ढाँचे वाले पाठ: (regex, बदलने का फ़ंक्शन)
   const RE = [
