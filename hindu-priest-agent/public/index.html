@@ -48,9 +48,9 @@
   #voicebar { display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:6px; font-size:.875rem; color:var(--muted); }
   #voicebar select, #voicebar input { font:inherit; max-width:230px; min-height:var(--touch-min); background:var(--card); color:var(--ink); border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:2px 8px; }
   main { flex:1; min-height:0; overflow-y:auto; padding:var(--space-3) max(var(--space-4), var(--safe-r)) var(--space-3) max(var(--space-4), var(--safe-l)); max-width:820px; width:100%; margin:0 auto; -webkit-overflow-scrolling:touch; }
-  .msg { margin:var(--space-2) 0; padding:var(--space-3); border-radius:var(--radius-md); max-width:88%; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
-  .acharya { background:var(--surface-300); color:var(--ink); border-bottom-left-radius:var(--radius-sm); }
-  .yajman { background:var(--saffron); color:var(--on-saffron); margin-left:auto; border-bottom-right-radius:var(--radius-sm); }
+  .msg { margin:var(--space-2) 0; padding:var(--space-3); border-radius:var(--radius-md); max-width:100%; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .acharya { background:var(--surface-300); color:var(--ink); border-bottom-left-radius:var(--radius-sm); width:100%; }   /* आचार्य जी का संदेश पूरी चौड़ाई: बाएँ-दाएँ किनारे टाइल-ग्रिड और नीचे के इनपुट से मिलते हैं */
+  .yajman { background:var(--saffron); color:var(--on-saffron); margin-left:auto; width:fit-content; border-bottom-right-radius:var(--radius-sm); }   /* यजमान का संदेश दाएँ किनारे से सटा */
   .msg img { max-width:200px; border-radius:var(--radius-sm); display:block; margin-bottom:6px; }
   .menu { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3); margin:var(--space-3) 0; }   /* 6 टाइल = 2 पंक्ति × 3 स्तंभ; संकरी स्क्रीन पर 3 पंक्ति × 2 स्तंभ */
   @media (max-width:560px) { .menu { grid-template-columns:repeat(2,1fr); } }
@@ -140,7 +140,7 @@
   #japaBar { display:none; align-items:center; gap:var(--space-3); padding:var(--space-2) max(var(--space-4), var(--safe-r)) var(--space-2) max(var(--space-4), var(--safe-l)); background:var(--saffron); color:var(--on-saffron); font-size:.9375rem; flex-wrap:wrap; }
   #japaBar b { flex:1; min-width:140px; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:600 15px var(--font-body); background:var(--surface-200); color:var(--ink); }
   label.opt { font-size:.875rem; color:var(--muted); display:flex; gap:var(--space-2); align-items:center; min-height:var(--touch-min); }
-  @media (min-width:700px) { header h1 { font-size:26px; } .msg { max-width:78%; } }
+  @media (min-width:700px) { header h1 { font-size:26px; } .yajman { max-width:78%; } .acharya { max-width:100%; } }
 </style>
 </head>
 <body>
