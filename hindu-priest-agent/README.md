@@ -154,3 +154,9 @@ Tabs for Aarti and Bhajan, an "aaj ki aarti" card by weekday, deity filter, and 
 speed, seek, mini-player while browsing). Audio is **your own recordings** in `public/audio/aarti/<id>.mp3` (see the README there); with no
 recording the lyrics still show. Lyrics live in `public/aartis.js` (traditional texts; please proofread). Titles and deity names are
 translated by `tools/translate.js` like the rest. Audio stops when you leave the page.
+
+## One header on every page
+
+`public/shell.css` defines the shared top bar used by Home, Pooja Vidhi, Mantra, Aarti & Bhajan, Profile and Contact:
+`[← back] [logo] [title] ........ [page buttons]` (Home has the menu button instead of ←). Back goes up one level (a deity page → deity list → home);
+page buttons sit on the right (‹ › for deities, text size for aarti lyrics).

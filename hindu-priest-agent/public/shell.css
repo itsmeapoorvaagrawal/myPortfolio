@@ -1,0 +1,15 @@
+/* सभी पेजों का एक जैसा शीर्ष: [← वापस] [लोगो] [शीर्षक] ........ [दाहिनी ओर के बटन]
+   होम में ← की जगह मेनू (☰) है। उपयोग: <header class="sh-top"><div class="sh-in"> ... </div></header> */
+.sh-top{position:sticky;top:0;z-index:30;flex:none;background:var(--surface-100,#FFF9F1);border-bottom:1px solid var(--line,#F0CFA6);padding-top:calc(env(safe-area-inset-top,0px) + var(--toran-height,10px))}
+.sh-in{display:flex;align-items:center;gap:8px;max-width:760px;min-height:60px;margin:0 auto;padding:8px 12px}
+.sh-btn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--border-strong,#A9714A);border-radius:8px;background:var(--surface-200,#fff);color:var(--ink,#3A130C);cursor:pointer;text-decoration:none;font:600 15px var(--font-body,sans-serif)}
+.sh-btn:hover{background:var(--surface-300,#FFE9CF)}
+.sh-btn[aria-pressed="true"]{background:var(--surface-300,#FFE9CF);border-color:var(--kumkum,#A4161A)}
+.sh-btn.plain{border-color:transparent;background:transparent}.sh-btn.plain:hover{background:var(--surface-300,#FFE9CF)}
+.sh-logo{display:inline-flex;flex:none;padding:2px;border-radius:12px}.sh-logo:hover{background:var(--surface-300,#FFE9CF)}
+.sh-logo img{width:40px;height:40px;border-radius:10px;display:block}
+.sh-title{flex:1 1 0;min-width:0;margin:0;font:400 22px/28px var(--font-display,serif);color:var(--ink,#3A130C);overflow-wrap:anywhere}
+.sh-title small{display:block;font:400 12px/16px var(--font-body,sans-serif);color:var(--ink-soft,#7B4B3A)}
+.sh-title span{display:block}
+.sh-act{display:flex;gap:8px;flex:none;margin-left:auto}
+.sh-sub{max-width:760px;margin:0 auto;padding:0 12px 8px}

@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
 <style>
 :root{
   --surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;
@@ -27,11 +28,9 @@ body{background:var(--surface-100);color:var(--ink);font:16px/26px var(--font-bo
   padding:0 max(var(--space-4),env(safe-area-inset-right,0px)) calc(var(--space-6) + env(safe-area-inset-bottom,0px)) max(var(--space-4),env(safe-area-inset-left,0px))}
 body::before{content:"";position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height);background:var(--kumkum);z-index:30;pointer-events:none;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
-.top{position:sticky;top:0;z-index:20;background:var(--surface-100);display:flex;align-items:center;gap:var(--space-2);padding:calc(env(safe-area-inset-top,0px) + var(--toran-height) + var(--space-4)) 0 var(--space-3);max-width:640px;margin:0 auto}
 :root{--logo-size:40px}
 .brandlogo{display:inline-flex;flex:none;padding:2px;margin:-2px;border-radius:12px}.brandlogo:hover{background:var(--surface-300)}
 .logo{width:var(--logo-size);height:var(--logo-size);border-radius:10px;display:block}
-.top h1{margin:0;font:400 24px/34px var(--font-display)}
 .iconbtn{display:inline-grid;place-items:center;width:var(--touch-min);height:var(--touch-min);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink);text-decoration:none;cursor:pointer}
 main{max-width:640px;margin:0 auto}
 .card{background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-4)}
@@ -52,7 +51,7 @@ textarea{min-height:140px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="top"><a class="brandlogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 data-i18n="c.title">Contact us</h1></div>
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="c.title">Contact us</h1></div></header>
 <main>
   <section class="card" id="info" hidden aria-label="Contact details" data-i18n-attr="aria-label:c.info"></section>
   <form class="card" id="form" autocomplete="off">
