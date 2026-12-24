@@ -8,6 +8,7 @@ const MANTRAS = require('./public/mantras.js');
 const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
+const AARTIS = require('./public/aartis.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
 
@@ -361,8 +362,14 @@ http.createServer(async (req, res) => {
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/aarti-audio') {   // public/audio/aarti/<id>.(mp3|m4a|ogg|wav) और <id>.times.json की सूची
-      const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {};
-      try { fs.readdirSync(dir).forEach((f) => { const m = /^([a-z0-9-]+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (m) (out[m[1]] = out[m[1]] || {}).audio = 'audio/aarti/' + f; }); fs.readdirSync(dir).forEach((f) => { const m = /^([a-z0-9-]+)\.times\.json$/i.exec(f); if (m && out[m[1]]) out[m[1]].times = 'audio/aarti/' + f; }); } catch (e) { /* फ़ोल्डर अभी नहीं है */ }
+      const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {}, ids = new Set(AARTIS.LIST.map((x) => x.id)), unmatched = [];
+      const idOf = (n) => n.toLowerCase().replace(/[\s_]+/g, '-');   // "Om Jai Jagdish Hare.mp3" भी चलेगा
+      try {
+        const files = fs.readdirSync(dir);
+        files.forEach((f) => { const m = /^(.+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (!m || /\.times$/i.test(m[1])) return; const id = idOf(m[1]); if (ids.has(id)) (out[id] = out[id] || {}).audio = 'audio/aarti/' + encodeURIComponent(f); else unmatched.push(f); });
+        files.forEach((f) => { const m = /^(.+)\.times\.json$/i.exec(f); const id = m && idOf(m[1]); if (id && out[id]) out[id].times = 'audio/aarti/' + encodeURIComponent(f); });
+      } catch (e) { /* फ़ोल्डर अभी नहीं है */ }
+      if (unmatched.length) out._unmatched = unmatched;
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
     }
     if (req.method === 'POST' && req.url === '/api/aarti-times') {                 // aarti.html?sync=<id> से पद-समय सहेजना (केवल इसी कंप्यूटर से)
@@ -503,7 +510,9 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify(out));
     }
-    const file = path.join(__dirname, 'public', req.url.split('?')[0] === '/' ? 'home.html' : req.url.split('?')[0] === '/trace' ? 'trace.html' : path.normalize(req.url.split('?')[0]).replace(/^(\.\.[/\\])+/, ''));
+    let urlPath; try { urlPath = decodeURIComponent(req.url.split('?')[0]); } catch (e) { res.writeHead(400); return res.end('bad url'); }   // %20 वाले फ़ाइल-नाम भी चलें
+    if (urlPath.includes('\0')) { res.writeHead(400); return res.end('bad url'); }
+    const file = path.join(__dirname, 'public', urlPath === '/' ? 'home.html' : urlPath === '/trace' ? 'trace.html' : path.normalize(urlPath).replace(/^(\.\.[/\\])+/, ''));
     if (!file.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
     const size = fs.statSync(file).size, type = MIME[path.extname(file)] || 'application/octet-stream';
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');

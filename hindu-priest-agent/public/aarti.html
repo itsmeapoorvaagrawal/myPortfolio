@@ -84,7 +84,11 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),616px);z-index:24;display:flex;align-items:center;gap:var(--space-3);padding:8px 10px;border-radius:var(--radius-md);background:var(--ink);color:var(--surface-100);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .mini .av{width:40px;height:40px;font-size:18px}.mini .t{flex:1;min-width:0;cursor:pointer}.mini b{display:block;font:400 15px/22px var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:2px}.mini .bar i{display:block;height:3px;width:0;background:var(--saffron);border-radius:2px}
-.mini .pbtn{width:38px;height:38px}
+.mini .pbtn{width:42px;height:42px}.mini small{display:block;color:rgba(255,255,255,.7);font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mb{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--surface-100);cursor:pointer}.mini .mb:hover{background:rgba(255,255,255,.15)}
+.mini[data-off] .pbtn{opacity:.45}
+.player.off{opacity:.5}.row .go.dim{opacity:.45}
+.hint{margin:var(--space-3) 0 0;padding:var(--space-2) var(--space-3);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);font-size:12px;line-height:18px;color:var(--ink-soft);text-align:left;overflow-wrap:anywhere}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,640px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm);text-align:center}
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -95,6 +99,7 @@ body.detail .brandlogo{display:none}
 .ib.sm{width:40px;height:40px;font-size:13px}.ib[aria-pressed="true"]{background:var(--surface-300);border-color:var(--kumkum)}
 body.detail #listview{display:none}body:not(.detail) #detail{display:none}
 body.detail .mini{display:none}
+body{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .syncbar{position:sticky;bottom:0;margin-top:var(--space-3)}
 
 </style>
@@ -103,7 +108,7 @@ body.detail .mini{display:none}
 <div class="toran" aria-hidden="true"></div>
 
 <div class="top" id="topbar">
-  <a class="ib" id="backBtn" href="#" aria-label="Back" data-i18n-attr="aria-label:back" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="ib" id="backBtn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <a class="brandlogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a>
   <h1 id="ttl" data-i18n="tile.bhajan">Aarti &amp; Bhajan</h1>
   <button class="ib" id="szDn" type="button" aria-label="Smaller text" data-i18n-attr="aria-label:a.size.dn" hidden>A−</button>
@@ -135,7 +140,8 @@ body.detail .mini{display:none}
   </div>
 </section>
 
-<div class="mini" id="mini" hidden><span class="av" id="mAv" aria-hidden="true"></span><div class="t" id="mT"><b id="mTitle"></b><div class="bar"><i id="mBar"></i></div></div><button class="pbtn" id="mPP" type="button" aria-label="Play or pause"></button></div>
+<div class="mini" id="mini"><span class="av" id="mAv" aria-hidden="true"></span><div class="t" id="mT" role="button" tabindex="0"><b id="mTitle"></b><small id="mSub"></small><div class="bar"><i id="mBar"></i></div></div><button class="mb" id="mPrev" type="button" aria-label="Previous" data-i18n-attr="aria-label:a.prev"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="pbtn" id="mPP" type="button" aria-label="Play or pause"></button><button class="mb" id="mNext" type="button" aria-label="Next" data-i18n-attr="aria-label:a.next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+</div>
 
 <nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
   <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Pooja Vidhi</span></a>
@@ -153,6 +159,7 @@ const $ = (id) => document.getElementById(id);
 const t = (k, v) => I18N.t(k, v), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LIST = AARTIS.LIST, au = $('au'), SYNC = new URLSearchParams(location.search).get('sync');
 const ICON = { chev: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', play: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>', pause: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>' };
+const LOCAL = /^(localhost|127\.|\[::1\])/.test(location.hostname);
 let AUD = {}, IMG = {}, kind = localStorage.getItem('acharya.aartiKind') === 'bhajan' ? 'bhajan' : 'aarti', dsel = 'all', cur = null, TIMES = null, lastScroll = 0, sync = [];
 const SZ = [17, 19, 21, 24, 28, 32]; let sz = Math.min(SZ.length - 1, Math.max(0, +localStorage.getItem('acharya.aartiSz') || 2));
 const item = (id) => LIST.find((x) => x.id === id);
@@ -181,7 +188,8 @@ function renderList() {
   const W = ['jai-lakshmi-ramana', 'om-jai-shiv-omkara', 'aarti-kije-hanuman-lala-ki', 'jai-ganesh-deva', 'om-jai-jagdish-hare', 'om-jai-lakshmi-mata', 'aarti-kije-hanuman-lala-ki'];
   const wd = new Date().getDay(), td = item(W[wd]), tb = $('today');
   tb.hidden = !td || kind !== 'aarti';
-  if (td) { tb.dataset.id = td.id; tb.innerHTML = '<span class="pbtn" aria-hidden="true">' + ICON[hasAudio(td.id) ? 'play' : 'chev'] + '</span><span><small>' + esc(new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(new Date()) + ' · ' + t('a.today')) + '</small><b>' + esc(td.title) + '</b><small>' + esc(dname(td.deity)) + '</small></span>'; }
+  if (td) { tb.dataset.id = td.id; tb.innerHTML = '<span class="pbtn" aria-hidden="true">' + ICON.play + '</span><span><small>' + esc(new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(new Date()) + ' · ' + t('a.today')) + '</small><b>' + esc(td.title) + '</b><small>' + esc(dname(td.deity)) + '</small></span>'; }
+  const un = AUD._unmatched; if (LOCAL && un && un.length) { const li = document.createElement('li'); li.className = 'hint'; li.textContent = 'Owner note (localhost only): these audio files do not match any aarti id and are ignored: ' + un.join(', ') + '. Rename them to the ids in public/aartis.js.'; $('list').appendChild(li); }
   paintMini();
 }
 
@@ -193,11 +201,12 @@ function renderLyrics() {
 async function openItem(id, play) {
   const it = item(id); if (!it) return;
   const same = cur && cur.id === id; cur = it; TIMES = null;
-  document.body.classList.add('detail'); $('backBtn').hidden = false; $('szDn').hidden = $('szUp').hidden = false;
+  document.body.classList.add('detail'); $('backBtn').href = '#'; $('backBtn').setAttribute('aria-label', t('a.backlist')); $('szDn').hidden = $('szUp').hidden = false;
   $('ttl').innerHTML = '<small>' + esc(t(it.kind === 'aarti' ? 'a.aarti' : 'a.bhajan')) + '</small>' + esc(it.title);
   avatar($('dAv'), it.deity); $('dDeity').textContent = dname(it.deity);
   const a = AUD[id], has = hasAudio(id);
-  $('player').hidden = !has; $('noAudio').hidden = has || !!SYNC;
+  $('player').hidden = false; $('player').classList.toggle('off', !has); ['pp', 'seekr', 'loop', 'spd'].forEach((k) => { $(k).disabled = !has; });
+  $('noAudio').hidden = has || !!SYNC; $('noAudio').textContent = t('a.noaudio'); if (!has && LOCAL) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = 'Owner note (shown only on localhost): add audio/aarti/' + id + '.mp3 (any of .mp3 .m4a .ogg .wav; spaces/underscores in the file name are fine).'; $('noAudio').appendChild(h); }
   if (has && !same) { au.src = a.audio; au.playbackRate = +($('spd').dataset.r || 1); if (a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } } }
   else if (has && same && a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } }
   if (!has) { au.pause(); au.removeAttribute('src'); au.load(); }
@@ -205,11 +214,24 @@ async function openItem(id, play) {
   if (play && has) au.play().catch(() => {});
   if (SYNC) { $('syncbar').hidden = false; $('player').hidden = false; sync = []; paintSync(); }
 }
-function closeItem() { document.body.classList.remove('detail'); $('player').hidden = true; $('backBtn').hidden = true; $('szDn').hidden = $('szUp').hidden = true; $('ttl').textContent = t('tile.bhajan'); window.scrollTo(0, 0); renderList(); }
+function closeItem() { document.body.classList.remove('detail'); $('player').hidden = true; $('backBtn').href = '/'; $('backBtn').setAttribute('aria-label', t('back')); $('szDn').hidden = $('szUp').hidden = true; $('ttl').textContent = t('tile.bhajan'); window.scrollTo(0, 0); renderList(); }
 function paintPP() { const playing = !au.paused && !au.ended; $('pp').innerHTML = ICON[playing ? 'pause' : 'play']; $('pp').setAttribute('aria-label', t(playing ? 'a.pause' : 'a.play')); $('mPP').innerHTML = ICON[playing ? 'pause' : 'play']; }
+const todayItem = () => item(['jai-lakshmi-ramana', 'om-jai-shiv-omkara', 'aarti-kije-hanuman-lala-ki', 'jai-ganesh-deva', 'om-jai-jagdish-hare', 'om-jai-lakshmi-mata', 'aarti-kije-hanuman-lala-ki'][new Date().getDay()]);
+const miniItem = () => cur || todayItem() || LIST[0];
 function paintMini() {
-  const show = !!(cur && hasAudio(cur.id) && au.src && (!au.paused || au.currentTime > 0)) && !document.body.classList.contains('detail');
-  $('mini').hidden = !show; if (show) { $('mTitle').textContent = cur.title; avatar($('mAv'), cur.deity); }
+  const inDetail = document.body.classList.contains('detail'); $('mini').hidden = inDetail; if (inDetail) return;
+  const it = miniItem(), has = hasAudio(it.id);
+  $('mTitle').textContent = it.title; $('mSub').textContent = has ? dname(it.deity) : t('a.norec'); avatar($('mAv'), it.deity);
+  $('mini').toggleAttribute('data-off', !has); $('mPP').disabled = !has;
+}
+function playItem(id) {   // सूची से सीधे चलाना (उपयोगकर्ता के टैप में)
+  const it = item(id); if (!it) return; cur = it;
+  if (hasAudio(id)) { if (!au.src || !au.src.endsWith(AUD[id].audio)) { au.src = AUD[id].audio; au.playbackRate = +($('spd').dataset.r || 1); } au.play().catch(() => {}); }
+  paintMini(); paintPP();
+}
+function stepItem(d) {   // पिछली/अगली: उसी वर्ग की वे प्रविष्टियाँ जिनकी रिकॉर्डिंग है
+  const base = miniItem(), L = LIST.filter((x) => x.kind === base.kind && hasAudio(x.id)); if (!L.length) return;
+  const i = L.findIndex((x) => x.id === base.id); playItem(L[(i + d + L.length) % L.length].id);
 }
 function activeVerse(time) { if (!TIMES) return -1; let k = -1; for (let i = 0; i < TIMES.length; i++) if (time + 0.15 >= TIMES[i]) k = i; return k; }
 function paintTime() {
@@ -226,7 +248,9 @@ au.addEventListener('timeupdate', paintTime); au.addEventListener('loadedmetadat
 au.addEventListener('error', () => { if (au.getAttribute('src')) { $('noAudio').hidden = false; $('noAudio').textContent = t('a.err'); } });
 window.addEventListener('wheel', () => { lastScroll = Date.now(); }, { passive: true }); window.addEventListener('touchmove', () => { lastScroll = Date.now(); }, { passive: true });
 const toggle = () => { if (!au.src) return; au.paused ? au.play().catch(() => {}) : au.pause(); };
-$('pp').onclick = toggle; $('mPP').onclick = toggle;
+$('pp').onclick = toggle;
+$('mPP').onclick = () => { const it = miniItem(); if (!hasAudio(it.id)) return; if (cur && cur.id === it.id && au.src) toggle(); else playItem(it.id); };
+$('mPrev').onclick = () => stepItem(-1); $('mNext').onclick = () => stepItem(1);
 $('seekr').oninput = () => { if (au.duration) au.currentTime = (au.duration * $('seekr').value) / 100; };
 $('loop').onclick = () => { au.loop = !au.loop; $('loop').setAttribute('aria-pressed', String(au.loop)); };
 $('spd').onclick = () => { const R = [0.75, 1, 1.25], n = R[(R.indexOf(+($('spd').dataset.r || 1)) + 1) % R.length]; $('spd').dataset.r = n; $('spd').textContent = n + 'x'; au.playbackRate = n; };
@@ -246,8 +270,8 @@ function go(id) {   // उपयोगकर्ता के टैप पर: �
 }
 $('list').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) go(b.dataset.id); };
 $('today').onclick = () => go($('today').dataset.id);
-$('mT').onclick = () => { if (cur) location.hash = cur.id; };
-$('backBtn').onclick = (e) => { e.preventDefault(); if (location.hash) history.back(); else closeItem(); };
+const openMini = () => { location.hash = miniItem().id; }; $('mT').onclick = openMini; $('mT').onkeydown = (e) => { if (e.key === 'Enter') openMini(); };
+$('backBtn').onclick = (e) => { if (!document.body.classList.contains('detail')) return; e.preventDefault(); if (location.hash) history.back(); else closeItem(); };
 function route() { const id = decodeURIComponent(location.hash.slice(1)); if (id && item(id)) { const keep = cur && cur.id === id && au.src; cur = null; if (keep) { cur = item(id); } openItem(id, false); } else if (document.body.classList.contains('detail')) closeItem(); }
 window.addEventListener('hashchange', route);
 
@@ -265,7 +289,7 @@ $('saveBtn').onclick = async () => {
 async function load() {
   try { AUD = await (await fetch('/api/aarti-audio', { cache: 'no-store' })).json(); } catch (e) { AUD = {}; }
   try { IMG = await (await fetch('/api/deity-images', { cache: 'no-store' })).json(); } catch (e) { IMG = {}; }
-  I18N.apply(); renderList(); route();
+  I18N.apply(); renderList(); paintPP(); route();
   if (SYNC && item(SYNC)) location.hash = SYNC;
 }
 document.addEventListener('langchange', () => { I18N.apply(); renderList(); if (cur && document.body.classList.contains('detail')) { const k = cur.id; cur = null; openItem(k, false); } });

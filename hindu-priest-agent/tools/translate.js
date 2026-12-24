@@ -104,10 +104,10 @@ async function runLang(lang, all) {
     }
   }));
   // परिणाम लिखना
-  const res = { ui: {}, app: {}, content: {}, pan: {} };
-  for (const u of all) if (done[u.id] != null) res[u.kind][u.id.slice(u.kind.length + 1)] = done[u.id];
+  const res = { ui: {}, app: {}, content: {}, pan: {} };   // --only से कम इकाइयाँ चलें तब भी पहले का सारा काम रखना
+  for (const [id, v] of Object.entries(done)) { const k = id.slice(0, id.indexOf(':')); if (res[k]) res[k][id.slice(k.length + 1)] = v; }
   fs.writeFileSync(path.join(OUT, lang + '.json'), JSON.stringify(res));
   fs.writeFileSync(path.join(OUT, lang + '.js'), '(self.I18N_GEN = self.I18N_GEN || {}).' + lang + ' = ' + JSON.stringify(res) + ';\n');
-  console.log(lang, 'लिख दिया:', Object.values(res).reduce((n, o) => n + Object.keys(o).length, 0), 'पंक्तियाँ,', all.length - Object.values(res).reduce((n, o) => n + Object.keys(o).length, 0), 'बाकी');
+  console.log(lang, 'लिख दिया:', Object.values(res).reduce((n, o) => n + Object.keys(o).length, 0), 'पंक्तियाँ,', all.filter((u) => done[u.id] == null).length, 'बाकी');
 }
 (async () => { const all = units(); console.log('कुल इकाइयाँ', all.length, 'अक्षर', all.reduce((n, u) => n + u.text.length, 0)); await Promise.all(LANGS.map((l) => runLang(l, all))); })();
