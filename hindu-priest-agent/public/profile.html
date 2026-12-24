@@ -55,7 +55,7 @@ textarea{min-height:140px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="top"><a class="brandlogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 data-i18n="p.title">Profile</h1></div>
+<div class="top"><a class="iconbtn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="brandlogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 data-i18n="p.title">Profile</h1></div>
 <main>
   <section class="card photo" aria-label="Photo" data-i18n-attr="aria-label:p.photo">
     <span class="avatar" id="avatar" aria-hidden="true"></span>
@@ -105,6 +105,7 @@ $('form').onsubmit = (e) => {
   const ok = PROFILE.save({ name: $('name').value, gotra: $('gotra').value, place: $('place').value, dob: $('dob').value, rashi: $('rashi').value });
   if ($('lang').value !== I18N.lang()) I18N.set($('lang').value);   // भाषा "सहेजिए" दबाने पर लगती है
   flash(ok ? I18N.t('p.saved') : I18N.t('p.saveFail'), false); paint();
+  if (ok) setTimeout(() => { location.href = '/'; }, 900);   // सहेजने के बाद होम पर लौटना
 };
 </script>
 </body>
