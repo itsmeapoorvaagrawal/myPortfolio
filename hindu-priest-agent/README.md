@@ -124,3 +124,13 @@ through the speaker could stop the pooja. Settings (top bar):
 
 ## देवताओं की फ़ोटो (मंत्र पेज)
 `public/img/deities/<id>.jpg|png|webp`: मंत्र पेज के हर देवता की गोल फ़ोटो (id: ganesh, shiv, vishnu, lakshmi, durga, hanuman, ram, krishna, saraswati, surya, general, satyanarayan); जो फ़ाइल न हो वहाँ बीज-अक्षर वाला गोला दिखता है। अपनी फ़ोटो उसी नाम से रख दीजिए (पुरानी का दूसरा एक्सटेंशन हो तो उसे हटाइए)। `tools/fetch-deity-images.js` विकिमीडिया कॉमन्स से फ़ोटो उतार सकती है, पर उनके लाइसेंस (कुछ CC BY-SA) में साभार देना होता है।
+
+## Home: today's panchang and AI note
+
+The landing page shows the day's panchang for the town in Profile (a built-in list of Indian cities; anything else uses New Delhi):
+tithi, nakshatra, yoga, sunrise/sunset, Abhijit muhurat and Rahu Kaal. These are **computed in code** (`panchang.js`, no
+service, no model; Lahiri ayanamsa, purnimanta month names; adhik/kshaya tithi are not handled). The AI part is the short
+summary, lucky colour/number/direction and "आज का उपाय": `GET /api/daily` calls the model once per day per
+(town, rashi, language) and caches the answer in memory and in the browser. If the model is unavailable the same fields come from a
+weekday/tithi table instead (badge says "पंचांग से" instead of "✦ AI सार"). To use a different model, change only
+`generateDaily()` in `server.js`; set `DAILY_AI=off` to disable the model call. The four sections are a bottom bar on this page.

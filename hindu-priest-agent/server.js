@@ -7,6 +7,7 @@ const POOJAS = require('./public/poojas.js');
 const MANTRAS = require('./public/mantras.js');
 const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
+const PANCHANG = require('./panchang.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
 
@@ -145,6 +146,31 @@ const hasLatin = (s) => /[A-Za-z]/.test(s || '');
 const values = (o) => (o && typeof o === 'object' ? Object.values(o).flatMap(values) : [o]).filter((v) => typeof v === 'string');
 
 // दो रास्ते: ANTHROPIC_API_KEY हो तो सीधे API; वरना Claude Agent SDK, जो आपके Claude Code लॉगिन से चलता है।
+
+// ---- होम पेज का "आज": पंचांग कोड से निकलता है; सार, शुभ रंग/अंक/दिशा और उपाय के लिए मॉडल बुलाया जाता है ----
+// मॉडल बदलना हो तो केवल नीचे का generateDaily() बदलिए: इसे (पंचांग, राशि, भाषा) मिलता है और {summary, color, number, direction, upay} लौटाना है।
+const DAILY_CACHE = new Map();      // तारीख|नगर|राशि|भाषा → उत्तर; दिन में एक बार ही मॉडल बुलाया जाता है
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), ms))]);
+const hhmm = (ms) => new Date(ms + 19800000).toISOString().slice(11, 16);
+const endStr = (ms, date) => (new Date(ms + 19800000).toISOString().slice(0, 10) === date ? 'आज ' : 'अगले दिन ') + hhmm(ms);   // समाप्ति समय: आज का है या कल का
+const dailyTable = (p, lk, lang) => ({ summary: tableSummary(p, lk, lang), color: lk.color[lang], number: lk.number, direction: lk.direction[lang], upay: (lang === 'en' ? 'Today ' : 'आज ') + lk.upay.act[lang] + ' — ' + lk.upay.mantra, src: 'table' });
+async function generateDaily(p, rashi, lang) {
+  const en = lang === 'en', L = (o) => (en ? o.en : o.hi);
+  const system = en
+    ? 'You are AcharyaJi, a calm, kind Hindu priest. Given today\'s panchang (facts computed by software; do not change or invent any), write a short daily note for a lay devotee. Reply with ONLY a JSON object: {"summary": "at most 2 short, warm sentences (under 40 words) about the day (tithi, nakshatra, what is good to do today); no predictions of illness, death, loss or fear; if a rashi is given, tune the tone to it gently", "color": "colour name only, 1-2 words", "number": one digit 1-9, "direction": "compass direction only, e.g. North-east", "upay": "one sentence, a simple remedy or devotional act for today with a mantra if apt"}. English only.'
+    : 'तुम "आचार्य जी" हो, शांत और दयालु पंडित। नीचे आज का पंचांग है (इसे सॉफ़्टवेयर ने निकाला है: इसमें कुछ बदलना या जोड़ना नहीं)। सामान्य यजमान के लिए आज का छोटा संदेश लिखो। केवल एक JSON ऑब्जेक्ट लौटाओ: {"summary": "आज के दिन (तिथि, नक्षत्र, आज क्या करना शुभ है) के बारे में अधिकतम 2 छोटे, आत्मीय वाक्य (40 शब्दों से कम); बीमारी, मृत्यु, हानि या डर की कोई भविष्यवाणी नहीं; राशि दी हो तो लहजा उसके अनुसार हल्के से", "color": "केवल रंग का नाम, 1-2 शब्द", "number": 1 से 9 का एक अंक, "direction": "केवल दिशा, जैसे उत्तर-पूर्व (कोष्ठक में कुछ नहीं)", "upay": "आज का एक वाक्य का सरल उपाय या भक्ति-कर्म, ज़रूरी लगे तो मंत्र सहित"}। केवल हिंदी, देवनागरी में।';
+  const facts = `${L(p.weekdayName)}, ${L(p.month)} मास ${L(p.tithi.paksha)} पक्ष ${L(p.tithi.name)} (${endStr(p.tithi.end, p.date)} तक), नक्षत्र ${L(p.nakshatra.name)} (${endStr(p.nakshatra.end, p.date)} तक), योग ${L(p.yoga.name)}, सूर्योदय ${hhmm(p.sunrise)}, राहुकाल ${hhmm(p.rahu.from)}-${hhmm(p.rahu.to)}, स्थान ${L(p.place)}. राशि: ${rashi ? L({ hi: rashi.hi, en: rashi.en }) : 'नहीं दी गई'}.`;
+  const out = parse(await withTimeout(callClaude(system, [{ role: 'user', content: facts }]), 40000));
+  if (!out || typeof out.summary !== 'string') throw new Error('bad model reply');
+  const n = Math.round(+out.number);
+  return { summary: out.summary.trim().slice(0, 500), color: String(out.color || '').slice(0, 40), number: n >= 1 && n <= 9 ? n : null, direction: String(out.direction || '').slice(0, 30), upay: String(out.upay || '').trim().slice(0, 300) };
+}
+function tableSummary(p, lk, lang) {
+  return lang === 'en'
+    ? `Today is ${p.weekdayName.en}, ${p.tithi.paksha.en} paksha ${p.tithi.name.en}, with ${p.nakshatra.name.en} nakshatra. Remembering ${lk.upay.deity.en} today is auspicious.`
+    : `आज ${p.weekdayName.hi} है, ${p.tithi.paksha.hi} पक्ष की ${p.tithi.name.hi} और ${p.nakshatra.name.hi} नक्षत्र। आज ${lk.upay.deity.hi} का स्मरण शुभ रहेगा।`;
+}
+const RASHI_NAMES = { mesha: ['मेष', 'Mesha'], vrishabha: ['वृषभ', 'Vrishabha'], mithuna: ['मिथुन', 'Mithuna'], karka: ['कर्क', 'Karka'], simha: ['सिंह', 'Simha'], kanya: ['कन्या', 'Kanya'], tula: ['तुला', 'Tula'], vrishchika: ['वृश्चिक', 'Vrishchika'], dhanu: ['धनु', 'Dhanu'], makara: ['मकर', 'Makara'], kumbha: ['कुंभ', 'Kumbha'], meena: ['मीन', 'Meena'] };
 const os = require('os');
 let sdk;
 // Agent SDK के विकल्प: सोचना बंद और कम मेहनत (जवाब जल्दी आए), और तेज़ मॉडल। CLAUDE_MODEL से बदला जा सकता है।
@@ -323,6 +349,30 @@ http.createServer(async (req, res) => {
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.length, 'cache-control': 'private, max-age=86400' });
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/panchang')) {   // पंचांग: केवल गणना, कोई मॉडल नहीं
+      const u = new URL(req.url, 'http://x');
+      try { const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), u.searchParams.get('lang') === 'en' ? 'en' : 'hi') })); }
+      catch (e) { res.writeHead(400); return res.end('bad request'); }
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/daily')) {      // आज का AI सार + शुभ रंग/अंक/दिशा + उपाय (तालिका से पहले से भरा, मॉडल से सुधरा)
+      const u = new URL(req.url, 'http://x'), lang = u.searchParams.get('lang') === 'en' ? 'en' : 'hi', rk = u.searchParams.get('rashi') || '';
+      const rashi = RASHI_NAMES[rk] ? { hi: RASHI_NAMES[rk][0], en: RASHI_NAMES[rk][1] } : null;
+      try {
+        const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)), lk = PANCHANG.lucky(p);
+        const key = [p.date, p.place.hi, rashi ? rk : '-', lang].join('|');
+        let out = DAILY_CACHE.get(key);
+        if (!out) {
+          out = dailyTable(p, lk, lang);
+          if (process.env.DAILY_AI !== 'off') {
+            try { Object.assign(out, await generateDaily(p, rashi, lang), { src: 'ai' }); if (out.number == null) out.number = lk.number; if (!out.color) out.color = lk.color[lang]; if (!out.direction) out.direction = lk.direction[lang]; if (!out.upay) out.upay = (lang === 'en' ? 'Today ' : 'आज ') + lk.upay.act[lang] + ' — ' + lk.upay.mantra; }
+            catch (e) { console.error('daily AI:', String(e.message).slice(0, 160)); out.err = 'ai'; }
+          }
+          if (out.src === 'ai') DAILY_CACHE.set(key, out); else { out.retry = true; }
+          if (DAILY_CACHE.size > 500) DAILY_CACHE.delete(DAILY_CACHE.keys().next().value);
+        }
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
+      } catch (e) { res.writeHead(400); return res.end('bad request'); }
     }
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);   // trace में यजमान के प्रश्न और पुस्तक के अंश हैं: केवल इसी कंप्यूटर से
     if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag') || req.url.startsWith('/api/search') || req.url.startsWith('/api/summary')) {
