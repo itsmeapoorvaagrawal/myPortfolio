@@ -13,7 +13,7 @@
 <title>आचार्य जी</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
 <style>
 /* Landing page, Kesar system: token names match the design system (tokens.json). Layout: toran edge, menu top left, wordmark and a pill search centred, four topic tiles below. */
 :root{
@@ -22,7 +22,7 @@
   --shadow-search:0 2px 10px rgba(58,19,12,.16);--scrim:rgba(58,19,12,.45);
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
   --radius-sm:8px;--radius-md:14px;--radius-full:999px;--touch-min:44px;--glyph-chip:40px;--toran-height:10px;
-  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;--font-body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",serif;--font-body:"Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Nirmala UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
@@ -99,6 +99,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
 .signout{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--touch-min);padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--kumkum);font:600 16px/24px var(--font-body);cursor:pointer}
 .signout:hover{background:var(--surface-300)}
 .langrow{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--touch-min);padding:0 var(--space-3);font-weight:600}
+.langsel{min-height:40px;max-width:160px;border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);padding:0 var(--space-3);font:600 14px var(--font-body)}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--radius-full);overflow:hidden}
 .seg button{min-height:40px;min-width:44px;padding:0 var(--space-3);border:0;background:transparent;color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--saffron);color:var(--on-saffron)}
@@ -157,7 +158,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
   <nav>
     <a href="profile.html" data-i18n="nav.profile">Profile</a>
     <a href="contact.html" data-i18n="nav.contact">Contact us</a>
-    <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><span class="seg"><button type="button" data-lang="en" data-lang-scope="menu" aria-pressed="true">English</button><button type="button" data-lang="hi" data-lang-scope="menu" aria-pressed="false">हिन्दी</button></span></div>
+    <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><select class="langsel" data-lang-select="menu" data-lang-scope="menu" aria-label="Language"></select></div>
   </nav>
   <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="nav.signout">Sign out</span></button></div>
 </aside>
@@ -182,7 +183,7 @@ function paintDaily() {
   const lang = I18N.lang(), t = (k, v) => I18N.t(k, v), pr = PROFILE.get(), name = (pr.name || '').trim();
   $('hello').textContent = name ? t('d.hello.n', { name }) : t('d.hello');
   if (!PC) return;
-  const tz = PC.tz, L = (o) => o[lang] || o.hi;
+  const tz = PC.tz, L = (o) => o[lang] || o.en || o.hi;
   const till = (ms) => t('d.till', { t: (dayOf(ms, tz) !== PC.date ? t('d.next') + ' ' : '') + fmt(ms, tz) });
   const rng = (a, b) => { const x = fmt(a, tz), y = fmt(b, tz); return (x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x) + ' – ' + y; };
   const dd = new Intl.DateTimeFormat(lang === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.UTC(+PC.date.slice(0, 4), +PC.date.slice(5, 7) - 1, +PC.date.slice(8)));

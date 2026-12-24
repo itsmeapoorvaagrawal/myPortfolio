@@ -18,7 +18,7 @@
   --surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;
   --saffron:#F28C28;--on-saffron:#3A130C;--kumkum:#A4161A;--focus:#2457C5;--ok:#1F7A3D;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--radius-sm:8px;--radius-md:14px;--radius-full:999px;--touch-min:44px;--toran-height:10px;
-  --font-display:"Tiro Devanagari Hindi",serif;--font-body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  --font-display:"Tiro Devanagari Hindi",serif;--font-body:"Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Nirmala UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{--surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;--saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--ok:#6FD08C;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -71,7 +71,7 @@ textarea{min-height:140px;resize:vertical}
     <div class="field"><label for="gotra" data-i18n="p.gotra">Gotra</label><input type="text" id="gotra" maxlength="40" placeholder="Leave blank if you do not know" data-i18n-attr="placeholder:p.gotra.ph"></div>
     <div class="field"><label for="rashi" data-i18n="p.rashi">Rashi (moon sign)</label><select id="rashi"></select><p class="help" data-i18n="p.rashi.help">Not sure of your rashi? Leave it blank.</p></div>
     <div class="field"><label for="place" data-i18n="p.place">Town or village</label><input type="text" id="place" maxlength="60"></div>
-    <div class="field"><label for="lang" data-i18n="p.lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+    <div class="field"><label for="lang" data-i18n="p.lang">Language</label><select id="lang" data-lang-select="page"></select></div>
     <p class="help" style="margin-top:0" data-i18n="p.help">AcharyaJi will remember your name, gotra and town during the pooja so he does not ask every time. This information stays on this device.</p>
     <div class="row" style="margin-top:var(--space-4)"><button class="btn primary" type="submit" data-i18n="p.save">Save</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
   </form>

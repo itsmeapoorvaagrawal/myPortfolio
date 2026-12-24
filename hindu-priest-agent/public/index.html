@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
 <title>आचार्य जी</title>
 <style>
   /* Kesar look, mobile first. Token names match the design system (tokens.json). The older names this file's rules use (--bg, --card, --muted, --deep, --gold) are aliases. */
@@ -21,7 +21,7 @@
     --saffron:#F28C28; --on-saffron:#3A130C; --kumkum:#A4161A; --danger:#B42318; --on-danger:#FFFFFF; --focus:#2457C5;
     --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
     --radius-sm:8px; --radius-md:14px; --radius-full:999px; --touch-min:44px; --toran-height:10px; --bar-height:6px; --scrim:rgba(58,19,12,.45);
-    --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif; --font-body:"Mukta","Noto Sans Devanagari","Mangal",system-ui,sans-serif;
+    --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",serif; --font-body:"Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Nirmala UI","Mangal",system-ui,sans-serif;
     --bg:var(--surface-100); --card:var(--surface-200); --muted:var(--ink-soft); --deep:var(--ink); --gold:var(--kumkum);
     --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
   }
@@ -222,6 +222,7 @@
 <script src="audiokey.js"></script>
 <script src="i18n.js"></script>
 <script src="profile-store.js"></script>
+<script>try { I18N.localize(POOJAS, MANTRAS); } catch (e) {}</script>
 <script>
 const $ = (id) => document.getElementById(id);
 const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -509,7 +510,7 @@ async function playSegments(tok, url, segs, text) {
 function speakOne(text, rate, pitch) {
   return new Promise((done) => {
     const u = new SpeechSynthesisUtterance(text);
-    const v = curVoice(); u.lang = v ? v.lang : 'hi-IN'; if (v) u.voice = v;
+    const v = curVoice(); u.lang = v ? v.lang : (SPEECH_LOCALE[I18N.lang()] || 'hi-IN'); if (v) u.voice = v;
     u.rate = rate; u.pitch = pitch;
     u.onend = u.onerror = done;
     synth.speak(u);
@@ -981,7 +982,7 @@ async function handleUser(text, image, via) {
     const r = await fetch('/api/chat', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        messages: S.hist, image: image ? { media_type: image.media_type, data: image.data } : null, via: via || 'टाइप/बटन',
+        lang: I18N.lang(), messages: S.hist, image: image ? { media_type: image.media_type, data: image.data } : null, via: via || 'टाइप/बटन',
         state: { yajman: S.yajman, pooja: S.pooja && S.pooja.id, pending: S.pending, step: S.step, phase: S.phase, done: S.done },
       }),
     });
@@ -1222,10 +1223,12 @@ function onSpeechResult(e) {
   setStatus('सुन रहा हूँ: ' + said);
   if (r.isFinal) handleUser(said, undefined, 'आवाज़ (पहचान-भरोसा ' + (r[0].confidence != null ? (+r[0].confidence).toFixed(2) : '?') + ')');
 }
+const SPEECH_LOCALE = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN', te: 'te-IN' };
+document.addEventListener('langchange', () => { try { if (rec) rec.lang = SPEECH_LOCALE[I18N.lang()] || 'hi-IN'; } catch (e) {} });
 let rec = null, micOn = false, micTemp = false;
 function initMic() {
   if (!SR) { $('mic').disabled = true; $('mic').title = 'इस ब्राउज़र में आवाज़ पहचान नहीं है (Chrome या Edge उपयोग करें)'; return; }
-  rec = new SR(); rec.lang = 'hi-IN'; rec.continuous = true; rec.interimResults = true;
+  rec = new SR(); rec.lang = SPEECH_LOCALE[I18N.lang()] || 'hi-IN'; rec.continuous = true; rec.interimResults = true;
   rec.onresult = onSpeechResult;
   rec.onend = () => { if (micOn || micTemp) try { rec.start(); } catch {} };
   rec.onerror = (e) => { if (e.error === 'not-allowed') { micOn = micTemp = false; $('mic').classList.remove('on'); setStatus('माइक की अनुमति नहीं मिली।'); } };

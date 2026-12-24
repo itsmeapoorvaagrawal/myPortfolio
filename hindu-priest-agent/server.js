@@ -23,12 +23,16 @@ const TTS_DIR = path.join(__dirname, '.tts-cache');
 const ttsInflight = new Map();
 // ॐ का चिह्न हॉस्टेड आवाज़ें साफ़ नहीं पढ़तीं; बोलने के लिए "ओम" लिखते हैं (स्क्रीन पर मूल पाठ ही रहता है)
 const spokenText = (t) => t.replace(/ॐ/g, 'ओम');
+// बोले जाने वाले पाठ की लिपि से आवाज़ की भाषा: देवनागरी = हिंदी (संस्कृत श्लोक भी), तेलुगु/तमिल/गुजराती अपनी भाषा में, लैटिन = भारतीय अंग्रेज़ी
+// मराठी (देवनागरी) भी hi-IN आवाज़ से पढ़ी जाती है: संस्कृत श्लोकों का उच्चारण इसी से ठीक रहता है
+const scriptLocale = (t) => /[ఀ-౿]/.test(t) ? 'te-IN' : /[஀-௿]/.test(t) ? 'ta-IN' : /[઀-૿]/.test(t) ? 'gu-IN' : /[ऀ-ॿ]/.test(t) ? 'hi-IN' : 'en-IN';
+const voiceFor = (loc) => TTS.voice.replace(/^[a-z]{2,3}-[A-Z]{2}/, loc);
 async function ttsFetch(rawText) {
-  const text = spokenText(rawText);
+  const text = spokenText(rawText), loc = scriptLocale(text);
   if (TTS.name === 'google') {
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
       method: 'POST', headers: { 'x-goog-api-key': TTS.key, 'content-type': 'application/json' },
-      body: JSON.stringify({ input: { text }, voice: { languageCode: 'hi-IN', name: TTS.voice }, audioConfig: { audioEncoding: 'MP3' } }),
+      body: JSON.stringify({ input: { text }, voice: { languageCode: loc, name: voiceFor(loc) }, audioConfig: { audioEncoding: 'MP3' } }),
     });
     if (!r.ok) throw new Error('Google TTS ' + r.status + ' ' + (await r.text()).slice(0, 200));
     return Buffer.from((await r.json()).audioContent, 'base64');
@@ -153,19 +157,22 @@ const DAILY_CACHE = new Map();      // तारीख|नगर|राशि|�
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), ms))]);
 const hhmm = (ms) => new Date(ms + 19800000).toISOString().slice(11, 16);
 const endStr = (ms, date) => (new Date(ms + 19800000).toISOString().slice(0, 10) === date ? 'आज ' : 'अगले दिन ') + hhmm(ms);   // समाप्ति समय: आज का है या कल का
-const dailyTable = (p, lk, lang) => ({ summary: tableSummary(p, lk, lang), color: lk.color[lang], number: lk.number, direction: lk.direction[lang], upay: (lang === 'en' ? 'Today ' : 'आज ') + lk.upay.act[lang] + ' — ' + lk.upay.mantra, src: 'table' });
+const dailyTable = (p, lk, lang) => ({ summary: tableSummary(p, lk, lang), color: lk.color[lang], number: lk.number, direction: lk.direction[lang], upay: (lang === 'en' ? 'Today ' : lang === 'hi' ? 'आज ' : '') + lk.upay.act[lang] + ' — ' + lk.upay.mantra, src: 'table' });
+const SYS_OTHER = (lang) => `You are AcharyaJi, a calm, kind Hindu priest. Given today's panchang (facts computed by software; do not change or invent any), write a short daily note for a lay devotee. Reply with ONLY a JSON object: {"summary": "at most 2 short, warm sentences (under 40 words) about the day (tithi, nakshatra, what is good to do today); no predictions of illness, death, loss or fear; if a rashi is given, tune the tone to it gently", "color": "colour name only, 1-2 words", "number": one digit 1-9, "direction": "compass direction only (one direction)", "upay": "one sentence, a simple remedy or devotional act for today; if a mantra is mentioned keep it in Devanagari Sanskrit"}. Write all text values in ${LANG_NAME[lang]}, in its own script, in simple spoken language. Keep the JSON keys in English.`;
 async function generateDaily(p, rashi, lang) {
-  const en = lang === 'en', L = (o) => (en ? o.en : o.hi);
+  const en = lang === 'en', L = (o) => o[lang] || o.en || o.hi;
   const system = en
-    ? 'You are AcharyaJi, a calm, kind Hindu priest. Given today\'s panchang (facts computed by software; do not change or invent any), write a short daily note for a lay devotee. Reply with ONLY a JSON object: {"summary": "at most 2 short, warm sentences (under 40 words) about the day (tithi, nakshatra, what is good to do today); no predictions of illness, death, loss or fear; if a rashi is given, tune the tone to it gently", "color": "colour name only, 1-2 words", "number": one digit 1-9, "direction": "compass direction only, e.g. North-east", "upay": "one sentence, a simple remedy or devotional act for today with a mantra if apt"}. English only.'
+    ? 'You are AcharyaJi, a calm, kind Hindu priest. Given today\'s panchang (facts computed by software; do not change or invent any), write a short daily note for a lay devotee. Reply with ONLY a JSON object: {"summary": "at most 2 short, warm sentences (under 40 words) about the day (tithi, nakshatra, what is good to do today); no predictions of illness, death, loss or fear; if a rashi is given, tune the tone to it gently", "color": "colour name only, 1-2 words", "number": one digit 1-9, "direction": "compass direction only (one direction)", "upay": "one sentence, a simple remedy or devotional act for today with a mantra if apt"}. English only.'
+    : lang !== 'hi' ? SYS_OTHER(lang)
     : 'तुम "आचार्य जी" हो, शांत और दयालु पंडित। नीचे आज का पंचांग है (इसे सॉफ़्टवेयर ने निकाला है: इसमें कुछ बदलना या जोड़ना नहीं)। सामान्य यजमान के लिए आज का छोटा संदेश लिखो। केवल एक JSON ऑब्जेक्ट लौटाओ: {"summary": "आज के दिन (तिथि, नक्षत्र, आज क्या करना शुभ है) के बारे में अधिकतम 2 छोटे, आत्मीय वाक्य (40 शब्दों से कम); बीमारी, मृत्यु, हानि या डर की कोई भविष्यवाणी नहीं; राशि दी हो तो लहजा उसके अनुसार हल्के से", "color": "केवल रंग का नाम, 1-2 शब्द", "number": 1 से 9 का एक अंक, "direction": "केवल दिशा, जैसे उत्तर-पूर्व (कोष्ठक में कुछ नहीं)", "upay": "आज का एक वाक्य का सरल उपाय या भक्ति-कर्म, ज़रूरी लगे तो मंत्र सहित"}। केवल हिंदी, देवनागरी में।';
-  const facts = `${L(p.weekdayName)}, ${L(p.month)} मास ${L(p.tithi.paksha)} पक्ष ${L(p.tithi.name)} (${endStr(p.tithi.end, p.date)} तक), नक्षत्र ${L(p.nakshatra.name)} (${endStr(p.nakshatra.end, p.date)} तक), योग ${L(p.yoga.name)}, सूर्योदय ${hhmm(p.sunrise)}, राहुकाल ${hhmm(p.rahu.from)}-${hhmm(p.rahu.to)}, स्थान ${L(p.place)}. राशि: ${rashi ? L({ hi: rashi.hi, en: rashi.en }) : 'नहीं दी गई'}.`;
+  const facts = `${L(p.weekdayName)}, ${L(p.month)} मास ${L(p.tithi.paksha)} पक्ष ${L(p.tithi.name)} (${endStr(p.tithi.end, p.date)} तक), नक्षत्र ${L(p.nakshatra.name)} (${endStr(p.nakshatra.end, p.date)} तक), योग ${L(p.yoga.name)}, सूर्योदय ${hhmm(p.sunrise)}, राहुकाल ${hhmm(p.rahu.from)}-${hhmm(p.rahu.to)}, स्थान ${L(p.place)}. राशि: ${rashi ? rashi.en + ' / ' + rashi.hi : 'नहीं दी गई'}.`;
   const out = parse(await withTimeout(callClaude(system, [{ role: 'user', content: facts }]), 40000));
   if (!out || typeof out.summary !== 'string') throw new Error('bad model reply');
   const n = Math.round(+out.number);
   return { summary: out.summary.trim().slice(0, 500), color: String(out.color || '').slice(0, 40), number: n >= 1 && n <= 9 ? n : null, direction: String(out.direction || '').slice(0, 30), upay: String(out.upay || '').trim().slice(0, 300) };
 }
 function tableSummary(p, lk, lang) {
+  if (lang !== 'en' && lang !== 'hi') return `${p.weekdayName[lang]} · ${p.tithi.paksha[lang]} ${p.tithi.name[lang]} · ${p.nakshatra.name[lang]} · ${lk.upay.deity[lang]}`;
   return lang === 'en'
     ? `Today is ${p.weekdayName.en}, ${p.tithi.paksha.en} paksha ${p.tithi.name.en}, with ${p.nakshatra.name.en} nakshatra. Remembering ${lk.upay.deity.en} today is auspicious.`
     : `आज ${p.weekdayName.hi} है, ${p.tithi.paksha.hi} पक्ष की ${p.tithi.name.hi} और ${p.nakshatra.name.hi} नक्षत्र। आज ${lk.upay.deity.hi} का स्मरण शुभ रहेगा।`;
@@ -237,14 +244,17 @@ async function chat(req) {
   catch (e) { T.error = String(e.message).slice(0, 400); throw e; }
   finally { TRACE.finish(T); }
 }
-async function chatInner({ messages, image, state }, T) {
+const LANG_NAME = { en: 'English', hi: 'हिंदी', mr: 'मराठी (Marathi)', gu: 'ગુજરાતી (Gujarati)', ta: 'தமிழ் (Tamil)', te: 'తెలుగు (Telugu)' };
+const langOf = (x) => (LANG_NAME[x] ? x : 'hi');
+const langText = (l) => l === 'hi' ? '' : `\n\n## उत्तर की भाषा (इस संदेश के लिए)\nयजमान ने ${LANG_NAME[l]} चुनी है। इसलिए "reply" केवल ${LANG_NAME[l]} में, उसी की अपनी लिपि में लिखो (नियम 1 की "केवल हिंदी" शर्त इस पर लागू नहीं; बाकी सब नियम वैसे ही)। श्लोक और मंत्र ज्यों के त्यों देवनागरी संस्कृत में रहें और उनके साथ दिए "अर्थ" ${LANG_NAME[l]} में हों। JSON की कुंजियाँ और intent के शब्द अंग्रेज़ी में वैसे ही रहें। यजमान किसी भी भाषा में बोल सकता है: समझकर ${LANG_NAME[l]} में उत्तर दो।`;
+async function chatInner({ messages, image, state, lang }, T) {
   const system = STATIC_SYSTEM;
   const msgs = messages.slice(-16).map((m) => ({ role: m.role, content: m.text || '(चित्र)' }));
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
   const last = msgs[msgs.length - 1];
   if (!last || last.role !== 'user') return { reply: FALLBACK, intent: 'chat' };
   const userText = last.content;
-  last.content = stateText(state) + '\n\nयजमान का नया संदेश: ' + last.content;
+  last.content = stateText(state) + langText(langOf(lang)) + '\n\nयजमान का नया संदेश: ' + last.content;
   // लक्ष्मी पूजन: विधि में खोजकर सबसे संबंधित अंश संदेश के साथ देना (RAG)
   if (lakshmiIndex && (state.pooja === 'lakshmi' || state.pending === 'lakshmi' || /लक्ष्मी|दिवाली|दीवाली|दीपावली/.test(userText))) {
     const cur = state.pooja === 'lakshmi' && LKB.steps[state.step] ? { n: state.step + 1, st: LKB.steps[state.step] } : null;
@@ -352,11 +362,11 @@ http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && req.url.startsWith('/api/panchang')) {   // पंचांग: केवल गणना, कोई मॉडल नहीं
       const u = new URL(req.url, 'http://x');
-      try { const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), u.searchParams.get('lang') === 'en' ? 'en' : 'hi') })); }
+      try { const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), langOf(u.searchParams.get('lang'))) })); }
       catch (e) { res.writeHead(400); return res.end('bad request'); }
     }
     if (req.method === 'GET' && req.url.startsWith('/api/daily')) {      // आज का AI सार + शुभ रंग/अंक/दिशा + उपाय (तालिका से पहले से भरा, मॉडल से सुधरा)
-      const u = new URL(req.url, 'http://x'), lang = u.searchParams.get('lang') === 'en' ? 'en' : 'hi', rk = u.searchParams.get('rashi') || '';
+      const u = new URL(req.url, 'http://x'), lang = langOf(u.searchParams.get('lang')), rk = u.searchParams.get('rashi') || '';
       const rashi = RASHI_NAMES[rk] ? { hi: RASHI_NAMES[rk][0], en: RASHI_NAMES[rk][1] } : null;
       try {
         const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)), lk = PANCHANG.lucky(p);
@@ -365,7 +375,7 @@ http.createServer(async (req, res) => {
         if (!out) {
           out = dailyTable(p, lk, lang);
           if (process.env.DAILY_AI !== 'off') {
-            try { Object.assign(out, await generateDaily(p, rashi, lang), { src: 'ai' }); if (out.number == null) out.number = lk.number; if (!out.color) out.color = lk.color[lang]; if (!out.direction) out.direction = lk.direction[lang]; if (!out.upay) out.upay = (lang === 'en' ? 'Today ' : 'आज ') + lk.upay.act[lang] + ' — ' + lk.upay.mantra; }
+            try { Object.assign(out, await generateDaily(p, rashi, lang), { src: 'ai' }); if (out.number == null) out.number = lk.number; if (!out.color) out.color = lk.color[lang]; if (!out.direction) out.direction = lk.direction[lang]; if (!out.upay) out.upay = dailyTable(p, lk, lang).upay; }
             catch (e) { console.error('daily AI:', String(e.message).slice(0, 160)); out.err = 'ai'; }
           }
           if (out.src === 'ai') DAILY_CACHE.set(key, out); else { out.retry = true; }

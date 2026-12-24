@@ -2,6 +2,18 @@
 // से तिथि, नक्षत्र, योग और चंद्र-मास; और सूर्योदय/सूर्यास्त से राहुकाल व अभिजित मुहूर्त।
 // अंतर्निहित सीमाएँ: अधिक मास/क्षय तिथि नहीं देखी जाती; स्थान केवल नीचे की नगर-सूची से मिलता है (न मिले तो नई दिल्ली)।
 'use strict';
+const fs = require('fs'), path = require('path');
+const GEN_LANGS = ['mr', 'gu', 'ta', 'te'];
+// tools/translate.js की बनाई चार भाषाओं (मराठी, गुजराती, तमिल, तेलुगु) की नाम-सूची; न हो तो अंग्रेज़ी नाम चलता है
+const GEN = {}; GEN_LANGS.forEach((l) => { try { GEN[l] = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'i18n-gen', l + '.json'), 'utf8')).pan || {}; } catch (e) { GEN[l] = {}; } });
+function loc(x) {   // {hi, en, ...} वाली हर वस्तु में बाकी चार भाषाएँ जोड़ना
+  if (Array.isArray(x)) return x.map(loc);
+  if (x && typeof x === 'object') {
+    if (typeof x.hi === 'string' && typeof x.en === 'string') { const r = { ...x }; GEN_LANGS.forEach((l) => { r[l] = GEN[l][x.hi] || x.en; }); return r; }
+    const r = {}; for (const k of Object.keys(x)) r[k] = loc(x[k]); return r;
+  }
+  return x;
+}
 const RAD = Math.PI / 180, DAY = 86400000;
 const norm360 = (x) => ((x % 360) + 360) % 360;
 const jd = (ms) => ms / DAY + 2440587.5;
@@ -102,7 +114,7 @@ function compute(dateStr, place) {
   const amanta = (Math.floor(sidSun(tn) / 30) + 1) % 12, month = MONTH[(amanta + (shukla ? 0 : 1)) % 12];
   const dayLen = st.set - st.rise, seg = dayLen / 8, RAHU = [8, 2, 7, 5, 6, 4, 3][wd], mu = dayLen / 15;
   const tz = 'Asia/Kolkata';
-  return {
+  return loc({
     date: dateStr, weekday: wd, weekdayName: WEEKDAY[wd], tz,
     place: { hi: c.hi, en: c.en === 'delhi' ? 'New Delhi' : c.en.replace(/^./, (x) => x.toUpperCase()), matched: !!city },
     tithi: { no: tNo, idx: ti, name: tithi, paksha: shukla ? N('शुक्ल', 'Shukla') : N('कृष्ण', 'Krishna'), shukla, end: tEnd },
@@ -110,7 +122,7 @@ function compute(dateStr, place) {
     sunrise: st.rise, sunset: st.set,
     rahu: { from: Math.round(st.rise + seg * (RAHU - 1)), to: Math.round(st.rise + seg * RAHU) },
     abhijit: { from: Math.round(st.rise + mu * 7), to: Math.round(st.rise + mu * 8) },
-  };
+  });
 }
 
 // ---- शुभ रंग/अंक/दिशा और आज का उपाय: वार और तिथि से तय की हुई तालिका (मॉडल बंद हो तब भी यही चलती है) ----
@@ -129,6 +141,17 @@ function lucky(p) {
   const row = DAYTAB[p.weekday], t = TITHITAB[p.tithi.idx];
   const special = p.tithi.idx === 14 ? (p.tithi.shukla ? [N('श्री सत्यनारायण / चंद्र देव', 'Lord Satyanarayan / Chandra'), N('सत्यनारायण जी का स्मरण करें और खीर या दूध का दान करें', 'remember Satyanarayan and donate kheer or milk'), 'ॐ नमो नारायणाय'] : [N('पितृ देव', 'the ancestors'), N('संध्या को दीपक जलाएँ और ज़रूरतमंद को भोजन कराएँ', 'light a lamp at dusk and feed someone in need'), 'ॐ पितृ देवताभ्यो नमः']) : null;
   const u = special || t || [row[3], row[4], row[5]];
-  return { color: row[0], number: row[1], direction: row[2], upay: { deity: u[0], act: u[1], mantra: u[2] }, src: 'table' };
+  return loc({ color: row[0], number: row[1], direction: row[2], upay: { deity: u[0], act: u[1], mantra: u[2] }, src: 'table' });
 }
-module.exports = { compute, lucky, findCity, RASHIS, CITIES };
+// अनुवाद के लिए: सभी हिंदी नाम और वाक्यांश (tools/translate.js इन्हें पढ़ता है)
+function names() {
+  const out = new Set(), add = (x) => { if (x && typeof x.hi === 'string') out.add(x.hi); };
+  [TITHI, NAK, YOGA, MONTH, WEEKDAY].forEach((a) => a.forEach(add));
+  ['पूर्णिमा', 'अमावस्या', 'शुक्ल', 'कृष्ण'].forEach((h) => out.add(h));
+  CITIES.forEach((c) => out.add(c.hi));
+  DAYTAB.forEach((r) => [r[0], r[2], r[3], r[4]].forEach(add));
+  Object.values(TITHITAB).forEach((r) => [r[0], r[1]].forEach(add));
+  add(DAYTAB[0][3]); out.add('श्री सत्यनारायण / चंद्र देव'); out.add('सत्यनारायण जी का स्मरण करें और खीर या दूध का दान करें'); out.add('पितृ देव'); out.add('संध्या को दीपक जलाएँ और ज़रूरतमंद को भोजन कराएँ');
+  return [...out];
+}
+module.exports = { compute, lucky, findCity, RASHIS, CITIES, names };

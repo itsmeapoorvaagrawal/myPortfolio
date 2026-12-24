@@ -134,3 +134,16 @@ summary, lucky colour/number/direction and "आज का उपाय": `GET /a
 (town, rashi, language) and caches the answer in memory and in the browser. If the model is unavailable the same fields come from a
 weekday/tithi table instead (badge says "पंचांग से" instead of "✦ AI सार"). To use a different model, change only
 `generateDaily()` in `server.js`; set `DAILY_AI=off` to disable the model call. The four sections are a bottom bar on this page.
+
+## Languages: Hindi, English, Marathi, Gujarati, Tamil, Telugu
+
+Page language is set in Profile (default Hindi); the hamburger menu has its own language (default English).
+- **Screens, labels, panchang names, pooja and mantra content** (names, steps, meanings, materials; never the shloka/mantra text itself) are
+  translated ahead of time into `public/i18n-gen/<lang>.js|json` by `node tools/translate.js [--lang ta,te,mr,gu]` (uses Claude through your
+  login or `ANTHROPIC_API_KEY`; re-runnable, resumes from `tools/i18n-work/`). They are **machine translations: have a native reader check them**.
+  After editing Hindi text in `poojas.js`, `mantras.js`, `i18n.js` or `panchang.js`, run the tool again.
+- **Priest replies and the daily AI note** are written by the model in the chosen language (`lang` is sent with each chat request);
+  mantras and shlokas stay in Devanagari Sanskrit.
+- **Voice:** the hosted voice follows the script of the text (Telugu, Tamil, Gujarati, Devanagari → Hindi, Latin → Indian English) by swapping the
+  locale in `GOOGLE_TTS_VOICE` (e.g. `hi-IN-Chirp3-HD-Charon` → `te-IN-Chirp3-HD-Charon`). Microphone recognition uses the chosen language.
+- Still Hindi everywhere: the Lakshmi pooja book flow (`knowledge/`), and Hindi keyword shortcuts for voice commands (other languages go through the model).

@@ -69,10 +69,25 @@
   };
   // दो अलग भाषाएँ: पेज की भाषा (प्रोफ़ाइल से; डिफ़ॉल्ट हिन्दी) और हैमबर्गर मेनू की भाषा (डिफ़ॉल्ट English; मेनू की अपनी पट्टी से)
   const KEY = 'acharya.lang', MKEY = 'acharya.menuLang';
-  const lang = () => { try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'hi'; } catch (e) { return 'hi'; } };
-  const menuLang = () => { try { return localStorage.getItem(MKEY) === 'hi' ? 'hi' : 'en'; } catch (e) { return 'en'; } };
+  // छह भाषाएँ: en और hi इसी फ़ाइल में; mr, gu, ta, te का अनुवाद i18n-gen/<भाषा>.js में (tools/translate.js बनाता है) और ज़रूरत पर ही लोड होता है
+  const NAMES = { en: 'English', hi: 'हिन्दी', mr: 'मराठी', gu: 'ગુજરાતી', ta: 'தமிழ்', te: 'తెలుగు' }, GENL = ['mr', 'gu', 'ta', 'te'];
+  const pick = (key, d) => { try { const v = localStorage.getItem(key); return NAMES[v] ? v : d; } catch (e) { return d; } };
+  const lang = () => pick(KEY, 'hi'), menuLang = () => pick(MKEY, 'en');
   const langOf = (scope) => (scope === 'menu' ? menuLang() : lang());
-  const t = (k, v, scope) => { const L = langOf(scope); let s = (D[L] || D.en)[k]; if (s == null) s = D.en[k]; if (s == null) return k; if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+  const gen = (l) => (root.I18N_GEN && root.I18N_GEN[l]) || null;
+  // पेज बनते समय (parser रुककर) ज़रूरी भाषा-फ़ाइल जोड़ना, ताकि बाद की स्क्रिप्ट को अनुवाद तैयार मिले
+  if (typeof document !== 'undefined' && document.readyState === 'loading') {
+    new Set([lang(), menuLang()]).forEach((l) => { if (GENL.includes(l) && !gen(l)) document.write('<script src="i18n-gen/' + l + '.js"><\/script>'); });
+  }
+  function ensure(l, cb) {
+    if (!GENL.includes(l) || gen(l)) return cb();
+    const sc = document.createElement('script'); sc.src = 'i18n-gen/' + l + '.js'; sc.onload = cb; sc.onerror = cb; document.head.appendChild(sc);
+  }
+  const t = (k, v, scope) => {
+    const L = langOf(scope); let s = GENL.includes(L) ? (gen(L) && gen(L).ui[k]) : (D[L] || D.en)[k];
+    if (s == null) s = D.en[k]; if (s == null) return k;
+    if (v) Object.keys(v).forEach((x) => { s = s.split('{' + x + '}').join(v[x]); }); return s;
+  };
   const scopeOf = (el) => (el.closest && el.closest('[data-i18n-scope="menu"]') ? 'menu' : 'page');
   function apply(scope) {
     const r = scope || document;
@@ -81,10 +96,29 @@
     document.documentElement.lang = lang();
     const tk = document.documentElement.dataset.titleKey; if (tk) document.title = t(tk);
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === (b.dataset.langScope === 'menu' ? menuLang() : lang()))));
+    document.querySelectorAll('select[data-lang-select]').forEach((s) => { if (!s.options.length) s.innerHTML = Object.keys(NAMES).map((k) => '<option value="' + k + '">' + NAMES[k] + '</option>').join(''); s.value = s.dataset.langSelect === 'menu' ? menuLang() : lang(); });
   }
-  function set(l, scope) { try { localStorage.setItem(scope === 'menu' ? MKEY : KEY, l === 'hi' ? 'hi' : 'en'); } catch (e) {} apply(); document.dispatchEvent(new CustomEvent('langchange', { detail: { scope: scope || 'page' } })); }
-  // भाषा-बटन: [data-lang] दबाने पर बदलती है; data-lang-scope="menu" हो तो केवल मेनू की भाषा
-  if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b) set(b.dataset.lang, b.dataset.langScope); });
-  const api = { t, lang, menuLang, set, apply };
+  function set(l, scope) {
+    if (!NAMES[l]) l = 'hi';
+    try { localStorage.setItem(scope === 'menu' ? MKEY : KEY, l); } catch (e) {}
+    ensure(l, () => { apply(); document.dispatchEvent(new CustomEvent('langchange', { detail: { scope: scope || 'page' } })); });
+  }
+  // भाषा-बटन [data-lang] और ड्रॉप-डाउन select[data-lang-select]; data-lang-scope="menu" हो तो केवल मेनू की भाषा
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-lang]'); if (b) set(b.dataset.lang, b.dataset.langScope); });
+    document.addEventListener('change', (e) => { const s = e.target; if (s && s.matches && s.matches('select[data-lang-select]')) set(s.value, s.dataset.langSelect === 'menu' ? 'menu' : undefined); });
+  }
+  // पूजा और मंत्र-संग्रह की सामग्री (नाम, चरण, अर्थ, सामग्री...) चुनी भाषा में; श्लोक/मंत्र का पाठ (sloka, text) कभी नहीं बदलता
+  function localize(POOJAS, MANTRAS) {
+    const L = lang(), g = GENL.includes(L) && gen(L); if (!g) return;
+    const C = g.content, set1 = (o, f, id) => { const v = C[id]; if (v != null && typeof o[f] === 'string') o[f] = v; };
+    (POOJAS || []).forEach((p) => {
+      ['name', 'desc', 'benefit'].forEach((f) => set1(p, f, 'p.' + p.id + '.' + f));
+      ['samagri', 'prep', 'do', 'dont'].forEach((f) => (p[f] || []).forEach((x, i) => { const v = C['p.' + p.id + '.' + f + '.' + i]; if (v != null) p[f][i] = v; }));
+      (p.steps || []).forEach((st, i) => ['title', 'instruction', 'meaning'].forEach((f) => set1(st, f, 'p.' + p.id + '.steps.' + i + '.' + f)));
+    });
+    (MANTRAS || []).forEach((d) => { set1(d, 'name', 'm.' + d.id + '.name'); d.items.forEach((it) => ['title', 'meaning', 'use'].forEach((f) => set1(it, f, 'm.' + it.id + '.' + f))); });
+  }
+  const api = { t, lang, menuLang, set, apply, D, localize, NAMES, gen, GENL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.I18N = api;
 })(typeof self !== 'undefined' ? self : this);

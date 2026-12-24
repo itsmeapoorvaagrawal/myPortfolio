@@ -42,10 +42,22 @@
     [/^पुरुष · ([\s\S]*)$/, (m) => 'Male · ' + m[1]], [/^स्त्री · ([\s\S]*)$/, (m) => 'Female · ' + m[1]], [/^(\d+) पुरुष आवाज़(?:ें)? मिलीं$/, (m) => m[1] + ' male voice(s) found'],
   ];
   const NOTR = '.msg, #sloka, #stInstr, #stTitle, #meaning, .mcard .t, .mcard h4, .mcard .u, .deity b, #samagri li, .menu, #echoText';
+  const NOTR_GEN = NOTR.replace('.msg, ', '');   // ऐप के अपने हिंदी वाक्य (.msg में) भी बदलें; मॉडल का उत्तर चुनी भाषा में आता है, सटीक मेल नहीं बैठता
+  const tplCache = {};
+  function tpls(L, g) {   // हिंदी ढाँचे ("{1} मिनट") से regex बनाकर उसी भाषा का अनुवाद भरना
+    if (tplCache[L]) return tplCache[L];
+    return (tplCache[L] = Object.keys(g.app).filter((k) => /\{\d\}/.test(k)).sort((a, b) => b.length - a.length).map((k) => [new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\d)\\?\}/g, '([\\s\\S]+?)') + '$'), (m) => g.app[k].replace(/\{(\d)\}/g, (x, n) => m[+n] || '')]));
+  }
   const tr = (txt, el) => {
     const raw = txt.trim(); if (!raw || !/[ऀ-ॿ]/.test(raw)) return null;
-    if (el && el.closest && el.closest(NOTR)) return null;
+    const L = I18N.lang();
+    if (el && el.closest && el.closest(L === 'en' ? NOTR : NOTR_GEN)) return null;
     let out = null;
+    if (L !== 'en') {
+      const g = I18N.gen(L); if (!g) return null;
+      if (g.app[raw] != null) out = g.app[raw]; else for (const [re, f] of tpls(L, g)) { const m = re.exec(raw); if (m) { out = f(m); break; } }
+      return out == null ? null : txt.replace(raw, out);
+    }
     if (raw === 'रोकें' && el && el.closest && el.closest('[data-a=stop]')) out = 'Stop';
     else if (EX[raw] != null) out = EX[raw];
     else for (const [re, f] of RE) { const m = re.exec(raw); if (m) { out = f(m); break; } }
@@ -67,9 +79,9 @@
       n.childNodes.forEach((c) => node(c, en));
     }
   }
-  function run() { busy = true; try { node(document.body, I18N.lang() === 'en'); } finally { busy = false; } }
+  function run() { busy = true; try { node(document.body, I18N.lang() !== 'hi'); } finally { busy = false; } }
   const obs = new MutationObserver((ms) => {
-    if (busy || I18N.lang() !== 'en') return; busy = true;
+    if (busy || I18N.lang() === 'hi') return; busy = true;
     try { ms.forEach((m) => { if (m.type === 'characterData') node(m.target, true); else if (m.type === 'attributes') node(m.target, true); else m.addedNodes.forEach((n) => node(n, true)); }); } finally { busy = false; }
   });
   obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label'] });
