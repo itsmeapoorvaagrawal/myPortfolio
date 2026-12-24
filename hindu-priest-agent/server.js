@@ -360,6 +360,19 @@ http.createServer(async (req, res) => {
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/aarti-audio') {   // public/audio/aarti/<id>.(mp3|m4a|ogg|wav) और <id>.times.json की सूची
+      const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {};
+      try { fs.readdirSync(dir).forEach((f) => { const m = /^([a-z0-9-]+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (m) (out[m[1]] = out[m[1]] || {}).audio = 'audio/aarti/' + f; }); fs.readdirSync(dir).forEach((f) => { const m = /^([a-z0-9-]+)\.times\.json$/i.exec(f); if (m && out[m[1]]) out[m[1]].times = 'audio/aarti/' + f; }); } catch (e) { /* फ़ोल्डर अभी नहीं है */ }
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
+    }
+    if (req.method === 'POST' && req.url === '/api/aarti-times') {                 // aarti.html?sync=<id> से पद-समय सहेजना (केवल इसी कंप्यूटर से)
+      if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) { res.writeHead(403); return res.end('local only'); }
+      let body = ''; for await (const c of req) { body += c; if (body.length > 20000) throw new Error('too large'); }
+      const jb = JSON.parse(body), ok = /^[a-z0-9-]+$/.test(jb.id || '') && Array.isArray(jb.times) && jb.times.length <= 60 && jb.times.every((x) => typeof x === 'number' && x >= 0 && x < 7200);
+      if (!ok) { res.writeHead(400); return res.end('bad'); }
+      const dir = path.join(__dirname, 'public', 'audio', 'aarti'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, jb.id + '.times.json'), JSON.stringify(jb.times));
+      res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}');
+    }
     if (req.method === 'GET' && req.url.startsWith('/api/panchang')) {   // पंचांग: केवल गणना, कोई मॉडल नहीं
       const u = new URL(req.url, 'http://x');
       try { const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), langOf(u.searchParams.get('lang'))) })); }

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-title-key="tile.bhajan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<title>Aarti &amp; Bhajan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
+<style>
+/* Landing page, Kesar system: token names match the design system (tokens.json). Layout: toran edge, menu top left, wordmark and a pill search centred, four topic tiles below. */
+:root{
+  --surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;
+  --saffron:#F28C28;--on-saffron:#3A130C;--kumkum:#A4161A;--focus:#2457C5;
+  --shadow-search:0 2px 10px rgba(58,19,12,.16);--scrim:rgba(58,19,12,.45);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:8px;--radius-md:14px;--radius-full:999px;--touch-min:44px;--glyph-chip:40px;--toran-height:10px;
+  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",serif;--font-body:"Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Nirmala UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:26px;min-height:100dvh;display:flex;flex-direction:column;
+  padding-left:max(var(--space-4),env(safe-area-inset-left,0px));padding-right:max(var(--space-4),env(safe-area-inset-right,0px))}
+.toran{pointer-events:none;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height);background:var(--kumkum);z-index:35;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:root{--logo-size:40px}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.top{flex-wrap:wrap;position:sticky;top:0;z-index:30;background:var(--surface-100);display:flex;align-items:center;gap:var(--space-2);padding:calc(env(safe-area-inset-top,0px) + var(--toran-height) + var(--space-3)) var(--space-3) var(--space-2);max-width:760px;margin:0 auto}
+.brandlogo{display:inline-flex;flex:none;padding:2px;border-radius:12px}.brandlogo:hover{background:var(--surface-300)}
+.logo{width:var(--logo-size);height:var(--logo-size);border-radius:10px;display:block}
+.top h1{flex:1 1 0;min-width:0;margin:0;font:400 22px/30px var(--font-display);overflow-wrap:anywhere}
+.top h1 small{display:block;font:400 12px/16px var(--font-body);color:var(--ink-soft)}
+.ib{display:inline-grid;place-items:center;flex:none;width:var(--touch-min);height:var(--touch-min);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink);cursor:pointer;font:600 15px var(--font-body);text-decoration:none}
+.ib:hover{background:var(--surface-300)}
+main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-4)}
+.tabs{display:flex;border:1px solid var(--border-strong);border-radius:var(--radius-full);overflow:hidden;margin-top:var(--space-2)}
+.tabs button{flex:1;min-height:var(--touch-min);border:0;background:transparent;color:var(--ink);font:600 16px var(--font-body);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--saffron);color:var(--on-saffron)}
+.today{display:flex;align-items:center;gap:var(--space-3);width:100%;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:linear-gradient(135deg,var(--surface-300),var(--surface-200));color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.today small{display:block;color:var(--ink-soft);font-size:13px;line-height:20px}.today b{display:block;font:400 20px/28px var(--font-display)}
+.pbtn{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);border:0}
+.chips{display:flex;gap:var(--space-2);overflow-x:auto;padding:var(--space-3) 0 var(--space-1);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;padding:0 var(--space-4);border:1px solid var(--line);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:400 14px var(--font-body);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron);font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px;margin:var(--space-2) 0 0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:10px var(--space-3);background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.row:hover{border-color:var(--border-strong)}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);display:grid;place-items:center;overflow:hidden;font:400 22px/1 var(--font-display)}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.row .t{flex:1;min-width:0}.row b{display:block;font:400 18px/26px var(--font-display);overflow-wrap:anywhere}.row small{color:var(--ink-soft);font-size:13px;line-height:20px}
+.row .go{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--saffron);border-radius:50%;color:var(--ink)}
+.empty{padding:var(--space-5);text-align:center;color:var(--ink-soft)}
+/* detail */
+#detail{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-4)}
+.hd{text-align:center;padding-top:var(--space-2)}.hd .av{width:84px;height:84px;margin:0 auto var(--space-1);border:3px solid var(--kumkum)}.hd small{color:var(--ink-soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center;margin-top:var(--space-3)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:var(--touch-min);padding:0 var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.btn.p{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron)}.btn[aria-pressed="true"]{background:var(--surface-300);border-color:var(--kumkum)}
+.seek{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-3);font-size:13px;color:var(--ink-soft)}
+.seek input{flex:1;accent-color:var(--saffron);min-height:var(--touch-min)}
+.note2{margin:var(--space-3) 0 0;padding:var(--space-3);border-radius:var(--radius-md);background:var(--surface-300);color:var(--ink);font-size:14px;line-height:22px;text-align:center}
+.lyr{margin-top:var(--space-3);text-align:center}
+.lyr p{margin:0 0 var(--space-1);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);font-family:var(--font-display);font-size:var(--lsz,21px);line-height:1.75;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.lyr.sync p{color:var(--ink-soft)}
+.lyr p.now{background:var(--surface-300);color:var(--ink);box-shadow:inset 3px 0 0 var(--kumkum)}
+.lyr.sync p.tap{cursor:pointer}
+/* mini player */
+.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),616px);z-index:24;display:flex;align-items:center;gap:var(--space-3);padding:8px 10px;border-radius:var(--radius-md);background:var(--ink);color:var(--surface-100);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mini .av{width:40px;height:40px;font-size:18px}.mini .t{flex:1;min-width:0;cursor:pointer}.mini b{display:block;font:400 15px/22px var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.25);margin-top:2px}.mini .bar i{display:block;height:3px;width:0;background:var(--saffron);border-radius:2px}
+.mini .pbtn{width:38px;height:38px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,640px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm);text-align:center}
+.nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a .pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full)}
+.nav a.on{color:var(--ink)}.nav a.on .pill{background:var(--saffron);color:var(--on-saffron)}
+body.detail .brandlogo{display:none}
+.player{flex-basis:100%;display:flex;align-items:center;gap:var(--space-2);font-size:13px;color:var(--ink-soft)}.player input{flex:1;min-width:0;accent-color:var(--saffron);min-height:var(--touch-min)}
+.ib.sm{width:40px;height:40px;font-size:13px}.ib[aria-pressed="true"]{background:var(--surface-300);border-color:var(--kumkum)}
+body.detail #listview{display:none}body:not(.detail) #detail{display:none}
+body.detail .mini{display:none}
+.syncbar{position:sticky;bottom:0;margin-top:var(--space-3)}
+
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+
+<div class="top" id="topbar">
+  <a class="ib" id="backBtn" href="#" aria-label="Back" data-i18n-attr="aria-label:back" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="brandlogo" href="/" title="AcharyaJi"><img class="logo" src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a>
+  <h1 id="ttl" data-i18n="tile.bhajan">Aarti &amp; Bhajan</h1>
+  <button class="ib" id="szDn" type="button" aria-label="Smaller text" data-i18n-attr="aria-label:a.size.dn" hidden>A−</button>
+  <button class="ib" id="szUp" type="button" aria-label="Larger text" data-i18n-attr="aria-label:a.size.up" hidden>A+</button>
+  <div class="player" id="player" hidden>
+    <button class="pbtn" id="pp" type="button" aria-label="Play or pause"></button>
+    <span id="tCur">0:00</span><input id="seekr" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="tTot">0:00</span>
+    <button class="ib sm" id="loop" type="button" aria-pressed="false" aria-label="Repeat" data-i18n-attr="aria-label:a.loop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14 3v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ib sm" id="spd" type="button" aria-label="Speed">1x</button>
+  </div>
+</div>
+
+<main id="listview">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabAarti" data-kind="aarti" data-i18n="a.aarti">Aarti</button><button type="button" role="tab" id="tabBhajan" data-kind="bhajan" data-i18n="a.bhajan">Bhajan</button></div>
+  <button class="today" id="today" type="button" hidden></button>
+  <div class="chips" id="chips" role="group"></div>
+  <ul class="list" id="list"></ul>
+</main>
+
+<section id="detail" aria-live="off">
+  <div class="hd"><span class="av" id="dAv" aria-hidden="true"></span><small id="dDeity"></small></div>
+  <p class="note2" id="noAudio" data-i18n="a.noaudio" hidden>No recording added yet. You can read the lyrics and sing along yourself.</p>
+  <div class="lyr" id="lyr"></div>
+  <div class="ctl syncbar" id="syncbar" hidden>
+    <button class="btn p" id="tapBtn" type="button">Next verse starts here (Space)</button>
+    <button class="btn" id="undoBtn" type="button">Undo</button>
+    <button class="btn" id="saveBtn" type="button">Save timings</button>
+    <p class="note2" id="syncMsg" style="flex-basis:100%"></p>
+  </div>
+</section>
+
+<div class="mini" id="mini" hidden><span class="av" id="mAv" aria-hidden="true"></span><div class="t" id="mT"><b id="mTitle"></b><div class="bar"><i id="mBar"></i></div></div><button class="pbtn" id="mPP" type="button" aria-label="Play or pause"></button></div>
+
+<nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
+  <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Pooja Vidhi</span></a>
+  <a href="/#panchang"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span data-i18n="tile.panchang">Panchang</span></a>
+  <a href="aarti.html" class="on" aria-current="page"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span data-i18n="tile.bhajan">Aarti &amp; Bhajan</span></a>
+  <a href="index.html#library"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="4.500" r="1.300"/><circle cx="18.500" cy="8" r="1.300"/><circle cx="18.500" cy="16" r="1.300"/><circle cx="12" cy="19.500" r="1.300"/><circle cx="5.500" cy="16" r="1.300"/><circle cx="5.500" cy="8" r="1.300"/></svg></span><span data-i18n="tile.mantra">Mantra Jaap</span></a>
+</nav>
+
+<audio id="au" preload="metadata"></audio>
+<script src="aartis.js"></script>
+<script src="i18n.js"></script>
+<script>try { I18N.localize(null, null, AARTIS); } catch (e) {}</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const t = (k, v) => I18N.t(k, v), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LIST = AARTIS.LIST, au = $('au'), SYNC = new URLSearchParams(location.search).get('sync');
+const ICON = { chev: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', play: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>', pause: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>' };
+let AUD = {}, IMG = {}, kind = localStorage.getItem('acharya.aartiKind') === 'bhajan' ? 'bhajan' : 'aarti', dsel = 'all', cur = null, TIMES = null, lastScroll = 0, sync = [];
+const SZ = [17, 19, 21, 24, 28, 32]; let sz = Math.min(SZ.length - 1, Math.max(0, +localStorage.getItem('acharya.aartiSz') || 2));
+const item = (id) => LIST.find((x) => x.id === id);
+const dname = (d) => AARTIS.DEITIES[d] || d;
+const locale = () => ({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN', te: 'te-IN' })[I18N.lang()] || 'hi-IN';
+const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+function avatar(el, d) {
+  el.textContent = ''; const f = IMG[d];
+  if (f) { const i = document.createElement('img'); i.alt = ''; i.src = 'img/deities/' + f; i.onerror = () => { el.textContent = Array.from(dname(d))[0] || '🙏'; }; el.appendChild(i); } else el.textContent = Array.from(dname(d).replace(/^(श्री|माँ)\s*/, ''))[0] || '🙏';
+}
+const hasAudio = (id) => !!(AUD[id] && AUD[id].audio);
+function renderList() {
+  $('tabAarti').setAttribute('aria-selected', String(kind === 'aarti')); $('tabBhajan').setAttribute('aria-selected', String(kind === 'bhajan'));
+  const items = LIST.filter((x) => x.kind === kind), ds = [...new Set(items.map((x) => x.deity))];
+  if (dsel !== 'all' && !ds.includes(dsel)) dsel = 'all';
+  $('chips').innerHTML = '<button type="button" data-d="all" aria-pressed="' + (dsel === 'all') + '">' + esc(t('a.all')) + '</button>' + ds.map((d) => '<button type="button" data-d="' + d + '" aria-pressed="' + (dsel === d) + '">' + esc(dname(d)) + '</button>').join('');
+  const show = items.filter((x) => dsel === 'all' || x.deity === dsel);
+  $('list').innerHTML = show.length ? '' : '<li class="empty">' + esc(t('a.empty')) + '</li>';
+  show.forEach((x) => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.className = 'row'; b.type = 'button'; b.dataset.id = x.id;
+    b.innerHTML = '<span class="av"></span><span class="t"><b>' + esc(x.title) + '</b><small>' + esc(dname(x.deity)) + ' · ' + esc(t('a.verses', { n: x.verses.length })) + '</small></span><span class="go" aria-hidden="true">' + ICON[hasAudio(x.id) ? 'play' : 'chev'] + '</span>';
+    avatar(b.querySelector('.av'), x.deity); li.appendChild(b); $('list').appendChild(li);
+  });
+  // आज की आरती: वार के अनुसार
+  const W = ['jai-lakshmi-ramana', 'om-jai-shiv-omkara', 'aarti-kije-hanuman-lala-ki', 'jai-ganesh-deva', 'om-jai-jagdish-hare', 'om-jai-lakshmi-mata', 'aarti-kije-hanuman-lala-ki'];
+  const wd = new Date().getDay(), td = item(W[wd]), tb = $('today');
+  tb.hidden = !td || kind !== 'aarti';
+  if (td) { tb.dataset.id = td.id; tb.innerHTML = '<span class="pbtn" aria-hidden="true">' + ICON[hasAudio(td.id) ? 'play' : 'chev'] + '</span><span><small>' + esc(new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(new Date()) + ' · ' + t('a.today')) + '</small><b>' + esc(td.title) + '</b><small>' + esc(dname(td.deity)) + '</small></span>'; }
+  paintMini();
+}
+
+// ---- पाठ और चलाना ----
+function renderLyrics() {
+  const L = $('lyr'); L.classList.toggle('sync', !!SYNC); L.style.setProperty('--lsz', SZ[sz] + 'px');
+  L.innerHTML = cur.verses.map((v, i) => '<p data-i="' + i + '"' + ((SYNC || (TIMES && hasAudio(cur.id))) ? ' class="tap"' : '') + '>' + esc(v) + '</p>').join('');
+}
+async function openItem(id, play) {
+  const it = item(id); if (!it) return;
+  const same = cur && cur.id === id; cur = it; TIMES = null;
+  document.body.classList.add('detail'); $('backBtn').hidden = false; $('szDn').hidden = $('szUp').hidden = false;
+  $('ttl').innerHTML = '<small>' + esc(t(it.kind === 'aarti' ? 'a.aarti' : 'a.bhajan')) + '</small>' + esc(it.title);
+  avatar($('dAv'), it.deity); $('dDeity').textContent = dname(it.deity);
+  const a = AUD[id], has = hasAudio(id);
+  $('player').hidden = !has; $('noAudio').hidden = has || !!SYNC;
+  if (has && !same) { au.src = a.audio; au.playbackRate = +($('spd').dataset.r || 1); if (a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } } }
+  else if (has && same && a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } }
+  if (!has) { au.pause(); au.removeAttribute('src'); au.load(); }
+  renderLyrics(); paintPP(); window.scrollTo(0, 0);
+  if (play && has) au.play().catch(() => {});
+  if (SYNC) { $('syncbar').hidden = false; $('player').hidden = false; sync = []; paintSync(); }
+}
+function closeItem() { document.body.classList.remove('detail'); $('player').hidden = true; $('backBtn').hidden = true; $('szDn').hidden = $('szUp').hidden = true; $('ttl').textContent = t('tile.bhajan'); window.scrollTo(0, 0); renderList(); }
+function paintPP() { const playing = !au.paused && !au.ended; $('pp').innerHTML = ICON[playing ? 'pause' : 'play']; $('pp').setAttribute('aria-label', t(playing ? 'a.pause' : 'a.play')); $('mPP').innerHTML = ICON[playing ? 'pause' : 'play']; }
+function paintMini() {
+  const show = !!(cur && hasAudio(cur.id) && au.src && (!au.paused || au.currentTime > 0)) && !document.body.classList.contains('detail');
+  $('mini').hidden = !show; if (show) { $('mTitle').textContent = cur.title; avatar($('mAv'), cur.deity); }
+}
+function activeVerse(time) { if (!TIMES) return -1; let k = -1; for (let i = 0; i < TIMES.length; i++) if (time + 0.15 >= TIMES[i]) k = i; return k; }
+function paintTime() {
+  const d = au.duration || 0, c = au.currentTime || 0;
+  $('tCur').textContent = fmt(c); $('tTot').textContent = fmt(d); if (d && document.activeElement !== $('seekr')) $('seekr').value = (c / d) * 100;
+  $('mBar').style.width = d ? (c / d) * 100 + '%' : '0';
+  if (!cur || !TIMES) return;
+  const k = activeVerse(c), ps = $('lyr').children;
+  for (let i = 0; i < ps.length; i++) ps[i].classList.toggle('now', i === k);
+  if (k >= 0 && !au.paused && Date.now() - lastScroll > 2500) ps[k].scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+au.addEventListener('timeupdate', paintTime); au.addEventListener('loadedmetadata', paintTime);
+['play', 'pause', 'ended'].forEach((e) => au.addEventListener(e, () => { paintPP(); paintMini(); }));
+au.addEventListener('error', () => { if (au.getAttribute('src')) { $('noAudio').hidden = false; $('noAudio').textContent = t('a.err'); } });
+window.addEventListener('wheel', () => { lastScroll = Date.now(); }, { passive: true }); window.addEventListener('touchmove', () => { lastScroll = Date.now(); }, { passive: true });
+const toggle = () => { if (!au.src) return; au.paused ? au.play().catch(() => {}) : au.pause(); };
+$('pp').onclick = toggle; $('mPP').onclick = toggle;
+$('seekr').oninput = () => { if (au.duration) au.currentTime = (au.duration * $('seekr').value) / 100; };
+$('loop').onclick = () => { au.loop = !au.loop; $('loop').setAttribute('aria-pressed', String(au.loop)); };
+$('spd').onclick = () => { const R = [0.75, 1, 1.25], n = R[(R.indexOf(+($('spd').dataset.r || 1)) + 1) % R.length]; $('spd').dataset.r = n; $('spd').textContent = n + 'x'; au.playbackRate = n; };
+$('szUp').onclick = () => { sz = Math.min(SZ.length - 1, sz + 1); localStorage.setItem('acharya.aartiSz', sz); $('lyr').style.setProperty('--lsz', SZ[sz] + 'px'); };
+$('szDn').onclick = () => { sz = Math.max(0, sz - 1); localStorage.setItem('acharya.aartiSz', sz); $('lyr').style.setProperty('--lsz', SZ[sz] + 'px'); };
+$('lyr').onclick = (e) => { const p = e.target.closest('p[data-i]'); if (!p || SYNC) return; if (TIMES && TIMES[+p.dataset.i] != null && au.src) { au.currentTime = TIMES[+p.dataset.i]; au.play().catch(() => {}); } };
+
+// ---- सूची के बटन ----
+$('tabAarti').onclick = () => { kind = 'aarti'; dsel = 'all'; localStorage.setItem('acharya.aartiKind', kind); renderList(); };
+$('tabBhajan').onclick = () => { kind = 'bhajan'; dsel = 'all'; localStorage.setItem('acharya.aartiKind', kind); renderList(); };
+$('chips').onclick = (e) => { const b = e.target.closest('button[data-d]'); if (b) { dsel = b.dataset.d; renderList(); } };
+function go(id) {   // उपयोगकर्ता के टैप पर: ऑडियो इसी टैप में शुरू करना (ब्राउज़र स्वतः-चलाना रोकते हैं)
+  const it = item(id), has = hasAudio(id);
+  if (has && !(cur && cur.id === id)) { au.src = AUD[id].audio; au.playbackRate = +($('spd').dataset.r || 1); au.play().catch(() => {}); }
+  else if (has && au.paused) au.play().catch(() => {});
+  cur = it; location.hash = id;
+}
+$('list').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) go(b.dataset.id); };
+$('today').onclick = () => go($('today').dataset.id);
+$('mT').onclick = () => { if (cur) location.hash = cur.id; };
+$('backBtn').onclick = (e) => { e.preventDefault(); if (location.hash) history.back(); else closeItem(); };
+function route() { const id = decodeURIComponent(location.hash.slice(1)); if (id && item(id)) { const keep = cur && cur.id === id && au.src; cur = null; if (keep) { cur = item(id); } openItem(id, false); } else if (document.body.classList.contains('detail')) closeItem(); }
+window.addEventListener('hashchange', route);
+
+// ---- समय-निर्धारण (केवल ?sync=<id>): ऑडियो चलाते हुए हर पद की शुरुआत पर दबाइए ----
+function paintSync() { $('syncMsg').textContent = 'Verses marked: ' + sync.length + ' / ' + cur.verses.length + (sync.length ? ' · last at ' + fmt(sync[sync.length - 1]) : ''); [...$('lyr').children].forEach((p, i) => p.classList.toggle('now', i === sync.length - 1)); }
+function tap() { if (!SYNC || !cur || sync.length >= cur.verses.length) return; sync.push(Math.round(au.currentTime * 100) / 100); paintSync(); }
+$('tapBtn').onclick = tap; $('undoBtn').onclick = () => { sync.pop(); paintSync(); };
+document.addEventListener('keydown', (e) => { if (SYNC && e.code === 'Space' && !/INPUT|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); tap(); } });
+$('saveBtn').onclick = async () => {
+  if (sync.length !== cur.verses.length) { $('syncMsg').textContent = 'Mark all ' + cur.verses.length + ' verses first.'; return; }
+  const r = await fetch('/api/aarti-times', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: cur.id, times: sync }) });
+  $('syncMsg').textContent = r.ok ? 'Saved audio/aarti/' + cur.id + '.times.json: reload without ?sync to see highlighting.' : 'Could not save (open this page on the same computer as the server).';
+};
+
+async function load() {
+  try { AUD = await (await fetch('/api/aarti-audio', { cache: 'no-store' })).json(); } catch (e) { AUD = {}; }
+  try { IMG = await (await fetch('/api/deity-images', { cache: 'no-store' })).json(); } catch (e) { IMG = {}; }
+  I18N.apply(); renderList(); route();
+  if (SYNC && item(SYNC)) location.hash = SYNC;
+}
+document.addEventListener('langchange', () => { I18N.apply(); renderList(); if (cur && document.body.classList.contains('detail')) { const k = cur.id; cur = null; openItem(k, false); } });
+load();
+</script>
+</body>
+</html>

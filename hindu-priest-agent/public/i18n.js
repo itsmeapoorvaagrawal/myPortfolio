@@ -9,6 +9,8 @@
       'nav.sections': 'Main sections', 'd.hello': 'Namaste', 'd.hello.n': 'Namaste, {name}', 'd.tithi': 'Tithi', 'd.nak': 'Nakshatra', 'd.yoga': 'Yoga', 'd.till': 'till {t}', 'd.next': 'tomorrow',
       'd.sunrise': 'Sunrise', 'd.sunset': 'Sunset', 'd.abhijit': 'Abhijit muhurat', 'd.rahu': 'Rahu Kaal', 'd.color': 'Lucky colour', 'd.number': 'Lucky number', 'd.dir': 'Lucky direction',
       'd.upay': "Today's remedy", 'd.ai': '✦ AI summary', 'd.table': 'From the panchang', 'd.fill': 'Fill your profile for a note by rashi', 'd.placeNote': 'Timings are for {city}. Add a listed town in Profile for your own place.', 'd.err': 'Could not load today’s panchang. Check the connection and reopen.',
+      'a.aarti': 'Aarti', 'a.bhajan': 'Bhajan', 'a.today': "Today's aarti", 'a.all': 'All', 'a.verses': '{n} verses', 'a.play': 'Play', 'a.pause': 'Pause', 'a.loop': 'Repeat', 'a.size.up': 'Larger text', 'a.size.dn': 'Smaller text',
+      'a.noaudio': 'No recording added yet. You can read the lyrics and sing along yourself.', 'a.err': 'The recording could not be played. You can still read the lyrics.', 'a.empty': 'Nothing here yet.',
       'tile.pooja': 'Pooja Vidhi', 'cap.pooja': 'Step-by-step pooja', 'cap.pooja.n': '{n} poojas, step by step',
       'tile.panchang': 'Panchang', 'cap.panchang': "Today's tithi and auspicious time",
       'tile.bhajan': 'Aarti & Bhajan', 'cap.bhajan': 'Listen and sing along',
@@ -41,6 +43,8 @@
       'nav.sections': 'मुख्य विभाग', 'd.hello': 'नमस्ते', 'd.hello.n': 'नमस्ते, {name} जी', 'd.tithi': 'तिथि', 'd.nak': 'नक्षत्र', 'd.yoga': 'योग', 'd.till': '{t} तक', 'd.next': 'कल',
       'd.sunrise': 'सूर्योदय', 'd.sunset': 'सूर्यास्त', 'd.abhijit': 'अभिजित मुहूर्त', 'd.rahu': 'राहुकाल', 'd.color': 'शुभ रंग', 'd.number': 'शुभ अंक', 'd.dir': 'शुभ दिशा',
       'd.upay': 'आज का उपाय', 'd.ai': '✦ AI सार', 'd.table': 'पंचांग से', 'd.fill': 'राशि के अनुसार संदेश के लिए प्रोफ़ाइल भरें', 'd.placeNote': 'समय {city} के अनुसार हैं। अपने नगर के लिए प्रोफ़ाइल में सूची वाला नगर लिखें।', 'd.err': 'आज का पंचांग नहीं मिला। नेटवर्क देखकर फिर खोलिए।',
+      'a.aarti': 'आरती', 'a.bhajan': 'भजन', 'a.today': 'आज की आरती', 'a.all': 'सभी', 'a.verses': '{n} पद', 'a.play': 'चलाइए', 'a.pause': 'रोकें', 'a.loop': 'दोहराएँ', 'a.size.up': 'बड़े अक्षर', 'a.size.dn': 'छोटे अक्षर',
+      'a.noaudio': 'इसकी रिकॉर्डिंग अभी नहीं जुड़ी है। आप पाठ देखकर स्वयं गा सकते हैं।', 'a.err': 'रिकॉर्डिंग चल नहीं पाई। आप पाठ देख सकते हैं।', 'a.empty': 'यहाँ अभी कुछ नहीं है।',
       'tile.pooja': 'पूजा विधि', 'cap.pooja': 'चरण-दर-चरण पूजा', 'cap.pooja.n': '{n} पूजा, चरण-दर-चरण',
       'tile.panchang': 'पंचांग', 'cap.panchang': 'आज की तिथि और शुभ मुहूर्त',
       'tile.bhajan': 'आरती और भजन', 'cap.bhajan': 'सुनिए और साथ गाइए',
@@ -109,7 +113,7 @@
     document.addEventListener('change', (e) => { const s = e.target; if (s && s.matches && s.matches('select[data-lang-select]')) set(s.value, s.dataset.langSelect === 'menu' ? 'menu' : undefined); });
   }
   // पूजा और मंत्र-संग्रह की सामग्री (नाम, चरण, अर्थ, सामग्री...) चुनी भाषा में; श्लोक/मंत्र का पाठ (sloka, text) कभी नहीं बदलता
-  function localize(POOJAS, MANTRAS) {
+  function localize(POOJAS, MANTRAS, AARTIS) {
     const L = lang(), g = GENL.includes(L) && gen(L); if (!g) return;
     const C = g.content, set1 = (o, f, id) => { const v = C[id]; if (v != null && typeof o[f] === 'string') o[f] = v; };
     (POOJAS || []).forEach((p) => {
@@ -117,6 +121,7 @@
       ['samagri', 'prep', 'do', 'dont'].forEach((f) => (p[f] || []).forEach((x, i) => { const v = C['p.' + p.id + '.' + f + '.' + i]; if (v != null) p[f][i] = v; }));
       (p.steps || []).forEach((st, i) => ['title', 'instruction', 'meaning'].forEach((f) => set1(st, f, 'p.' + p.id + '.steps.' + i + '.' + f)));
     });
+    if (AARTIS) { Object.keys(AARTIS.DEITIES).forEach((d) => { const v = C['a.d.' + d]; if (v != null) AARTIS.DEITIES[d] = v; }); AARTIS.LIST.forEach((x) => set1(x, 'title', 'a.' + x.id + '.title')); }
     (MANTRAS || []).forEach((d) => { set1(d, 'name', 'm.' + d.id + '.name'); d.items.forEach((it) => ['title', 'meaning', 'use'].forEach((f) => set1(it, f, 'm.' + it.id + '.' + f))); });
   }
   const api = { t, lang, menuLang, set, apply, D, localize, NAMES, gen, GENL };

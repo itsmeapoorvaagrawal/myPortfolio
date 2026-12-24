@@ -147,3 +147,10 @@ Page language is set in Profile (default Hindi); the hamburger menu has its own 
 - **Voice:** the hosted voice follows the script of the text (Telugu, Tamil, Gujarati, Devanagari → Hindi, Latin → Indian English) by swapping the
   locale in `GOOGLE_TTS_VOICE` (e.g. `hi-IN-Chirp3-HD-Charon` → `te-IN-Chirp3-HD-Charon`). Microphone recognition uses the chosen language.
 - Still Hindi everywhere: the Lakshmi pooja book flow (`knowledge/`), and Hindi keyword shortcuts for voice commands (other languages go through the model).
+
+## Aarti & Bhajan page (`aarti.html`)
+
+Tabs for Aarti and Bhajan, an "aaj ki aarti" card by weekday, deity filter, and a sing-along view (lyrics in large text, text size, repeat,
+speed, seek, mini-player while browsing). Audio is **your own recordings** in `public/audio/aarti/<id>.mp3` (see the README there); with no
+recording the lyrics still show. Lyrics live in `public/aartis.js` (traditional texts; please proofread). Titles and deity names are
+translated by `tools/translate.js` like the rest. Audio stops when you leave the page.

@@ -31,6 +31,7 @@ function units() {
       ['samagri', 'prep', 'do', 'dont'].forEach((f) => (p[f] || []).forEach((t, i) => add(`p.${p.id}.${f}.${i}`, t)));
       (p.steps || []).forEach((st, i) => ['title', 'instruction', 'meaning'].forEach((f) => add(`p.${p.id}.steps.${i}.${f}`, st[f])));   // sloka कभी नहीं
     });
+    const AAR = require(path.join(ROOT, 'public', 'aartis.js')); Object.entries(AAR.DEITIES).forEach(([k, v]) => add(`a.d.${k}`, v)); AAR.LIST.forEach((x) => add(`a.${x.id}.title`, x.title));
     MANTRAS.forEach((d) => { add(`m.${d.id}.name`, d.name); d.items.forEach((it) => ['title', 'meaning', 'use'].forEach((f) => add(`m.${it.id}.${f}`, it[f]))); });   // text (मंत्र) कभी नहीं
   }
   return LIMIT ? U.slice(0, LIMIT) : U;

@@ -83,7 +83,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm)}
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav a .pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full)}
-.nav a:hover{color:var(--ink)}.nav a.soon{opacity:.62}
+.nav a:hover{color:var(--ink)}
 /* drawer */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;opacity:0;pointer-events:none;transition:opacity .18s}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,86vw);z-index:40;background:var(--surface-200);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .18s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + var(--toran-height) + var(--space-3)) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));visibility:hidden}
@@ -143,7 +143,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
 <nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
   <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Pooja Vidhi</span></a>
   <a href="#panchang"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span data-i18n="tile.panchang">Panchang</span></a>
-  <a href="#" class="soon" data-soon="tile.bhajan"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span data-i18n="tile.bhajan">Aarti &amp; Bhajan</span></a>
+  <a href="aarti.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span data-i18n="tile.bhajan">Aarti &amp; Bhajan</span></a>
   <a href="index.html#library"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="4.500" r="1.300"/><circle cx="18.500" cy="8" r="1.300"/><circle cx="18.500" cy="16" r="1.300"/><circle cx="12" cy="19.500" r="1.300"/><circle cx="5.500" cy="16" r="1.300"/><circle cx="5.500" cy="8" r="1.300"/></svg></span><span data-i18n="tile.mantra">Mantra Jaap</span></a>
 </nav>
 
@@ -244,7 +244,6 @@ menuBtn.addEventListener('click', () => setMenu(true));
 $('closeBtn').addEventListener('click', () => setMenu(false));
 $('scrim').addEventListener('click', () => setMenu(false));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false); });
-document.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setMenu(false); say(I18N.t('soon.say', { name: I18N.t(a.dataset.soon) })); }));
 </script>
 </body>
 </html>
