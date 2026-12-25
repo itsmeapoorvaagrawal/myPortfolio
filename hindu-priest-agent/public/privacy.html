@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-title-key="f.privacy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Privacy Policy</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body{margin:0;background:var(--surface-100,#FFF9F1);color:var(--ink,#3A130C);font:16px/26px var(--font-body,sans-serif)}
+.toran{pointer-events:none;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height,10px);background:var(--kumkum,#A4161A);z-index:40;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+main{max-width:760px;margin:0 auto;padding:12px 16px 24px}
+.card{background:var(--surface-200,#fff);border:1px solid var(--line,#F0CFA6);border-radius:14px;padding:16px;margin:0 0 12px}
+.card h2{margin:0 0 4px;font:400 19px/28px var(--font-display,serif)}.card p{margin:0;overflow-wrap:anywhere}
+.note{padding:10px 14px;border-radius:10px;background:var(--surface-300,#FFE9CF);font-size:14px;line-height:22px;margin:0 0 12px}
+.meta{color:var(--ink-soft,#7B4B3A);font-size:14px;margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="f.privacy">Privacy Policy</h1></div></header>
+<main>
+<p class="note" data-i18n="lg.draft">Draft: full details will be added and reviewed before release.</p>
+<section class="card"><h2 data-i18n="lg.p1.h">About this app</h2><p data-i18n="lg.p1.b">AcharyaJi is a devotional app for poojas, mantras, aartis and the daily panchang. This page explains in plain words what information it handles.</p></section>
+<section class="card"><h2 data-i18n="lg.p2.h">Kept on your device</h2><p data-i18n="lg.p2.b">Your name, gotra, town, date of birth, rashi, photo and language are saved only in your browser on this device. Signing out erases them.</p></section>
+<section class="card"><h2 data-i18n="lg.p3.h">Sent to our server</h2><p data-i18n="lg.p3.b">What you type or say to AcharyaJi, the name, gotra and town you give during a pooja, and the town and rashi used for the daily note are sent to our server to prepare a reply. To do this, text may be passed to an AI service that writes the reply and to a text-to-speech service that reads it aloud.</p></section>
+<section class="card"><h2 data-i18n="lg.p4.h">Messages you send us</h2><p data-i18n="lg.p4.b">If you use Contact us, your name, contact detail and message are stored so that we can read and reply to them.</p></section>
+<section class="card"><h2 data-i18n="lg.p5.h">Fonts and tracking</h2><p data-i18n="lg.p5.b">The app does not contain advertising or analytics trackers. Fonts are loaded from Google Fonts, so your device contacts Google to fetch them.</p></section>
+<section class="card"><h2 data-i18n="lg.p6.h">Your choices</h2><p data-i18n="lg.p6.b">You can erase everything stored on your device by signing out. To ask us to delete a message you sent, use Contact Us.</p></section>
+<section class="card"><h2 data-i18n="lg.p7.h">Changes</h2><p data-i18n="lg.p7.b">We may update this page. The date below shows when it was last changed.</p></section>
+<p class="meta" data-i18n="lg.updated">Last updated: [date to be added]</p>
+<p class="meta"><a href="/account/support" data-i18n="lg.questions" style="color:inherit">Questions? Use Contact Us.</a></p>
+</main>
+<footer class="sh-foot"><p data-i18n="f.rights">© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal" data-i18n-attr="aria-label:f.legal"><a href="/privacy" data-i18n="f.privacy">Privacy Policy</a><a href="/terms" data-i18n="f.terms">Terms of Service</a><a href="/account/support" data-i18n="f.contact">Contact Us</a></div></footer>
+<script src="i18n.js"></script>
+<script>I18N.apply();</script>
+</body>
+</html>

@@ -160,3 +160,10 @@ translated by `tools/translate.js` like the rest. Audio stops when you leave the
 `public/shell.css` defines the shared top bar used by Home, Pooja Vidhi, Mantra, Aarti & Bhajan, Profile and Contact:
 `[← back] [logo] [title] ........ [page buttons]` (Home has the menu button instead of ←). Back goes up one level (a deity page → deity list → home);
 page buttons sit on the right (‹ › for deities, text size for aarti lyrics).
+
+## Legal pages
+
+`/privacy`, `/terms` and `/account/support` (the contact form) are served by the app itself (`privacy.html`, `terms.html`, `contact.html`), so
+on `z-acharyaji.com` they resolve to `z-acharyaji.com/privacy` etc. The privacy and terms texts are **drafts** written from what the app actually does;
+have them reviewed and fill in the "[date to be added]" and any company details. Text lives in `public/i18n.js` (keys `lg.*`); re-run
+`node tools/translate.js --only ui` after editing.

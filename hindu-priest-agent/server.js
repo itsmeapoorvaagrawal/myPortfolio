@@ -312,6 +312,8 @@ async function chatInner({ messages, image, state, lang }, T) {
 }
 
 const contactHits = new Map();
+// सुंदर पते: z-acharyaji.com/privacy, /terms, /account/support (संपर्क पृष्ठ)
+const ROUTES = { '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 http.createServer(async (req, res) => {
@@ -512,7 +514,7 @@ http.createServer(async (req, res) => {
     }
     let urlPath; try { urlPath = decodeURIComponent(req.url.split('?')[0]); } catch (e) { res.writeHead(400); return res.end('bad url'); }   // %20 वाले फ़ाइल-नाम भी चलें
     if (urlPath.includes('\0')) { res.writeHead(400); return res.end('bad url'); }
-    const file = path.join(__dirname, 'public', urlPath === '/' ? 'home.html' : urlPath === '/trace' ? 'trace.html' : path.normalize(urlPath).replace(/^(\.\.[/\\])+/, ''));
+    const file = path.join(__dirname, 'public', urlPath === '/' ? 'home.html' : urlPath === '/trace' ? 'trace.html' : ROUTES[urlPath.replace(/\/$/, '')] ? ROUTES[urlPath.replace(/\/$/, '')] : path.normalize(urlPath).replace(/^(\.\.[/\\])+/, ''));
     if (!file.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
     const size = fs.statSync(file).size, type = MIME[path.extname(file)] || 'application/octet-stream';
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
