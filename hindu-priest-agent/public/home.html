@@ -42,7 +42,7 @@ body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body)
 :root{--logo-size:40px}
 .iconbtn{display:grid;place-items:center;width:var(--touch-min);height:var(--touch-min);border-radius:var(--radius-full);border:0;background:transparent;color:var(--ink);cursor:pointer}
 .iconbtn:hover{background:var(--surface-300)}
-main{flex:1;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:var(--space-2) var(--space-4) var(--space-5)}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:var(--space-2) var(--space-4) var(--space-3)}
 .mark{color:var(--kumkum);margin-bottom:var(--space-2)}
 h1{margin:0;font:400 clamp(44px,9vw,64px)/1.25 var(--font-display);text-align:center}
 .tag{margin:var(--space-1) 0 var(--space-2);font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
@@ -68,7 +68,7 @@ h1{margin:0;font:400 clamp(44px,9vw,64px)/1.25 var(--font-display);text-align:ce
 .lucky{grid-template-columns:repeat(3,minmax(0,1fr))}.lucky>div{text-align:center;padding:8px 4px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--saffron);vertical-align:-1px;margin-right:4px}
 .sumrow{margin-top:var(--space-3)}
-.sumrow .sh{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);color:var(--ink-soft);font-size:12px}
+.sumrow .sh{display:flex;align-items:center;justify-content:flex-start;gap:var(--space-2);color:var(--ink-soft);font-size:12px}
 .sumrow .badge{border:1px solid var(--line);border-radius:var(--radius-full);padding:0 var(--space-2);font-size:11px;line-height:18px;color:var(--ink-soft)}
 .sumrow p{margin:var(--space-1) 0 0;font-size:15.5px;line-height:26px}
 .upay{background:var(--surface-300);border-radius:10px;padding:10px var(--space-3);margin-top:var(--space-3);font-size:14.5px;line-height:22px}.upay b{color:var(--kumkum)}
@@ -76,8 +76,8 @@ h1{margin:0;font:400 clamp(44px,9vw,64px)/1.25 var(--font-display);text-align:ce
 @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
 .prof{display:inline-flex;align-items:center;min-height:var(--touch-min);color:var(--kumkum);font-weight:600;font-size:14px}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,640px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
 .nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm)}
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav a .pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full)}
@@ -136,7 +136,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
   </section>
   <p class="note" id="note" role="status" aria-live="polite"></p>
 </main>
-<footer class="sh-foot"><p data-i18n="f.rights">© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal" data-i18n-attr="aria-label:f.legal"><a href="/privacy" data-i18n="f.privacy">Privacy Policy</a><a href="/terms" data-i18n="f.terms">Terms of Service</a><a href="/account/support" data-i18n="f.contact">Contact Us</a></div></footer>
+<footer class="sh-foot" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
 
 
 <nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
@@ -160,7 +160,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
     <div class="langrow" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language"><span data-i18n="nav.language">Language</span><select class="langsel" data-lang-select="menu" data-lang-scope="menu" aria-label="Language"></select></div>
   </nav>
   <div class="foot"><button type="button" id="signOut" class="signout"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="nav.signout">Sign out</span></button></div>
-<footer class="sh-foot in-menu"><p data-i18n="f.rights">© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal" data-i18n-attr="aria-label:f.legal"><a href="/privacy" data-i18n="f.privacy">Privacy Policy</a><a href="/terms" data-i18n="f.terms">Terms of Service</a><a href="/account/support" data-i18n="f.contact">Contact Us</a></div></footer>
+<footer class="sh-foot in-menu" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
 </aside>
 
 <script src="i18n.js"></script>

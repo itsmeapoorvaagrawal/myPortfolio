@@ -1,27 +1,29 @@
 /* सभी पेजों का एक जैसा शीर्ष: [← वापस] [लोगो] [शीर्षक] ........ [दाहिनी ओर के बटन]
    होम में ← की जगह मेनू (☰) है। उपयोग: <header class="sh-top"><div class="sh-in"> ... </div></header> */
 .sh-top{position:sticky;top:0;z-index:30;flex:none;background:var(--surface-100,#FFF9F1);border-bottom:1px solid var(--line,#F0CFA6);padding-top:calc(env(safe-area-inset-top,0px) + var(--toran-height,10px))}
-.sh-in{display:flex;align-items:center;gap:8px;max-width:760px;min-height:60px;margin:0 auto;padding:8px 12px}
+.sh-in{display:flex;align-items:center;gap:8px;max-width:760px;min-height:60px;margin:0 auto;padding:8px 16px}
 .sh-btn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--border-strong,#A9714A);border-radius:8px;background:var(--surface-200,#fff);color:var(--ink,#3A130C);cursor:pointer;text-decoration:none;font:600 15px var(--font-body,sans-serif)}
 .sh-btn:hover{background:var(--surface-300,#FFE9CF)}
 .sh-btn[aria-pressed="true"]{background:var(--surface-300,#FFE9CF);border-color:var(--kumkum,#A4161A)}
-.sh-btn.plain{border-color:transparent;background:transparent}.sh-btn.plain:hover{background:var(--surface-300,#FFE9CF)}
+.sh-btn.plain{border-color:transparent;background:transparent;margin-left:-10px}.sh-btn.plain:hover{background:var(--surface-300,#FFE9CF)}
 .sh-logo{display:inline-flex;flex:none;padding:2px;border-radius:12px}.sh-logo:hover{background:var(--surface-300,#FFE9CF)}
 .sh-logo img{width:40px;height:40px;border-radius:10px;display:block}
 .sh-title{flex:1 1 0;min-width:0;margin:0;font:400 22px/28px var(--font-display,serif);color:var(--ink,#3A130C);overflow-wrap:anywhere}
 .sh-title small{display:block;font:400 12px/16px var(--font-body,sans-serif);color:var(--ink-soft,#7B4B3A)}
 .sh-title span{display:block}
 .sh-act{display:flex;gap:8px;flex:none;margin-left:auto}
-.sh-sub{max-width:760px;margin:0 auto;padding:0 12px 8px}
-/* पाद (footer): अधिकार-पंक्ति और कानूनी कड़ियाँ */
-.sh-foot{max-width:760px;margin:var(--space-5,24px) auto 0;padding:16px;border-top:1px solid var(--line,#F0CFA6);text-align:center;color:var(--ink-soft,#7B4B3A);font-size:13px;line-height:20px}
-.sh-foot p{margin:0 0 4px}
-.sh-foot .sh-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
-.sh-foot .sh-links a{display:inline-flex;padding:0;justify-content:flex-start;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:2px}
-.sh-foot a:hover{color:var(--ink,#3A130C)}
-.sh-foot.in-menu{margin:0;padding:12px 12px 0;border-top:0;text-align:left}.sh-foot.in-menu .sh-links{justify-content:flex-start;gap:0 14px}
+.sh-sub{max-width:760px;margin:0 auto;padding:0 16px 8px}
+/* पाद (footer): सदा अंग्रेज़ी में; पेज की सामग्री जितनी चौड़ाई */
+.sh-foot{width:100%;max-width:760px;margin:var(--space-4,16px) auto 0;padding:0 16px;box-sizing:border-box}
+.sh-foot .box{border-top:1px solid var(--line,#F0CFA6);padding:10px 0 0;text-align:center;color:var(--ink-soft,#7B4B3A);font-size:13px;line-height:20px}
+.sh-foot p{margin:0 0 2px}
+.sh-foot .sh-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
+.sh-foot .sh-links a{display:inline-flex;align-items:center;min-height:36px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.sh-foot .sh-links a:hover{color:var(--ink,#3A130C)}
+.sh-foot .sh-links i{font-style:normal}
+.sh-foot.in-menu{margin:0;padding:12px 12px 0}.sh-foot.in-menu .box{border-top:0;padding:0;text-align:left}.sh-foot.in-menu .sh-links{justify-content:flex-start}
 /* Need Help? बटन और सहायक चैट */
-.sh-btn.help{width:auto;min-width:44px;padding:0 10px;gap:6px;border-radius:999px;background:var(--saffron,#F28C28);border-color:var(--saffron,#F28C28);color:var(--on-saffron,#3A130C)}
+.sh-btn.help{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:44px;padding:0 10px;gap:6px;border-radius:999px;background:var(--saffron,#F28C28);border-color:var(--saffron,#F28C28);color:var(--on-saffron,#3A130C)}
 .sh-btn.help:hover{filter:brightness(.96);background:var(--saffron,#F28C28)}
 .sh-btn.help .lbl{display:none;font-weight:600;font-size:14px;white-space:nowrap}
 @media (min-width:560px){.sh-btn.help .lbl{display:inline}}
