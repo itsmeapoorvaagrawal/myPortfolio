@@ -151,6 +151,7 @@ const FEST = [
   ['गीता जयंती', 'Gita Jayanti', 8, 11, 'sunrise'], ['तुलसी विवाह', 'Tulsi Vivah', 7, 12, 'sunrise'], ['वैकुंठ एकादशी', 'Vaikuntha Ekadashi', 9, 11, 'sunrise'], ['रथ सप्तमी', 'Ratha Saptami', 10, 7, 'sunrise'], ['महालया (सर्वपितृ) अमावस्या', 'Mahalaya (Sarva Pitru) Amavasya', 5, 30, 'aparahna'], ['वसंत पंचमी', 'Vasant Panchami', 10, 5, 'madhyahna'], ['महाशिवरात्रि', 'Maha Shivratri', 10, 29, 'nishitha'], ['होलिका दहन', 'Holika Dahan', 11, 15, 'pradosh', 'night'],
 ].map(([hi, en, month, tithi, rule, noBhadra]) => ({ name: N(hi, en), month, tithi, rule, noBhadra }));
 
+const AYANA = [N('उत्तरायण', 'Uttarayan'), N('दक्षिणायन', 'Dakshinayan')];
 const HOLI = N('होली (धुलेंडी)', 'Holi (Dhulandi)'), SANKRANTI = N('मकर संक्रांति / पोंगल / उत्तरायण / माघ बिहू', 'Makar Sankranti / Pongal / Uttarayan / Magh Bihu'), LOHRI = N('लोहड़ी / भोगी', 'Lohri / Bhogi'), MESHA = N('मेष संक्रांति (बैसाखी / विशु / पुथांडु)', 'Mesha Sankranti (Baisakhi / Vishu / Puthandu)'), ONAM = N('ओणम (तिरुवोणम)', 'Onam (Thiruvonam)');
 const FEST_CACHE = new Map();
 function festivalMap(year, place) {   // {'YYYY-MM-DD': [नाम...]}: पूरे वर्ष के लिए एक बार गणना
@@ -219,8 +220,10 @@ function compute(dateStr, place) {
     rahu: { from: Math.round(st.rise + seg * (RAHU - 1)), to: Math.round(st.rise + seg * RAHU) },
     abhijit: { from: Math.round(st.rise + mu * 7), to: Math.round(st.rise + mu * 8) },
     yamaganda: seg8(YAMA_SEG[wd]), gulika: seg8(GULIKA_SEG[wd]),
+    brahma: { from: Math.round(st.rise - 96 * 60000), to: Math.round(st.rise - 48 * 60000) }, godhuli: { from: Math.round(st.set - 12 * 60000), to: Math.round(st.set + 12 * 60000) },
+    ayana: AYANA[(sidSun(at) >= 90 && sidSun(at) < 270) ? 1 : 0],
     karana: { name: karanaName(kIdx), end: kEnd }, moonrise: mr.rise, moonset: mr.set,
-    moonSign: { name: RASHI_NAME[moonSign], end: moonSignEnd }, sunSign: { name: RASHI_NAME[sunSign] },
+    moonSign: { idx: moonSign, name: RASHI_NAME[moonSign], end: moonSignEnd }, sunSign: { idx: sunSign, name: RASHI_NAME[sunSign] },
     samvat: { vikram: vsYear, shaka: vsYear - 135 }, adhik: lm.adhik ? ADHIK : null,
     choghadiya: choghadiya(wd, st.rise, st.set, nxt),
     festivals: (festivalMap(y, place)[dateStr] || []),
@@ -254,7 +257,7 @@ function names() {
   DAYTAB.forEach((r) => [r[0], r[2], r[3], r[4]].forEach(add));
   Object.values(TITHITAB).forEach((r) => [r[0], r[1]].forEach(add));
   add(DAYTAB[0][3]); out.add('श्री सत्यनारायण / चंद्र देव'); out.add('सत्यनारायण जी का स्मरण करें और खीर या दूध का दान करें'); out.add('पितृ देव'); out.add('संध्या को दीपक जलाएँ और ज़रूरतमंद को भोजन कराएँ');
-  KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
+  KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); AYANA.forEach(add); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
   return [...out];
 }
 module.exports = { compute, lucky, findCity, RASHIS, CITIES, names, festivalMap };

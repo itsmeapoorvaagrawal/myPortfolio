@@ -182,7 +182,7 @@ Month calendar (Sunday first) with each day's sunrise tithi, markers for Purnima
 below (beside the calendar on wide screens). The AI note appears only for today; other dates use the calculated table text. Month data comes from
 `GET /api/panchang-month?month=YYYY-MM&place=`; the selected date is kept in the URL hash (`panchang.html#2027-03-14`).
 
-### What the Panchang details show
+### What the Panchang details show (tabs: auspicious/avoid times, Moon & Sun, Choghadiya)
 Tithi (with end time, paksha, lunar month, Adhik flag), nakshatra, yoga, karana, Vikram Samvat and Shaka year,
 sunrise/sunset, moonrise/moonset, Abhijit muhurat, Rahu Kaal, Yamaganda, Gulika Kaal, Choghadiya (day and night), moon sign and sun sign, festivals,
 and the lucky colour/number/direction with the summary and remedy. All of it is calculated in `panchang.js` (no service). Festivals are found by
