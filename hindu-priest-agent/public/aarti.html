@@ -186,7 +186,6 @@ function renderList() {
   const wd = new Date().getDay(), td = item(W[wd]), tb = $('today');
   tb.hidden = !td || kind !== 'aarti';
   if (td) { tb.dataset.id = td.id; tb.innerHTML = '<span class="pbtn" aria-hidden="true">' + ICON.play + '</span><span><small>' + esc(new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(new Date()) + ' · ' + t('a.today')) + '</small><b>' + esc(td.title) + '</b><small>' + esc(dname(td.deity)) + '</small></span>'; }
-  const un = AUD._unmatched; if (LOCAL && un && un.length) { const li = document.createElement('li'); li.className = 'hint'; li.textContent = 'Owner note (localhost only): these audio files do not match any aarti id and are ignored: ' + un.join(', ') + '. Rename them to the ids in public/aartis.js.'; $('list').appendChild(li); }
   paintMini();
 }
 
@@ -203,7 +202,7 @@ async function openItem(id, play) {
   avatar($('dAv'), it.deity); $('dDeity').textContent = dname(it.deity);
   const a = AUD[id], has = hasAudio(id);
   $('player').hidden = false; $('player').classList.toggle('off', !has); ['pp', 'seekr', 'loop', 'spd'].forEach((k) => { $(k).disabled = !has; });
-  $('noAudio').hidden = has || !!SYNC; $('noAudio').textContent = t('a.noaudio'); if (!has && LOCAL) { const h = document.createElement('div'); h.className = 'hint'; h.textContent = 'Owner note (shown only on localhost): add audio/aarti/' + id + '.mp3 (any of .mp3 .m4a .ogg .wav; spaces/underscores in the file name are fine).'; $('noAudio').appendChild(h); }
+  $('noAudio').hidden = has || !!SYNC; $('noAudio').textContent = t('a.noaudio');
   if (has && !same) { au.src = a.audio; au.playbackRate = +($('spd').dataset.r || 1); if (a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } } }
   else if (has && same && a.times) { try { TIMES = await (await fetch(a.times, { cache: 'no-store' })).json(); } catch (e) { TIMES = null; } }
   if (!has) { au.pause(); au.removeAttribute('src'); au.load(); }
