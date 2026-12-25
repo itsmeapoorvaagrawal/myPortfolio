@@ -148,7 +148,7 @@ const FEST = [
   ['शारदीय नवरात्रि आरंभ', 'Sharad Navratri begins', 6, 1, 'sunrise'], ['दुर्गा अष्टमी', 'Durga Ashtami', 6, 8, 'sunrise'], ['महानवमी', 'Maha Navami', 6, 9, 'sunrise'], ['विजयादशमी (दशहरा)', 'Vijayadashami (Dussehra)', 6, 10, 'aparahna'], ['शरद पूर्णिमा', 'Sharad Purnima', 6, 15, 'pradosh'],
   ['करवा चौथ', 'Karwa Chauth', 6, 19, 'pradosh'], ['धनतेरस', 'Dhanteras', 6, 28, 'pradosh'], ['दीपावली (लक्ष्मी पूजन)', 'Diwali (Lakshmi Pujan)', 6, 30, 'pradosh'],
   ['गोवर्धन पूजा', 'Govardhan Puja', 7, 1, 'sunrise'], ['भाई दूज', 'Bhai Dooj', 7, 2, 'aparahna'], ['छठ पूजा (संध्या अर्घ्य)', 'Chhath Puja (evening arghya)', 7, 6, 'pradosh'], ['देवउठनी एकादशी', 'Dev Uthani Ekadashi', 7, 11, 'sunrise'], ['कार्तिक पूर्णिमा', 'Kartik Purnima', 7, 15, 'pradosh'],
-  ['गीता जयंती', 'Gita Jayanti', 8, 11, 'sunrise'], ['वसंत पंचमी', 'Vasant Panchami', 10, 5, 'madhyahna'], ['महाशिवरात्रि', 'Maha Shivratri', 10, 29, 'nishitha'], ['होलिका दहन', 'Holika Dahan', 11, 15, 'pradosh', 'night'],
+  ['गीता जयंती', 'Gita Jayanti', 8, 11, 'sunrise'], ['तुलसी विवाह', 'Tulsi Vivah', 7, 12, 'sunrise'], ['वैकुंठ एकादशी', 'Vaikuntha Ekadashi', 9, 11, 'sunrise'], ['रथ सप्तमी', 'Ratha Saptami', 10, 7, 'sunrise'], ['महालया (सर्वपितृ) अमावस्या', 'Mahalaya (Sarva Pitru) Amavasya', 5, 30, 'aparahna'], ['वसंत पंचमी', 'Vasant Panchami', 10, 5, 'madhyahna'], ['महाशिवरात्रि', 'Maha Shivratri', 10, 29, 'nishitha'], ['होलिका दहन', 'Holika Dahan', 11, 15, 'pradosh', 'night'],
 ].map(([hi, en, month, tithi, rule, noBhadra]) => ({ name: N(hi, en), month, tithi, rule, noBhadra }));
 
 // ---- तिथि का महत्व: परंपरागत, सर्वमान्य मान्यताएँ संक्षेप में (कृष्ण पक्ष में अलग हो तो SIG_K) ----
@@ -173,7 +173,7 @@ const SIG_K = { 3: N('संकष्टी चतुर्थी: गणेश 
 const SIG_PURNIMA = N('पूर्ण चंद्र की तिथि: नदी स्नान और दान, सत्यनारायण कथा, लक्ष्मी-विष्णु पूजन और कई व्रत।', 'Full-moon tithi: river bath and charity, Satyanarayan katha, Lakshmi-Vishnu puja and many fasts.');
 const SIG_AMAVASYA = N('पितरों की तिथि: तर्पण, श्राद्ध, दान और दीपदान। इस दिन नए कार्य आरंभ करने से बचा जाता है; दीपावली की अमावस्या पर लक्ष्मी पूजन।', 'Tithi of the ancestors: tarpan, shraddha, charity and lamp offerings. New ventures are usually avoided; Lakshmi puja on Diwali Amavasya.');
 const tithiNote = (idx, shukla) => (idx === 14 ? (shukla ? SIG_PURNIMA : SIG_AMAVASYA) : (!shukla && SIG_K[idx]) || SIG[idx]);
-const HOLI = N('होली (धुलेंडी)', 'Holi (Dhulandi)'), SANKRANTI = N('मकर संक्रांति', 'Makar Sankranti');
+const HOLI = N('होली (धुलेंडी)', 'Holi (Dhulandi)'), SANKRANTI = N('मकर संक्रांति / पोंगल / उत्तरायण / माघ बिहू', 'Makar Sankranti / Pongal / Uttarayan / Magh Bihu'), LOHRI = N('लोहड़ी / भोगी', 'Lohri / Bhogi'), MESHA = N('मेष संक्रांति (बैसाखी / विशु / पुथांडु)', 'Mesha Sankranti (Baisakhi / Vishu / Puthandu)'), ONAM = N('ओणम (तिरुवोणम)', 'Onam (Thiruvonam)');
 const FEST_CACHE = new Map();
 function festivalMap(year, place) {   // {'YYYY-MM-DD': [नाम...]}: पूरे वर्ष के लिए एक बार गणना
   const city = findCity(place) || DEFAULT_CITY, key = year + '|' + city.hi;
@@ -203,7 +203,11 @@ function festivalMap(year, place) {   // {'YYYY-MM-DD': [नाम...]}: पू�
     });
     if (f.name.en === 'Holika Dahan') { const day = Object.keys(out).find((k) => out[k].includes(f.name)); if (day) add(iso(Date.parse(day) + DAY), HOLI); }
   });
-  rows.forEach((r, i) => { const nx = rows[i + 1]; if (nx && r.date.slice(0, 4) === String(year) && sidSun(r.rise) < 270 && sidSun(nx.rise) >= 270 && sidSun(nx.rise) < 280) { let lo = r.rise, hi = nx.rise; for (let k = 0; k < 30; k++) { const mid = (lo + hi) / 2; sidSun(mid) >= 270 ? (hi = mid) : (lo = mid); } add(hi <= r.set ? r.date : nx.date, SANKRANTI); } });
+  // सौर पर्व: सूर्य के प्रवेश का दिन (प्रवेश दिन में सूर्यास्त से पहले हो तो उसी दिन, वरना अगले दिन)
+  const sankranti = (test, name, extra) => rows.forEach((r, i) => { const nx = rows[i + 1]; if (nx && r.date.slice(0, 4) === String(year) && test(sidSun(r.rise), sidSun(nx.rise))) { let lo = r.rise, hi = nx.rise; for (let k = 0; k < 30; k++) { const mid = (lo + hi) / 2; test(sidSun(r.rise), sidSun(mid)) ? (hi = mid) : (lo = mid); } const day = hi <= r.set ? r.date : nx.date; add(day, name); if (extra) add(iso(Date.parse(day) - DAY), extra); } });
+  sankranti((a0, a1) => a0 < 270 && a1 >= 270 && a1 < 280, SANKRANTI, LOHRI);
+  sankranti((a0, a1) => a0 > 350 && (a1 < 10 || a1 >= 360), MESHA);
+  rows.forEach((r) => { if (r.date.slice(0, 4) !== String(year)) return; const sl = sidSun(r.rise); if (sl >= 120 && sl < 150 && Math.floor(sidMoon(r.rise + (r.set - r.rise) / 2) / (360 / 27)) === 21 && !(out[iso(Date.parse(r.date) - DAY)] || []).includes(ONAM)) add(r.date, ONAM); });
   FEST_CACHE.set(key, out); if (FEST_CACHE.size > 40) FEST_CACHE.delete(FEST_CACHE.keys().next().value);
   return out;
 }
@@ -272,7 +276,7 @@ function names() {
   DAYTAB.forEach((r) => [r[0], r[2], r[3], r[4]].forEach(add));
   Object.values(TITHITAB).forEach((r) => [r[0], r[1]].forEach(add));
   add(DAYTAB[0][3]); out.add('श्री सत्यनारायण / चंद्र देव'); out.add('सत्यनारायण जी का स्मरण करें और खीर या दूध का दान करें'); out.add('पितृ देव'); out.add('संध्या को दीपक जलाएँ और ज़रूरतमंद को भोजन कराएँ');
-  SIG.forEach(add); Object.values(SIG_K).forEach(add); add(SIG_PURNIMA); add(SIG_AMAVASYA); KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); add(HOLI); add(SANKRANTI); FEST.forEach((f) => add(f.name));
+  SIG.forEach(add); Object.values(SIG_K).forEach(add); add(SIG_PURNIMA); add(SIG_AMAVASYA); KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
   return [...out];
 }
 module.exports = { compute, lucky, findCity, RASHIS, CITIES, names, festivalMap };

@@ -97,7 +97,7 @@ main{width:100%;max-width:760px;margin:0 auto;padding:var(--space-2) var(--space
 .fh{margin:var(--space-3) 0 0;font:400 16px/24px var(--font-display);color:var(--ink)}.fnote{margin:var(--space-1) 0 0;font-size:12px;line-height:18px;color:var(--ink-soft)}
 .chip2.fest{background:var(--kumkum);color:#fff}
 .sig{margin-top:var(--space-3);padding:10px var(--space-3);border-left:3px solid var(--kumkum);background:var(--surface-100);border-radius:0 10px 10px 0}.sig b{display:block;font-size:13px;line-height:20px;color:var(--kumkum)}.sig p{margin:2px 0 0;font-size:14.5px;line-height:22px}.sig small{color:var(--ink-soft);font-size:12px}
-.cho{margin-top:var(--space-3)}.cho summary{cursor:pointer;min-height:var(--touch-min);display:flex;align-items:center;font:400 17px/24px var(--font-display)}
+.cho{margin-top:var(--space-2)}.cho{border-top:1px solid var(--line)}.cho summary{cursor:pointer;min-height:var(--touch-min);display:flex;align-items:center;justify-content:space-between;font:400 17px/24px var(--font-display);list-style:none}.cho summary::-webkit-details-marker{display:none}.cho summary::after{content:'▾';font-size:16px;color:var(--ink-soft);transition:transform .15s}.cho[open] summary::after{transform:rotate(180deg)}
 .cho h3{margin:var(--space-2) 0 4px;font:600 13px/20px var(--font-body);color:var(--ink-soft)}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cg span{display:block;padding:6px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:19px}.cg span b{display:block;font-size:14px}
 .cg .good{background:#E7F3E3;border-color:#BFDDB7}.cg .bad{background:#FBE6E3;border-color:#F0B9B1}.cg .mid{background:var(--surface-100)}
@@ -217,9 +217,9 @@ async function paintDetail() {
       + (fest ? '<div class="chips">' + fest + '</div>' : '')
       + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name), t('pn.karana') + ': ' + L(P.karana.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
       + '<div class="sig"><b>' + esc(t('pn.sig')) + '</b><p>' + esc(L(P.tithi.note)) + '</p><small>' + esc(t('pn.sigNote')) + '</small></div>'
-      + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('pn.moonrise', tm(P.moonrise)) + cell('pn.moonset', tm(P.moonset))
-      + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + cell('pn.yama', rng(P.yamaganda.from, P.yamaganda.to, tz), 'bad') + cell('pn.gulika', rng(P.gulika.from, P.gulika.to, tz), 'bad')
-      + cell('pn.moonsign', esc(nameOf(P.moonSign)) + ' <small>(' + esc(till(P.moonSign.end)) + ')</small>') + cell('pn.sunsign', esc(nameOf(P.sunSign))) + '</div>'
+      + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + '</div>'
+      + '<details class="cho"><summary>' + esc(t('pn.more')) + '</summary><div class="pg">' + cell('pn.moonrise', tm(P.moonrise)) + cell('pn.moonset', tm(P.moonset)) + cell('pn.yama', rng(P.yamaganda.from, P.yamaganda.to, tz), 'bad') + cell('pn.gulika', rng(P.gulika.from, P.gulika.to, tz), 'bad')
+      + cell('pn.moonsign', esc(nameOf(P.moonSign)) + ' <small>(' + esc(till(P.moonSign.end)) + ')</small>') + cell('pn.sunsign', esc(nameOf(P.sunSign))) + '</div></details>'
       + '<details class="cho"><summary>' + esc(t('pn.cho')) + '</summary><h3>' + esc(t('pn.chod')) + '</h3>' + cg(P.choghadiya.day) + '<h3>' + esc(t('pn.chon')) + '</h3>' + cg(P.choghadiya.night)
       + '<div class="cleg"><span>🟢 ' + esc(t('pn.cgood')) + '</span><span>⚪ ' + esc(t('pn.cmid')) + '</span><span>🔴 ' + esc(t('pn.cbad')) + '</span></div></details>'
       + '<div class="pg lucky">' + cell('d.color', '<span class="dot"></span>' + esc(col)) + cell('d.number', esc(num)) + cell('d.dir', esc(dir)) + '</div>'
