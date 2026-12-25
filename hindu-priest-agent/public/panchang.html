@@ -229,11 +229,12 @@ async function paintDetail() {
       + (fest ? '<div class="chips">' + fest + '</div>' : '')
       + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name), t('pn.karana') + ': ' + L(P.karana.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
       + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + '</div>'
-      + '<div class="tabs" role="tablist">' + [['pn.t1', 1], ['pn.t2', 2], ['pn.t3', 3]].map(([k, n]) => '<button type="button" role="tab" data-tab="' + n + '" aria-selected="' + (n === TAB) + '">' + esc(t(k)) + '</button>').join('') + '</div>'
-      + '<div class="tp" id="tp">' + tabHtml(P, tz) + '</div>'
       + '<div class="pg lucky">' + cell('d.color', '<span class="dot"></span>' + esc(col)) + cell('d.number', esc(num)) + cell('d.dir', esc(dir)) + '</div>'
       + '<div class="sumrow"><span class="badge">' + esc(t(ai ? 'd.ai' : 'd.table')) + '</span><p>' + esc((a || r.fallback).summary) + '</p></div>'
-      + '<div class="upay"><b>' + esc(t('d.upay')) + ':</b> ' + esc((a || r.fallback).upay) + '</div></div>';
+      + '<div class="upay"><b>' + esc(t('d.upay')) + ':</b> ' + esc((a || r.fallback).upay) + '</div>'
+      + '<div class="tabs" role="tablist">' + [['pn.t1', 1], ['pn.t2', 2], ['pn.t3', 3]].map(([k, n]) => '<button type="button" role="tab" data-tab="' + n + '" aria-selected="' + (n === TAB) + '">' + esc(t(k)) + '</button>').join('') + '</div>'
+      + '<div class="tp" id="tp">' + tabHtml(P, tz) + '</div>'
+      + '</div>';
   };
   draw(r.fallback);
   if (sel === TODAY) {   // केवल आज के लिए मॉडल का AI सार; बाकी तारीख़ों के लिए तालिका वाला सार (ताकि देखते रहने पर मॉडल न बुलाया जाए)
