@@ -104,7 +104,7 @@ through the speaker could stop the pooja. Settings (top bar):
 `public/index.html` में `GOOGLE_EVERYWHERE = true`: बातचीत, पूजा के श्लोक और **मेनू (मंत्र संग्रह) के मंत्र**, सब पहले Google Charon से; वह न चले तो Aryan की रिकॉर्डिंग, फिर ब्राउज़र की आवाज़। मेनू के मंत्र फिर से रिकॉर्डिंग-पहले चाहिए तो `false`।
 
 ## मंत्र और श्लोक संग्रह अब पूरा पेज है
-होम के "मंत्र जाप" टाइल पर टैप करने पर `index.html#library` खुलता है: साइड-ओवरले नहीं, पूरा पेज (ऊपर बाईं ओर पीछे का तीर होम पर लौटाता है; देवता टाइल-ग्रिड में हैं, मंत्र कार्ड-ग्रिड में; खोज नहीं है; "अनुकूलन" बटन में अर्थ भी बोलना, आवाज़ और गति की पसंद)। ऐप के शीर्ष का हैमबर्गर हटा दिया गया। होम के हैमबर्गर में केवल चार मुख्य पेज हैं: पूजा विधि, पंचांग, भजन कीर्तन, मंत्र जाप।
+होम के "मंत्र जाप" टाइल पर टैप करने पर `index.html#library` खुलता है: साइड-ओवरले नहीं, पूरा पेज (ऊपर बाईं ओर पीछे का तीर होम पर लौटाता है; देवता टाइल-ग्रिड में हैं, मंत्र कार्ड-ग्रिड में; खोज नहीं है; "अनुकूलन" बटन में अर्थ भी बोलना, आवाज़ और गति की पसंद)। ऐप के शीर्ष का हैमबर्गर हटा दिया गया। होम के हैमबर्गर में केवल चार मुख्य पेज हैं: पूजन, पंचांग, भजन कीर्तन, मंत्र जाप।
 
 ## प्रोफ़ाइल, संपर्क, साइन आउट (होम के हैमबर्गर में)
 - हैमबर्गर के ऊपर उपयोगकर्ता की फ़ोटो और नाम (फ़ोटो न हो तो नाम का पहला अक्षर या कमल), फिर चार मुख्य पेज, फिर "प्रोफ़ाइल" और "संपर्क करें", सबसे नीचे "साइन आउट"।
@@ -157,7 +157,7 @@ translated by `tools/translate.js` like the rest. Audio stops when you leave the
 
 ## One header on every page
 
-`public/shell.css` defines the shared top bar used by Home, Pooja Vidhi, Mantra, Aarti & Bhajan, Profile and Contact:
+`public/shell.css` defines the shared top bar used by Home, Poojan, Mantra, Aarti & Bhajan, Profile and Contact:
 `[← back] [logo] [title] ........ [page buttons]` (Home has the menu button instead of ←). Back goes up one level (a deity page → deity list → home);
 page buttons sit on the right (‹ › for deities, text size for aarti lyrics).
 
@@ -173,4 +173,4 @@ have them reviewed and fill in the "[date to be added]" and any company details.
 A help button at the top right of every page opens a small chat (bottom sheet on phones, panel on desktop). Seven common questions are answered
 from fixed texts (translated into all six languages); a typed question goes to `POST /api/help`, which answers only about using the app
 (`HELP_SYSTEM` in `server.js` lists what the app does: update it when features change). Limits: 10 questions per minute per visitor, answers cached.
-Questions about poojas or mantras are redirected to Acharya Ji in Pooja Vidhi.
+Questions about poojas or mantras are redirected to Acharya Ji in Poojan.

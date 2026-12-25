@@ -1,7 +1,7 @@
 {
   "name": "आचार्य जी (AcharyaJi)",
   "short_name": "आचार्य जी",
-  "description": "आपके अपने पंडित जी: पूजा विधि, मंत्र और श्लोक",
+  "description": "आपके अपने पंडित जी: पूजन, मंत्र और श्लोक",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
