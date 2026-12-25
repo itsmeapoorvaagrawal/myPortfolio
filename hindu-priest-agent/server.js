@@ -416,7 +416,7 @@ http.createServer(async (req, res) => {
       if (!m || y < 1950 || y > 2100 || mo < 1 || mo > 12) { res.writeHead(400); return res.end('bad month'); }
       try {
         const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = [];
-        for (let d = 1; d <= n; d++) { const p = PANCHANG.compute(`${m[1]}-${m[2]}-${String(d).padStart(2, '0')}`, place); days.push({ d, wd: p.weekday, idx: p.tithi.idx, shukla: p.tithi.shukla, tithi: p.tithi.name, month: p.month }); }
+        for (let d = 1; d <= n; d++) { const p = PANCHANG.compute(`${m[1]}-${m[2]}-${String(d).padStart(2, '0')}`, place); days.push({ d, wd: p.weekday, idx: p.tithi.idx, shukla: p.tithi.shukla, tithi: p.tithi.name, month: p.month, adhik: p.adhik, fest: p.festivals }); }
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(JSON.stringify({ year: y, month: mo, first, days, place: PANCHANG.compute(`${m[1]}-${m[2]}-01`, place).place }));
       } catch (e) { res.writeHead(400); return res.end('bad request'); }
     }

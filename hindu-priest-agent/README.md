@@ -181,3 +181,10 @@ Month calendar (Sunday first) with each day's sunrise tithi, markers for Purnima
 "Today", and a jump sheet (tap the month title: pick a year and month, or choose a date; 1950 to 2100). Selecting a day shows its full panchang
 below (beside the calendar on wide screens). The AI note appears only for today; other dates use the calculated table text. Month data comes from
 `GET /api/panchang-month?month=YYYY-MM&place=`; the selected date is kept in the URL hash (`panchang.html#2027-03-14`).
+
+### What the Panchang details show
+Tithi (with end time, paksha, lunar month, Adhik flag), a short "importance of this tithi" note (traditional guidance), nakshatra, yoga, karana, Vikram Samvat and Shaka year,
+sunrise/sunset, moonrise/moonset, Abhijit muhurat, Rahu Kaal, Yamaganda, Gulika Kaal, Choghadiya (day and night), moon sign and sun sign, festivals,
+and the lucky colour/number/direction with the summary and remedy. All of it is calculated in `panchang.js` (no service). Festivals are found by
+tithi rules (Amanta lunar months, Adhik months skipped, Bhadra avoided for Holika Dahan and Raksha Bandhan); I checked 2025 and 2026 against known dates,
+but festival dates can differ by a day between traditions, so the page asks users to confirm with a local panchang. Vikram Samvat follows the Chaitra-start (north Indian) reckoning.

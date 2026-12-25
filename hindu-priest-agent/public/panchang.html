@@ -43,7 +43,7 @@ body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body)
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 main{width:100%;max-width:760px;margin:0 auto;padding:var(--space-2) var(--space-4) var(--space-3)}
 .cols{display:block}
-@media (min-width:900px){main{max-width:960px}.cols{display:grid;grid-template-columns:minmax(380px,440px) 1fr;gap:var(--space-4);align-items:start}.cols>.detail{position:sticky;top:84px}}
+@media (min-width:900px){main,.sh-in,.sh-foot{max-width:960px}.cols{display:grid;grid-template-columns:minmax(380px,440px) 1fr;gap:var(--space-4);align-items:start}.cols>.detail{position:sticky;top:84px}}
 .mh{display:flex;align-items:center;gap:var(--space-2)}
 .ab{display:inline-grid;place-items:center;flex:none;width:var(--touch-min);height:var(--touch-min);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink);cursor:pointer}
 .ab:hover{background:var(--surface-300)}
@@ -91,6 +91,18 @@ main{width:100%;max-width:760px;margin:0 auto;padding:var(--space-2) var(--space
 .go{display:flex;gap:8px;margin-top:var(--space-3)}.go input{flex:1;min-width:0;min-height:44px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:16px var(--font-body)}
 .go button{min-height:44px;padding:0 var(--space-5);border:0;border-radius:var(--radius-full);background:var(--saffron);color:var(--on-saffron);font:600 15px var(--font-body);cursor:pointer}
 .hint{margin:var(--space-2) 2px 0;font-size:12px;line-height:18px;color:var(--ink-soft)}
+.c .fs{position:absolute;top:3px;left:4px;font-size:10px;line-height:10px;color:var(--kumkum)}.c.sel .fs{color:var(--on-saffron)}
+.fl{margin:var(--space-3) 0 0;padding:0;list-style:none}.fl button{display:flex;gap:var(--space-3);align-items:center;width:100%;text-align:left;min-height:44px;padding:4px var(--space-3);border:1px solid var(--line);border-radius:10px;background:var(--surface-200);color:var(--ink);font:inherit;cursor:pointer;margin-bottom:6px}
+.fl .dn{flex:none;min-width:30px;font:400 20px/24px var(--font-display);text-align:center}.fl b{font-weight:600;font-size:14.5px;line-height:20px}
+.fh{margin:var(--space-3) 0 0;font:400 16px/24px var(--font-display);color:var(--ink)}.fnote{margin:var(--space-1) 0 0;font-size:12px;line-height:18px;color:var(--ink-soft)}
+.chip2.fest{background:var(--kumkum);color:#fff}
+.sig{margin-top:var(--space-3);padding:10px var(--space-3);border-left:3px solid var(--kumkum);background:var(--surface-100);border-radius:0 10px 10px 0}.sig b{display:block;font-size:13px;line-height:20px;color:var(--kumkum)}.sig p{margin:2px 0 0;font-size:14.5px;line-height:22px}.sig small{color:var(--ink-soft);font-size:12px}
+.cho{margin-top:var(--space-3)}.cho summary{cursor:pointer;min-height:var(--touch-min);display:flex;align-items:center;font:400 17px/24px var(--font-display)}
+.cho h3{margin:var(--space-2) 0 4px;font:600 13px/20px var(--font-body);color:var(--ink-soft)}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cg span{display:block;padding:6px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:19px}.cg span b{display:block;font-size:14px}
+.cg .good{background:#E7F3E3;border-color:#BFDDB7}.cg .bad{background:#FBE6E3;border-color:#F0B9B1}.cg .mid{background:var(--surface-100)}
+@media (prefers-color-scheme:dark){.cg .good{background:#1F3A24;border-color:#2F5C37}.cg .bad{background:#4A1F1A;border-color:#7A3027}}
+.cleg{display:flex;gap:var(--space-3);font-size:12px;color:var(--ink-soft);margin-top:6px}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm);text-align:center}
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -115,6 +127,7 @@ main{width:100%;max-width:760px;margin:0 auto;padding:var(--space-2) var(--space
       <div class="dow" id="dow" aria-hidden="true"></div>
       <div class="grid" id="grid" role="grid"></div>
       <div class="lg" id="lg"></div>
+      <div id="fests"></div>
     </section>
     <section class="detail" id="detail" aria-live="polite"></section>
   </div>
@@ -177,10 +190,12 @@ async function paintMonth() {
   $('mSub').textContent = seen.join(' · ');
   let h = ''; for (let i = 0; i < MONTH.first; i++) h += '<span class="c out" aria-hidden="true"></span>';
   MONTH.days.forEach((x) => {
-    const date = ymd(MONTH.year, MONTH.month, x.d), name = L(x.tithi), m = mk(x);
-    h += '<button type="button" class="c ' + (x.wd === 0 ? 'sun ' : '') + (x.shukla ? '' : 'kr ') + (date === TODAY ? 'today ' : '') + (date === sel ? 'sel' : '') + '" data-date="' + date + '" aria-pressed="' + (date === sel) + '" aria-label="' + esc(x.d + ', ' + name) + '">' + (m ? '<span class="mk ' + m + '"></span>' : '') + '<b>' + x.d + '</b><small>' + esc(name) + '</small></button>';
+    const date = ymd(MONTH.year, MONTH.month, x.d), name = L(x.tithi), m = mk(x), fs = (x.fest || []).length;
+    h += '<button type="button" class="c ' + (x.wd === 0 ? 'sun ' : '') + (x.shukla ? '' : 'kr ') + (date === TODAY ? 'today ' : '') + (date === sel ? 'sel' : '') + '" data-date="' + date + '" aria-pressed="' + (date === sel) + '" aria-label="' + esc(x.d + ', ' + name + (fs ? ', ' + x.fest.map(L).join(', ') : '')) + '">' + (fs ? '<span class="fs" aria-hidden="true">✦</span>' : '') + (m ? '<span class="mk ' + m + '"></span>' : '') + '<b>' + x.d + '</b><small>' + esc(name) + '</small></button>';
   });
   $('grid').innerHTML = h;
+  const fl = []; MONTH.days.forEach((x) => (x.fest || []).forEach((f) => fl.push({ d: x.d, n: L(f) })));
+  $('fests').innerHTML = fl.length ? '<h2 class="fh">' + esc(t('pn.festm')) + '</h2><ul class="fl">' + fl.map((f) => '<li><button type="button" data-date="' + ymd(MONTH.year, MONTH.month, f.d) + '"><span class="dn">' + f.d + '</span><b>' + esc(f.n) + '</b></button></li>').join('') + '</ul><p class="fnote">' + esc(t('pn.festnote')) + '</p>' : '';
 }
 const reqs = { n: 0 };
 async function paintDetail() {
@@ -194,9 +209,19 @@ async function paintDetail() {
     const dd = new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+P.date.slice(0, 4), +P.date.slice(5, 7) - 1, +P.date.slice(8)));
     const cell = (k, v, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><small>' + esc(t(k)) + '</small><b>' + v + '</b></div>';
     const col = a ? a.color : L(LK.color), num = a ? a.number : LK.number, dir = a ? a.direction : L(LK.direction), ai = a && a.src === 'ai';
-    box.innerHTML = '<div class="card"><h2 class="hello">' + esc(L(P.weekdayName) + ', ' + dd) + '</h2><p class="sub">' + esc([L(P.month) + ' ' + L(P.tithi.paksha) + ' ' + L(P.tithi.name), L(P.place)].join(' · ')) + '</p>'
-      + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
-      + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + '</div>'
+    const tm = (ms) => (ms ? fmtT(ms, tz) : '—'), nameOf = (c) => L(c.name);
+    const cg = (arr) => '<div class="cg">' + arr.map((c) => '<span class="' + c.kind + '"><b>' + esc(L(c.name)) + '</b>' + esc(rng(c.from, c.to, tz)) + '</span>').join('') + '</div>';
+    const fest = (P.festivals || []).map((f) => '<span class="chip2 fest">✦ ' + esc(L(f)) + '</span>').join('');
+    box.innerHTML = '<div class="card"><h2 class="hello">' + esc(L(P.weekdayName) + ', ' + dd) + '</h2><p class="sub">' + esc([(P.adhik ? L(P.adhik) + ' ' : '') + L(P.month) + ' ' + L(P.tithi.paksha) + ' ' + L(P.tithi.name), L(P.place)].join(' · ')) + '</p>'
+      + '<p class="sub">' + esc(t('pn.vs') + ' ' + P.samvat.vikram + ' · ' + t('pn.shaka') + ' ' + P.samvat.shaka) + '</p>'
+      + (fest ? '<div class="chips">' + fest + '</div>' : '')
+      + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name), t('pn.karana') + ': ' + L(P.karana.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
+      + '<div class="sig"><b>' + esc(t('pn.sig')) + '</b><p>' + esc(L(P.tithi.note)) + '</p><small>' + esc(t('pn.sigNote')) + '</small></div>'
+      + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('pn.moonrise', tm(P.moonrise)) + cell('pn.moonset', tm(P.moonset))
+      + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + cell('pn.yama', rng(P.yamaganda.from, P.yamaganda.to, tz), 'bad') + cell('pn.gulika', rng(P.gulika.from, P.gulika.to, tz), 'bad')
+      + cell('pn.moonsign', esc(nameOf(P.moonSign)) + ' <small>(' + esc(till(P.moonSign.end)) + ')</small>') + cell('pn.sunsign', esc(nameOf(P.sunSign))) + '</div>'
+      + '<details class="cho"><summary>' + esc(t('pn.cho')) + '</summary><h3>' + esc(t('pn.chod')) + '</h3>' + cg(P.choghadiya.day) + '<h3>' + esc(t('pn.chon')) + '</h3>' + cg(P.choghadiya.night)
+      + '<div class="cleg"><span>🟢 ' + esc(t('pn.cgood')) + '</span><span>⚪ ' + esc(t('pn.cmid')) + '</span><span>🔴 ' + esc(t('pn.cbad')) + '</span></div></details>'
       + '<div class="pg lucky">' + cell('d.color', '<span class="dot"></span>' + esc(col)) + cell('d.number', esc(num)) + cell('d.dir', esc(dir)) + '</div>'
       + '<div class="sumrow"><span class="badge">' + esc(t(ai ? 'd.ai' : 'd.table')) + '</span><p>' + esc((a || r.fallback).summary) + '</p></div>'
       + '<div class="upay"><b>' + esc(t('d.upay')) + ':</b> ' + esc((a || r.fallback).upay) + '</div></div>';
@@ -216,6 +241,7 @@ function step(dm) { let y = view.y, m = view.m + dm; if (m < 1) { m = 12; y--; }
 $('mPrev').onclick = () => step(-1); $('mNext').onclick = () => step(1);
 $('tdy').onclick = () => select(TODAY);
 $('grid').onclick = (e) => { const b = e.target.closest('.c[data-date]'); if (b) select(b.dataset.date); };
+$('fests').onclick = (e) => { const b = e.target.closest('button[data-date]'); if (b) { select(b.dataset.date); document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
 // ---- महीना/तारीख़ चुनने वाली शीट ----
 function paintPicker() {
   $('yNow').textContent = pickY;
