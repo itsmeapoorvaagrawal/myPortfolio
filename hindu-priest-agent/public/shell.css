@@ -45,3 +45,5 @@
 .hp-send{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--saffron,#F28C28);color:var(--on-saffron,#3A130C);font:600 15px var(--font-body,sans-serif);cursor:pointer}
 .hp-foot{margin:0;padding:0 16px 10px;text-align:center;font-size:13px}.hp-foot a{color:var(--ink-soft,#7B4B3A);display:inline-flex;align-items:center;min-height:36px}
 body.hp-open{overflow:hidden}
+/* पाद पहली स्क्रीन पर न दिखे: पृष्ठ की सामग्री कम से कम एक स्क्रीन (शीर्ष-पट्टी को छोड़कर) जितनी ऊँची, इसलिए पाद स्क्रॉल करने पर ही आता है */
+.sh-fill{min-height:calc(100vh - 72px);min-height:calc(100dvh - 72px)}
