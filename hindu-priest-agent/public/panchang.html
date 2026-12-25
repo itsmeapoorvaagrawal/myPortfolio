@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-title-key="tile.panchang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<title>Panchang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
+<link rel="stylesheet" href="shell.css">
+<style>
+/* Landing page, Kesar system: token names match the design system (tokens.json). Layout: toran edge, menu top left, wordmark and a pill search centred, four topic tiles below. */
+:root{
+  --surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;
+  --saffron:#F28C28;--on-saffron:#3A130C;--kumkum:#A4161A;--focus:#2457C5;
+  --shadow-search:0 2px 10px rgba(58,19,12,.16);--scrim:rgba(58,19,12,.45);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+  --radius-sm:8px;--radius-md:14px;--radius-full:999px;--touch-min:44px;--glyph-chip:40px;--toran-height:10px;
+  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",serif;--font-body:"Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Nirmala UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#B58566;
+  --saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--focus:#8FB4FF;--shadow-search:0 2px 10px rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--surface-100);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:26px;min-height:100dvh;display:flex;flex-direction:column;
+  padding-left:max(var(--space-4),env(safe-area-inset-left,0px));padding-right:max(var(--space-4),env(safe-area-inset-right,0px))}
+.toran{pointer-events:none;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height);background:var(--kumkum);z-index:35;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+main{width:100%;max-width:760px;margin:0 auto;padding:var(--space-2) var(--space-4) var(--space-3)}
+.cols{display:block}
+@media (min-width:900px){main{max-width:960px}.cols{display:grid;grid-template-columns:minmax(380px,440px) 1fr;gap:var(--space-4);align-items:start}.cols>.detail{position:sticky;top:84px}}
+.mh{display:flex;align-items:center;gap:var(--space-2)}
+.ab{display:inline-grid;place-items:center;flex:none;width:var(--touch-min);height:var(--touch-min);border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-200);color:var(--ink);cursor:pointer}
+.ab:hover{background:var(--surface-300)}
+.mt{flex:1;min-width:0;text-align:center;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:2px var(--space-2);border-radius:var(--radius-md);font:inherit}
+.mt:hover{background:var(--surface-300)}
+.mt b{display:block;font:400 22px/28px var(--font-display)}.mt small{display:block;color:var(--ink-soft);font-size:13px;line-height:18px}
+.tdy{display:block;margin:2px auto 0;min-height:36px;padding:0 var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:600 13px var(--font-body);cursor:pointer}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;color:var(--ink-soft);margin:var(--space-2) 0 4px}.dow span:first-child{color:var(--kumkum)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.c{position:relative;display:block;min-height:56px;padding:5px 1px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-200);color:var(--ink);text-align:center;font:inherit;cursor:pointer;min-width:0}
+.c b{display:block;font-size:16px;line-height:20px}.c small{display:block;font-size:10.5px;line-height:14px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px}
+.c.out{visibility:hidden;pointer-events:none}.c.sun b{color:var(--kumkum)}
+.c.kr{background:var(--surface-300);background:color-mix(in srgb,var(--surface-300) 45%,var(--surface-200))}
+.c.today{border:2px solid var(--kumkum);padding-top:4px}
+.c.sel{background:var(--saffron);border-color:var(--saffron)}.c.sel small,.c.sel b{color:var(--on-saffron)}
+.c .mk{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%}
+.mk.pur{background:var(--surface-200);border:1.5px solid var(--saffron)}.mk.ama{background:var(--ink)}.mk.eka{background:var(--kumkum)}
+.c.sel .mk.pur{border-color:var(--on-saffron)}
+.lg{display:flex;gap:var(--space-3);flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin:var(--space-2) 0 0}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.card{background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--space-3)}
+.cols>.detail .card{margin-top:0}
+.hello{margin:0;font:400 22px/30px var(--font-display);overflow-wrap:anywhere}
+.sub{margin:2px 0 0;color:var(--ink-soft);font-size:14px;line-height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}.chip2{background:var(--surface-300);border-radius:var(--radius-full);padding:2px var(--space-3);font-size:13px;line-height:22px}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--space-3)}
+.pg>div{background:var(--surface-100);border:1px solid var(--line);border-radius:10px;padding:10px var(--space-3);min-width:0}
+.pg small{display:block;color:var(--ink-soft);font-size:12px;line-height:18px}.pg b{font-weight:600;font-size:15px;line-height:22px}.pg .bad b{color:var(--kumkum)}
+.lucky{grid-template-columns:repeat(3,minmax(0,1fr))}.lucky>div{text-align:center;padding:8px 4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--saffron);vertical-align:-1px;margin-right:4px}
+.sumrow{margin-top:var(--space-3)}.sumrow .badge{display:inline-block;border:1px solid var(--line);border-radius:var(--radius-full);padding:0 var(--space-2);font-size:11px;line-height:18px;color:var(--ink-soft)}
+.sumrow p{margin:var(--space-1) 0 0;font-size:15.5px;line-height:26px}
+.upay{background:var(--surface-300);border-radius:10px;padding:10px var(--space-3);margin-top:var(--space-3);font-size:14.5px;line-height:22px}.upay b{color:var(--kumkum)}
+.skel{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--surface-300),var(--surface-100),var(--surface-300));margin:10px 0;animation:sk 1.4s linear infinite;background-size:200% 100%}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.note{min-height:22px;margin:var(--space-3) 0 0;font-size:14px;line-height:22px;color:var(--ink-soft);text-align:center}
+#picker{position:fixed;inset:0;z-index:60}#picker .scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface-100);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto}
+@media (min-width:640px){.sheet{left:50%;right:auto;bottom:auto;top:96px;width:420px;transform:translateX(-50%);border-radius:18px}}
+.sheet h2{margin:0 0 var(--space-2);text-align:center;font:400 14px/20px var(--font-body);color:var(--ink-soft)}
+.yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-2)}.yr b{font:400 26px/34px var(--font-display)}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mg button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface-200);color:var(--ink);font:600 15px var(--font-body);cursor:pointer}
+.mg button[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron)}.mg button.cur{border:2px solid var(--kumkum)}
+.go{display:flex;gap:8px;margin-top:var(--space-3)}.go input{flex:1;min-width:0;min-height:44px;padding:0 var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:16px var(--font-body)}
+.go button{min-height:44px;padding:0 var(--space-5);border:0;border-radius:var(--radius-full);background:var(--saffron);color:var(--on-saffron);font:600 15px var(--font-body);cursor:pointer}
+.hint{margin:var(--space-2) 2px 0;font-size:12px;line-height:18px;color:var(--ink-soft)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm);text-align:center}
+.nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a .pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full)}
+.nav a.on{color:var(--ink)}.nav a.on .pill{background:var(--saffron);color:var(--on-saffron)}
+
+</style>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="tile.panchang">Panchang</h1></div></header>
+<main class="sh-fill">
+  <div class="cols">
+    <section class="cal" aria-label="Calendar" data-i18n-attr="aria-label:pn.cal">
+      <div class="mh">
+        <button class="ab" id="mPrev" type="button" aria-label="Previous month" data-i18n-attr="aria-label:pn.prev"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="mt" id="mTitle" type="button" aria-haspopup="dialog"><b id="mName"></b><small id="mSub"></small></button>
+        <button class="ab" id="mNext" type="button" aria-label="Next month" data-i18n-attr="aria-label:pn.next"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <button class="tdy" id="tdy" type="button" data-i18n="pn.today">Today</button>
+      <div class="dow" id="dow" aria-hidden="true"></div>
+      <div class="grid" id="grid" role="grid"></div>
+      <div class="lg" id="lg"></div>
+    </section>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </div>
+  <p class="note" id="note" role="status"></p>
+</main>
+<footer class="sh-foot" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
+<nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
+  <a href="index.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Poojan</span></a>
+  <a href="panchang.html" class="on" aria-current="page"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span data-i18n="tile.panchang">Panchang</span></a>
+  <a href="aarti.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span data-i18n="tile.bhajan">Aarti &amp; Bhajan</span></a>
+  <a href="index.html#library"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="4.500" r="1.300"/><circle cx="18.500" cy="8" r="1.300"/><circle cx="18.500" cy="16" r="1.300"/><circle cx="12" cy="19.500" r="1.300"/><circle cx="5.500" cy="16" r="1.300"/><circle cx="5.500" cy="8" r="1.300"/></svg></span><span data-i18n="tile.mantra">Mantra Jaap</span></a>
+</nav>
+<div id="picker" hidden>
+  <div class="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pkT">
+    <h2 id="pkT" data-i18n="pn.pick">Pick a month or date</h2>
+    <div class="yr"><button class="ab" id="yPrev" type="button" aria-label="Previous year" data-i18n-attr="aria-label:pn.yprev"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="yNow"></b><button class="ab" id="yNext" type="button" aria-label="Next year" data-i18n-attr="aria-label:pn.ynext"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="mg" id="mg"></div>
+    <div class="go"><input type="date" id="dIn" min="1950-01-01" max="2100-12-31" aria-label="Go to a date" data-i18n-attr="aria-label:pn.date"><button id="dGo" type="button" data-i18n="pn.go">Go</button></div>
+    <p class="hint" data-i18n="pn.hint">Change the year with ‹ ›, tap a month, or choose a date (1950 to 2100).</p>
+  </div>
+</div>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script src="profile-store.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const t = (k, v) => I18N.t(k, v), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LOC = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN', te: 'te-IN' }, lang = () => I18N.lang(), loc = () => LOC[lang()] || 'hi-IN';
+const pad = (n) => String(n).padStart(2, '0'), ymd = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+const now = new Date(), TODAY = ymd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+const MINY = 1950, MAXY = 2100;
+const L = (o) => (o && (o[lang()] || o.en || o.hi)) || '';
+let view = { y: now.getFullYear(), m: now.getMonth() + 1 }, sel = TODAY, MONTH = null, pickY = view.y;
+const place = () => (PROFILE.get().place || '');
+const cache = new Map();
+async function getMonth(y, m) {
+  const key = y + '-' + pad(m) + '|' + place();
+  if (!cache.has(key)) cache.set(key, fetch('/api/panchang-month?month=' + y + '-' + pad(m) + '&place=' + encodeURIComponent(place())).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { cache.delete(key); throw e; }));
+  return cache.get(key);
+}
+function fmtT(ms, tz) { return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(ms).toUpperCase(); }
+function dayOf(ms, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(ms); }
+const rng = (a, b, tz) => { const x = fmtT(a, tz), y = fmtT(b, tz); return (x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x) + ' – ' + y; };
+const mk = (x) => (x.idx === 14 ? (x.shukla ? 'pur' : 'ama') : x.idx === 10 ? 'eka' : '');
+
+function paintStatic() {
+  const base = new Date(Date.UTC(2023, 0, 1));   // 1 जनवरी 2023 रविवार
+  $('dow').innerHTML = Array.from({ length: 7 }, (_, i) => '<span>' + esc(new Intl.DateTimeFormat(loc(), { weekday: 'short', timeZone: 'UTC' }).format(new Date(base.getTime() + i * 864e5))) + '</span>').join('');
+  $('lg').innerHTML = '<span><i style="background:var(--surface-200);border:1.5px solid var(--saffron)"></i>' + esc(t('pn.purnima')) + '</span><span><i style="background:var(--ink)"></i>' + esc(t('pn.amavasya')) + '</span><span><i style="background:var(--kumkum)"></i>' + esc(t('pn.ekadashi')) + '</span><span><i style="background:var(--surface-300);border:1px solid var(--line);border-radius:3px"></i>' + esc(t('pn.krishna')) + '</span>';
+  $('mPrev').toggleAttribute('disabled', view.y === MINY && view.m === 1); $('mNext').toggleAttribute('disabled', view.y === MAXY && view.m === 12);
+}
+function monthLabel(y, m) { return new Intl.DateTimeFormat(loc(), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 15))); }
+async function paintMonth() {
+  paintStatic();
+  $('mName').textContent = monthLabel(view.y, view.m) + ' ▾';
+  try { MONTH = await getMonth(view.y, view.m); } catch (e) { MONTH = null; $('grid').innerHTML = ''; $('note').textContent = t('pn.fail'); return; }
+  $('note').textContent = MONTH.place.matched || !place() ? '' : t('d.placeNote', { city: L(MONTH.place) });
+  const seen = []; MONTH.days.forEach((x) => { const n = L(x.month); if (n && !seen.includes(n)) seen.push(n); });
+  $('mSub').textContent = seen.join(' · ');
+  let h = ''; for (let i = 0; i < MONTH.first; i++) h += '<span class="c out" aria-hidden="true"></span>';
+  MONTH.days.forEach((x) => {
+    const date = ymd(MONTH.year, MONTH.month, x.d), name = L(x.tithi), m = mk(x);
+    h += '<button type="button" class="c ' + (x.wd === 0 ? 'sun ' : '') + (x.shukla ? '' : 'kr ') + (date === TODAY ? 'today ' : '') + (date === sel ? 'sel' : '') + '" data-date="' + date + '" aria-pressed="' + (date === sel) + '" aria-label="' + esc(x.d + ', ' + name) + '">' + (m ? '<span class="mk ' + m + '"></span>' : '') + '<b>' + x.d + '</b><small>' + esc(name) + '</small></button>';
+  });
+  $('grid').innerHTML = h;
+}
+const reqs = { n: 0 };
+async function paintDetail() {
+  const my = ++reqs.n, box = $('detail'), pr = PROFILE.get();
+  box.innerHTML = '<div class="card"><div class="skel"></div><div class="skel"></div><div class="skel" style="width:60%"></div></div>';
+  let r; try { r = await (await fetch('/api/panchang?date=' + sel + '&place=' + encodeURIComponent(place()) + '&lang=' + lang())).json(); } catch (e) { if (my === reqs.n) box.innerHTML = '<div class="card">' + esc(t('pn.fail')) + '</div>'; return; }
+  if (my !== reqs.n) return;
+  const draw = (a) => {
+    const P = r.panchang, tz = P.tz, LK = r.lucky;
+    const till = (ms) => t('d.till', { t: (dayOf(ms, tz) !== P.date ? t('d.next') + ' ' : '') + fmtT(ms, tz) });
+    const dd = new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+P.date.slice(0, 4), +P.date.slice(5, 7) - 1, +P.date.slice(8)));
+    const cell = (k, v, cls) => '<div' + (cls ? ' class="' + cls + '"' : '') + '><small>' + esc(t(k)) + '</small><b>' + v + '</b></div>';
+    const col = a ? a.color : L(LK.color), num = a ? a.number : LK.number, dir = a ? a.direction : L(LK.direction), ai = a && a.src === 'ai';
+    box.innerHTML = '<div class="card"><h2 class="hello">' + esc(L(P.weekdayName) + ', ' + dd) + '</h2><p class="sub">' + esc([L(P.month) + ' ' + L(P.tithi.paksha) + ' ' + L(P.tithi.name), L(P.place)].join(' · ')) + '</p>'
+      + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
+      + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + '</div>'
+      + '<div class="pg lucky">' + cell('d.color', '<span class="dot"></span>' + esc(col)) + cell('d.number', esc(num)) + cell('d.dir', esc(dir)) + '</div>'
+      + '<div class="sumrow"><span class="badge">' + esc(t(ai ? 'd.ai' : 'd.table')) + '</span><p>' + esc((a || r.fallback).summary) + '</p></div>'
+      + '<div class="upay"><b>' + esc(t('d.upay')) + ':</b> ' + esc((a || r.fallback).upay) + '</div></div>';
+  };
+  draw(r.fallback);
+  if (sel === TODAY) {   // केवल आज के लिए मॉडल का AI सार; बाकी तारीख़ों के लिए तालिका वाला सार (ताकि देखते रहने पर मॉडल न बुलाया जाए)
+    try { const q = 'date=' + sel + '&place=' + encodeURIComponent(place()) + '&lang=' + lang() + '&rashi=' + encodeURIComponent(pr.rashi || ''); const d = await (await fetch('/api/daily?' + q)).json(); if (my === reqs.n && d && d.summary) draw(d); } catch (e) { /* तालिका वाला रहने दें */ }
+  }
+}
+function select(date, fromPicker) {
+  sel = date; const y = +date.slice(0, 4), m = +date.slice(5, 7);
+  history.replaceState(null, '', '#' + date);
+  if (y !== view.y || m !== view.m) { view = { y, m }; paintMonth(); } else document.querySelectorAll('#grid .c[data-date]').forEach((b) => { const on = b.dataset.date === sel; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
+  paintDetail();
+}
+function step(dm) { let y = view.y, m = view.m + dm; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } if (y < MINY || y > MAXY) return; view = { y, m }; paintMonth(); }
+$('mPrev').onclick = () => step(-1); $('mNext').onclick = () => step(1);
+$('tdy').onclick = () => select(TODAY);
+$('grid').onclick = (e) => { const b = e.target.closest('.c[data-date]'); if (b) select(b.dataset.date); };
+// ---- महीना/तारीख़ चुनने वाली शीट ----
+function paintPicker() {
+  $('yNow').textContent = pickY;
+  $('yPrev').toggleAttribute('disabled', pickY <= MINY); $('yNext').toggleAttribute('disabled', pickY >= MAXY);
+  $('mg').innerHTML = Array.from({ length: 12 }, (_, i) => '<button type="button" data-m="' + (i + 1) + '" aria-pressed="' + (pickY === view.y && i + 1 === view.m) + '" class="' + (pickY === now.getFullYear() && i + 1 === now.getMonth() + 1 ? 'cur' : '') + '">' + esc(new Intl.DateTimeFormat(loc(), { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, i, 15)))) + '</button>').join('');
+}
+let opener = null;
+function openPicker() { opener = document.activeElement; pickY = view.y; $('dIn').value = sel; paintPicker(); $('picker').hidden = false; document.body.style.overflow = 'hidden'; $('yNext').focus(); }
+function closePicker() { $('picker').hidden = true; document.body.style.overflow = ''; if (opener && opener.focus) opener.focus(); }
+$('mTitle').onclick = openPicker; $('picker').querySelector('.scrim').onclick = closePicker;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('picker').hidden) closePicker(); });
+$('yPrev').onclick = () => { if (pickY > MINY) { pickY--; paintPicker(); } }; $('yNext').onclick = () => { if (pickY < MAXY) { pickY++; paintPicker(); } };
+$('mg').onclick = (e) => { const b = e.target.closest('button[data-m]'); if (!b) return; view = { y: pickY, m: +b.dataset.m }; sel = ymd(view.y, view.m, Math.min(+sel.slice(8), new Date(Date.UTC(view.y, view.m, 0)).getUTCDate())); history.replaceState(null, '', '#' + sel); closePicker(); paintMonth(); paintDetail(); };
+$('dGo').onclick = () => { const v = $('dIn').value; if (/^\d{4}-\d{2}-\d{2}$/.test(v) && +v.slice(0, 4) >= MINY && +v.slice(0, 4) <= MAXY) { closePicker(); select(v); } };
+$('dIn').onkeydown = (e) => { if (e.key === 'Enter') $('dGo').click(); };
+const h0 = location.hash.slice(1); if (/^\d{4}-\d{2}-\d{2}$/.test(h0) && +h0.slice(0, 4) >= MINY && +h0.slice(0, 4) <= MAXY) { sel = h0; view = { y: +h0.slice(0, 4), m: +h0.slice(5, 7) }; }
+document.addEventListener('langchange', () => { I18N.apply(); paintMonth(); paintDetail(); if (!$('picker').hidden) paintPicker(); });
+I18N.apply(); paintMonth(); paintDetail();
+</script>
+</body>
+</html>

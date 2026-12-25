@@ -184,7 +184,7 @@ const RASHI_NAMES = { mesha: ['मेष', 'Mesha'], vrishabha: ['वृषभ',
 const HELP_HITS = new Map(), HELP_CACHE = new Map();
 const HELP_SYSTEM = (lang) => `You are the help assistant of "AcharyaJi", a Hindu devotional web app. Answer only questions about USING the app. Be short: at most 3 sentences, plain words, no markdown. Reply in ${LANG_NAME[lang] || 'English'}, in that language's own script.
 What the app has:
-- Home: today's panchang for the town in Profile (tithi, nakshatra, yoga, sunrise/sunset, Abhijit muhurat, Rahu Kaal), lucky colour/number/direction, an AI-written short note and a remedy of the day. Bottom bar: Poojan, Panchang (the home card), Aarti & Bhajan, Mantra Jaap.
+- Panchang page: a month calendar with the tithi of each day (arrows for months, a picker for any month/year or date from 1950 to 2100); tap a day to see its full panchang. Home: today's panchang for the town in Profile (tithi, nakshatra, yoga, sunrise/sunset, Abhijit muhurat, Rahu Kaal), lucky colour/number/direction, an AI-written short note and a remedy of the day. Bottom bar: Poojan, Panchang (the calendar page), Aarti & Bhajan, Mantra Jaap.
 - Menu (hamburger, top left on Home): Profile, Contact us, the menu's own Language setting, Sign out.
 - Profile: name, date of birth, gotra, rashi, town, photo, page language. Saved only in the browser on this device. Save returns to Home. Sign out erases it.
 - Poojan: chat with Acharya Ji (type or use the mic). He asks name and gotra, then guides a pooja step by step. The user can interrupt by typing or speaking. Poojas: Ganesh, Lakshmi, Satyanarayan, Shiv, Hanuman, Durga, and others can be requested.
@@ -409,6 +409,16 @@ http.createServer(async (req, res) => {
       if (!ok) { res.writeHead(400); return res.end('bad'); }
       const dir = path.join(__dirname, 'public', 'audio', 'aarti'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, jb.id + '.times.json'), JSON.stringify(jb.times));
       res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}');
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/panchang-month')) {   // पंचांग-पृष्ठ का महीना: हर दिन की सूर्योदय-तिथि (केवल गणना)
+      const u = new URL(req.url, 'http://x'), m = /^(\d{4})-(\d{2})$/.exec(u.searchParams.get('month') || ''), place = (u.searchParams.get('place') || '').slice(0, 80);
+      const y = m && +m[1], mo = m && +m[2];
+      if (!m || y < 1950 || y > 2100 || mo < 1 || mo > 12) { res.writeHead(400); return res.end('bad month'); }
+      try {
+        const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = [];
+        for (let d = 1; d <= n; d++) { const p = PANCHANG.compute(`${m[1]}-${m[2]}-${String(d).padStart(2, '0')}`, place); days.push({ d, wd: p.weekday, idx: p.tithi.idx, shukla: p.tithi.shukla, tithi: p.tithi.name, month: p.month }); }
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(JSON.stringify({ year: y, month: mo, first, days, place: PANCHANG.compute(`${m[1]}-${m[2]}-01`, place).place }));
+      } catch (e) { res.writeHead(400); return res.end('bad request'); }
     }
     if (req.method === 'GET' && req.url.startsWith('/api/panchang')) {   // पंचांग: केवल गणना, कोई मॉडल नहीं
       const u = new URL(req.url, 'http://x');

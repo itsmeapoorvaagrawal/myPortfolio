@@ -174,3 +174,10 @@ A help button at the top right of every page opens a small chat (bottom sheet on
 from fixed texts (translated into all six languages); a typed question goes to `POST /api/help`, which answers only about using the app
 (`HELP_SYSTEM` in `server.js` lists what the app does: update it when features change). Limits: 10 questions per minute per visitor, answers cached.
 Questions about poojas or mantras are redirected to Acharya Ji in Poojan.
+
+## Panchang page (`panchang.html`)
+
+Month calendar (Sunday first) with each day's sunrise tithi, markers for Purnima, Amavasya and Ekadashi, Krishna-paksha tint, ‹ › month arrows,
+"Today", and a jump sheet (tap the month title: pick a year and month, or choose a date; 1950 to 2100). Selecting a day shows its full panchang
+below (beside the calendar on wide screens). The AI note appears only for today; other dates use the calculated table text. Month data comes from
+`GET /api/panchang-month?month=YYYY-MM&place=`; the selected date is kept in the URL hash (`panchang.html#2027-03-14`).
