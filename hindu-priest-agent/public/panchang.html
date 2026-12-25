@@ -216,7 +216,6 @@ async function paintDetail() {
       + '<p class="sub">' + esc(t('pn.vs') + ' ' + P.samvat.vikram + ' · ' + t('pn.shaka') + ' ' + P.samvat.shaka) + '</p>'
       + (fest ? '<div class="chips">' + fest + '</div>' : '')
       + '<div class="chips">' + [t('d.tithi') + ': ' + L(P.tithi.name) + ' (' + till(P.tithi.end) + ')', t('d.nak') + ': ' + L(P.nakshatra.name) + ' (' + till(P.nakshatra.end) + ')', t('d.yoga') + ': ' + L(P.yoga.name), t('pn.karana') + ': ' + L(P.karana.name)].map((x) => '<span class="chip2">' + esc(x) + '</span>').join('') + '</div>'
-      + '<div class="sig"><b>' + esc(t('pn.sig')) + '</b><p>' + esc(L(P.tithi.note)) + '</p><small>' + esc(t('pn.sigNote')) + '</small></div>'
       + '<div class="pg">' + cell('d.sunrise', fmtT(P.sunrise, tz)) + cell('d.sunset', fmtT(P.sunset, tz)) + cell('d.abhijit', rng(P.abhijit.from, P.abhijit.to, tz)) + cell('d.rahu', rng(P.rahu.from, P.rahu.to, tz), 'bad') + '</div>'
       + '<details class="cho"><summary>' + esc(t('pn.more')) + '</summary><div class="pg">' + cell('pn.moonrise', tm(P.moonrise)) + cell('pn.moonset', tm(P.moonset)) + cell('pn.yama', rng(P.yamaganda.from, P.yamaganda.to, tz), 'bad') + cell('pn.gulika', rng(P.gulika.from, P.gulika.to, tz), 'bad')
       + cell('pn.moonsign', esc(nameOf(P.moonSign)) + ' <small>(' + esc(till(P.moonSign.end)) + ')</small>') + cell('pn.sunsign', esc(nameOf(P.sunSign))) + '</div></details>'

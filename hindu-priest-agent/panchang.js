@@ -151,28 +151,6 @@ const FEST = [
   ['गीता जयंती', 'Gita Jayanti', 8, 11, 'sunrise'], ['तुलसी विवाह', 'Tulsi Vivah', 7, 12, 'sunrise'], ['वैकुंठ एकादशी', 'Vaikuntha Ekadashi', 9, 11, 'sunrise'], ['रथ सप्तमी', 'Ratha Saptami', 10, 7, 'sunrise'], ['महालया (सर्वपितृ) अमावस्या', 'Mahalaya (Sarva Pitru) Amavasya', 5, 30, 'aparahna'], ['वसंत पंचमी', 'Vasant Panchami', 10, 5, 'madhyahna'], ['महाशिवरात्रि', 'Maha Shivratri', 10, 29, 'nishitha'], ['होलिका दहन', 'Holika Dahan', 11, 15, 'pradosh', 'night'],
 ].map(([hi, en, month, tithi, rule, noBhadra]) => ({ name: N(hi, en), month, tithi, rule, noBhadra }));
 
-// ---- तिथि का महत्व: परंपरागत, सर्वमान्य मान्यताएँ संक्षेप में (कृष्ण पक्ष में अलग हो तो SIG_K) ----
-const SIG = [
-  N('पक्ष का पहला दिन। नए कार्य और संकल्प आरंभ करने के लिए शुभ; अग्नि देव और चंद्र देव का स्मरण।', 'First day of the paksha. Good for starting new work and resolutions; remember Agni and the Moon.'),
-  N('ब्रह्मा जी की तिथि। सामान्य शुभ कार्य, पूजा-पाठ और सात्विक कर्म के लिए अनुकूल।', 'Tithi of Brahma. Favourable for ordinary auspicious work, worship and good deeds.'),
-  N('गौरी (पार्वती) की उपासना की तिथि। तीज और अक्षय तृतीया जैसे पर्व इसी तिथि पर आते हैं; दान-पुण्य का विशेष फल माना गया है।', 'Tithi of Gauri (Parvati). Festivals like Teej and Akshaya Tritiya fall on it; charity is held to give special merit.'),
-  N('विनायक चतुर्थी: गणेश जी की पूजा, दूर्वा और मोदक अर्पण, विघ्न दूर करने के लिए व्रत।', 'Vinayaka Chaturthi: worship Ganesh with durva and modak, and fast to remove obstacles.'),
-  N('नाग देवता और देवी (सरस्वती, लक्ष्मी) की उपासना। वसंत पंचमी और नाग पंचमी इसी तिथि पर आती हैं।', 'Worship of the Nagas and the Goddess (Saraswati, Lakshmi). Vasant Panchami and Nag Panchami fall on it.'),
-  N('कार्तिकेय (स्कंद) और षष्ठी देवी की पूजा; संतान की रक्षा और सुख के लिए व्रत (जैसे छठ)।', 'Worship of Kartikeya (Skanda) and Shashthi Devi; fasts for the welfare of children (such as Chhath).'),
-  N('सूर्य उपासना की तिथि: सूर्योदय पर जल से अर्घ्य और सूर्य मंत्र या आदित्य हृदय का पाठ।', 'Tithi of Surya: offer water to the rising Sun and recite a Surya mantra or the Aditya Hridayam.'),
-  N('माँ दुर्गा की तिथि: नवरात्रि की अष्टमी पर कन्या पूजन और हवन।', 'Tithi of Goddess Durga: kanya pujan and havan on the Ashtami of Navratri.'),
-  N('दुर्गा पूजन और कन्या भोज (महानवमी)। चैत्र शुक्ल नवमी को रामनवमी भी मनाई जाती है।', 'Durga puja and kanya bhoj (Maha Navami). Ram Navami is celebrated on Chaitra Shukla Navami.'),
-  N('धर्म और विजय की तिथि (विजयादशमी)। दान-पुण्य और शुभ कार्यों के आरंभ के लिए मान्य।', 'Tithi of dharma and victory (Vijayadashami). Held good for charity and starting auspicious work.'),
-  N('भगवान विष्णु का व्रत: अन्न त्यागकर या फलाहार से उपवास, तुलसी-दल से पूजा, विष्णु सहस्रनाम या भजन। व्रत का पारण द्वादशी को सूर्योदय के बाद।', 'Vishnu\'s fast: abstain from grain (or take only fruit), worship with tulsi leaves, Vishnu Sahasranama or bhajans. Break the fast on Dwadashi after sunrise.'),
-  N('द्वादशी (बारस): एकादशी व्रत का पारण (व्रत खोलना) सूर्योदय के बाद; विष्णु पूजन, तुलसी सेवा और ज़रूरतमंद को दान।', 'Dwadashi (Baras/Barah): break the Ekadashi fast after sunrise; Vishnu puja, tulsi seva and charity to those in need.'),
-  N('प्रदोष व्रत: शाम को (सूर्यास्त के आसपास) शिव जी का अभिषेक और पूजन। धनतेरस भी इसी तिथि पर होती है।', 'Pradosh vrat: abhishek and worship of Shiva in the evening around sunset. Dhanteras also falls on this tithi.'),
-  N('शिव उपासना की तिथि। कृष्ण पक्ष में मासिक शिवरात्रि; शुक्ल पक्ष में नृसिंह चतुर्दशी और अनंत चतुर्दशी जैसे पर्व।', 'Tithi of Shiva worship. Masik Shivratri in Krishna paksha; Narasimha and Anant Chaturdashi in Shukla paksha.'),
-];
-const SIG_K = { 3: N('संकष्टी चतुर्थी: गणेश जी का व्रत; चंद्रोदय पर अर्घ्य देकर व्रत खोला जाता है।', 'Sankashti Chaturthi: Ganesh fast, broken after offering arghya at moonrise.'),
-  7: N('कृष्ण अष्टमी: कालाष्टमी पर कालभैरव की पूजा; श्रावण कृष्ण अष्टमी को श्रीकृष्ण जन्माष्टमी।', 'Krishna Ashtami: Kalabhairava puja on Kalashtami; Krishna Janmashtami falls on Shravana Krishna Ashtami.') };
-const SIG_PURNIMA = N('पूर्ण चंद्र की तिथि: नदी स्नान और दान, सत्यनारायण कथा, लक्ष्मी-विष्णु पूजन और कई व्रत।', 'Full-moon tithi: river bath and charity, Satyanarayan katha, Lakshmi-Vishnu puja and many fasts.');
-const SIG_AMAVASYA = N('पितरों की तिथि: तर्पण, श्राद्ध, दान और दीपदान। इस दिन नए कार्य आरंभ करने से बचा जाता है; दीपावली की अमावस्या पर लक्ष्मी पूजन।', 'Tithi of the ancestors: tarpan, shraddha, charity and lamp offerings. New ventures are usually avoided; Lakshmi puja on Diwali Amavasya.');
-const tithiNote = (idx, shukla) => (idx === 14 ? (shukla ? SIG_PURNIMA : SIG_AMAVASYA) : (!shukla && SIG_K[idx]) || SIG[idx]);
 const HOLI = N('होली (धुलेंडी)', 'Holi (Dhulandi)'), SANKRANTI = N('मकर संक्रांति / पोंगल / उत्तरायण / माघ बिहू', 'Makar Sankranti / Pongal / Uttarayan / Magh Bihu'), LOHRI = N('लोहड़ी / भोगी', 'Lohri / Bhogi'), MESHA = N('मेष संक्रांति (बैसाखी / विशु / पुथांडु)', 'Mesha Sankranti (Baisakhi / Vishu / Puthandu)'), ONAM = N('ओणम (तिरुवोणम)', 'Onam (Thiruvonam)');
 const FEST_CACHE = new Map();
 function festivalMap(year, place) {   // {'YYYY-MM-DD': [नाम...]}: पूरे वर्ष के लिए एक बार गणना
@@ -235,7 +213,7 @@ function compute(dateStr, place) {
   return loc({
     date: dateStr, weekday: wd, weekdayName: WEEKDAY[wd], tz,
     place: { hi: c.hi, en: c.en === 'delhi' ? 'New Delhi' : c.en.replace(/^./, (x) => x.toUpperCase()), matched: !!city },
-    tithi: { note: tithiNote(ti, shukla), no: tNo, idx: ti, name: tithi, paksha: shukla ? N('शुक्ल', 'Shukla') : N('कृष्ण', 'Krishna'), shukla, end: tEnd },
+    tithi: { no: tNo, idx: ti, name: tithi, paksha: shukla ? N('शुक्ल', 'Shukla') : N('कृष्ण', 'Krishna'), shukla, end: tEnd },
     nakshatra: { idx: nIdx, name: NAK[nIdx], end: nEnd }, yoga: { idx: yIdx, name: YOGA[yIdx] }, month,
     sunrise: st.rise, sunset: st.set,
     rahu: { from: Math.round(st.rise + seg * (RAHU - 1)), to: Math.round(st.rise + seg * RAHU) },
@@ -276,7 +254,7 @@ function names() {
   DAYTAB.forEach((r) => [r[0], r[2], r[3], r[4]].forEach(add));
   Object.values(TITHITAB).forEach((r) => [r[0], r[1]].forEach(add));
   add(DAYTAB[0][3]); out.add('श्री सत्यनारायण / चंद्र देव'); out.add('सत्यनारायण जी का स्मरण करें और खीर या दूध का दान करें'); out.add('पितृ देव'); out.add('संध्या को दीपक जलाएँ और ज़रूरतमंद को भोजन कराएँ');
-  SIG.forEach(add); Object.values(SIG_K).forEach(add); add(SIG_PURNIMA); add(SIG_AMAVASYA); KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
+  KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
   return [...out];
 }
 module.exports = { compute, lucky, findCity, RASHIS, CITIES, names, festivalMap };
