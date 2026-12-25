@@ -167,3 +167,10 @@ page buttons sit on the right (‹ › for deities, text size for aarti lyrics).
 on `z-acharyaji.com` they resolve to `z-acharyaji.com/privacy` etc. The privacy and terms texts are **drafts** written from what the app actually does;
 have them reviewed and fill in the "[date to be added]" and any company details. Text lives in `public/i18n.js` (keys `lg.*`); re-run
 `node tools/translate.js --only ui` after editing.
+
+## "Need Help?" assistant
+
+A help button at the top right of every page opens a small chat (bottom sheet on phones, panel on desktop). Seven common questions are answered
+from fixed texts (translated into all six languages); a typed question goes to `POST /api/help`, which answers only about using the app
+(`HELP_SYSTEM` in `server.js` lists what the app does: update it when features change). Limits: 10 questions per minute per visitor, answers cached.
+Questions about poojas or mantras are redirected to Acharya Ji in Pooja Vidhi.

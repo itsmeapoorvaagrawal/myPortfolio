@@ -179,6 +179,20 @@ function tableSummary(p, lk, lang) {
     : `आज ${p.weekdayName.hi} है, ${p.tithi.paksha.hi} पक्ष की ${p.tithi.name.hi} और ${p.nakshatra.name.hi} नक्षत्र। आज ${lk.upay.deity.hi} का स्मरण शुभ रहेगा।`;
 }
 const RASHI_NAMES = { mesha: ['मेष', 'Mesha'], vrishabha: ['वृषभ', 'Vrishabha'], mithuna: ['मिथुन', 'Mithuna'], karka: ['कर्क', 'Karka'], simha: ['सिंह', 'Simha'], kanya: ['कन्या', 'Kanya'], tula: ['तुला', 'Tula'], vrishchika: ['वृश्चिक', 'Vrishchika'], dhanu: ['धनु', 'Dhanu'], makara: ['मकर', 'Makara'], kumbha: ['कुंभ', 'Kumbha'], meena: ['मीन', 'Meena'] };
+
+// ---- "Need Help?": ऐप कैसे चलाएँ (पूजा की सामग्री के प्रश्न आचार्य जी के लिए हैं) ----
+const HELP_HITS = new Map(), HELP_CACHE = new Map();
+const HELP_SYSTEM = (lang) => `You are the help assistant of "AcharyaJi", a Hindu devotional web app. Answer only questions about USING the app. Be short: at most 3 sentences, plain words, no markdown. Reply in ${LANG_NAME[lang] || 'English'}, in that language's own script.
+What the app has:
+- Home: today's panchang for the town in Profile (tithi, nakshatra, yoga, sunrise/sunset, Abhijit muhurat, Rahu Kaal), lucky colour/number/direction, an AI-written short note and a remedy of the day. Bottom bar: Pooja Vidhi, Panchang (the home card), Aarti & Bhajan, Mantra Jaap.
+- Menu (hamburger, top left on Home): Profile, Contact us, the menu's own Language setting, Sign out.
+- Profile: name, date of birth, gotra, rashi, town, photo, page language. Saved only in the browser on this device. Save returns to Home. Sign out erases it.
+- Pooja Vidhi: chat with Acharya Ji (type or use the mic). He asks name and gotra, then guides a pooja step by step. The user can interrupt by typing or speaking. Poojas: Ganesh, Lakshmi, Satyanarayan, Shiv, Hanuman, Durga, and others can be requested.
+- Mantra Jaap: mantras and shlokas by deity, with meaning; play once, repeat a chosen number of times or minutes; previous/next deity arrows.
+- Aarti & Bhajan: list with Aarti/Bhajan tabs, today's aarti, deity filter, lyrics view with text size, a mini player with previous/next; plays recordings when added, otherwise lyrics only.
+- Languages: Hindi, English, Marathi, Gujarati, Tamil, Telugu (Profile → Language).
+- Contact us: the message form, also reachable from the footer. Footer links: Privacy Policy, Terms of Service.
+Rules: do not give religious, astrological, medical or legal advice and do not recite mantras; for questions about a pooja, mantra meaning or rituals say to ask Acharya Ji in Pooja Vidhi. If you are not sure how the app works, say so and suggest Contact Us. Never invent features.`;
 const os = require('os');
 let sdk;
 // Agent SDK के विकल्प: सोचना बंद और कम मेहनत (जवाब जल्दी आए), और तेज़ मॉडल। CLAUDE_MODEL से बदला जा सकता है।
@@ -362,6 +376,19 @@ http.createServer(async (req, res) => {
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.length, 'cache-control': 'private, max-age=86400' });
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
+    }
+    if (req.method === 'POST' && req.url === '/api/help') {            // "Need Help?": केवल ऐप के उपयोग के प्रश्न
+      let body = ''; for await (const c of req) { body += c; if (body.length > 3000) throw new Error('too large'); }
+      const jb = JSON.parse(body), q = String(jb.q || '').trim().slice(0, 300), lang = langOf(jb.lang), ip = req.socket.remoteAddress, now = Date.now();
+      const hits = (HELP_HITS.get(ip) || []).filter((x) => now - x < 60000); hits.push(now); HELP_HITS.set(ip, hits);
+      const send = (o, code) => { res.writeHead(code || 200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(o)); };
+      if (!q) return send({ error: 'empty' }, 400);
+      if (hits.length > 10) return send({ error: 'rate' }, 429);
+      const key = lang + '|' + q.toLowerCase(); if (HELP_CACHE.has(key)) return send({ answer: HELP_CACHE.get(key) });
+      try {
+        const answer = (await withTimeout(callClaude(HELP_SYSTEM(lang), [{ role: 'user', content: q }]), 30000)).trim().slice(0, 800);
+        if (HELP_CACHE.size > 300) HELP_CACHE.delete(HELP_CACHE.keys().next().value); HELP_CACHE.set(key, answer); return send({ answer });
+      } catch (e) { console.error('help:', String(e.message).slice(0, 160)); return send({ error: 'unavailable' }, 502); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/aarti-audio') {   // public/audio/aarti/<id>.(mp3|m4a|ogg|wav) और <id>.times.json की सूची
       const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {}, ids = new Set(AARTIS.LIST.map((x) => x.id)), unmatched = [];
