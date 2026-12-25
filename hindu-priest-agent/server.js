@@ -337,7 +337,7 @@ http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ offline: false }));
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/deity-images') {     // फ़ोल्डर की फ़ाइलों को देवता-id से जोड़ना: shiv = shiv/shiva/Shiva.jpeg..., ram = ram/rama, general = general/gayatri/gayathri
-      const ALIAS = { ganesh: ['ganesh', 'ganesha', 'ganapati', 'ganpati', 'vinayak'], shiv: ['shiv', 'shiva', 'shivji', 'mahadev', 'shankar'], vishnu: ['vishnu', 'narayan', 'narayana'], lakshmi: ['lakshmi', 'laxmi', 'lakshmiji'], durga: ['durga', 'maadurga'], hanuman: ['hanuman', 'hanumanji', 'bajrang'], ram: ['ram', 'rama', 'shriram', 'sriram', 'ramji'], krishna: ['krishna', 'krishn', 'kanha', 'govind'], saraswati: ['saraswati', 'sarswati', 'sharda'], surya: ['surya', 'suryadev', 'sun'], general: ['general', 'gayatri', 'gayathri', 'gayatrimata', 'gayatridevi', 'om'], satyanarayan: ['satyanarayan', 'satyanarayana'] };
+      const ALIAS = { ganesh: ['ganesh', 'ganesha', 'ganapati', 'ganpati', 'vinayak'], ganga: ['ganga', 'ganges', 'gangamata', 'gangemata'], santoshi: ['santoshi', 'santoshimata'], shiv: ['shiv', 'shiva', 'shivji', 'mahadev', 'shankar'], vishnu: ['vishnu', 'narayan', 'narayana'], lakshmi: ['lakshmi', 'laxmi', 'lakshmiji'], durga: ['durga', 'maadurga'], hanuman: ['hanuman', 'hanumanji', 'bajrang'], ram: ['ram', 'rama', 'shriram', 'sriram', 'ramji'], krishna: ['krishna', 'krishn', 'kanha', 'govind'], saraswati: ['saraswati', 'sarswati', 'sharda'], surya: ['surya', 'suryadev', 'sun'], general: ['general', 'gayatri', 'gayathri', 'gayatrimata', 'gayatridevi', 'om'], satyanarayan: ['satyanarayan', 'satyanarayana'] };
       const dir = path.join(__dirname, 'public', 'img', 'deities'), map = {};
       try {
         const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f));
@@ -391,12 +391,13 @@ http.createServer(async (req, res) => {
       } catch (e) { console.error('help:', String(e.message).slice(0, 160)); return send({ error: 'unavailable' }, 502); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/aarti-audio') {   // public/audio/aarti/<id>.(mp3|m4a|ogg|wav) और <id>.times.json की सूची
-      const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {}, ids = new Set(AARTIS.LIST.map((x) => x.id)), unmatched = [];
+      const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {}, ids = new Set(AARTIS.LIST.map((x) => x.id)), unmatched = [], idOfName = {};
       const idOf = (n) => n.toLowerCase().replace(/[\s_]+/g, '-');   // "Om Jai Jagdish Hare.mp3" भी चलेगा
+      AARTIS.LIST.forEach((x) => { idOfName[idOf(x.id)] = x.id; (x.alias || []).forEach((a) => { idOfName[idOf(a)] = x.id; }); });   // alias: फ़ाइल का मौजूदा नाम, बिना बदले
       try {
         const files = fs.readdirSync(dir);
-        files.forEach((f) => { const m = /^(.+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (!m || /\.times$/i.test(m[1])) return; const id = idOf(m[1]); if (ids.has(id)) (out[id] = out[id] || {}).audio = 'audio/aarti/' + encodeURIComponent(f); else unmatched.push(f); });
-        files.forEach((f) => { const m = /^(.+)\.times\.json$/i.exec(f); const id = m && idOf(m[1]); if (id && out[id]) out[id].times = 'audio/aarti/' + encodeURIComponent(f); });
+        files.forEach((f) => { const m = /^(.+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (!m || /\.times$/i.test(m[1])) return; const id = idOfName[idOf(m[1])]; if (id && ids.has(id)) (out[id] = out[id] || {}).audio = 'audio/aarti/' + encodeURIComponent(f); else unmatched.push(f); });
+        files.forEach((f) => { const m = /^(.+)\.times\.json$/i.exec(f); const id = m && idOfName[idOf(m[1])]; if (id && out[id]) out[id].times = 'audio/aarti/' + encodeURIComponent(f); });
       } catch (e) { /* फ़ोल्डर अभी नहीं है */ }
       if (unmatched.length) out._unmatched = unmatched;
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
