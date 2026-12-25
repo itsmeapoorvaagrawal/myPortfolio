@@ -13,3 +13,10 @@
 .sh-title span{display:block}
 .sh-act{display:flex;gap:8px;flex:none;margin-left:auto}
 .sh-sub{max-width:760px;margin:0 auto;padding:0 12px 8px}
+/* पाद (footer): अधिकार-पंक्ति और कानूनी कड़ियाँ */
+.sh-foot{max-width:760px;margin:var(--space-5,24px) auto 0;padding:16px;border-top:1px solid var(--line,#F0CFA6);text-align:center;color:var(--ink-soft,#7B4B3A);font-size:13px;line-height:20px}
+.sh-foot p{margin:0 0 4px}
+.sh-foot .sh-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+.sh-foot .sh-links a{display:inline-flex;padding:0;justify-content:flex-start;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.sh-foot a:hover{color:var(--ink,#3A130C)}
+.sh-foot.in-menu{margin:0;padding:12px 12px 0;border-top:0;text-align:left}.sh-foot.in-menu .sh-links{justify-content:flex-start;gap:0 14px}
