@@ -3,6 +3,7 @@
 // काम: DOM के पाठ-नोड और title/placeholder/aria-label पर शब्दकोश का सटीक मेल (या नीचे के पैटर्न); बदलाव MutationObserver से पकड़े जाते हैं।
 (function () {
   const EX = {
+    'दूसरी पूजा चुनें': 'Choose another pooja', 'बोल देखें': 'View lyrics', 'भजन': 'Bhajan', 'आरती': 'Aarti', 'आरती के बोल पढ़ें': 'Read the aarti lyrics', 'भजन के बोल पढ़ें': 'Read the bhajan lyrics', 'चलाएँ या रोकें': 'Play or pause',
     'प्रवेश करें': 'Enter', 'आचार्य जी': 'AcharyaJi',
     'पूजा करवाने के लिए आगे बढ़ें। आवाज़ सुनने के लिए ध्वनि चालू रखें। बीच में रोकने और मंत्र दोहराने के लिए माइक का उपयोग करें, और हेडफ़ोन लगाएँ तो बेहतर रहेगा।': 'Continue to have a pooja performed. Keep the sound on to hear the priest. Use the microphone to interrupt and to repeat mantras; headphones work best.',
     'होम पर जाएँ': 'Go to home', 'होम': 'Home', 'होम पर लौटें': 'Back to home',

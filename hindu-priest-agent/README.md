@@ -188,3 +188,9 @@ sunrise/sunset, moonrise/moonset, Abhijit muhurat, Rahu Kaal, Yamaganda, Gulika 
 and the lucky colour/number/direction with the summary and remedy. All of it is calculated in `panchang.js` (no service). Festivals are found by
 tithi rules (Amanta lunar months, Adhik months skipped, Bhadra avoided for Holika Dahan and Raksha Bandhan); I checked 2025 and 2026 against known dates,
 but festival dates can differ by a day between traditions, so the page asks users to confirm with a local panchang. Vikram Samvat follows the Chaitra-start (north Indian) reckoning.
+
+## After a pooja
+
+The closing message no longer asks for another pooja and the pooja menu is not shown again in the chat. Instead a card plays the bhajan/dhun (or aarti)
+for the same deity from your recordings in `public/audio/aarti/` (Ganesh, Shiv, Lakshmi, Satyanarayan, Hanuman, Durga). Without a recording it links to the lyrics.
+Below it are "दूसरी पूजा चुनें" (reloads Poojan) and "होम पर जाएँ". Any new message from the user stops the music.
