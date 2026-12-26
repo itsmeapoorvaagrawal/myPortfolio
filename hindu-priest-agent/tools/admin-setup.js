@@ -14,10 +14,16 @@ function ask(prompt) {
   });
 }
 (async () => {
-  const a = await ask('नया पासवर्ड (कम से कम 12 अक्षर): '); if (a.length < 12) { console.error('बहुत छोटा: कम से कम 12 अक्षर रखिए।'); process.exit(1); }
-  const b = await ask('फिर से लिखिए: '); if (a !== b) { console.error('दोनों मेल नहीं खाते।'); process.exit(1); }
+  console.log('Choose an admin password (at least 12 characters). Typing is hidden: you will not see any characters, just type and press Enter.');
+  const a = await ask('New password / नया पासवर्ड: '); if (a.length < 12) { console.error('Too short: the password needs at least 12 characters. Run the command again.\nबहुत छोटा: कम से कम 12 अक्षर रखिए।'); process.exit(1); }
+  const b = await ask('Type it again / फिर से लिखिए: '); if (a !== b) { console.error('The two entries do not match. Run the command again.\nदोनों मेल नहीं खाते।'); process.exit(1); }
   const vars = { ADMIN_PASSWORD_HASH: AUTH.hashPassword(a), ADMIN_SESSION_SECRET: crypto.randomBytes(32).toString('hex') };
   if (process.argv.includes('--totp')) vars.ADMIN_TOTP_SECRET = AUTH.newTotpSecret();
+  const fs = require('fs'), path = require('path'), f = path.join(__dirname, '..', '.env.admin');
+  fs.writeFileSync(f, Object.entries(vars).map(([k, v]) => `${k}=${v}`).join('\n') + '\n', { mode: 0o600 });
+  console.log('\nDONE. Saved the admin settings to .env.admin (private, never committed).\nNow just start the server:  node server.js   then open http://localhost:3000/admin\nNo copying or pasting is needed. Re-run this script any time to change the password.');
+  if (vars.ADMIN_TOTP_SECRET) console.log('\nAuthenticator app: add a key by hand with this secret (time based, 6 digits):\n' + vars.ADMIN_TOTP_SECRET);
+  if (!process.argv.includes('--print')) return;
   console.log('\n--- Windows PowerShell (उसी विंडो में, सर्वर चलाने से पहले) ---');
   Object.entries(vars).forEach(([k, v]) => console.log(`$env:${k}="${v}"`));
   console.log('\n--- Linux / macOS ---');

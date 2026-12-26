@@ -22,3 +22,6 @@ tools/i18n-work/
 
 # व्यवस्थापक की पूजा-समय सेटिंग (draft/संस्करण)
 .pooja-config/
+
+# व्यवस्थापक का पासवर्ड-हैश और गुप्त (tools/admin-setup.js लिखता है)
+.env.admin

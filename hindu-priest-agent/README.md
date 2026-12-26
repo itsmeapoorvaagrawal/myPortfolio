@@ -221,3 +221,5 @@ per-step `wait`/`act`/`echo` are in `public/poojas.js`. `node tools/check-timing
 ## Panchang method and accuracy
 
 `/methodology` (linked from the Panchang page) explains in Hindi and English how each value is computed, what was measured, what is not verified (festival dates beyond a few known 2025/2026 ones, differing traditions), where AI is and is not used, and a muhurta disclaimer. To repeat or extend the measurement: `npm install --no-save astronomy-engine` then `node tools/accuracy-check.js [--years 2024-2032] [--json]`. If the numbers change, update the table in `public/methodology.html`. It compares astronomy only (Sun/Moon longitude, tithi end, sunrise/sunset, moonrise), not festival dates.
+
+**Admin setup (simpler):** run `node tools/admin-setup.js --totp` (add `--print` to also print the variables). It writes `.env.admin` (gitignored) and `server.js` reads it at every start, so no copying or pasting of environment variables is needed. Variables already set in the shell take priority over the file.

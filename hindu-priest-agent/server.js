@@ -1,5 +1,7 @@
 // हिंदू पुजारी एजेंट: बिना किसी बाहरी पैकेज के चलने वाला सर्वर।
 // चलाने के लिए: ANTHROPIC_API_KEY सेट करें, फिर `node server.js`
+// .env.admin (gitignored): tools/admin-setup.js इसे लिखता है; पहले से सेट पर्यावरण-चर को यह बदलता नहीं
+try { require('fs').readFileSync(require('path').join(__dirname, '.env.admin'), 'utf8').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2'); }); } catch (e) { /* फ़ाइल नहीं है */ }
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
