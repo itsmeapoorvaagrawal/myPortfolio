@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AcharyaJi Admin</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="shell.css">
+<style>
+:root{--surface-100:#FFF9F1;--surface-200:#FFFFFF;--surface-300:#FFE9CF;--ink:#3A130C;--ink-soft:#7B4B3A;--line:#F0CFA6;--border-strong:#A9714A;--saffron:#F28C28;--on-saffron:#3A130C;--kumkum:#A4161A;--ok:#2C6B34;--warn:#B26A00;--focus:#2457C5;--toran-height:10px;--font-display:"Tiro Devanagari Hindi",serif;--font-body:"Mukta",system-ui,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--surface-100:#1F0E0A;--surface-200:#2D1711;--surface-300:#3C2018;--ink:#FFEBD6;--ink-soft:#E2B596;--line:#5A3322;--border-strong:#C58A62;--saffron:#F5A04A;--on-saffron:#2A0E08;--kumkum:#FF7A6B;--ok:#7FD08A;--warn:#F0B34A;--focus:#8FB4FF}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--surface-100);color:var(--ink);font:15px/22px var(--font-body);min-height:100dvh}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.toran{pointer-events:none;position:fixed;top:0;left:0;right:0;height:10px;background:var(--kumkum);z-index:60;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+.sh-in{max-width:1280px}
+main{max-width:1280px;margin:0 auto;padding:12px 16px 40px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-200);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+select,input[type=text],input[type=password],input[type=number]{min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-200);color:var(--ink);font:14px var(--font-body)}
+button.b{min-height:38px;padding:0 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-200);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+button.b.p{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron)}button.b.d{border-color:var(--kumkum);color:var(--kumkum)}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--surface-200);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{margin:0 0 8px;font:700 14px/20px var(--font-body);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font:400 30px/36px var(--font-display)}.kpi small{color:var(--ink-soft);font-size:12.5px}.bad{color:var(--kumkum)}.good{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--ink-soft);position:sticky;top:0;background:var(--surface-200)}
+tr.click{cursor:pointer}tr.click:hover{background:var(--surface-300)}
+.pill{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;line-height:20px;background:var(--surface-300)}.pill.err{background:var(--kumkum);color:#fff}.pill.ok{background:#DDEFD9;color:#1D4D24}
+.scroll{overflow:auto;max-height:560px}
+svg.chart{width:100%;height:170px;display:block}svg.chart text{fill:var(--ink-soft);font:11px var(--font-body)}
+.empty{padding:18px;text-align:center;color:var(--ink-soft)}
+.login{max-width:380px;margin:60px auto}.login input{width:100%;margin:6px 0 12px}.msg{color:var(--kumkum);min-height:22px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/18px var(--mono);background:var(--surface-100);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:340px;overflow:auto}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(760px,100%);background:var(--surface-100);border-left:1px solid var(--border-strong);box-shadow:-8px 0 24px rgba(0,0,0,.25);z-index:70;overflow:auto;padding:14px 16px 40px}
+.drawer h2{margin:0;font:400 22px/30px var(--font-display)}.kv{display:grid;grid-template-columns:130px 1fr;gap:2px 10px;font-size:13.5px;margin:8px 0}.kv span:nth-child(odd){color:var(--ink-soft)}
+.tl{display:grid;gap:6px;margin-top:8px}.st{border:1px solid var(--line);border-radius:10px;background:var(--surface-200);padding:8px 10px}.st summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st .tr{position:relative;height:6px;background:var(--surface-300);border-radius:3px;flex:1;min-width:120px}.st .tr i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--saffron)}.st.model .tr i{background:var(--kumkum)}.st.err{border-color:var(--kumkum)}
+.k{font:700 11px var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:8px 0 2px}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px}
+@media print{.tabs,.bar,.sh-top,.toran,button{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="sh-top"><div class="sh-in">
+  <a class="sh-btn" href="/" aria-label="Back to app"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi"></a>
+  <h1 class="sh-title">Admin console<small>Logs, traces, model calls, analytics</small></h1>
+  <div class="sh-act"><button class="b" id="logout" type="button" hidden>Sign out</button></div>
+</div></header>
+<main id="root"></main>
+<script>
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let CSRF = '', TAB = 'overview', RANGE = '24h', AUTO = true, timer = null, TOTP = false;
+const fmtT = (ms) => new Date(ms).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const fmtMs = (ms) => (ms == null ? '—' : ms >= 1000 ? (ms / 1000).toFixed(ms >= 10000 ? 0 : 1) + ' s' : Math.round(ms) + ' ms');
+const num = (n) => (n == null ? '—' : Number(n).toLocaleString());
+async function api(path, opt) {
+  opt = opt || {}; const r = await fetch('/admin/api/' + path, { method: opt.method || 'GET', headers: Object.assign({ 'content-type': 'application/json' }, opt.method === 'POST' ? { 'x-csrf': CSRF } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: 'same-origin' });
+  if (r.status === 401) { showLogin(); throw new Error('unauthorized'); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || r.status); e.data = j; e.status = r.status; throw e; } return j;
+}
+// ---------- लॉगिन ----------
+async function showLogin(msg) {
+  clearInterval(timer); $('#logout').hidden = true;
+  const st = await fetch('/admin/api/status').then((r) => r.json()).catch(() => ({})); TOTP = !!st.totp;
+  $('#root').innerHTML = '<div class="card login"><h2 style="margin:0 0 8px;font:400 24px var(--font-display)">Admin sign in</h2>' + (st.configured === false ? '<p class="msg">Admin access is not set up on this server. Run <code>node tools/admin-setup.js</code> and set the printed environment variables, then restart.</p>' : '<form id="lf" autocomplete="off"><label>Password<input type="password" id="pw" autocomplete="current-password" required></label>' + (TOTP ? '<label>Authenticator code<input type="text" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>' : '') + '<button class="b p" type="submit" style="width:100%">Sign in</button><p class="msg" id="lm">' + esc(msg || '') + '</p></form>') + '</div>';
+  const f = $('#lf'); if (f) { $('#pw').focus(); f.onsubmit = async (e) => { e.preventDefault(); $('#lm').textContent = ''; try { const j = await api('login', { method: 'POST', body: { password: $('#pw').value, otp: $('#otp') ? $('#otp').value : '' } }); CSRF = j.csrf; start(); } catch (err) { $('#lm').textContent = err.status === 429 ? 'Too many attempts. Try again in ' + Math.ceil((err.data.retry || 900) / 60) + ' minutes.' : err.status === 503 ? 'Admin access is not set up.' : 'Wrong password' + (TOTP ? ' or code' : '') + '.'; $('#pw').value = ''; } }; }
+}
+$('#logout').onclick = async () => { try { await api('logout', { method: 'POST' }); } catch (e) { /* ignore */ } CSRF = ''; showLogin('Signed out.'); };
+// ---------- ढांचा ----------
+const TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['analytics', 'Analytics'], ['concurrency', 'Concurrency'], ['workflow', 'Pooja workflow'], ['reports', 'Reports'], ['settings', 'Settings']];
+function start() {
+  $('#logout').hidden = false;
+  $('#root').innerHTML = '<div class="tabs" role="tablist">' + TABS.map(([k, n]) => '<button type="button" role="tab" data-t="' + k + '" aria-selected="' + (k === TAB) + '">' + n + '</button>').join('') + '</div>'
+    + '<div class="bar"><label>Range <select id="rng">' + ['1h', '6h', '24h', '7d', '30d'].map((r) => '<option' + (r === RANGE ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label><label><input type="checkbox" id="auto"' + (AUTO ? ' checked' : '') + '> auto-refresh (10 s)</label><button class="b" id="rf" type="button">Refresh</button><span id="stamp" style="color:var(--ink-soft);font-size:12.5px"></span></div><div id="view"></div>';
+  $('.tabs').onclick = (e) => { const b = e.target.closest('button[data-t]'); if (b) { TAB = b.dataset.t; document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); render(); } };
+  $('#rng').onchange = () => { RANGE = $('#rng').value; render(); }; $('#auto').onchange = () => { AUTO = $('#auto').checked; }; $('#rf').onclick = () => render();
+  clearInterval(timer); timer = setInterval(() => { if (AUTO && !document.hidden && !$('.drawer') && TAB !== 'settings') render(true); }, 10000); render();
+}
+async function render(quiet) {
+  const v = $('#view'); if (!v) return; if (!quiet) v.innerHTML = '<div class="empty">Loading…</div>';
+  try { const html = await VIEWS[TAB](); if ($('#view')) { $('#view').innerHTML = html; AFTER[TAB] && AFTER[TAB](); $('#stamp').textContent = 'Updated ' + new Date().toLocaleTimeString(); } } catch (e) { if (e.message !== 'unauthorized' && $('#view')) $('#view').innerHTML = '<div class="empty bad">Could not load: ' + esc(e.message) + '</div>'; }
+}
+// ---------- चार्ट ----------
+function lineChart(series, keys, opt) {
+  opt = opt || {}; const W = 640, H = 170, P = { l: 38, r: 8, t: 8, b: 22 };
+  if (!series.length) return '<div class="empty">No data in this range</div>';
+  const xs = series.map((s) => s.t), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, y1 = Math.max(1, ...keys.flatMap((k) => series.map((s) => s[k.k] || 0)));
+  const X = (t) => P.l + ((t - x0) / (x1 - x0 || 1)) * (W - P.l - P.r), Y = (v) => H - P.b - (v / y1) * (H - P.t - P.b);
+  const path = (k) => series.map((s, i) => (i ? 'L' : 'M') + X(s.t).toFixed(1) + ' ' + Y(s[k] || 0).toFixed(1)).join(' ');
+  const ticks = [0, 0.5, 1].map((f) => { const v = Math.round(y1 * f); return '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (P.l - 4) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'; }).join('');
+  const tx = [x0, (x0 + x1) / 2, x1].map((t, i) => '<text x="' + X(t) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === 2 ? 'end' : 'middle') + '">' + new Date(t).toLocaleString([], opt.day ? { month: 'short', day: 'numeric' } : { hour: '2-digit', minute: '2-digit' }) + '</text>').join('');
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.label || 'chart') + '">' + ticks + tx + keys.map((k) => '<path d="' + path(k.k) + '" fill="none" stroke="' + k.c + '" stroke-width="2"/>').join('') + '</svg><div style="font-size:12px;color:var(--ink-soft)">' + keys.map((k) => '<span style="color:' + k.c + '">●</span> ' + esc(k.n)).join(' &nbsp; ') + '</div>';
+}
+const table = (head, rows, cls) => rows.length ? '<div class="scroll"><table><thead><tr>' + head.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' : '<div class="empty">Nothing yet</div>';
+const pairs = (arr, a, b) => table([a, b], arr.map(([k, n]) => '<tr><td>' + esc(k) + '</td><td>' + num(n) + '</td></tr>'));
+const stat = (s) => '<span class="pill ' + (s >= 400 ? 'err' : 'ok') + '">' + esc(s) + '</span>';
+const reqRow = (r) => '<tr class="click" data-id="' + esc(r.id) + '"><td>' + fmtT(r.ts) + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.route) + '</td><td>' + stat(r.status) + '</td><td>' + fmtMs(r.ms) + '</td><td>' + (r.model ? r.model.count + ' · ' + fmtMs(r.model.ms) : '—') + '</td><td>' + (r.steps || 0) + '</td><td style="max-width:320px;overflow-wrap:anywhere">' + esc(r.snippet || r.error || '') + '</td></tr>';
+const REQHEAD = ['Time', 'Type', 'Route', 'Status', 'Duration', 'Model calls', 'Steps', 'Input / error'];
+const VIEWS = {}, AFTER = {};
+// ---------- Overview ----------
+VIEWS.overview = async () => {
+  const [o, a] = await Promise.all([api('overview?range=' + RANGE), api('analytics?range=' + RANGE)]);
+  const k = (t, v, s, cls) => '<div class="card kpi"><small>' + t + '</small><b class="' + (cls || '') + '">' + v + '</b><small>' + (s || '') + '</small></div>';
+  return '<div class="grid g4">' + k('Requests', num(o.total), num(o.pageViews) + ' page views') + k('Errors', o.errorRate + '%', num(o.errors) + ' failed', o.errorRate > 5 ? 'bad' : 'good') + k('Visitors', num(o.visitors), 'distinct (daily pseudonym)')
+    + k('API latency p50 / p95', fmtMs(o.latency.p50) + ' / ' + fmtMs(o.latency.p95), 'p99 ' + fmtMs(o.latency.p99))
+    + k('Model calls', num(o.model.calls), 'p50 ' + fmtMs(o.model.p50) + ' · p95 ' + fmtMs(o.model.p95)) + k('Tokens in / out', num(o.model.tokensIn) + ' / ' + num(o.model.tokensOut), 'est. cost $' + o.model.cost)
+    + k('In flight now', '<span class="live"></span>' + o.inflight, Object.entries(o.inflightByType).map(([t, n]) => t + ' ' + n).join(' · ') || 'idle') + k('Peak concurrency', o.concurrency.peak, 'avg ' + o.concurrency.avg) + '</div>'
+    + '<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Requests and errors over time</h3>' + lineChart(a.series, [{ k: 'total', n: 'requests', c: 'var(--saffron)' }, { k: 'errors', n: 'errors', c: 'var(--kumkum)' }], { day: a.step >= 86400000, label: 'requests over time' }) + '</div>'
+    + '<div class="card"><h3>By type</h3>' + pairs(Object.entries(o.byType).sort((x, y) => y[1] - x[1]), 'Type', 'Requests') + '</div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Latest requests</h3>' + table(REQHEAD, o.recent.map(reqRow)) + '</div>';
+};
+AFTER.overview = () => bindRows();
+function bindRows() { document.querySelectorAll('tr.click[data-id]').forEach((tr) => { tr.onclick = () => openReq(tr.dataset.id); }); }
+// ---------- Requests ----------
+const RF = { type: '', status: '', q: '', minMs: 0, offset: 0 };
+VIEWS.requests = async () => {
+  const qs = 'range=' + RANGE + '&type=' + encodeURIComponent(RF.type) + '&status=' + RF.status + '&q=' + encodeURIComponent(RF.q) + '&minMs=' + RF.minMs + '&offset=' + RF.offset + '&limit=50';
+  const j = await api('requests?' + qs);
+  const types = ['', 'chat', 'daily', 'help', 'tts', 'panchang', 'panchang-month', 'contact', 'page'];
+  return '<div class="card"><div class="bar"><select id="ft">' + types.map((t) => '<option value="' + t + '"' + (t === RF.type ? ' selected' : '') + '>' + (t || 'all types') + '</option>').join('') + '</select><select id="fs">' + [['', 'any status'], ['ok', 'ok'], ['error', 'errors']].map(([v, n]) => '<option value="' + v + '"' + (v === RF.status ? ' selected' : '') + '>' + n + '</option>').join('') + '</select><input type="text" id="fq" placeholder="search text, id, error…" value="' + esc(RF.q) + '" style="min-width:220px"><label>slower than <input type="number" id="fm" min="0" step="100" value="' + RF.minMs + '" style="width:90px"> ms</label><button class="b p" id="fa" type="button">Apply</button><span style="color:var(--ink-soft)">' + num(j.total) + ' matches</span></div>'
+    + table(REQHEAD, j.rows.map(reqRow)) + '<div class="bar" style="margin-top:8px"><button class="b" id="pp" ' + (RF.offset ? '' : 'disabled') + '>Previous</button><button class="b" id="pn" ' + (RF.offset + 50 < j.total ? '' : 'disabled') + '>Next</button></div></div>';
+};
+AFTER.requests = () => {
+  bindRows(); const ap = () => { RF.type = $('#ft').value; RF.status = $('#fs').value; RF.q = $('#fq').value.trim(); RF.minMs = +$('#fm').value || 0; RF.offset = 0; render(); };
+  $('#fa').onclick = ap; $('#fq').onkeydown = (e) => { if (e.key === 'Enter') ap(); }; $('#pp').onclick = () => { RF.offset = Math.max(0, RF.offset - 50); render(); }; $('#pn').onclick = () => { RF.offset += 50; render(); };
+};
+// ---------- एक अनुरोध का ब्योरा ----------
+const J = (v) => esc(typeof v === 'string' ? v : JSON.stringify(v, null, 2));
+async function openReq(id) {
+  const old = $('.drawer'); if (old) old.remove();
+  const d = document.createElement('div'); d.className = 'drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Request details'); d.innerHTML = '<div class="empty">Loading…</div>'; document.body.appendChild(d);
+  const close = () => d.remove(); d.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  try {
+    const r = await api('request/' + encodeURIComponent(id)), total = Math.max(r.ms || 1, ...(r.steps || []).map((s) => (s.at || 0) + (s.ms || 0)));
+    d.innerHTML = '<div class="bar"><h2 style="flex:1">' + esc(r.type) + ' · ' + esc(r.route) + '</h2><button class="b" id="cp">Copy JSON</button><button class="b p" id="cl">Close</button></div>'
+      + '<div class="kv"><span>ID</span><span>' + esc(r.id) + '</span><span>Time</span><span>' + fmtT(r.ts) + '</span><span>Status</span><span>' + stat(r.status) + (r.error ? ' <span class="bad">' + esc(r.error) + '</span>' : '') + '</span><span>Duration</span><span>' + fmtMs(r.ms) + '</span><span>Visitor</span><span>' + esc(r.visitor) + ' · ' + esc(r.ip) + ' · ' + esc(r.ua) + '</span><span>Language</span><span>' + esc(r.lang || '—') + '</span><span>Model</span><span>' + (r.model && r.model.count ? r.model.count + ' calls · ' + fmtMs(r.model.ms) + ' · ' + num(r.model.tokensIn) + ' in / ' + num(r.model.tokensOut) + ' out' + (r.model.cost ? ' · $' + r.model.cost : '') : '—') + '</span></div>'
+      + (r.query ? '<div class="k">Query</div><pre>' + J(r.query) + '</pre>' : '') + (r.input ? '<div class="k">Input</div><pre>' + J(r.input) + '</pre>' : '') + (r.output ? '<div class="k">Output</div><pre>' + J(r.output) + '</pre>' : '')
+      + '<div class="k">Timeline (' + (r.steps || []).length + ' steps)</div><div class="tl">' + ((r.steps || []).map((s) => {
+        const dt = s.detail || {}, left = ((s.at || 0) / total) * 100, w = Math.max(1, ((s.ms || 0) / total) * 100);
+        let inner = '';
+        if (s.kind === 'model') inner = '<div class="k">System prompt</div>' + (dt.system ? '<button class="b" data-prompt="' + esc(dt.system.hash) + '">Load system prompt (' + num(dt.system.chars) + ' chars, ' + esc(dt.system.hash) + ')</button><pre hidden></pre>' : '—') + '<div class="k">Messages sent</div><pre>' + J(dt.messages || []) + '</pre><div class="k">Response</div><pre>' + J(dt.response == null ? (dt.error || '—') : dt.response) + '</pre>' + (dt.usage ? '<div class="k">Usage</div><pre>' + J(dt.usage) + '</pre>' : '');
+        else inner = '<pre>' + J(dt) + '</pre>';
+        return '<details class="st ' + esc(s.kind) + (s.ok === false ? ' err' : '') + '"><summary><b>' + s.n + '. ' + esc(s.name) + '</b><span class="pill">' + esc(s.kind) + '</span>' + (s.ok === false ? '<span class="pill err">failed</span>' : '') + '<span>' + fmtMs(s.ms) + '</span><span class="tr"><i style="left:' + left.toFixed(1) + '%;width:' + w.toFixed(1) + '%"></i></span></summary>' + inner + '</details>';
+      }).join('') || '<div class="empty">No internal steps recorded</div>') + '</div>';
+    $('#cl', d).onclick = close; $('#cp', d).onclick = () => navigator.clipboard && navigator.clipboard.writeText(JSON.stringify(r, null, 2));
+    d.querySelectorAll('button[data-prompt]').forEach((b) => { b.onclick = async () => { try { const j = await api('prompt/' + b.dataset.prompt); const pre = b.nextElementSibling; pre.textContent = j.text; pre.hidden = false; b.hidden = true; } catch (e) { b.textContent = 'Not available'; } }; });
+    $('#cl', d).focus();
+  } catch (e) { d.innerHTML = '<div class="bar"><button class="b p" id="cl">Close</button></div><div class="empty bad">Could not load this request (' + esc(e.message) + '). It may have been deleted by the retention policy.</div>'; $('#cl', d).onclick = close; }
+}
+// ---------- Analytics ----------
+VIEWS.analytics = async () => {
+  const a = await api('analytics?range=' + RANGE);
+  return '<div class="grid g2"><div class="card"><h3>p95 latency over time (ms)</h3>' + lineChart(a.series, [{ k: 'p95', n: 'p95 ms', c: 'var(--kumkum)' }], { day: a.step >= 86400000 }) + '</div><div class="card"><h3>Visitors per day</h3>' + table(['Day', 'Visitors'], a.visitorsPerDay.map((v) => '<tr><td>' + esc(v.day) + '</td><td>' + num(v.visitors) + '</td></tr>')) + '</div>'
+    + '<div class="card"><h3>Model usage</h3>' + table(['Model', 'Calls', 'Avg', 'Tokens in', 'Tokens out', 'Cost $', 'Errors'], a.models.map((m) => '<tr><td>' + esc(m.model) + '</td><td>' + num(m.calls) + '</td><td>' + fmtMs(m.avgMs) + '</td><td>' + num(m.in) + '</td><td>' + num(m.out) + '</td><td>' + m.cost + '</td><td>' + m.errors + '</td></tr>')) + '</div>'
+    + '<div class="card"><h3>Internal tool calls</h3>' + table(['Tool', 'Calls', 'Avg', 'Cache hits', 'Errors'], a.tools.map((m) => '<tr><td>' + esc(m.tool) + '</td><td>' + num(m.calls) + '</td><td>' + fmtMs(m.avgMs) + '</td><td>' + m.hits + '</td><td>' + m.errors + '</td></tr>')) + '</div>'
+    + '<div class="card"><h3>Requests by language</h3>' + pairs(a.byLang, 'Language', 'Requests') + '</div><div class="card"><h3>Page views</h3>' + pairs(a.byPage, 'Page', 'Views') + '</div>'
+    + '<div class="card"><h3>Chat intents</h3>' + pairs(a.intents, 'Intent', 'Count') + '</div><div class="card"><h3>Poojas in chat</h3>' + pairs(a.poojas, 'Pooja', 'Count') + '</div>'
+    + '<div class="card"><h3>Help questions</h3>' + pairs(a.helpQuestions, 'Question', 'Count') + '</div><div class="card"><h3>Daily note source</h3>' + pairs(a.dailySource, 'Source', 'Count') + '</div>'
+    + '<div class="card"><h3>Status codes</h3>' + pairs(a.byStatus, 'Status', 'Count') + '</div><div class="card"><h3>Top errors</h3>' + pairs(a.errors, 'Error', 'Count') + '</div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Slowest requests</h3>' + table(REQHEAD, a.slowest.map(reqRow)) + '</div>';
+};
+AFTER.analytics = () => bindRows();
+// ---------- Concurrency ----------
+VIEWS.concurrency = async () => {
+  const c = await api('concurrency?range=' + RANGE);
+  return '<div class="grid g4"><div class="card kpi"><small>In flight now</small><b><span class="live"></span>' + c.now + '</b></div><div class="card kpi"><small>Peak in range</small><b>' + c.peak + '</b></div></div>'
+    + '<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Concurrent requests (max and average per bucket)</h3>' + lineChart(c.series, [{ k: 'max', n: 'peak', c: 'var(--kumkum)' }, { k: 'avg', n: 'average', c: 'var(--saffron)' }], { day: false, label: 'concurrency' }) + '</div>'
+    + '<div class="card"><h3>Peak by type</h3>' + pairs(Object.entries(c.byTypePeak).sort((x, y) => y[1] - x[1]), 'Type', 'Peak') + '</div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Running right now</h3>' + table(['ID', 'Type', 'Route', 'Running for'], c.active.map((x) => '<tr class="click" data-id="' + esc(x.id) + '"><td>' + esc(x.id) + '</td><td>' + esc(x.type) + '</td><td>' + esc(x.route) + '</td><td>' + fmtMs(x.ageMs) + '</td></tr>')) + '</div>';
+};
+AFTER.concurrency = () => bindRows();
+// ---------- Pooja workflow ----------
+const WF = { pooja: 'ganesh', pause: null, act: null, open: {} };
+const sec = (ms) => (ms >= 60000 ? Math.floor(ms / 60000) + ' min ' + Math.round((ms % 60000) / 1000) + ' s' : (ms / 1000).toFixed(ms % 1000 ? 1 : 0) + ' s');
+const KIND_ICON = { ask: '❓', speak: '🗣', pause: '⏸', optional: '👂', echo: '🔁', act: '⏳' };
+VIEWS.workflow = async () => {
+  const w = await api('workflow?' + (WF.pause != null ? 'pause=' + WF.pause + '&' : '') + (WF.act != null ? 'act=' + WF.act : ''));
+  const p = w.poojas.find((x) => x.id === WF.pooja) || w.poojas[0]; WF.pooja = p.id;
+  const chips = (st) => st.plan.map((x) => '<span class="pill" title="' + esc(x.label) + '"' + (x.kind === 'act' ? ' style="background:#FFE2B8"' : x.kind === 'echo' ? ' style="background:#DDE8FF"' : '') + '>' + KIND_ICON[x.kind] + (x.ms ? ' ' + sec(x.ms) : '') + '</span>').join(' ');
+  return '<div class="card"><h3>How a pooja step runs</h3><p>For every step the app does these things in order: <b>🗣 speak the instruction</b> (sentence by sentence if it has several actions, with a ⏸ gap between them) → <b>⏸ short silence</b> → <b>🗣 speak the mantra</b> (steps marked 🔁 ask the visitor to repeat it several times, with a ⏸ gap to repeat) → <b>⏳ action time</b> while the visitor does the action → next step. Sliders in the app ("Pause", "Action time") scale these numbers; use the boxes below to see their effect.</p>'
+    + '<div class="bar"><label>Pooja <select id="wp">' + w.poojas.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label><label>"Pause" slider <input type="number" id="wps" min="0.5" max="3" step="0.25" value="' + w.applied.pauseScale + '" style="width:80px"></label><label>"Action time" slider <input type="number" id="was" min="0" max="2" step="0.25" value="' + w.applied.actScale + '" style="width:80px"></label><button class="b p" id="wa" type="button">Apply</button><button class="b" id="wr" type="button">Reset to defaults</button></div></div>'
+    + '<div class="grid g4" style="margin-top:12px"><div class="card kpi"><small>Steps</small><b>' + p.totals.steps + '</b><small>' + p.totals.optional + ' optional · ' + p.totals.echoSteps + ' repeat-after-me · ' + p.totals.custom + ' with own wait/act</small></div><div class="card kpi"><small>Total silence (pauses + repeats + action time)</small><b>' + sec(p.totals.pauseMs) + '</b></div><div class="card kpi"><small>Repeat-after-me waiting</small><b>' + sec(p.totals.echoMs) + '</b></div><div class="card kpi"><small>Action time</small><b>' + sec(p.totals.actMs) + '</b></div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>' + esc(p.name) + ': step by step</h3><p style="color:var(--ink-soft);margin:0 0 8px">Chips show each silence in order. 🔁 blue = repeat-after-me wait, ⏳ orange = action time. Click a row for the full sequence. Orange <b>own</b> badge = this step sets its own <code>wait</code>/<code>act</code> in <code>poojas.js</code>.' + (p.fromKB ? ' (This pooja comes from the book data.)' : '') + '</p>'
+    + table(['#', 'Step', 'Flags', 'Sequence of silences', 'Total silence'], p.steps.map((st) => '<tr class="click" data-wf="' + st.n + '"><td>' + st.n + '</td><td><b>' + esc(st.title) + '</b><br><small style="color:var(--ink-soft)">' + st.instructionChars + ' chars instruction · ' + st.sentences + ' sentence(s) · mantra ' + st.slokaChars + ' chars</small></td><td>' + (st.optional ? '<span class="pill">optional</span> ' : '') + (st.echo ? '<span class="pill" style="background:#DDE8FF">repeat ×' + w.timing.find((t) => t.key === 'ECHO_REPEAT_TIMES').value + '</span> ' : '') + (st.wait || st.act != null ? '<span class="pill" style="background:#FFE2B8">own ' + (st.act != null ? 'act ' + st.act + ' s ' : '') + (st.wait ? 'wait ' + st.wait + ' ms' : '') + '</span>' : '') + '</td><td>' + chips(st) + '</td><td><b>' + sec(st.pauseMs) + '</b></td></tr>' + (WF.open[st.n] ? '<tr><td></td><td colspan="4"><div class="tl">' + st.plan.map((x) => '<div class="st"><b>' + KIND_ICON[x.kind] + ' ' + esc(x.label) + '</b>' + (x.ms ? ' · <b>' + sec(x.ms) + '</b>' : '') + (x.phrase ? '<br><small>' + esc(x.phrase) + '</small>' : '') + '</div>').join('') + '</div></td></tr>' : ''))) + '</div>'
+    + '<div class="card" style="margin-top:12px"><h3>All timing settings (change them in one place)</h3><p style="color:var(--ink-soft);margin:0 0 8px">Edit <code>' + esc(w.where.file) + '</code> and reload the app; the app and this page read the same numbers. Per-step overrides: <code>' + esc(w.where.steps) + '</code>. Runner logic: <code>' + esc(w.where.runner) + '</code>.</p>'
+    + table(['Setting', 'Value', 'Unit', 'What it does'], w.timing.map((t) => '<tr><td><code>' + esc(t.key) + '</code></td><td><b>' + esc(t.value) + '</b></td><td>' + esc(t.unit) + '</td><td>' + esc(t.what) + '</td></tr>')) + '</div>';
+};
+AFTER.workflow = () => {
+  $('#wp').onchange = () => { WF.pooja = $('#wp').value; WF.open = {}; render(); };
+  $('#wa').onclick = () => { WF.pause = +$('#wps').value; WF.act = +$('#was').value; render(); }; $('#wr').onclick = () => { WF.pause = null; WF.act = null; render(); };
+  document.querySelectorAll('tr[data-wf]').forEach((tr) => { tr.onclick = () => { const n = tr.dataset.wf; WF.open[n] = !WF.open[n]; render(true); }; });
+};
+// ---------- Reports ----------
+VIEWS.reports = async () => {
+  const [o, a] = await Promise.all([api('overview?range=' + RANGE), api('analytics?range=' + RANGE)]);
+  const row = (k, v) => '<tr><td>' + k + '</td><td><b>' + v + '</b></td></tr>';
+  return '<div class="card"><div class="bar"><h3 style="margin:0;flex:1">Summary report · last ' + esc(RANGE) + ' · generated ' + new Date().toLocaleString() + '</h3><a class="b" href="/admin/api/export?range=' + RANGE + '&format=csv" style="text-decoration:none;display:inline-flex;align-items:center">Download CSV</a><a class="b" href="/admin/api/export?range=' + RANGE + '&format=json" style="text-decoration:none;display:inline-flex;align-items:center">Download JSON</a><button class="b p" onclick="window.print()">Print / save as PDF</button></div>'
+    + '<div class="grid g2"><table><tbody>' + row('Requests', num(o.total)) + row('Page views', num(o.pageViews)) + row('Distinct visitors', num(o.visitors)) + row('Errors', num(o.errors) + ' (' + o.errorRate + '%)') + row('API latency p50 / p95 / p99', fmtMs(o.latency.p50) + ' / ' + fmtMs(o.latency.p95) + ' / ' + fmtMs(o.latency.p99)) + '</tbody></table>'
+    + '<table><tbody>' + row('Model calls', num(o.model.calls)) + row('Model latency p50 / p95', fmtMs(o.model.p50) + ' / ' + fmtMs(o.model.p95)) + row('Tokens in / out', num(o.model.tokensIn) + ' / ' + num(o.model.tokensOut)) + row('Estimated model cost', '$' + o.model.cost) + row('Peak concurrency', o.concurrency.peak) + '</tbody></table></div></div>'
+    + '<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Requests by type</h3>' + pairs(a.byType, 'Type', 'Requests') + '</div><div class="card"><h3>Top errors</h3>' + pairs(a.errors, 'Error', 'Count') + '</div><div class="card"><h3>Poojas</h3>' + pairs(a.poojas, 'Pooja', 'Count') + '</div><div class="card"><h3>Languages</h3>' + pairs(a.byLang, 'Language', 'Requests') + '</div></div>'
+    + '<div class="card" style="margin-top:12px"><h3>Slowest requests</h3>' + table(REQHEAD, a.slowest.map(reqRow)) + '</div>';
+};
+AFTER.reports = () => bindRows();
+// ---------- Settings ----------
+VIEWS.settings = async () => {
+  const j = await api('settings'), s = j.settings;
+  return '<div class="grid g2"><div class="card"><h3>Logging and privacy</h3><p>Logs are kept on this server in <code>.admin-logs/</code> and deleted automatically after the retention period. They contain what visitors typed and what the AI replied.</p>'
+    + '<label><input type="checkbox" id="rd"' + (s.redact ? ' checked' : '') + '> Mask names, gotra, towns, emails and phone-like numbers when saving new logs</label><p><label>Keep logs for <input type="number" id="rt" min="1" max="365" value="' + s.retentionDays + '" style="width:80px"> days</label></p><button class="b p" id="sv">Save</button> <span id="sm" style="color:var(--ok)"></span>'
+    + '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><button class="b" id="pg">Delete logs older than retention now</button> <button class="b d" id="pa">Delete ALL logs</button></div>'
+    + '<div class="card"><h3>Security</h3><p>Sign-in: password' + (TOTP ? ' + authenticator code' : '') + '. Sessions end after 2 hours idle or 8 hours total. 5 wrong tries lock that address for 15 minutes.</p><p>To change the password or turn on the authenticator code, run <code>node tools/admin-setup.js --totp</code> on the server computer, set the printed variables and restart.</p>'
+    + '<h3 style="margin-top:12px">Admin activity</h3>' + table(['Time', 'Event', 'Address', 'Detail'], j.audit.map((x) => '<tr><td>' + fmtT(x.ts) + '</td><td>' + esc(x.event) + '</td><td>' + esc(x.ip || '') + '</td><td>' + esc(x.reason || x.range || x.format || '') + '</td></tr>')) + '</div></div>';
+};
+AFTER.settings = () => {
+  $('#sv').onclick = async () => { const j = await api('settings', { method: 'POST', body: { redact: $('#rd').checked, retentionDays: +$('#rt').value } }); $('#sm').textContent = 'Saved'; setTimeout(() => { const e = $('#sm'); if (e) e.textContent = ''; }, 2000); };
+  $('#pg').onclick = async () => { const j = await api('purge', { method: 'POST', body: {} }); alert('Removed ' + j.removedFiles + ' old day file(s).'); };
+  $('#pa').onclick = async () => { if (confirm('Delete ALL stored logs? This cannot be undone.') && confirm('Really delete everything?')) { const j = await api('purge', { method: 'POST', body: { all: true } }); alert('Removed ' + j.removedFiles + ' day file(s).'); render(); } };
+};
+// ---------- शुरुआत ----------
+(async () => { try { const j = await api('me'); CSRF = j.csrf; TOTP = j.totp; start(); } catch (e) { if (e.message !== 'unauthorized') showLogin(); } })();
+</script>
+</body>
+</html>

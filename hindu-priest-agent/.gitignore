@@ -18,3 +18,4 @@ knowledge-src/
 # "संपर्क करें" के संदेश (निजी जानकारी)
 .contact/
 tools/i18n-work/
+.admin-logs/

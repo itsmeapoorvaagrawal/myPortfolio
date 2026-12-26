@@ -8,6 +8,8 @@ const MANTRAS = require('./public/mantras.js');
 const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
+const OBS = require('./obs.js');            // हर अनुरोध का रिकॉर्ड (केवल व्यवस्थापक देख सकता है)
+const ADMIN = require('./admin-api.js');
 const AARTIS = require('./public/aartis.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
@@ -46,6 +48,12 @@ async function ttsFetch(rawText) {
   return Buffer.from(await r.arrayBuffer());
 }
 async function ttsAudio(text) {
+  const t0 = Date.now(), locale = scriptLocale(spokenText(text));
+  const file0 = () => path.join(TTS_DIR, AUDIOKEY.key(TTS.name + '|' + TTS.voice + '|' + TTS.model + '|' + spokenText(text)) + '.mp3'); let hit = false; try { hit = fs.existsSync(file0()); } catch (e) { /* ignore */ }
+  try { const b = await ttsAudioInner(text); OBS.step('tts.synthesize', 'tool', { provider: TTS.name, voice: TTS.voice, locale, chars: text.length, bytes: b.length, cache: hit ? 'hit' : 'miss' }, Date.now() - t0, true); return b; }
+  catch (e) { OBS.step('tts.synthesize', 'tool', { provider: TTS.name, locale, chars: text.length, error: String(e.message).slice(0, 200) }, Date.now() - t0, false); throw e; }
+}
+async function ttsAudioInner(text) {
   const file = path.join(TTS_DIR, AUDIOKEY.key(TTS.name + '|' + TTS.voice + '|' + TTS.model + '|' + spokenText(text)) + '.mp3');   // बोले जाने वाले रूप पर कुंजी: पुरानी (ॐ वाली) कैश अपने-आप बेकार हो जाती है
   if (fs.existsSync(file)) return fs.readFileSync(file);
   if (!ttsInflight.has(file)) {
@@ -212,6 +220,12 @@ async function openQuery(options, prompt) {
   return sdk.query({ prompt, options });
 }
 async function callClaude(system, messages, image) {
+  const t0 = Date.now(), rec = { provider: API_KEY ? 'api' : 'agent-sdk', model: API_KEY ? MODEL : (process.env.CLAUDE_MODEL || 'sonnet'), system, messages: messages.map((m) => ({ role: m.role, content: String(m.content).slice(0, 6000) })), usage: undefined, cost: undefined };
+  try { const out = await callClaudeRaw(system, messages, image, rec); rec.response = out; return out; }
+  catch (e) { rec.error = String(e.message).slice(0, 300); throw e; }
+  finally { rec.ms = Date.now() - t0; OBS.model(rec); }
+}
+async function callClaudeRaw(system, messages, image, rec) {
   if (API_KEY) {
     const msgs = messages.map((m) => ({ role: m.role, content: m.content }));
     if (image) {
@@ -224,7 +238,8 @@ async function callClaude(system, messages, image) {
       body: JSON.stringify({ model: MODEL, max_tokens: 1024, system, messages: msgs }),
     });
     if (!r.ok) throw new Error(`API ${r.status}: ${(await r.text()).slice(0, 300)}`);
-    return ((await r.json()).content || []).map((b) => b.text || '').join('');
+    const j = await r.json(); if (j.usage) rec.usage = { in: j.usage.input_tokens, out: j.usage.output_tokens };
+    return (j.content || []).map((b) => b.text || '').join('');
   }
   sdk = sdk || (await import('@anthropic-ai/claude-agent-sdk'));
   const transcript = messages.map((m) => (m.role === 'user' ? 'यजमान: ' : 'आचार्य: ') + m.content).join('\n');
@@ -236,7 +251,7 @@ async function callClaude(system, messages, image) {
   for await (const m of q) {
     if (m.type === 'result') {
       if (m.subtype !== 'success') throw new Error('Agent SDK: ' + m.subtype);
-      text = m.result;
+      text = m.result; if (m.usage) rec.usage = { in: (m.usage.input_tokens || 0) + (m.usage.cache_read_input_tokens || 0) + (m.usage.cache_creation_input_tokens || 0), out: m.usage.output_tokens || 0 }; if (m.total_cost_usd) rec.cost = m.total_cost_usd;
     }
   }
   return text;
@@ -254,8 +269,9 @@ async function chat(req) {
   const T = TRACE.start({ query: last ? (last.text || '(चित्र)') : '', hasImage: !!req.image, mode: API_KEY ? 'API key' : 'Claude Code लॉगिन', model: API_KEY ? MODEL : (process.env.CLAUDE_MODEL || 'sonnet'),
     state: { phase: st.phase, pooja: st.pooja, pending: st.pending, step: st.step, yajman: st.yajman } });
   TRACE.clientEvent(T.id, { kind: 'input', via: req.via, text: T.query });
+  OBS.setIO({ text: T.query, pooja: st.pooja || st.pending || undefined, phase: st.phase, lang: req.lang, via: req.via, names: [st.yajman && st.yajman.name, st.yajman && st.yajman.gotra, st.yajman && st.yajman.place] });
   TRACE.ev(T, 'अनुरोध मिला', { संदेश: (req.messages || []).length, चित्र: !!req.image, स्थिति: T.state });
-  try { const out = await chatInner(req, T); T.result = { intent: out.intent, pooja_id: out.pooja_id, library: out.library, yajman: out.yajman, reply: out.reply, custom: !!out.custom, why: out.why }; TRACE.ev(T, 'उत्तर भेजा', { intent: out.intent }); out.trace_id = T.id; delete out.why; return out; }
+  try { const out = await chatInner(req, T); OBS.setIO(undefined, { reply: out.reply, intent: out.intent, pooja_id: out.pooja_id }); T.result = { intent: out.intent, pooja_id: out.pooja_id, library: out.library, yajman: out.yajman, reply: out.reply, custom: !!out.custom, why: out.why }; TRACE.ev(T, 'उत्तर भेजा', { intent: out.intent }); out.trace_id = T.id; delete out.why; return out; }
   catch (e) { T.error = String(e.message).slice(0, 400); throw e; }
   finally { TRACE.finish(T); }
 }
@@ -273,7 +289,7 @@ async function chatInner({ messages, image, state, lang }, T) {
   // लक्ष्मी पूजन: विधि में खोजकर सबसे संबंधित अंश संदेश के साथ देना (RAG)
   if (lakshmiIndex && (state.pooja === 'lakshmi' || state.pending === 'lakshmi' || /लक्ष्मी|दिवाली|दीवाली|दीपावली/.test(userText))) {
     const cur = state.pooja === 'lakshmi' && LKB.steps[state.step] ? { n: state.step + 1, st: LKB.steps[state.step] } : null;
-    const lh = RAG.search(lakshmiIndex, userText + (cur ? ' ' + cur.st.title : ''), 4);
+    const lh = OBS.timed('rag.search', 'tool', () => RAG.search(lakshmiIndex, userText + (cur ? ' ' + cur.st.title : ''), 4), (r) => ({ query: userText.slice(0, 120), hits: r.length, ids: r.map((h) => h.chunk && h.chunk.id) }));
     const hits = lh.map((h) => h.chunk);
     T.rag.lakshmi = lh.map((h) => ({ title: h.chunk.title, step: h.chunk.step, score: +h.score.toFixed(2) }));
     TRACE.ev(T, 'RAG: लक्ष्मी विधि में खोज', { खोज: userText, मिले: lh.length });
@@ -327,10 +343,10 @@ async function chatInner({ messages, image, state, lang }, T) {
 
 const contactHits = new Map();
 // सुंदर पते: z-acharyaji.com/privacy, /terms, /account/support (संपर्क पृष्ठ)
-const ROUTES = { '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html' };
+const ROUTES = { '/admin': 'admin.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
-http.createServer(async (req, res) => {
+const handle = async (req, res) => {
   try {
     if (req.method === 'GET' && req.url === '/api/mode') {
       res.writeHead(200, { 'content-type': 'application/json' });
@@ -369,26 +385,28 @@ http.createServer(async (req, res) => {
       for await (const c of req) { body += c; if (body.length > 5000) throw new Error('too large'); }
       const jb = JSON.parse(body), text = String(jb.text || '').trim();
       if (!text || text.length > 800) { res.writeHead(400); return res.end('bad text'); }
+      OBS.setIO({ text: text.slice(0, 120), chars: text.length });
       const t0 = Date.now(), cached = (() => { try { return fs.existsSync(path.join(TTS_DIR, AUDIOKEY.key(TTS.name + '|' + TTS.voice + '|' + TTS.model + '|' + spokenText(text)) + '.mp3')); } catch (e) { return false; } })();
       try {
         const buf = await ttsAudio(text);
         TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, voice: TTS.voice, text: text.slice(0, 80), cache: cached ? 'हिट' : 'नया बना', ms: Date.now() - t0, bytes: buf.length });
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.length, 'cache-control': 'private, max-age=86400' });
         return res.end(buf);
-      } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
+      } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); OBS.fail(e); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
     if (req.method === 'POST' && req.url === '/api/help') {            // "Need Help?": केवल ऐप के उपयोग के प्रश्न
       let body = ''; for await (const c of req) { body += c; if (body.length > 3000) throw new Error('too large'); }
       const jb = JSON.parse(body), q = String(jb.q || '').trim().slice(0, 300), lang = langOf(jb.lang), ip = req.socket.remoteAddress, now = Date.now();
       const hits = (HELP_HITS.get(ip) || []).filter((x) => now - x < 60000); hits.push(now); HELP_HITS.set(ip, hits);
       const send = (o, code) => { res.writeHead(code || 200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(o)); };
+      OBS.setIO({ q, lang });
       if (!q) return send({ error: 'empty' }, 400);
       if (hits.length > 10) return send({ error: 'rate' }, 429);
-      const key = lang + '|' + q.toLowerCase(); if (HELP_CACHE.has(key)) return send({ answer: HELP_CACHE.get(key) });
+      const key = lang + '|' + q.toLowerCase(); if (HELP_CACHE.has(key)) { OBS.setIO(undefined, { answer: HELP_CACHE.get(key), cache: 'hit' }); return send({ answer: HELP_CACHE.get(key) }); }
       try {
         const answer = (await withTimeout(callClaude(HELP_SYSTEM(lang), [{ role: 'user', content: q }]), 30000)).trim().slice(0, 800);
-        if (HELP_CACHE.size > 300) HELP_CACHE.delete(HELP_CACHE.keys().next().value); HELP_CACHE.set(key, answer); return send({ answer });
-      } catch (e) { console.error('help:', String(e.message).slice(0, 160)); return send({ error: 'unavailable' }, 502); }
+        if (HELP_CACHE.size > 300) HELP_CACHE.delete(HELP_CACHE.keys().next().value); HELP_CACHE.set(key, answer); OBS.setIO(undefined, { answer, cache: 'miss' }); return send({ answer });
+      } catch (e) { console.error('help:', String(e.message).slice(0, 160)); OBS.fail(e, 502); return send({ error: 'unavailable' }, 502); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/aarti-audio') {   // public/audio/aarti/<id>.(mp3|m4a|ogg|wav) और <id>.times.json की सूची
       const dir = path.join(__dirname, 'public', 'audio', 'aarti'), out = {}, ids = new Set(AARTIS.LIST.map((x) => x.id)), unmatched = [], idOfName = {};
@@ -415,23 +433,23 @@ http.createServer(async (req, res) => {
       const y = m && +m[1], mo = m && +m[2];
       if (!m || y < 1950 || y > 2100 || mo < 1 || mo > 12) { res.writeHead(400); return res.end('bad month'); }
       try {
-        const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = [];
+        const tm0 = Date.now(); const n = new Date(Date.UTC(y, mo, 0)).getUTCDate(), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), days = [];
         for (let d = 1; d <= n; d++) { const p = PANCHANG.compute(`${m[1]}-${m[2]}-${String(d).padStart(2, '0')}`, place); days.push({ d, wd: p.weekday, idx: p.tithi.idx, shukla: p.tithi.shukla, tithi: p.tithi.name, month: p.month, adhik: p.adhik, fest: p.festivals }); }
-        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(JSON.stringify({ year: y, month: mo, first, days, place: PANCHANG.compute(`${m[1]}-${m[2]}-01`, place).place }));
+        OBS.step('panchang.month', 'tool', { month: m[0], days: days.length, place: place || '(default)' }, Date.now() - tm0, true); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' }); return res.end(JSON.stringify({ year: y, month: mo, first, days, place: PANCHANG.compute(`${m[1]}-${m[2]}-01`, place).place }));
       } catch (e) { res.writeHead(400); return res.end('bad request'); }
     }
     if (req.method === 'GET' && req.url.startsWith('/api/panchang')) {   // पंचांग: केवल गणना, कोई मॉडल नहीं
       const u = new URL(req.url, 'http://x');
-      try { const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), langOf(u.searchParams.get('lang'))) })); }
+      try { const p = OBS.timed('panchang.compute', 'tool', () => PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)), (x) => ({ date: x.date, place: x.place && x.place.en, matched: x.place && x.place.matched })); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify({ panchang: p, lucky: PANCHANG.lucky(p), fallback: dailyTable(p, PANCHANG.lucky(p), langOf(u.searchParams.get('lang'))) })); }
       catch (e) { res.writeHead(400); return res.end('bad request'); }
     }
     if (req.method === 'GET' && req.url.startsWith('/api/daily')) {      // आज का AI सार + शुभ रंग/अंक/दिशा + उपाय (तालिका से पहले से भरा, मॉडल से सुधरा)
       const u = new URL(req.url, 'http://x'), lang = langOf(u.searchParams.get('lang')), rk = u.searchParams.get('rashi') || '';
       const rashi = RASHI_NAMES[rk] ? { hi: RASHI_NAMES[rk][0], en: RASHI_NAMES[rk][1] } : null;
       try {
-        const p = PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)), lk = PANCHANG.lucky(p);
+        const p = OBS.timed('panchang.compute', 'tool', () => PANCHANG.compute(u.searchParams.get('date'), (u.searchParams.get('place') || '').slice(0, 80)), (x) => ({ date: x.date, place: x.place && x.place.en })), lk = PANCHANG.lucky(p);
         const key = [p.date, p.place.hi, rashi ? rk : '-', lang].join('|');
-        let out = DAILY_CACHE.get(key);
+        let out = DAILY_CACHE.get(key); const hadCache = !!out; OBS.setIO({ date: p.date, place: p.place.en, rashi: rk || undefined, lang }); if (hadCache) OBS.step('daily.cache', 'cache', { key, cache: 'hit' }, 0, true);
         if (!out) {
           out = dailyTable(p, lk, lang);
           if (process.env.DAILY_AI !== 'off') {
@@ -441,8 +459,9 @@ http.createServer(async (req, res) => {
           if (out.src === 'ai') DAILY_CACHE.set(key, out); else { out.retry = true; }
           if (DAILY_CACHE.size > 500) DAILY_CACHE.delete(DAILY_CACHE.keys().next().value);
         }
+        OBS.setIO(undefined, { src: out.src, cache: hadCache ? 'hit' : 'miss', summary: String(out.summary || '').slice(0, 400), upay: String(out.upay || '').slice(0, 200) });
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
-      } catch (e) { res.writeHead(400); return res.end('bad request'); }
+      } catch (e) { OBS.fail(e, 400); res.writeHead(400); return res.end('bad request'); }
     }
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);   // trace में यजमान के प्रश्न और पुस्तक के अंश हैं: केवल इसी कंप्यूटर से
     if (req.url.startsWith('/api/trace') || req.url.startsWith('/api/rag') || req.url.startsWith('/api/search') || req.url.startsWith('/api/summary')) {
@@ -566,10 +585,15 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'accept-ranges': 'bytes', 'content-length': size });
     fs.createReadStream(file).pipe(res);
   } catch (e) {
-    console.error(e.message);
+    console.error(e.message); OBS.fail(e, 500);
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ offline: true, reply: 'क्षमा कीजिए यजमान, कुछ बाधा आ गई।', intent: 'chat' }));
   }
+};
+http.createServer(async (req, res) => {
+  if (req.url.startsWith('/admin/api/')) { if (await ADMIN.handle(req, res)) return; }          // व्यवस्थापक: अलग प्रवेश-द्वार, सत्र ज़रूरी
+  if (req.url.split('?')[0].replace(/\/$/, '') === '/admin') res.setHeader('x-robots-tag', 'noindex');
+  return OBS.wrap(req, res, handle);
 }).listen(PORT, () => {
   if (!API_KEY) import('@anthropic-ai/claude-agent-sdk').then((m) => { sdk = m; spawnWarm(); }).catch(() => {});
   console.log(`आचार्य जी तैयार हैं: http://localhost:${PORT}`);

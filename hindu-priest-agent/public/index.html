@@ -202,6 +202,7 @@
 <script src="knowledge/lakshmi.js"></script>
 <script src="poojas.js"></script>
 <script src="mantras.js"></script>
+<script src="pooja-timing.js"></script>
 <script src="uccharan.js"></script>
 <script src="audiokey.js"></script>
 <script src="i18n.js"></script>
@@ -426,7 +427,8 @@ function playClip(tok, url, fixedRate) {
 // मॉडल की रिकॉर्डिंग में ठहराव कहीं लंबे और कहीं छोटे आते हैं। चुप्पी की जगहें ढूँढकर हर ठहराव एक-सा कर देते हैं:
 // पद के बीच एक छोटा ठहराव, और पंक्ति के अंत पर (जहाँ मूल में लंबी चुप्पी थी) एक लंबा। शुरू और अंत की फ़ालतू चुप्पी कट जाती है।
 const segCache = {}; let actx = null;
-const SILENCE_MIN = 0.16, BLIP_MIN = 0.12, PADA_GAP = 450, LINE_GAP = 900;   // सेकंड; सबसे छोटी आवाज़ (उससे छोटी शोर मानी जाती है); मिलीसेकंड
+const PT = POOJA_TIMING.T;   // सारे ठहराव pooja-timing.js में
+const SILENCE_MIN = PT.SILENCE_MIN_S, BLIP_MIN = 0.12, PADA_GAP = PT.PADA_GAP_MS, LINE_GAP = PT.LINE_GAP_MS;   // सेकंड; सबसे छोटी आवाज़ (उससे छोटी शोर मानी जाती है); मिलीसेकंड
 function findSegments(ab) {
   const ch = ab.getChannelData(0), sr = ab.sampleRate, win = Math.max(1, Math.round(sr * 0.01));
   const n = Math.floor(ch.length / win), rms = new Float32Array(n);
@@ -727,19 +729,14 @@ async function sayWordsInner(tok, text) {
 }
 // यजमान को क्रिया (चढ़ाना, तिलक, जल, आदि) करने का समय: निर्देश और श्लोक पूरा होने के बाद 3 से 5 सेकंड (निर्देश जितना लंबा, उतना समय)।
 // st.act से किसी चरण का समय सेकंड में तय किया जा सकता है (0 = कोई प्रतीक्षा नहीं)।
-const actSeconds = (st) => {
-  const scale = parseFloat($('actScale').value); if (!(scale > 0)) return 0;
-  if (typeof st.act === 'number') return Math.round(st.act * scale);
-  const len = (st.instruction || '').length;
-  return Math.round((3 + (len > 60) + (len > 110)) * scale);        // छोटा निर्देश 3 सेकंड, मध्यम 4, लंबा (कई क्रियाएँ) 5
-};
+const actSeconds = (st) => POOJA_TIMING.actSeconds(st, parseFloat($('actScale').value));   // क्रिया का समय: छोटा निर्देश 3 सेकंड, लंबा 4-5 (pooja-timing.js)
 // निर्देश में कई काम हों (2+ वाक्य या लंबा वाक्य) तो धीरे पढ़ना और हर वाक्य (हर क्रिया) के बाद छोटा ठहराव, ताकि यजमान साथ-साथ कर सके।
 async function sayInstruction(tok, text) {
   const parts = text.split(/(?<=[।!?])\s*/).map((x) => x.trim()).filter(Boolean);
-  if (parts.length < 2 && text.length <= 90) return say(tok, text);
+  if (parts.length < 2 && text.length <= PT.LONG_INSTRUCTION_CHARS) return say(tok, text);
   for (let i = 0; i < parts.length; i++) {
     if (!await say(tok, parts[i], 'talk', true)) return false;
-    if (i < parts.length - 1 && !await wait(tok, Math.round(1200 * (parseFloat($('pauseScale').value) / 1.5)))) return false;
+    if (i < parts.length - 1 && !await wait(tok, Math.round(PT.SENTENCE_GAP_MS * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT)))) return false;
   }
   return true;
 }
@@ -834,7 +831,7 @@ function judgeEcho(text) {
 }
 // "मेरे साथ दोहराइए": एक बार कहकर आचार्य जी वही मंत्र REPEAT_TIMES बार बोलते हैं, हर बार के बाद इतना ठहराव कि यजमान साथ-साथ
 // दोहरा ले; सुनकर जाँच नहीं करते (आवाज़ से जाँच धीमी थी और ठीक काम नहीं करती थी), और फिर आगे बढ़ जाते हैं।
-const REPEAT_TIMES = 5;
+const REPEAT_TIMES = PT.ECHO_REPEAT_TIMES;
 async function echoCheck(tok, phrase) {
   const prevDeaf = S.deaf; S.deaf = true;
   try { return await echoCheckInner(tok, phrase); } finally { S.deaf = prevDeaf; }
@@ -842,7 +839,7 @@ async function echoCheck(tok, phrase) {
 async function echoCheckInner(tok, phrase) {
   if (!await say(tok, 'यजमान, अब आप मेरे साथ दोहराइए।')) return false;
   const letters = phrase.replace(/[^\u0900-\u097F]/g, '').length;
-  const gap = Math.round((1200 + 60 * letters) * (parseFloat($('pauseScale').value) / 1.5));
+  const gap = Math.round((PT.ECHO_GAP_BASE_MS + PT.ECHO_GAP_PER_LETTER_MS * letters) * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT));
   for (let n = 1; n <= REPEAT_TIMES; n++) {
     if (tok !== S.token) return false;
     setStatus(`साथ दोहराइए (${n}/${REPEAT_TIMES})`);
@@ -887,7 +884,7 @@ async function introRules(tok, p) {
   stageMode('run'); $('stTitle').textContent = `${p.name}: आरंभ से पहले`;
   $('sloka').textContent = ''; $('meaning').textContent = '';
   if (!await say(tok, lines.join(' '))) return false;
-  return wait(tok, 1500);
+  return wait(tok, PT.INTRO_AFTER_MS);
 }
 
 // ---------- पूजा चलाना ----------
@@ -908,10 +905,10 @@ async function run() {
       renderStep();
     }
     if (!await sayInstruction(tok, fill(st.instruction))) return;
-    if (st.instruction && !await wait(tok, 2000)) return;           // निर्देश के बाद 2 सेकंड का ठहराव, फिर श्लोक
+    if (st.instruction && !await wait(tok, PT.AFTER_INSTRUCTION_MS)) return;           // निर्देश के बाद 2 सेकंड का ठहराव, फिर श्लोक
     if (st.title === 'संकल्प') {                                     // संकल्प: 2-3 शब्दों के टुकड़े, यजमान साथ-साथ दोहराए
       if (!await say(tok, 'अब मैं संकल्प बोलूँगा। आप दोहराइए।')) return;
-      if (!await wait(tok, 1500)) return;
+      if (!await wait(tok, PT.SANKALP_LEAD_MS)) return;
       if (!await sayWords(tok, fill(st.sloka))) return;
     } else if (!await say(tok, fill(st.sloka), 'sloka')) return;
     if (st.meaning && $('oMeaning').checked && !await say(tok, 'अर्थ। ' + st.meaning)) return;
@@ -919,7 +916,7 @@ async function run() {
     // निर्देश और श्लोक पूरा होने के बाद यजमान को क्रिया का समय (3-5 सेकंड); st.wait हो तो उससे कम नहीं
     const actSecs = Math.max(actSeconds(st), st.wait ? st.wait / 1000 : 0);
     if (actSecs) { if (!await actWait(tok, actSecs)) return; }
-    else if (!await wait(tok, 3500)) return;
+    else if (!await wait(tok, PT.DEFAULT_ACT_WAIT_MS)) return;
     S.step++;
   }
   S.phase = 'idle'; stageMode('off');
@@ -1100,7 +1097,7 @@ async function japaLoop() {
     if (!await say(tok, japa.it.text, 'sloka', false, true)) { if (japa && japa.loop === id && !japa.paused) stopJapa(); return; }
     japa.count++; japaUpdate();
     if (japaDone()) break;
-    if (!await wait(tok, 900)) { if (japa && japa.loop === id && !japa.paused) stopJapa(); return; }
+    if (!await wait(tok, PT.JAPA_GAP_MS)) { if (japa && japa.loop === id && !japa.paused) stopJapa(); return; }
   }
   if (!japa || japa.loop !== id) return;
   const t = japa.it.title; stopJapa();

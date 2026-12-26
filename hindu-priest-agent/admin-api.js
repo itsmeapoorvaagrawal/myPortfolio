@@ -1,0 +1,73 @@
+// /admin/api/*: व्यवस्थापक के JSON endpoints। लॉगिन के सिवा हर endpoint पर सत्र (cookie) ज़रूरी; बदलाव वाले (POST) पर CSRF-टोकन भी।
+'use strict';
+const OBS = require('./obs.js'), AUTH = require('./admin-auth.js');
+const PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js');
+const send = (res, code, obj, headers) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' }, headers || {})); res.end(JSON.stringify(obj)); };
+async function body(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 10000) throw new Error('too large'); } try { return b ? JSON.parse(b) : {}; } catch (e) { return {}; } }
+const num = (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; };
+
+
+const TIMING_DESC = {
+  PAUSE_SCALE_DEFAULT: ['"Pause" slider start value (0.5 to 3). Sentence gaps and echo gaps are multiplied by value / 1.5.', 'Visitor slider in the app; default here'],
+  ACT_SCALE_DEFAULT: ['"Action time" slider start value (0 to 2). 0 turns the action wait off.', 'Visitor slider in the app; default here'],
+  RATE_DEFAULT: ['Speaking speed of the browser voice (0.6 to 1.1). Hosted voice and recordings ignore it.', 'App slider "गति"'],
+  INTRO_AFTER_MS: ['Silence after the opening (benefit and things to keep in mind), before step 1.', ''],
+  SENTENCE_GAP_MS: ['Silence between sentences of a long instruction (each sentence is one action).', ''],
+  LONG_INSTRUCTION_CHARS: ['An instruction longer than this, or with 2+ sentences, is spoken sentence by sentence.', ''],
+  AFTER_INSTRUCTION_MS: ['Silence after the instruction and before the mantra.', ''],
+  SANKALP_LEAD_MS: ['Silence after "now I will say the sankalp, please repeat" in the Sankalp step.', ''],
+  ECHO_REPEAT_TIMES: ['How many times the host asks the visitor to repeat in "repeat with me" steps.', ''],
+  ECHO_GAP_BASE_MS: ['Echo gap = (this + letters × per-letter) × (pause slider / 1.5): time the app waits for the visitor to repeat.', ''],
+  ECHO_GAP_PER_LETTER_MS: ['Extra echo waiting time for every Devanagari letter in the phrase.', ''],
+  ACT_BASE_SECONDS: ['Action time for a short instruction (seconds), before the action slider.', ''],
+  ACT_LONG_CHARS: ['Instruction longer than this gets +1 second of action time.', ''],
+  ACT_LONGER_CHARS: ['Instruction longer than this gets another +1 second. A step can override with its own `act` (seconds).', ''],
+  DEFAULT_ACT_WAIT_MS: ['Silence after each step when the action slider is 0. A step `wait` (ms) is never shortened.', ''],
+  JAPA_GAP_MS: ['Silence between repeats when a mantra is played again and again from the Mantra pages.', ''],
+  PADA_GAP_MS: ['Pause between verse parts when a recording is played back with even pauses.', ''],
+  LINE_GAP_MS: ['Pause between verse lines when a recording is played back with even pauses.', ''],
+  SILENCE_MIN_S: ['A recording gap shorter than this is not treated as a pause (seconds).', ''],
+};
+function workflow(q) {
+  const opt = { pauseScale: parseFloat(q.get('pause')), actScale: parseFloat(q.get('act')) }; if (!(opt.pauseScale > 0)) delete opt.pauseScale; if (!(opt.actScale >= 0)) delete opt.actScale;
+  const poojas = POOJAS.map((p) => {
+    const steps = (p.steps || []).map((st, i) => { const pl = PT.plan(st, opt); return { n: i + 1, title: st.title, optional: !!st.optional, wait: st.wait || null, act: typeof st.act === 'number' ? st.act : null, instructionChars: (st.instruction || '').length, sentences: PT.sentences(st.instruction).length, slokaChars: (st.sloka || '').length, hasMeaning: !!st.meaning, echo: st.echo || null, plan: pl.steps, pauseMs: pl.pauseMs, echoMs: pl.echoMs, actMs: pl.actMs }; });
+    return { id: p.id, name: p.name, fromKB: !!p.fromKB, steps, totals: { steps: steps.length, pauseMs: steps.reduce((a, x) => a + x.pauseMs, 0) + PT.T.INTRO_AFTER_MS, echoMs: steps.reduce((a, x) => a + x.echoMs, 0), actMs: steps.reduce((a, x) => a + x.actMs, 0), echoSteps: steps.filter((x) => x.echo).length, optional: steps.filter((x) => x.optional).length, custom: steps.filter((x) => x.wait || x.act != null).length } };
+  });
+  return { timing: Object.entries(PT.T).map(([k, v]) => ({ key: k, value: v, unit: /_MS$/.test(k) ? 'ms' : /_S$|SECONDS$/.test(k) ? 's' : /CHARS$/.test(k) ? 'chars' : /TIMES$/.test(k) ? 'times' : '', what: (TIMING_DESC[k] || [''])[0] })), where: { file: 'public/pooja-timing.js (all numbers)', steps: 'public/poojas.js (per-step wait, act, echo, optional)', runner: 'public/index.html: run(), echoCheckInner(), sayInstruction()', sliders: 'public/index.html: "Pause", "Action time", "Speed" sliders' }, applied: { pauseScale: opt.pauseScale == null ? PT.T.PAUSE_SCALE_DEFAULT : opt.pauseScale, actScale: opt.actScale == null ? PT.T.ACT_SCALE_DEFAULT : opt.actScale }, poojas };
+}
+async function handle(req, res) {   // True लौटाता है यदि अनुरोध यहीं निपटा
+  const u = new URL(req.url, 'http://x'); if (!u.pathname.startsWith('/admin/api/')) return false;
+  const p = u.pathname.slice('/admin/api/'.length), q = u.searchParams;
+  try {
+    if (p === 'status' && req.method === 'GET') return send(res, 200, { configured: AUTH.configured(), totp: AUTH.needsTotp() }), true;
+    if (p === 'login' && req.method === 'POST') {
+      const r = await AUTH.login(req, await body(req));
+      OBS.audit(r.ok ? 'login_ok' : 'login_fail', { ip: r.ip || AUTH.ipOf(req), reason: r.error });
+      if (!r.ok) return send(res, r.status, { error: r.error, retry: r.retry, totp: AUTH.needsTotp() }, r.retry ? { 'retry-after': String(r.retry) } : {}), true;
+      return send(res, 200, { ok: true, csrf: r.csrf }, { 'set-cookie': r.cookie }), true;
+    }
+    const s = AUTH.session(req); if (!s) return send(res, 401, { error: 'unauthorized' }), true;
+    if (req.method === 'POST' && req.headers['x-csrf'] !== s.csrf) return send(res, 403, { error: 'csrf' }), true;
+    if (p === 'me') return send(res, 200, { ok: true, csrf: s.csrf, totp: AUTH.needsTotp(), since: s.created }), true;
+    if (p === 'logout' && req.method === 'POST') { OBS.audit('logout', { ip: s.ip }); return send(res, 200, { ok: true }, { 'set-cookie': AUTH.logout(req) }), true; }
+    if (p === 'overview') return send(res, 200, OBS.overview(q.get('range'))), true;
+    if (p === 'analytics') return send(res, 200, OBS.analytics(q.get('range'))), true;
+    if (p === 'concurrency') return send(res, 200, OBS.concurrency(q.get('range'))), true;
+    if (p === 'requests') return send(res, 200, OBS.list({ r: q.get('range'), type: q.get('type') || '', status: q.get('status') || '', q: q.get('q') || '', minMs: num(q.get('minMs'), 0), limit: num(q.get('limit'), 50), offset: num(q.get('offset'), 0) })), true;
+    if (p.startsWith('request/')) { const r = OBS.get(p.slice(8)); return r ? send(res, 200, r) : send(res, 404, { error: 'not_found' }), true; }
+    if (p.startsWith('prompt/')) { const t = OBS.prompt(p.slice(7)); return t == null ? send(res, 404, { error: 'not_found' }) : send(res, 200, { text: t }), true; }
+    if (p === 'export') {
+      const fmt = q.get('format') === 'json' ? 'json' : 'csv', name = `acharyaji-requests-${q.get('range') || '24h'}.${fmt}`;
+      OBS.audit('export', { ip: s.ip, range: q.get('range'), format: fmt });
+      const out = fmt === 'csv' ? OBS.csv(q.get('range'), q.get('type') || '') : JSON.stringify(OBS.list({ r: q.get('range'), type: q.get('type') || '', limit: 500 }).rows);
+      res.writeHead(200, { 'content-type': fmt === 'csv' ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="${name}"`, 'cache-control': 'no-store' }); return res.end(out), true;
+    }
+    if (p === 'workflow') return send(res, 200, workflow(q)), true;
+    if (p === 'settings' && req.method === 'GET') return send(res, 200, { settings: OBS.getSettings(), audit: OBS.auditList(50) }), true;
+    if (p === 'settings' && req.method === 'POST') { const b = await body(req), st = OBS.saveSettings({ redact: b.redact, retentionDays: b.retentionDays }); OBS.audit('settings', { ip: s.ip, settings: st }); return send(res, 200, { settings: st }), true; }
+    if (p === 'purge' && req.method === 'POST') { const b = await body(req), n = b.all ? OBS.purgeAll() : OBS.purge(); OBS.audit('purge', { ip: s.ip, all: !!b.all, files: n }); return send(res, 200, { removedFiles: n }), true; }
+    return send(res, 404, { error: 'not_found' }), true;
+  } catch (e) { console.error('admin:', String(e.message).slice(0, 160)); return send(res, 500, { error: 'server' }), true; }
+}
+module.exports = { handle };

@@ -192,3 +192,24 @@ but festival dates can differ by a day between traditions, so the page asks user
 ## After a pooja
 
 The closing message ends with the blessing and no longer asks for another pooja; the pooja menu is not shown again in the chat. The user picks the next pooja from the main tiles.
+
+## Admin console (`/admin`)
+
+A separate, password-protected page for logs, traces, AI model requests/responses, internal tool calls, call history, analytics, concurrency, reports and the pooja workflow.
+
+**Set up (once, on the server computer; never paste the password in chat or save it in a file):**
+1. `node tools/admin-setup.js --totp` — type the admin password twice (hidden). It prints `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` and `ADMIN_TOTP_SECRET`
+   (PowerShell and bash forms). Put them in the server's environment, add the TOTP secret to an authenticator app, restart `node server.js`.
+   Without `ADMIN_PASSWORD_HASH` the console stays disabled. Behind an https proxy also set `TRUST_PROXY=1` so cookies get `Secure`.
+2. Open `/admin`, sign in with the password and the 6-digit code.
+
+**Security:** scrypt-hashed password, optional TOTP, HttpOnly + SameSite=Strict session cookie (2 h idle / 8 h total), CSRF token on changes, 5 wrong tries lock an address for 15 minutes,
+all admin responses `no-store`/`noindex`, admin sign-ins and changes are written to an audit list (Settings tab).
+
+**What is recorded** (in `.admin-logs/`, outside `public/`, gitignored): every API call and page view with duration, status, language, a daily pseudonymous visitor id and a truncated IP;
+for chat/daily/help the input and output; every AI call (system prompt by hash, messages, response, tokens, cost when known, errors); internal tool steps (TTS, panchang calculation, RAG search, cache hits);
+concurrency per minute. Default retention 30 days (Settings), optional masking of names/emails/phone-like numbers. The Privacy Policy text says logs are kept up to 30 days.
+Scale note: logs are plain daily JSONL files, which is fine for thousands of requests a day; use a database if traffic grows much beyond that.
+
+**Pooja workflow tab:** every pause, wait, repeat-after-me and action-time for each pooja, step by step, with sliders to preview the effect. All numbers live in `public/pooja-timing.js` (read by both the app and the console);
+per-step `wait`/`act`/`echo` are in `public/poojas.js`. `node tools/check-timing.js` verifies the app still uses them.
