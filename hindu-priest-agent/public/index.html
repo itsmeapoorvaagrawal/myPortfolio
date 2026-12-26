@@ -45,12 +45,6 @@
   .acharya { background:var(--surface-300); color:var(--ink); border-bottom-left-radius:var(--radius-sm); width:100%; }   /* आचार्य जी का संदेश पूरी चौड़ाई: बाएँ-दाएँ किनारे टाइल-ग्रिड और नीचे के इनपुट से मिलते हैं */
   .yajman { background:var(--saffron); color:var(--on-saffron); margin-left:auto; width:fit-content; border-bottom-right-radius:var(--radius-sm); }   /* यजमान का संदेश दाएँ किनारे से सटा */
   .msg img { max-width:200px; border-radius:var(--radius-sm); display:block; margin-bottom:6px; }
-  .bhajan { display:flex; align-items:center; gap:var(--space-3); margin:var(--space-2) 0; padding:10px var(--space-3); border:1px solid var(--line); border-radius:var(--radius-md); background:var(--card); }
-  .bhajan .bt { flex:1; min-width:0; } .bhajan .bt b { display:block; font:400 17px/24px var(--font-display); } .bhajan .bt small { color:var(--muted); font-size:13px; }
-  .bhajan .bb { display:flex; gap:8px; align-items:center; } .bhajan .pp { width:var(--touch-min); height:var(--touch-min); border-radius:50%; border:0; background:var(--saffron); color:var(--on-saffron); font-size:18px; cursor:pointer; }
-  .bhajan.done .pp { opacity:.5; }
-  .nb { display:inline-flex; align-items:center; justify-content:center; min-height:var(--touch-min); padding:0 var(--space-4); border:1.5px solid var(--saffron); border-radius:var(--radius-full); background:var(--card); color:var(--ink); font:600 14px var(--font-body); text-decoration:none; }
-  .nextrow { display:flex; flex-wrap:wrap; gap:var(--space-2); margin:var(--space-2) 0 var(--space-3); }
   .menu { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-3); margin:var(--space-3) 0; }   /* 6 टाइल = 2 पंक्ति × 3 स्तंभ; संकरी स्क्रीन पर 3 पंक्ति × 2 स्तंभ */
   @media (max-width:560px) { .menu { grid-template-columns:repeat(2,1fr); } }
   .menu { align-items:stretch; grid-auto-rows:1fr; }   /* सारी टाइलें बराबर ऊँचाई की */
@@ -208,12 +202,11 @@
 <script src="knowledge/lakshmi.js"></script>
 <script src="poojas.js"></script>
 <script src="mantras.js"></script>
-<script src="aartis.js"></script>
 <script src="uccharan.js"></script>
 <script src="audiokey.js"></script>
 <script src="i18n.js"></script>
 <script src="profile-store.js"></script>
-<script>try { I18N.localize(POOJAS, MANTRAS, AARTIS); I18N.apply(); } catch (e) {}</script>
+<script>try { I18N.localize(POOJAS, MANTRAS); I18N.apply(); } catch (e) {}</script>
 <script src="help.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -933,45 +926,10 @@ async function run() {
   S.done.push(p.name); S.pooja = null; S.pending = null;
   const done = p.fromKB ? `यजमान, ${p.name} की विधि पूरी हुई। भगवान की कृपा आप और आपके परिवार पर सदा बनी रहे। ॐ शांतिः शांतिः शांतिः।` : `यजमान, ${p.name} संपन्न हुई। भगवान की कृपा आप और आपके परिवार पर सदा बनी रहे। ॐ शांतिः शांतिः शांतिः।`;
   add('acharya', done); S.hist.push({ role: 'assistant', text: done });
-  const card = await closingCard(p);   // उसी देवता का भजन/धुन/आरती; अगली पूजा के लिए मेनू अपने-आप नहीं खुलता
-  await say(tok, done);
+  await say(tok, done);   // अगली पूजा का मेनू अपने-आप नहीं खुलता; यजमान मुख्य टाइलों से स्वयं चुनता है
   setStatus('');
-  if (card) card.start();
 }
 
-// ---------- पूजा के बाद: उसी देवता का भजन/धुन ----------
-let bhajan = null;   // चल रहा भजन-कार्ड
-function stopBhajan() { if (bhajan) { try { bhajan.audio.pause(); } catch (e) {} bhajan = null; } document.querySelectorAll('.bhajan').forEach((c) => c.classList.add('done')); }
-let AUDIO_MAP = null;
-async function closingCard(p) {
-  const deity = ({ ganesh: 'ganesh', lakshmi: 'lakshmi', satyanarayan: 'satyanarayan', shiv: 'shiv', hanuman: 'hanuman', durga: 'durga' })[p.id];
-  const box = document.createElement('div'); box.className = 'bhajan';
-  let item = null, src = '';
-  if (deity && window.AARTIS) {
-    try { AUDIO_MAP = AUDIO_MAP || await (await fetch('/api/aarti-audio', { cache: 'no-store' })).json(); } catch (e) { AUDIO_MAP = {}; }
-    const items = AARTIS.LIST.filter((x) => x.deity === deity).sort((a, b) => (a.kind === 'bhajan' ? 0 : 1) - (b.kind === 'bhajan' ? 0 : 1));
-    item = items.find((x) => AUDIO_MAP[x.id] && AUDIO_MAP[x.id].audio) || items[0] || null;
-    if (item && AUDIO_MAP[item.id]) src = AUDIO_MAP[item.id].audio;
-  }
-  const next = document.createElement('div'); next.className = 'nextrow';
-  next.innerHTML = '<a class="nb" href="index.html">दूसरी पूजा चुनें</a><a class="nb" href="/">होम पर जाएँ</a>';
-  if (item) {
-    const kind = item.kind === 'bhajan' ? 'भजन' : 'आरती';
-    box.innerHTML = '<div class="bt"><b></b><small></small></div><div class="bb"></div>';
-    box.querySelector('b').textContent = item.title; box.querySelector('small').textContent = src ? kind : kind + ' के बोल पढ़ें';
-    const bb = box.querySelector('.bb');
-    if (src) {
-      const au = new Audio(src), pp = document.createElement('button'); pp.type = 'button'; pp.className = 'pp'; pp.setAttribute('aria-label', 'चलाएँ या रोकें');
-      const paint = () => { pp.textContent = au.paused ? '▶' : '⏸'; };
-      pp.onclick = () => { au.paused ? au.play().catch(() => {}) : au.pause(); }; au.addEventListener('play', paint); au.addEventListener('pause', paint); au.addEventListener('ended', paint); paint();
-      bb.appendChild(pp); box.start = () => { bhajan = { audio: au }; au.play().catch(() => {}); };
-    } else box.start = () => {};
-    const lk = document.createElement('a'); lk.href = 'aarti.html#' + item.id; lk.textContent = 'बोल देखें'; lk.className = 'nb'; bb.appendChild(lk);
-    $('chat').insertBefore(box, $('stage'));
-  } else box.start = () => {};
-  $('chat').insertBefore(next, $('stage')); $('chat').scrollTop = $('chat').scrollHeight;
-  return box;
-}
 function stopPooja() {
   clearTimeout(S.autoTimer); S.autoTimer = null;
   interrupt(); S.intro = false; S.phase = 'idle'; S.pooja = null; S.pending = null; stageMode('off'); setStatus('');
@@ -991,7 +949,6 @@ function quickCommand(text) {
   return null;
 }
 async function handleUser(text, image, via) {
-  stopBhajan();
   text = (text || '').trim();
   if (!text && !image) return;
   clearTimeout(S.autoTimer); S.autoTimer = null;

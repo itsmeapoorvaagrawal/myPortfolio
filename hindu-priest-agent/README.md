@@ -191,6 +191,4 @@ but festival dates can differ by a day between traditions, so the page asks user
 
 ## After a pooja
 
-The closing message no longer asks for another pooja and the pooja menu is not shown again in the chat. Instead a card plays the bhajan/dhun (or aarti)
-for the same deity from your recordings in `public/audio/aarti/` (Ganesh, Shiv, Lakshmi, Satyanarayan, Hanuman, Durga). Without a recording it links to the lyrics.
-Below it are "दूसरी पूजा चुनें" (reloads Poojan) and "होम पर जाएँ". Any new message from the user stops the music.
+The closing message ends with the blessing and no longer asks for another pooja; the pooja menu is not shown again in the chat. The user picks the next pooja from the main tiles.
