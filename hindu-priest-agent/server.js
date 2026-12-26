@@ -9,6 +9,13 @@ const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
 const OBS = require('./obs.js');            // हर अनुरोध का रिकॉर्ड (केवल व्यवस्थापक देख सकता है)
+const POOJA_CFG = require('./pooja-config.js');
+const num0 = (x, lo, hi) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+function cleanRun(j) {   // क्लाइंट से आए रन-रिकॉर्ड की जाँच: केवल संख्याएँ और पूजा/चरण के नाम, सीमित आकार में
+  if (!j || typeof j.pooja !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(j.pooja)) return null;
+  const steps = (Array.isArray(j.steps) ? j.steps : []).slice(0, 80).map((s) => ({ n: num0(s.n, 1, 99), title: String(s.title || '').slice(0, 60), ms: num0(s.ms, 0, 36e5), planMs: s.planMs == null ? null : num0(s.planMs, 0, 36e5), int: num0(s.int || 0, 0, 50), done: !!s.done, skipped: !!s.skipped })).filter((s) => s.n);
+  return { pooja: j.pooja, name: String(j.name || '').slice(0, 60), ver: num0(j.ver || 0, 0, 9999), lang: String(j.lang || '').slice(0, 5), outcome: j.outcome === 'completed' ? 'completed' : 'abandoned', totalMs: num0(j.totalMs, 0, 864e5), lastStep: num0(j.lastStep || 0, 0, 99), steps };
+}
 const ADMIN = require('./admin-api.js');
 const AARTIS = require('./public/aartis.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
@@ -393,6 +400,14 @@ const handle = async (req, res) => {
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.length, 'cache-control': 'private, max-age=86400' });
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); OBS.fail(e); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/pooja-config') {   // ऐप को केवल प्रकाशित (published) समय-सेटिंग मिलती है
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify(POOJA_CFG.publicConfig()));
+    }
+    if (req.method === 'POST' && req.url === '/api/pooja-run') {        // एक पूजा का चरण-वार रिकॉर्ड (कोई व्यक्तिगत जानकारी नहीं); केवल व्यवस्थापक के लिए
+      let body = ''; for await (const c of req) { body += c; if (body.length > 20000) throw new Error('too large'); }
+      const r = cleanRun(JSON.parse(body)); if (!r) { res.writeHead(400); return res.end(); }
+      OBS.setIO(r); res.writeHead(204); return res.end();
     }
     if (req.method === 'POST' && req.url === '/api/help') {            // "Need Help?": केवल ऐप के उपयोग के प्रश्न
       let body = ''; for await (const c of req) { body += c; if (body.length > 3000) throw new Error('too large'); }

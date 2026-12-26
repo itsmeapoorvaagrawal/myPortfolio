@@ -1,9 +1,9 @@
 // /admin/api/*: व्यवस्थापक के JSON endpoints। लॉगिन के सिवा हर endpoint पर सत्र (cookie) ज़रूरी; बदलाव वाले (POST) पर CSRF-टोकन भी।
 'use strict';
 const OBS = require('./obs.js'), AUTH = require('./admin-auth.js');
-const PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js');
+const PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js'), CFG = require('./pooja-config.js');
 const send = (res, code, obj, headers) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' }, headers || {})); res.end(JSON.stringify(obj)); };
-async function body(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 10000) throw new Error('too large'); } try { return b ? JSON.parse(b) : {}; } catch (e) { return {}; } }
+async function body(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 60000) throw new Error('too large'); } try { return b ? JSON.parse(b) : {}; } catch (e) { return {}; } }
 const num = (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; };
 
 
@@ -29,13 +29,29 @@ const TIMING_DESC = {
   SILENCE_MIN_S: ['A recording gap shorter than this is not treated as a pause (seconds).', ''],
 };
 function workflow(q) {
+  const src = q.get('cfg') === 'draft' ? (CFG.draft() || {}).config : q.get('cfg') === 'base' ? null : (CFG.published() || {}).config;
   const opt = { pauseScale: parseFloat(q.get('pause')), actScale: parseFloat(q.get('act')) }; if (!(opt.pauseScale > 0)) delete opt.pauseScale; if (!(opt.actScale >= 0)) delete opt.actScale;
   const poojas = POOJAS.map((p) => {
-    const steps = (p.steps || []).map((st, i) => { const pl = PT.plan(st, opt); return { n: i + 1, title: st.title, optional: !!st.optional, wait: st.wait || null, act: typeof st.act === 'number' ? st.act : null, instructionChars: (st.instruction || '').length, sentences: PT.sentences(st.instruction).length, slokaChars: (st.sloka || '').length, hasMeaning: !!st.meaning, echo: st.echo || null, plan: pl.steps, pauseMs: pl.pauseMs, echoMs: pl.echoMs, actMs: pl.actMs }; });
-    return { id: p.id, name: p.name, fromKB: !!p.fromKB, steps, totals: { steps: steps.length, pauseMs: steps.reduce((a, x) => a + x.pauseMs, 0) + PT.T.INTRO_AFTER_MS, echoMs: steps.reduce((a, x) => a + x.echoMs, 0), actMs: steps.reduce((a, x) => a + x.actMs, 0), echoSteps: steps.filter((x) => x.echo).length, optional: steps.filter((x) => x.optional).length, custom: steps.filter((x) => x.wait || x.act != null).length } };
+    const steps = (p.steps || []).map((st, i) => { const E = PT.effective(src, p.id, i + 1, st), o2 = Object.assign({}, opt, { T: E, act: E._act, wait: E._wait }), pl = PT.plan(st, o2); return { n: i + 1, tuned: !!(src && src.poojas && src.poojas[p.id] && src.poojas[p.id].steps && src.poojas[p.id].steps[String(i + 1)] && (!src.poojas[p.id].steps[String(i + 1)].title || src.poojas[p.id].steps[String(i + 1)].title === st.title)), stepTitle: st.title, title: st.title, optional: !!st.optional, wait: st.wait || null, act: typeof st.act === 'number' ? st.act : null, instructionChars: (st.instruction || '').length, sentences: PT.sentences(st.instruction).length, slokaChars: (st.sloka || '').length, hasMeaning: !!st.meaning, echo: st.echo || null, plan: pl.steps, pauseMs: pl.pauseMs, echoMs: pl.echoMs, actMs: pl.actMs }; });
+    return { id: p.id, name: p.name, fromKB: !!p.fromKB, steps, totals: { steps: steps.length, pauseMs: steps.reduce((a, x) => a + x.pauseMs, 0) + PT.effective(src, p.id, 0, null).INTRO_AFTER_MS, echoMs: steps.reduce((a, x) => a + x.echoMs, 0), actMs: steps.reduce((a, x) => a + x.actMs, 0), echoSteps: steps.filter((x) => x.echo).length, optional: steps.filter((x) => x.optional).length, custom: steps.filter((x) => x.wait || x.act != null).length } };
   });
-  return { timing: Object.entries(PT.T).map(([k, v]) => ({ key: k, value: v, unit: /_MS$/.test(k) ? 'ms' : /_S$|SECONDS$/.test(k) ? 's' : /CHARS$/.test(k) ? 'chars' : /TIMES$/.test(k) ? 'times' : '', what: (TIMING_DESC[k] || [''])[0] })), where: { file: 'public/pooja-timing.js (all numbers)', steps: 'public/poojas.js (per-step wait, act, echo, optional)', runner: 'public/index.html: run(), echoCheckInner(), sayInstruction()', sliders: 'public/index.html: "Pause", "Action time", "Speed" sliders' }, applied: { pauseScale: opt.pauseScale == null ? PT.T.PAUSE_SCALE_DEFAULT : opt.pauseScale, actScale: opt.actScale == null ? PT.T.ACT_SCALE_DEFAULT : opt.actScale }, poojas };
+  return { cfgSource: q.get('cfg') || 'published', timing: Object.entries(PT.T).map(([k, v]) => ({ key: k, value: v, unit: /_MS$/.test(k) ? 'ms' : /_S$|SECONDS$/.test(k) ? 's' : /CHARS$/.test(k) ? 'chars' : /TIMES$/.test(k) ? 'times' : '', what: (TIMING_DESC[k] || [''])[0] })), where: { file: 'public/pooja-timing.js (all numbers)', steps: 'public/poojas.js (per-step wait, act, echo, optional)', runner: 'public/index.html: run(), echoCheckInner(), sayInstruction()', sliders: 'public/index.html: "Pause", "Action time", "Speed" sliders' }, applied: { pauseScale: opt.pauseScale == null ? PT.T.PAUSE_SCALE_DEFAULT : opt.pauseScale, actScale: opt.actScale == null ? PT.T.ACT_SCALE_DEFAULT : opt.actScale }, poojas };
 }
+// पूजा के असली रन (ग्राहकों के ऐप से आए): चरण-वार रुकावट, योजना बनाम असली समय, कहाँ लोग छोड़ते हैं
+function runs(range, poojaId) {
+  const recs = OBS.records(range, 'pooja-run').map((r) => r.input).filter((x) => x && x.pooja && (!poojaId || x.pooja === poojaId));
+  const by = {};
+  recs.forEach((r) => { const b = by[r.pooja] || (by[r.pooja] = { id: r.pooja, name: r.name, runs: 0, completed: 0, abandoned: 0, ms: [], steps: {}, versions: {} });
+    b.runs++; if (r.outcome === 'completed') b.completed++; else b.abandoned++; b.versions[r.ver] = (b.versions[r.ver] || 0) + 1; if (r.outcome === 'completed' && r.totalMs) b.ms.push(r.totalMs);
+    (r.steps || []).forEach((s) => { const t = b.steps[s.n] || (b.steps[s.n] = { n: s.n, title: s.title, reached: 0, finished: 0, skipped: 0, interrupts: 0, planMs: 0, realMs: 0, timed: 0, overshoot: 0, lastStep: 0 });
+      t.reached++; if (s.done) t.finished++; if (s.skipped) t.skipped++; t.interrupts += s.int || 0; if (s.done && s.planMs != null && s.ms != null) { t.timed++; t.planMs += s.planMs; t.realMs += s.ms; if (s.ms > s.planMs * 1.5 + 2000) t.overshoot++; } });
+    if (r.outcome !== 'completed' && r.lastStep && by[r.pooja].steps[r.lastStep]) by[r.pooja].steps[r.lastStep].lastStep++; });
+  const out = Object.values(by).map((b) => { const steps = Object.values(b.steps).sort((x, y) => x.n - y.n).map((t) => ({ n: t.n, title: t.title, reached: t.reached, finished: t.finished, skipped: t.skipped, interrupts: t.interrupts, abandonedHere: t.lastStep, avgPlanMs: t.timed ? Math.round(t.planMs / t.timed) : null, avgRealMs: t.timed ? Math.round(t.realMs / t.timed) : null, overshootPct: t.timed ? Math.round(100 * t.overshoot / t.timed) : null, interruptRate: t.reached ? +(t.interrupts / t.reached).toFixed(2) : 0, dropPct: b.runs ? Math.round(100 * t.lastStep / b.runs) : 0 }));
+    const flags = steps.filter((t) => (t.reached >= 3 && (t.interruptRate >= 0.5 || t.dropPct >= 15))).map((t) => ({ n: t.n, title: t.title, why: [t.interruptRate >= 0.5 ? 'visitors often interrupt here (' + t.interruptRate + ' per visit)' : '', t.dropPct >= 15 ? t.dropPct + '% of runs stop here' : ''].filter(Boolean).join('; ') }));
+    return { id: b.id, name: b.name, runs: b.runs, completed: b.completed, abandoned: b.abandoned, completionPct: b.runs ? Math.round(100 * b.completed / b.runs) : 0, medianMs: b.ms.length ? b.ms.sort((x, y) => x - y)[Math.floor(b.ms.length / 2)] : null, versions: b.versions, steps, flags }; }).sort((x, y) => y.runs - x.runs);
+  return { total: recs.length, poojas: out };
+}
+function cfgState() { const p = CFG.published(), d = CFG.draft(); return { published: p ? { version: p.version, ts: p.ts, note: p.note, config: p.config } : { version: 0, config: { global: {}, poojas: {} } }, draft: d ? { config: d.config, updated: d.updated, changes: CFG.diff(p && p.config, d.config) } : null, versions: CFG.versions().slice(0, 50), ranges: Object.fromEntries(Object.entries(PT.RANGE)), stepKeys: PT.STEP_KEYS, stepExtra: PT.STEP_EXTRA, defaults: PT.T, poojas: POOJAS.map((p) => ({ id: p.id, name: p.name, steps: (p.steps || []).map((st, i) => ({ n: i + 1, title: st.title, wait: st.wait || null, act: typeof st.act === 'number' ? st.act : null, echo: !!st.echo, optional: !!st.optional })) })) }; }
 async function handle(req, res) {   // True लौटाता है यदि अनुरोध यहीं निपटा
   const u = new URL(req.url, 'http://x'); if (!u.pathname.startsWith('/admin/api/')) return false;
   const p = u.pathname.slice('/admin/api/'.length), q = u.searchParams;
@@ -64,6 +80,12 @@ async function handle(req, res) {   // True लौटाता है यदि 
       res.writeHead(200, { 'content-type': fmt === 'csv' ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="${name}"`, 'cache-control': 'no-store' }); return res.end(out), true;
     }
     if (p === 'workflow') return send(res, 200, workflow(q)), true;
+    if (p === 'config' && req.method === 'GET') return send(res, 200, cfgState()), true;
+    if (p === 'config/draft' && req.method === 'POST') { const b = await body(req), r = CFG.saveDraft(b.config); OBS.audit('pooja_config_draft', { ip: s.ip }); return send(res, 200, Object.assign({ dropped: r.dropped }, cfgState())), true; }
+    if (p === 'config/discard' && req.method === 'POST') { CFG.discardDraft(); OBS.audit('pooja_config_discard', { ip: s.ip }); return send(res, 200, cfgState()), true; }
+    if (p === 'config/publish' && req.method === 'POST') { const b = await body(req), r = CFG.publish(b.note, 'admin'); if (!r) return send(res, 400, { error: 'no_draft' }), true; OBS.audit('pooja_config_publish', { ip: s.ip, version: r.version, changes: r.changes, note: r.note }); return send(res, 200, cfgState()), true; }
+    if (p === 'config/rollback' && req.method === 'POST') { const b = await body(req), r = CFG.rollback(num(b.version, 0), b.note, 'admin'); if (!r) return send(res, 404, { error: 'not_found' }), true; OBS.audit('pooja_config_rollback', { ip: s.ip, to: num(b.version, 0), version: r.version }); return send(res, 200, cfgState()), true; }
+    if (p === 'runs') return send(res, 200, runs(q.get('range'), q.get('pooja') || '')), true;
     if (p === 'settings' && req.method === 'GET') return send(res, 200, { settings: OBS.getSettings(), audit: OBS.auditList(50) }), true;
     if (p === 'settings' && req.method === 'POST') { const b = await body(req), st = OBS.saveSettings({ redact: b.redact, retentionDays: b.retentionDays }); OBS.audit('settings', { ip: s.ip, settings: st }); return send(res, 200, { settings: st }), true; }
     if (p === 'purge' && req.method === 'POST') { const b = await body(req), n = b.all ? OBS.purgeAll() : OBS.purge(); OBS.audit('purge', { ip: s.ip, all: !!b.all, files: n }); return send(res, 200, { removedFiles: n }), true; }

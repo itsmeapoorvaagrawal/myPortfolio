@@ -19,3 +19,6 @@ knowledge-src/
 .contact/
 tools/i18n-work/
 .admin-logs/
+
+# व्यवस्थापक की पूजा-समय सेटिंग (draft/संस्करण)
+.pooja-config/

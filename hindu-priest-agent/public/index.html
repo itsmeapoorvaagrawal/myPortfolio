@@ -428,6 +428,15 @@ function playClip(tok, url, fixedRate) {
 // पद के बीच एक छोटा ठहराव, और पंक्ति के अंत पर (जहाँ मूल में लंबी चुप्पी थी) एक लंबा। शुरू और अंत की फ़ालतू चुप्पी कट जाती है।
 const segCache = {}; let actx = null;
 const PT = POOJA_TIMING.T;   // सारे ठहराव pooja-timing.js में
+// व्यवस्थापक द्वारा प्रकाशित (published) सेटिंग: /api/pooja-config से; न मिले तो ऊपर के डिफ़ॉल्ट ही चलते हैं
+let POOJA_CFG = null, POOJA_CFG_VER = 0;
+const cfgReady = fetch('/api/pooja-config', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+  if (!j || !j.config) return; POOJA_CFG = POOJA_TIMING.sanitize(j.config).config; POOJA_CFG_VER = j.version | 0;
+  const g = POOJA_CFG.global || {};   // स्लाइडर की शुरुआती जगह (जिसने स्लाइडर खुद बदला है उसकी पसंद बनी रहती है)
+  if (g.PAUSE_SCALE_DEFAULT && store.get('pauseScale', null) == null) $('pauseScale').value = g.PAUSE_SCALE_DEFAULT;
+  if (g.ACT_SCALE_DEFAULT != null && store.get('actScale', null) == null) { $('actScale').value = g.ACT_SCALE_DEFAULT; showAct(); }
+}).catch(() => {});
+const TE = () => S.E || PT;   // चालू चरण पर लागू समय-मान
 const SILENCE_MIN = PT.SILENCE_MIN_S, BLIP_MIN = 0.12, PADA_GAP = PT.PADA_GAP_MS, LINE_GAP = PT.LINE_GAP_MS;   // सेकंड; सबसे छोटी आवाज़ (उससे छोटी शोर मानी जाती है); मिलीसेकंड
 function findSegments(ab) {
   const ch = ab.getChannelData(0), sr = ab.sampleRate, win = Math.max(1, Math.round(sr * 0.01));
@@ -729,14 +738,14 @@ async function sayWordsInner(tok, text) {
 }
 // यजमान को क्रिया (चढ़ाना, तिलक, जल, आदि) करने का समय: निर्देश और श्लोक पूरा होने के बाद 3 से 5 सेकंड (निर्देश जितना लंबा, उतना समय)।
 // st.act से किसी चरण का समय सेकंड में तय किया जा सकता है (0 = कोई प्रतीक्षा नहीं)।
-const actSeconds = (st) => POOJA_TIMING.actSeconds(st, parseFloat($('actScale').value));   // क्रिया का समय: छोटा निर्देश 3 सेकंड, लंबा 4-5 (pooja-timing.js)
+const actSeconds = (st) => POOJA_TIMING.actSeconds(st, parseFloat($('actScale').value), TE());   // क्रिया का समय: छोटा निर्देश 3 सेकंड, लंबा 4-5 (pooja-timing.js)
 // निर्देश में कई काम हों (2+ वाक्य या लंबा वाक्य) तो धीरे पढ़ना और हर वाक्य (हर क्रिया) के बाद छोटा ठहराव, ताकि यजमान साथ-साथ कर सके।
 async function sayInstruction(tok, text) {
   const parts = text.split(/(?<=[।!?])\s*/).map((x) => x.trim()).filter(Boolean);
-  if (parts.length < 2 && text.length <= PT.LONG_INSTRUCTION_CHARS) return say(tok, text);
+  if (parts.length < 2 && text.length <= TE().LONG_INSTRUCTION_CHARS) return say(tok, text);
   for (let i = 0; i < parts.length; i++) {
     if (!await say(tok, parts[i], 'talk', true)) return false;
-    if (i < parts.length - 1 && !await wait(tok, Math.round(PT.SENTENCE_GAP_MS * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT)))) return false;
+    if (i < parts.length - 1 && !await wait(tok, Math.round(TE().SENTENCE_GAP_MS * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT)))) return false;
   }
   return true;
 }
@@ -752,7 +761,7 @@ async function actWait(tok, secs) {
   return tok === S.token;
 }
 
-function interrupt() { S.token++; synth.cancel(); if (S.echo) S.echo.finish('interrupted'); if (S.ask) S.ask.finish('interrupted'); if (typeof japa !== 'undefined' && japa && !japa.paused) stopJapa(); }
+function interrupt() { runInterrupted(); S.token++; synth.cancel(); if (S.echo) S.echo.finish('interrupted'); if (S.ask) S.ask.finish('interrupted'); if (typeof japa !== 'undefined' && japa && !japa.paused) stopJapa(); }
 
 // ---------- मंच (स्टेज) के रूप ----------
 function stageMode(mode) {
@@ -776,6 +785,7 @@ function renderStep() {
 
 // ---------- सामग्री एकत्र करवाना ----------
 async function beginPooja(p) {
+  flushRun('abandoned');
   const tok = ++S.token; synth.cancel();
   S.pooja = p; S.pending = null; S.step = 0; S.phase = 'samagri'; S.intro = false; S.asked = -1;
   stageMode('samagri');
@@ -831,7 +841,6 @@ function judgeEcho(text) {
 }
 // "मेरे साथ दोहराइए": एक बार कहकर आचार्य जी वही मंत्र REPEAT_TIMES बार बोलते हैं, हर बार के बाद इतना ठहराव कि यजमान साथ-साथ
 // दोहरा ले; सुनकर जाँच नहीं करते (आवाज़ से जाँच धीमी थी और ठीक काम नहीं करती थी), और फिर आगे बढ़ जाते हैं।
-const REPEAT_TIMES = PT.ECHO_REPEAT_TIMES;
 async function echoCheck(tok, phrase) {
   const prevDeaf = S.deaf; S.deaf = true;
   try { return await echoCheckInner(tok, phrase); } finally { S.deaf = prevDeaf; }
@@ -839,7 +848,8 @@ async function echoCheck(tok, phrase) {
 async function echoCheckInner(tok, phrase) {
   if (!await say(tok, 'यजमान, अब आप मेरे साथ दोहराइए।')) return false;
   const letters = phrase.replace(/[^\u0900-\u097F]/g, '').length;
-  const gap = Math.round((PT.ECHO_GAP_BASE_MS + PT.ECHO_GAP_PER_LETTER_MS * letters) * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT));
+  const REPEAT_TIMES = TE().ECHO_REPEAT_TIMES;
+  const gap = Math.round((TE().ECHO_GAP_BASE_MS + TE().ECHO_GAP_PER_LETTER_MS * letters) * (parseFloat($('pauseScale').value) / PT.PAUSE_SCALE_DEFAULT));
   for (let n = 1; n <= REPEAT_TIMES; n++) {
     if (tok !== S.token) return false;
     setStatus(`साथ दोहराइए (${n}/${REPEAT_TIMES})`);
@@ -884,11 +894,28 @@ async function introRules(tok, p) {
   stageMode('run'); $('stTitle').textContent = `${p.name}: आरंभ से पहले`;
   $('sloka').textContent = ''; $('meaning').textContent = '';
   if (!await say(tok, lines.join(' '))) return false;
-  return wait(tok, PT.INTRO_AFTER_MS);
+  return wait(tok, POOJA_TIMING.effective(POOJA_CFG, p.id, 0, null).INTRO_AFTER_MS);
 }
 
 // ---------- पूजा चलाना ----------
+// ---- पूजा का रन-रिकॉर्ड (केवल पूजा/चरण का नाम और समय; कोई नाम, गोत्र या आवाज़ नहीं): व्यवस्थापक की सेटिंग सुधारने के काम आता है ----
+function runStepStart(p, st) {
+  if (!S.run || S.run.pooja !== p.id) S.run = { pooja: p.id, name: p.name, ver: POOJA_CFG_VER, lang: I18N.lang(), t0: Date.now(), steps: [], cur: null, last: 0 };
+  const n = S.step + 1; let rec = S.run.steps.find((x) => x.n === n);
+  if (!rec) { const pl = POOJA_TIMING.plan(st, { T: S.E, pauseScale: parseFloat($('pauseScale').value), actScale: parseFloat($('actScale').value), act: S.E._act, wait: S.E._wait }); rec = { n, title: st.title, acc: 0, int: 0, done: false, skipped: false, planMs: pl.pauseMs }; S.run.steps.push(rec); }
+  rec.t0 = Date.now(); S.run.cur = rec; S.run.last = n; return rec;
+}
+function runStepEnd(rec) { if (rec.t0) { rec.acc += Date.now() - rec.t0; rec.t0 = null; } rec.ms = rec.acc; if (S.run && S.run.cur === rec) S.run.cur = null; }
+function runInterrupted() { const r = S.run && S.run.cur; if (r && r.t0) { r.acc += Date.now() - r.t0; r.t0 = null; r.int++; } }
+function flushRun(outcome) {
+  const r = S.run; S.run = null; if (!r) return; runInterrupted();
+  if (outcome === 'abandoned' && !r.steps.length) return;
+  const body = JSON.stringify({ pooja: r.pooja, name: r.name, ver: r.ver, lang: r.lang, outcome, totalMs: Date.now() - r.t0, lastStep: outcome === 'completed' ? 0 : r.last, steps: r.steps.map((x) => ({ n: x.n, title: x.title, ms: x.ms != null ? x.ms : x.acc, planMs: x.planMs, int: x.int, done: x.done, skipped: x.skipped })) });
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon('/api/pooja-run', new Blob([body], { type: 'application/json' })))) fetch('/api/pooja-run', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) { /* रिकॉर्ड न जाए तो पूजा पर असर नहीं */ }
+}
+addEventListener('pagehide', () => flushRun('abandoned'));
 async function run() {
+  await cfgReady;
   clearTimeout(S.autoTimer); S.autoTimer = null;
   const tok = ++S.token; synth.cancel();
   S.phase = 'running'; setStatus('पूजा चल रही है… बीच में रोकने के लिए बोलें या लिखें');
@@ -897,29 +924,33 @@ async function run() {
   while (S.step < p.steps.length) {
     renderStep();
     const st = p.steps[S.step];
+    S.E = POOJA_TIMING.effective(POOJA_CFG, p.id, S.step + 1, st);   // इस चरण पर लागू समय (सेटिंग हो तो वह)
+    const rec = runStepStart(p, st);
     if (st.optional && S.asked !== S.step) {
       const want = await offerOptional(tok, st);
       if (want === null) return;
       S.asked = S.step;
-      if (!want) { S.step++; continue; }
+      if (!want) { rec.skipped = true; runStepEnd(rec); S.step++; continue; }
       renderStep();
     }
     if (!await sayInstruction(tok, fill(st.instruction))) return;
-    if (st.instruction && !await wait(tok, PT.AFTER_INSTRUCTION_MS)) return;           // निर्देश के बाद 2 सेकंड का ठहराव, फिर श्लोक
+    if (st.instruction && !await wait(tok, S.E.AFTER_INSTRUCTION_MS)) return;           // निर्देश के बाद 2 सेकंड का ठहराव, फिर श्लोक
     if (st.title === 'संकल्प') {                                     // संकल्प: 2-3 शब्दों के टुकड़े, यजमान साथ-साथ दोहराए
       if (!await say(tok, 'अब मैं संकल्प बोलूँगा। आप दोहराइए।')) return;
-      if (!await wait(tok, PT.SANKALP_LEAD_MS)) return;
+      if (!await wait(tok, S.E.SANKALP_LEAD_MS)) return;
       if (!await sayWords(tok, fill(st.sloka))) return;
     } else if (!await say(tok, fill(st.sloka), 'sloka')) return;
     if (st.meaning && $('oMeaning').checked && !await say(tok, 'अर्थ। ' + st.meaning)) return;
     if (st.echo && !await echoCheck(tok, st.echo)) return;
     // निर्देश और श्लोक पूरा होने के बाद यजमान को क्रिया का समय (3-5 सेकंड); st.wait हो तो उससे कम नहीं
-    const actSecs = Math.max(actSeconds(st), st.wait ? st.wait / 1000 : 0);
+    const stx = Object.assign({}, st, S.E._act != null ? { act: S.E._act } : {}), waitMs = S.E._wait != null ? S.E._wait : st.wait;
+    const actSecs = Math.max(actSeconds(stx), waitMs ? waitMs / 1000 : 0);
     if (actSecs) { if (!await actWait(tok, actSecs)) return; }
-    else if (!await wait(tok, PT.DEFAULT_ACT_WAIT_MS)) return;
+    else if (!await wait(tok, S.E.DEFAULT_ACT_WAIT_MS)) return;
+    rec.done = true; runStepEnd(rec);
     S.step++;
   }
-  S.phase = 'idle'; stageMode('off');
+  S.phase = 'idle'; stageMode('off'); S.E = null; flushRun('completed');
   S.done.push(p.name); S.pooja = null; S.pending = null;
   const done = p.fromKB ? `यजमान, ${p.name} की विधि पूरी हुई। भगवान की कृपा आप और आपके परिवार पर सदा बनी रहे। ॐ शांतिः शांतिः शांतिः।` : `यजमान, ${p.name} संपन्न हुई। भगवान की कृपा आप और आपके परिवार पर सदा बनी रहे। ॐ शांतिः शांतिः शांतिः।`;
   add('acharya', done); S.hist.push({ role: 'assistant', text: done });
@@ -928,7 +959,7 @@ async function run() {
 }
 
 function stopPooja() {
-  clearTimeout(S.autoTimer); S.autoTimer = null;
+  clearTimeout(S.autoTimer); S.autoTimer = null; flushRun('abandoned');
   interrupt(); S.intro = false; S.phase = 'idle'; S.pooja = null; S.pending = null; stageMode('off'); setStatus('');
 }
 

@@ -15,7 +15,7 @@ const newId = () => Date.now().toString(36) + crypto.randomBytes(3).toString('he
 const idTs = (id) => parseInt(String(id).slice(0, 8), 36);
 
 // ---- अनुरोध का वर्गीकरण: कौन-सा लॉग हो ----
-const API_TYPES = { '/api/chat': 'chat', '/api/daily': 'daily', '/api/help': 'help', '/api/tts': 'tts', '/api/panchang': 'panchang', '/api/panchang-month': 'panchang-month', '/api/contact': 'contact', '/api/search': 'search', '/api/summary': 'summary' };
+const API_TYPES = { '/api/chat': 'chat', '/api/daily': 'daily', '/api/help': 'help', '/api/tts': 'tts', '/api/panchang': 'panchang', '/api/panchang-month': 'panchang-month', '/api/contact': 'contact', '/api/search': 'search', '/api/summary': 'summary', '/api/pooja-run': 'pooja-run' };
 const PAGES = new Set(['/', '/index.html', '/home.html', '/aarti.html', '/panchang.html', '/profile.html', '/contact.html', '/privacy', '/terms', '/account/support', '/privacy.html', '/terms.html']);
 function classify(req) {
   const u = req.url.split('?')[0].replace(/\/$/, '') || '/';
@@ -128,6 +128,7 @@ function list(o) {
   const total = rows.length, off = o.offset || 0, lim = Math.min(o.limit || 50, 500);
   return { total, rows: rows.slice(off, off + lim).map(summ) };
 }
+function records(r, type) { const { from, to } = rangeOf(r); return between(from, to).filter((x) => x.type === type); }
 function get(id) { const t = idTs(id); if (!t) return null; for (const d of [dayOf(t), dayOf(t - 864e5), dayOf(t + 864e5)]) { const r = readDay(d).find((x) => x.id === id); if (r) return r; } const live = inflight.get(id); return live ? { ...live, _t0: undefined, live: true } : null; }
 function prompt(hash) { if (!/^[a-f0-9]{12}$/.test(hash)) return null; try { return fs.readFileSync(path.join(DIR, 'prompts', hash + '.txt'), 'utf8'); } catch (e) { return null; } }
 
@@ -192,4 +193,4 @@ function audit(event, detail) { try { fs.appendFileSync(path.join(DIR, 'audit.js
 function auditList(n) { try { return fs.readFileSync(path.join(DIR, 'audit.jsonl'), 'utf8').split('\n').filter(Boolean).slice(-(n || 100)).reverse().map((l) => JSON.parse(l)); } catch (e) { return []; } }
 purge(); setInterval(() => purge(), 6 * 3600 * 1000).unref();
 
-module.exports = { wrap, current, setIO, step, timed, model, fail, list, get, prompt, overview, analytics, concurrency, csv, getSettings, saveSettings, purge, purgeAll, audit, auditList, DIR, SECRET };
+module.exports = { records, wrap, current, setIO, step, timed, model, fail, list, get, prompt, overview, analytics, concurrency, csv, getSettings, saveSettings, purge, purgeAll, audit, auditList, DIR, SECRET };
