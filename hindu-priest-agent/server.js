@@ -350,7 +350,7 @@ async function chatInner({ messages, image, state, lang }, T) {
 
 const contactHits = new Map();
 // सुंदर पते: z-acharyaji.com/privacy, /terms, /account/support (संपर्क पृष्ठ)
-const ROUTES = { '/admin': 'admin.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html' };
+const ROUTES = { '/admin': 'admin.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html', '/methodology': 'methodology.html' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 const handle = async (req, res) => {

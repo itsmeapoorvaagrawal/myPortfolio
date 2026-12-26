@@ -260,4 +260,4 @@ function names() {
   KARANA_REP.forEach(add); Object.values(KARANA_FIX).forEach(add); RASHI_NAME.forEach(add); CHO.forEach(add); add(ADHIK); AYANA.forEach(add); add(HOLI); add(SANKRANTI); add(LOHRI); add(MESHA); add(ONAM); FEST.forEach((f) => add(f.name));
   return [...out];
 }
-module.exports = { compute, lucky, findCity, RASHIS, CITIES, names, festivalMap };
+module.exports = { internals: { sunLon, moonLon, ayanamsa, elong, sunTimes, moonRiseSet, nextCross }, compute, lucky, findCity, RASHIS, CITIES, names, festivalMap };

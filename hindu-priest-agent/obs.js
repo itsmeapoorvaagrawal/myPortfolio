@@ -16,7 +16,7 @@ const idTs = (id) => parseInt(String(id).slice(0, 8), 36);
 
 // ---- अनुरोध का वर्गीकरण: कौन-सा लॉग हो ----
 const API_TYPES = { '/api/chat': 'chat', '/api/daily': 'daily', '/api/help': 'help', '/api/tts': 'tts', '/api/panchang': 'panchang', '/api/panchang-month': 'panchang-month', '/api/contact': 'contact', '/api/search': 'search', '/api/summary': 'summary', '/api/pooja-run': 'pooja-run' };
-const PAGES = new Set(['/', '/index.html', '/home.html', '/aarti.html', '/panchang.html', '/profile.html', '/contact.html', '/privacy', '/terms', '/account/support', '/privacy.html', '/terms.html']);
+const PAGES = new Set(['/', '/index.html', '/home.html', '/aarti.html', '/panchang.html', '/profile.html', '/contact.html', '/privacy', '/terms', '/account/support', '/privacy.html', '/terms.html', '/methodology', '/methodology.html']);
 function classify(req) {
   const u = req.url.split('?')[0].replace(/\/$/, '') || '/';
   if (u.startsWith('/admin')) return null;

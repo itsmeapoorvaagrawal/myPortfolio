@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>पंचांग: गणना की विधि और सटीकता · Panchang method and accuracy</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-100,#FFF9F1);color:var(--ink,#3A130C);font:16px/26px var(--font-body,sans-serif)}
+.toran{pointer-events:none;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--toran-height,10px);background:var(--kumkum,#A4161A);z-index:40;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M0 0h18L9 10z'/%3E%3C/svg%3E") repeat-x}
+main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
+.card{background:var(--surface-200,#fff);border:1px solid var(--line,#F0CFA6);border-radius:14px;padding:16px;margin:0 0 12px}
+.card h2{margin:0 0 4px;font:400 19px/28px var(--font-display,serif)}.card p{margin:0;overflow-wrap:anywhere}
+.note{padding:10px 14px;border-radius:10px;background:var(--surface-300,#FFE9CF);font-size:14px;line-height:22px;margin:0 0 12px}
+.meta{color:var(--ink-soft,#7B4B3A);font-size:14px;margin:4px 0 0}
+.card h3{margin:10px 0 2px;font:600 15px/22px var(--font-body,sans-serif)}.card p+p,.card ul+p,.card table+p{margin-top:8px}.en{color:var(--ink-soft,#7B4B3A);font-size:14.5px;line-height:23px}.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}th,td{border:1px solid var(--line,#F0CFA6);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--surface-300,#FFE9CF)}.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="toran" aria-hidden="true"></div>
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/panchang.html" aria-label="Back to Panchang"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title">गणना की विधि और सटीकता</h1></div></header>
+<main class="sh-fill">
+<p class="note">यह पन्ना हिंदी और अंग्रेज़ी में है। / This page is in Hindi and English.</p>
+
+<section class="card"><h2>सार · Summary</h2>
+<p>पंचांग के आँकड़े (तिथि, नक्षत्र, योग, करण, सूर्योदय-सूर्यास्त, चंद्रोदय, राहुकाल आदि) हमारा सर्वर खुद गणित से निकालता है। इसके लिए न कोई AI मॉडल चलता है, न कोई बाहरी पंचांग-सेवा। AI केवल उस दिन का छोटा सारांश (भाषा-रूप) लिखता है, और वह भी इन्हीं गणित-निकाले आँकड़ों से।</p>
+<p class="en">The panchang values (tithi, nakshatra, yoga, karana, sunrise and sunset, moonrise, Rahu Kaal and so on) are computed by our own server with plain mathematics. No AI model and no outside panchang service is used for them. AI only writes the short day summary, and only from these computed values.</p></section>
+
+<section class="card"><h2>गणना कैसे होती है · How it is computed</h2>
+<ul>
+<li><b>सूर्य और चंद्र की स्थिति:</b> सूर्य के लिए जीन मीअस के “Astronomical Algorithms” के सूत्र; चंद्रमा के लिए उसी के संक्षिप्त (मुख्य पदों वाले) सूत्र।<br><span class="en">Sun and Moon position: Jean Meeus, <i>Astronomical Algorithms</i> formulas (shortened series for the Moon).</span></li>
+<li><b>अयनांश:</b> लाहिरी (चित्रपक्ष)। सायन से निरयण स्थिति इसी से बनती है।<br><span class="en">Ayanamsa: Lahiri (Chitrapaksha), used to convert tropical to sidereal positions.</span></li>
+<li><b>तिथि / करण:</b> चंद्र और सूर्य के बीच का कोण; हर 12° की एक तिथि, हर 6° का एक करण। तिथि का अंत-समय उस कोण के पार होने का क्षण है।<br><span class="en">Tithi / karana: the Moon-Sun angle; one tithi per 12°, one karana per 6°. A tithi ends at the moment the angle crosses its boundary.</span></li>
+<li><b>नक्षत्र / योग:</b> निरयण चंद्र (13°20′ का एक नक्षत्र) और सूर्य+चंद्र के योग (13°20′ का एक योग) से।<br><span class="en">Nakshatra / yoga: from the sidereal Moon (13°20′ each) and the Sun+Moon sum (13°20′ each).</span></li>
+<li><b>सूर्योदय/सूर्यास्त:</b> NOAA का सूत्र, सूर्य के ऊपरी किनारे और सामान्य वायु-अपवर्तन (90.833°) के साथ; समुद्र-तल की ऊँचाई मानी जाती है। <b>चंद्रोदय/चंद्रास्त:</b> चंद्रमा की ऊँचाई पर खोज।<br><span class="en">Sunrise/sunset: NOAA method (upper limb, standard refraction 90.833°, sea-level horizon). Moonrise/moonset: searched from the Moon’s altitude.</span></li>
+<li><b>राहुकाल, यमगण्ड, गुलिक, अभिजित, चौघड़िया:</b> दिन (सूर्योदय से सूर्यास्त) को बराबर भागों में बाँटकर वार की परंपरागत तालिका से। ब्रह्म मुहूर्त सूर्योदय से 96 से 48 मिनट पहले; गोधूलि सूर्यास्त के 12 मिनट आगे-पीछे।<br><span class="en">Rahu Kaal, Yamaganda, Gulika, Abhijit, Choghadiya: the daytime (sunrise to sunset) split into equal parts, using the traditional weekday table. Brahma Muhurta is 96 to 48 minutes before sunrise; Godhuli is 12 minutes either side of sunset.</span></li>
+<li><b>चंद्र मास:</b> अमांत गणना (अमावस्या से अमावस्या); पूर्णिमांत नाम उत्तर भारत की रीति से दिखाया जाता है। जिस चंद्र मास में सूर्य की संक्रांति न पड़े, उसे अधिक मास पहचाना जाता है।<br><span class="en">Lunar month: amanta (new moon to new moon); the purnimanta name is shown in the North Indian style. A lunar month with no solar sankranti is detected as Adhik.</span></li>
+<li><b>त्योहार:</b> तिथि के नियमों से (जैसे रक्षा बंधन: श्रावण पूर्णिमा, भद्रा का ध्यान रखते हुए), एक-एक वर्ष के लिए निकाले जाते हैं।<br><span class="en">Festivals: from tithi rules (for example Raksha Bandhan: Shravana Purnima, avoiding Bhadra), computed one year at a time.</span></li>
+<li><b>समय:</b> सब समय भारतीय मानक समय (IST) में, चुने हुए नगर के अक्षांश-देशांतर के लिए।<br><span class="en">All times are Indian Standard Time (IST) for the latitude and longitude of the chosen city.</span></li>
+</ul></section>
+
+<section class="card"><h2>सटीकता: हमने क्या नापा · What we measured</h2>
+<p>हमारे सूत्रों की तुलना एक स्वतंत्र खगोल-पुस्तकालय (astronomy-engine) से की गई: 2024 से 2032, हर सप्ताह एक नमूना, पाँच नगर (दिल्ली, मुंबई, चेन्नई, कोलकाता, जयपुर)। जाँच दोहराने की स्क्रिप्ट <code>tools/accuracy-check.js</code> है।</p>
+<p class="en">Our formulas were compared with an independent astronomy library (astronomy-engine): 2024 to 2032, one sample per week, five cities (Delhi, Mumbai, Chennai, Kolkata, Jaipur). The check can be repeated with <code>tools/accuracy-check.js</code>.</p>
+<div class="tw"><table><thead><tr><th>मात्रा · Quantity</th><th>औसत अंतर · Mean</th><th>95% में · 95th pct</th><th>अधिकतम · Max</th></tr></thead><tbody>
+<tr><td>सूर्य देशांतर · Sun longitude</td><td>0.003°</td><td>0.007°</td><td>0.009°</td></tr>
+<tr><td>चंद्र देशांतर · Moon longitude</td><td>0.015°</td><td>0.024°</td><td>0.035°</td></tr>
+<tr><td>तिथि का अंत-समय · Tithi end time</td><td>1.3 मिनट · min</td><td>2.6 मिनट · min</td><td>3.9 मिनट · min</td></tr>
+<tr><td>सूर्योदय · Sunrise</td><td>0.1 मिनट · min</td><td>0.3 मिनट · min</td><td>0.3 मिनट · min</td></tr>
+<tr><td>सूर्यास्त · Sunset</td><td>0.1 मिनट · min</td><td>0.3 मिनट · min</td><td>0.4 मिनट · min</td></tr>
+<tr><td>चंद्रोदय · Moonrise</td><td>0.1 मिनट · min</td><td>0.3 मिनट · min</td><td>0.4 मिनट · min</td></tr>
+</tbody></table></div>
+<p>सरल शब्दों में: खगोलीय आँकड़े मिनट के अंश से लेकर कुछ मिनट तक के भीतर मेल खाते हैं। यह <b>खगोलीय गणना</b> की जाँच है; इससे यह सिद्ध नहीं होता कि कोई पंचांग-परंपरा या त्योहार की तारीख़ “सही” है।</p>
+<p class="en">In plain words: the astronomy agrees to within a fraction of a minute up to a few minutes. This tests the <b>astronomical calculation</b> only; it does not prove that any panchang tradition or festival date is “correct”.</p></section>
+
+<section class="card"><h2>जो सिद्ध नहीं है · What is not verified</h2>
+<ul>
+<li><b>त्योहारों की तारीख़ें</b> केवल कुछ जानी हुई 2025 और 2026 की तारीख़ों से मिलाई गई हैं, पूरे सभी वर्षों के लिए नहीं। / Festival dates were checked only against a few known 2025 and 2026 dates, not for all years.</li>
+<li><b>अलग-अलग परंपराएँ:</b> पंचांग बनाने वाले अलग मत अपनाते हैं (अयनांश, तिथि किस सूर्योदय पर गिनी जाए, क्षय/वृद्धि तिथि, भद्रा, स्मार्त और वैष्णव व्रत-भेद, क्षेत्रीय पंचांग)। इसलिए किसी व्रत की तारीख़ आपके स्थानीय पंचांग या पंडित जी से अलग हो सकती है, कभी-कभी एक दिन का अंतर भी।<br><span class="en">Traditions differ (ayanamsa, which sunrise counts for a tithi, kshaya/vriddhi tithis, Bhadra, Smarta versus Vaishnava observance, regional almanacs). A vrat date can therefore differ from your local panchang or priest, sometimes by a day.</span></li>
+<li><b>नगर:</b> सूची में न मिलने वाले स्थान के लिए दिल्ली मानी जाती है; सूर्योदय आदि का अंतर कुछ मिनट हो सकता है। / If the place is not in our list, Delhi is used, and times can be off by a few minutes.</li>
+<li><b>शुभ-अशुभ समय:</b> दुर मुहूर्त, वर्ज्य, चंद्रबल और ताराबल अभी नहीं दिए जाते (इनके लिए हमारे पास जाँचा हुआ स्रोत नहीं है)। / Dur Muhurta, Varjyam, Chandrabala and Tarabala are not shown (we have no verified source for them yet).</li>
+<li><b>तालिकाएँ:</b> शुभ रंग, अंक, दिशा और उपाय एक निश्चित तालिका से आते हैं, पूरी तरह परंपरा पर आधारित हैं; इनकी हिंदी पाठ-जाँच किसी जानकार से करवानी बाकी है। / The lucky colour, number, direction and remedy come from a fixed tradition-based table, and still need review by a qualified person.</li>
+<li><b>अनुवाद:</b> मराठी, गुजराती, तमिल और तेलुगु पाठ मशीन से अनूदित हैं, जानकार से जँचना बाकी है। / Marathi, Gujarati, Tamil and Telugu text is machine-translated and awaits review.</li>
+</ul></section>
+
+<section class="card"><h2>AI कहाँ है · Where AI is used</h2>
+<ul>
+<li>पंचांग पन्ने के आँकड़े: <b>AI नहीं</b>, केवल गणित। / Panchang page values: <b>no AI</b>, only mathematics.</li>
+<li>होम पन्ने का “आज का सार” (सारांश, रंग, उपाय): AI इन्हीं आँकड़ों को सरल भाषा में लिखता है। AI बंद हो तो तालिका वाला पाठ दिखता है। / The home-page daily note (summary, colour, remedy): AI words these same values; if AI is unavailable a table-based text is shown.</li>
+<li>आचार्य जी से बातचीत और पूजन के उत्तर: AI और पूजन-ज्ञान से; ये गलत भी हो सकते हैं। / Conversation and pooja replies: AI plus pooja knowledge; they can be wrong.</li>
+</ul></section>
+
+<section class="card"><h2>सावधानी · Please note</h2>
+<p>यह पंचांग जानकारी और सहायता के लिए है, किसी धार्मिक अधिकारी का स्थान लेने के लिए नहीं। विवाह, गृह-प्रवेश, यात्रा या बड़े अनुष्ठानों जैसे महत्वपूर्ण कामों का मुहूर्त अपने पंडित जी या अपने क्षेत्र के प्रामाणिक पंचांग से अवश्य पूछ लें। कोई त्रुटि दिखे तो “संपर्क करें” से बताइए।</p>
+<p class="en">This panchang is for information and guidance and does not replace a priest or religious authority. For important matters such as weddings, house-entry, travel or major rituals, please confirm the muhurta with your pandit or the authoritative almanac of your region. If you find a mistake, tell us through Contact Us.</p></section>
+<p class="meta"><a href="/panchang.html" style="color:inherit">← पंचांग / Panchang</a> · <a href="/account/support" style="color:inherit">संपर्क करें / Contact us</a></p>
+</main>
+<footer class="sh-foot" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script>I18N.apply();</script>
+</body>
+</html>
