@@ -147,6 +147,8 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 </nav>
 
 <audio id="au" preload="metadata"></audio>
+<script src="/content-overlay.js"></script>
+<script src="content-merge.js"></script>
 <script src="aartis.js"></script>
 <script src="i18n.js"></script>
 <script src="help.js"></script>
@@ -165,9 +167,9 @@ const dname = (d) => AARTIS.DEITIES[d] || d;
 const locale = () => ({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN', te: 'te-IN' })[I18N.lang()] || 'hi-IN';
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
-function avatar(el, d) {
-  el.textContent = ''; const f = IMG[d];
-  if (f) { const i = document.createElement('img'); i.alt = ''; i.src = 'img/deities/' + f; i.onerror = () => { el.textContent = Array.from(dname(d))[0] || '🙏'; }; el.appendChild(i); } else el.textContent = Array.from(dname(d).replace(/^(श्री|माँ)\s*/, ''))[0] || '🙏';
+function avatar(el, d, cover) {
+  el.textContent = ''; const f = cover || IMG[d];
+  if (f) { const i = document.createElement('img'); i.alt = ''; i.src = cover ? ((window.CONTENT_PREVIEW ? '/preview-cover/' : '/img/uploads/') + cover) : 'img/deities/' + f; i.onerror = () => { el.textContent = Array.from(dname(d))[0] || '🙏'; }; el.appendChild(i); } else el.textContent = Array.from(dname(d).replace(/^(श्री|माँ)\s*/, ''))[0] || '🙏';
 }
 const hasAudio = (id) => !!(AUD[id] && AUD[id].audio);
 function renderList() {
@@ -180,7 +182,7 @@ function renderList() {
   show.forEach((x) => {
     const li = document.createElement('li'), b = document.createElement('button'); b.className = 'row'; b.type = 'button'; b.dataset.id = x.id;
     b.innerHTML = '<span class="av"></span><span class="t"><b>' + esc(x.title) + '</b><small>' + esc(dname(x.deity)) + ' · ' + esc(t('a.verses', { n: x.verses.length })) + '</small></span><span class="go" aria-hidden="true">' + ICON[hasAudio(x.id) ? 'play' : 'chev'] + '</span>';
-    avatar(b.querySelector('.av'), x.deity); li.appendChild(b); $('list').appendChild(li);
+    avatar(b.querySelector('.av'), x.deity, x.cover); li.appendChild(b); $('list').appendChild(li);
   });
   // आज की आरती: वार के अनुसार
   const W = ['jai-lakshmi-ramana', 'om-jai-shiv-omkara', 'aarti-kije-hanuman-lala-ki', 'jai-ganesh-deva', 'om-jai-jagdish-hare', 'om-jai-lakshmi-mata', 'aarti-kije-hanuman-lala-ki'];
@@ -193,14 +195,14 @@ function renderList() {
 // ---- पाठ और चलाना ----
 function renderLyrics() {
   const L = $('lyr'); L.classList.toggle('sync', !!SYNC); L.style.setProperty('--lsz', SZ[sz] + 'px');
-  L.innerHTML = cur.verses.map((v, i) => '<p data-i="' + i + '"' + ((SYNC || (TIMES && hasAudio(cur.id))) ? ' class="tap"' : '') + '>' + esc(v) + '</p>').join('');
+  L.innerHTML = (cur.credit ? '<p class="credit" style="opacity:.75;font-size:.85em">' + esc(cur.credit) + '</p>' : '') + cur.verses.map((v, i) => '<p data-i="' + i + '"' + ((SYNC || (TIMES && hasAudio(cur.id))) ? ' class="tap"' : '') + '>' + esc(v) + '</p>' + (cur.refrain ? '<p class="refrain" style="opacity:.8;font-style:italic">' + esc(cur.refrain) + '</p>' : '')).join('');
 }
 async function openItem(id, play) {
   const it = item(id); if (!it) return;
-  const same = cur && cur.id === id; cur = it; TIMES = null;
+  const same = cur && cur.id === id; cur = it; TIMES = null; au.loop = !!it.dhun; try { $('loop').setAttribute('aria-pressed', String(!!it.dhun)); } catch (e) { /* ignore */ }
   document.body.classList.add('detail'); $('backBtn').href = '#'; $('backBtn').setAttribute('aria-label', t('a.backlist')); $('szBtn').hidden = false;
   $('ttl').innerHTML = '<small>' + esc(t(it.kind === 'aarti' ? 'a.aarti' : 'a.bhajan')) + '</small>' + esc(it.title);
-  avatar($('dAv'), it.deity); $('dDeity').textContent = dname(it.deity);
+  avatar($('dAv'), it.deity, it.cover); $('dDeity').textContent = dname(it.deity);
   const a = AUD[id], has = hasAudio(id);
   $('player').hidden = false; $('player').classList.toggle('off', !has); ['pp', 'seekr', 'loop', 'spd'].forEach((k) => { $(k).disabled = !has; });
   $('noAudio').hidden = has || !!SYNC; $('noAudio').textContent = t('a.noaudio');
@@ -218,7 +220,7 @@ const miniItem = () => cur || todayItem() || LIST[0];
 function paintMini() {
   const inDetail = document.body.classList.contains('detail'); $('mini').hidden = inDetail; if (inDetail) return;
   const it = miniItem(), has = hasAudio(it.id);
-  $('mTitle').textContent = it.title; $('mSub').textContent = has ? dname(it.deity) : t('a.norec'); avatar($('mAv'), it.deity);
+  $('mTitle').textContent = it.title; $('mSub').textContent = has ? dname(it.deity) : t('a.norec'); avatar($('mAv'), it.deity, it.cover);
   $('mini').toggleAttribute('data-off', !has); $('mPP').disabled = !has;
 }
 function playItem(id) {   // सूची से सीधे चलाना (उपयोगकर्ता के टैप में)

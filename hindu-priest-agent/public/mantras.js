@@ -136,6 +136,9 @@
   LIB.find = (id) => LIB.filter((d) => d.id === id)[0] || null;
   LIB.findItem = (id) => { for (const d of LIB) { const m = d.items.find((i) => i.id === id); if (m) return { deity: d, item: m }; } return null; };
 
+  const CM = typeof module !== 'undefined' && module.exports ? require('./content-merge.js') : root.CONTENT_MERGE, BASE = JSON.parse(JSON.stringify(LIB));
+  LIB.__apply = (ov) => CM.fill(LIB, CM.mantras(BASE, ov));
+  if (root.CONTENT_OVERLAY && CM) LIB.__apply(root.CONTENT_OVERLAY);
   if (typeof module !== 'undefined' && module.exports) module.exports = LIB;
   else root.MANTRAS = LIB;
 })(typeof self !== 'undefined' ? self : this);

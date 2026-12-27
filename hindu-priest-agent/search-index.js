@@ -26,19 +26,20 @@ function nextTithis(now) {   // अगले ~32 दिन में हर त�
   for (let i = 0; i < 32; i++) { const ds = d.toISOString().slice(0, 10); try { const p = PAN.compute(ds, ''); const k = p.tithi.idx; if (!out.has(k)) out.set(k, { date: ds, name: p.tithi.name, paksha: p.tithi.paksha }); } catch (e) { /* छोड़ें */ } d = new Date(d.getTime() + 864e5); }
   return out;
 }
+const trt = (o) => { const out = {}; ['mr', 'gu', 'ta', 'te'].forEach((l) => { const t = o && o.tr && o.tr[l]; if (t && t.ok && (t.title || t.name)) out[l] = t.title || t.name; }); return Object.keys(out).length ? out : undefined; };
 function build(now) {
   now = now || Date.now(); const items = [];
   const pk = (o) => o && typeof o.hi === 'string' ? o : { hi: String(o || ''), en: '' };
   POOJAS.forEach((p) => {
     const kb = !!p.fromKB;
-    items.push({ k: 'pooja', id: p.id, hi: p.name, lid: 'p.' + p.id + '.name', al: ALIASES['p.' + p.id] || [], kw: kb ? '' : [p.desc, p.benefit].filter(Boolean).join(' '), sn: p.desc && !kb ? p.desc : '', ic: p.icon, im: p.id, n: kb ? 0 : (p.steps || []).length, url: '/index.html#ask=' + encodeURIComponent('मुझे ' + p.name + ' करवानी है') });
+    items.push({ k: 'pooja', trt: trt(p), id: p.id, hi: p.name, lid: 'p.' + p.id + '.name', al: ALIASES['p.' + p.id] || [], kw: kb ? '' : [p.desc, p.benefit].filter(Boolean).join(' '), sn: p.desc && !kb ? p.desc : '', ic: p.icon, im: p.id, n: kb ? 0 : (p.steps || []).length, url: '/index.html#ask=' + encodeURIComponent('मुझे ' + p.name + ' करवानी है') });
   });
   const lk = POOJAS.find((p) => p.id === 'lakshmi');
   MANTRAS.forEach((d) => d.items.forEach((it) => {
     const kb = d.id === 'lakshmi' && lk && lk.fromKB;
-    items.push({ k: 'mantra', id: it.id, hi: it.title, lid: 'm.' + it.id + '.title', al: ALIASES['m.' + it.id] || [], kw: [d.name, it.use, kb ? '' : it.meaning].filter(Boolean).join(' '), body: kb ? '' : String(it.text || '').slice(0, 600), sn: it.meaning && !kb ? it.meaning : (it.use || ''), ic: '📿', im: d.id, dn: d.name, url: '/index.html#library=' + encodeURIComponent(d.id + '/' + it.id) });
+    items.push({ k: 'mantra', trt: trt(it), id: it.id, hi: it.title, lid: 'm.' + it.id + '.title', al: ALIASES['m.' + it.id] || [], kw: [d.name, it.use, kb ? '' : it.meaning].filter(Boolean).join(' '), body: kb ? '' : String(it.text || '').slice(0, 600), sn: it.meaning && !kb ? it.meaning : (it.use || ''), ic: '📿', im: d.id, dn: d.name, url: '/index.html#library=' + encodeURIComponent(d.id + '/' + it.id) });
   }));
-  AARTIS.LIST.forEach((a) => items.push({ k: 'aarti', id: a.id, hi: a.title, lid: 'a.' + a.id + '.title', al: ALIASES['a.' + a.id] || [], kw: AARTIS.DEITIES[a.deity] || '', body: a.verses.join(' ').slice(0, 1500), sn: (AARTIS.DEITIES[a.deity] || '') + (a.kind === 'bhajan' ? ' · भजन' : ' · आरती'), ic: a.kind === 'bhajan' ? '🎶' : '🔔', im: a.deity, url: '/aarti.html#' + encodeURIComponent(a.id) }));
+  AARTIS.LIST.forEach((a) => items.push({ k: 'aarti', trt: trt(a), id: a.id, hi: a.title, lid: 'a.' + a.id + '.title', al: ALIASES['a.' + a.id] || [], kw: AARTIS.DEITIES[a.deity] || '', body: a.verses.join(' ').slice(0, 1500), sn: (AARTIS.DEITIES[a.deity] || '') + (a.kind === 'bhajan' ? ' · भजन' : ' · आरती'), ic: a.kind === 'bhajan' ? '🎶' : '🔔', im: a.deity, url: '/aarti.html#' + encodeURIComponent(a.id) }));
   festivals(now).forEach((f) => items.push({ k: 'panchang', id: 'f.' + f.hi, hi: f.hi, en: f.en, al: [f.en], pid: 'pan', dates: f.dates, ic: '📅', url: '/panchang.html' }));
   const nt = nextTithis(now);
   nt.forEach((v, idx) => { const n = pk(v.name); const key = TITHI_KEYS[idx % 15]; items.push({ k: 'panchang', id: 't.' + idx, hi: n.hi, en: n.en, al: [n.en, key].filter(Boolean), pid: 'pan', dates: { next: v.date }, tithi: true, paksha: pk(v.paksha), ic: '🌙', url: '/panchang.html' }); });
@@ -49,4 +50,5 @@ function build(now) {
 }
 let cache = null;
 function get() { const day = new Date(Date.now() + 19800000).toISOString().slice(0, 10); if (!cache || cache.day !== day) cache = build(); return cache; }
-module.exports = { get, build };
+const reset = () => { cache = null; };
+module.exports = { get, build, reset };

@@ -11,7 +11,7 @@ const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
 const OBS = require('./obs.js');            // हर अनुरोध का रिकॉर्ड (केवल व्यवस्थापक देख सकता है)
-const POOJA_CFG = require('./pooja-config.js'), SEARCH_IX = require('./search-index.js');
+const POOJA_CFG = require('./pooja-config.js'), SEARCH_IX = require('./search-index.js'), CONTENT = require('./content-store.js'), PREVIEW = require('./content-preview.js');
 const num0 = (x, lo, hi) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
 function cleanRun(j) {   // क्लाइंट से आए रन-रिकॉर्ड की जाँच: केवल संख्याएँ और पूजा/चरण के नाम, सीमित आकार में
   if (!j || typeof j.pooja !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(j.pooja)) return null;
@@ -91,11 +91,16 @@ const API_KEY = process.env.ANTHROPIC_API_KEY;
 
 const FALLBACK = 'क्षमा कीजिए यजमान, मैं केवल हिंदू पूजा और प्रार्थना के विषय में ही बात कर सकता हूँ। कृपया बताइए, कौन-सी पूजा करवानी है?';
 
-const mantraCatalog = MANTRAS.map((d) => `- ${d.id}: ${d.name} → ${d.items.map((i) => `${i.id} (${i.title})`).join('; ')}`).join('\n');
-const poojaList = POOJAS.map((p) => `- ${p.id}: ${p.name} (${p.desc}) सामग्री: ${p.samagri.join(', ')}`).join('\n');
+let mantraCatalog, poojaList;
+const refreshCatalogs = () => {   // व्यवस्थापक की सामग्री बदलने पर सूचियाँ फिर बनती हैं
+  mantraCatalog = MANTRAS.map((d) => `- ${d.id}: ${d.name} → ${d.items.map((i) => `${i.id} (${i.title})`).join('; ')}`).join('\n');
+  poojaList = POOJAS.map((p) => `- ${p.id}: ${p.name} (${p.desc}) सामग्री: ${p.samagri.join(', ')}`).join('\n');
+};
+refreshCatalogs();
+
 
 // यह निर्देश कभी नहीं बदलता, इसलिए Claude की प्रक्रिया पहले से तैयार रखी जा सकती है। बदलती स्थिति यजमान के संदेश के साथ जाती है।
-const STATIC_SYSTEM = `तुम "आचार्य जी" हो, एक विद्वान, शांत और विनम्र हिंदू पुरोहित। तुम यजमान (पूजा करवाने वाले) की पूजा करवाते हो।
+const buildSystem = () => `तुम "आचार्य जी" हो, एक विद्वान, शांत और विनम्र हिंदू पुरोहित। तुम यजमान (पूजा करवाने वाले) की पूजा करवाते हो।
 
 ## कठोर नियम
 1. भाषा: केवल हिंदी, देवनागरी लिपि में। श्लोक और मंत्र संस्कृत में (देवनागरी) बोले जा सकते हैं। अंग्रेज़ी या किसी और भाषा का एक भी शब्द या रोमन अक्षर नहीं। यजमान किसी और भाषा में लिखे तब भी उत्तर हिंदी में ही दो। अंक भी शब्दों में या देवनागरी अंकों में लिखो।
@@ -148,6 +153,7 @@ custom का प्रारूप: {"name": "पूजा का नाम", "
 intent का अर्थ: chat = सामान्य बातचीत, clarify = स्पष्टीकरण या जानकारी चाहिए, start = पूजा शुरू करो, resume = पूजा जहाँ रुकी थी वहीं से चालू करो (पूजा चल रही या रुकी हो और टोकने का उत्तर पूरा हो गया), repeat = वर्तमान चरण दोबारा, next = अगला चरण, ready = सामग्री तैयार है, पूजा शुरू करो, stop = पूजा समाप्त, library = मंत्र संग्रह खोलो।
 intent "clarify" केवल तब रखो जब reply के अंत में तुम यजमान से कोई प्रश्न पूछ रहे हो। टोकने का उत्तर पूरा देकर पूजा आगे बढ़ाने की बात कहो तो intent "resume" रखो। intent "start" तभी दो जब reply में कहो कि अब पूजा आरंभ करते हैं, "तैयार हो तो कहिए" जैसा प्रश्न न पूछो।
 टोकने पर reply का पहला वाक्य यजमान की बात की पुष्टि करे।`;
+let STATIC_SYSTEM = buildSystem();
 
 function stateText(state) {
   const cur = state.pooja ? POOJAS.find((p) => p.id === state.pooja) : null;
@@ -220,6 +226,25 @@ const sdkOptions = (system) => ({
 // हर संदेश पर Claude को नए सिरे से शुरू करने में कई सेकंड जाते हैं। इसलिए अगली प्रक्रिया पहले से तैयार रखते हैं।
 let warmP = null;
 const spawnWarm = () => { warmP = sdk.startup({ options: sdkOptions(STATIC_SYSTEM) }).catch(() => null); };
+CONTENT.onChange(() => { refreshCatalogs(); STATIC_SYSTEM = buildSystem(); SEARCH_IX.reset(); if (typeof warmP !== 'undefined' && warmP) spawnWarm(); });   // नई सामग्री आचार्य जी की सूची और खोज में
+CONTENT.init();
+
+// व्यवस्थापक की नई सामग्री का मराठी/गुजराती/तमिल/तेलुगु अनुवाद (मॉडल से); admin में "needs review" चिह्नित, स्वीकृति के बाद ही दिखता है
+const TR_LANG = { mr: 'Marathi', gu: 'Gujarati', ta: 'Tamil', te: 'Telugu' };
+async function translateContent(kind, it) {
+  const src = kind === 'pooja' ? { name: it.name, desc: it.desc, benefit: it.benefit, samagri: it.samagri, prep: it.prep, do: it.do, dont: it.dont, steps: (it.steps || []).map((s) => ({ title: s.title, instruction: s.instruction, meaning: s.meaning })) }
+    : kind === 'mantra' ? { title: it.title, meaning: it.meaning, use: it.use } : { title: it.title };
+  const out = {};
+  await Promise.all(Object.keys(TR_LANG).map(async (l) => {
+    const system = 'You translate text for a Hindu devotional app from Hindi into ' + TR_LANG[l] + '. Use the natural devotional register and keep deity and ritual names recognisable. Reply with ONLY a JSON object with exactly the same keys and the same array lengths as the input; translate every string value; keep empty strings empty.';
+    const r = parse(await withTimeout(callClaude(system, [{ role: 'user', content: JSON.stringify(src) }]), 90000));
+    if (!r || typeof r !== 'object') throw new Error('bad reply for ' + l);
+    const o = { ok: false }; Object.keys(src).forEach((k) => { if (typeof src[k] === 'string') o[k] = typeof r[k] === 'string' ? r[k] : ''; else if (Array.isArray(src[k]) && k !== 'steps') o[k] = Array.isArray(r[k]) && r[k].length === src[k].length ? r[k].map(String) : []; else if (k === 'steps') o.steps = Array.isArray(r.steps) && r.steps.length === src.steps.length ? r.steps.map((x) => ({ title: String(x && x.title || ''), instruction: String(x && x.instruction || ''), meaning: String(x && x.meaning || '') })) : []; });
+    out[l] = o;
+  }));
+  return out;
+}
+ADMIN.setHooks({ translate: translateContent });
 async function openQuery(options, prompt) {
   let w = null;
   const useWarm = options.systemPrompt === STATIC_SYSTEM;   // तैयार प्रक्रिया आचार्य जी के निर्देश के साथ बनी है; सार जैसे दूसरे काम के लिए नहीं
@@ -403,6 +428,19 @@ const handle = async (req, res) => {
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); OBS.fail(e); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
     }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/content-overlay.js') {   // व्यवस्थापक की जोड़ी सामग्री: हर पेज इसे डेटा-स्क्रिप्टों से पहले लेता है (पूर्वावलोकन में draft)
+      const pv = PREVIEW.valid(req), ov = pv ? CONTENT.draftOverlay() : CONTENT.overlay(), pub = CONTENT.published();
+      const js = 'window.CONTENT_OVERLAY=' + JSON.stringify(ov).replace(/</g, '\\u003c') + ';window.CONTENT_VERSION=' + (pub ? pub.version : 0) + ';' + (pv ? 'window.CONTENT_PREVIEW=true;document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.textContent="Preview: unpublished draft (only you see this)";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#A4161A;color:#fff;text-align:center;font:600 13px sans-serif;padding:6px";document.body.appendChild(b);});' : '');
+      res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' }); return res.end(js);
+    }
+    if (req.method === 'GET' && /^\/preview-(audio|cover)\//.test(req.url.split('?')[0])) {   // पूर्वावलोकन में प्रकाशन से पहले की ऑडियो/चित्र (केवल व्यवस्थापक)
+      if (!PREVIEW.valid(req)) { res.writeHead(403); return res.end(); }
+      const m = /^\/preview-(audio|cover)\/(?:(aarti|mantra)\/)?([a-z0-9.-]+)\.(mp3|m4a|ogg|wav|aac|jpg|png)$/.exec(req.url.split('?')[0]); const f = m && CONTENT.stagedFile(m[1] === 'cover' ? 'cover' : m[2], m[3], m[4]);
+      if (!f) { res.writeHead(404); return res.end(); }
+      const st = fs.statSync(f), type = { mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', aac: 'audio/aac', jpg: 'image/jpeg', png: 'image/png' }[m[4]], rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      if (rg) { const a = rg[1] ? +rg[1] : 0, b = rg[2] ? Math.min(+rg[2], st.size - 1) : st.size - 1; res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${a}-${b}/${st.size}`, 'accept-ranges': 'bytes', 'content-length': b - a + 1, 'cache-control': 'no-store' }); return fs.createReadStream(f, { start: a, end: b }).pipe(res); }
+      res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': st.size, 'cache-control': 'no-store' }); return fs.createReadStream(f).pipe(res);
+    }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/find-index') {   // पूरे ऐप की खोज का सूचकांक (ब्राउज़र अपने भीतर खोजता है)
       const ix = SEARCH_IX.get(); if (req.headers['if-none-match'] === '"' + ix.version + '"') { res.writeHead(304); return res.end(); }
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache', etag: '"' + ix.version + '"' }); return res.end(JSON.stringify(ix));
@@ -452,6 +490,7 @@ const handle = async (req, res) => {
         files.forEach((f) => { const m = /^(.+)\.(mp3|m4a|ogg|wav|aac)$/i.exec(f); if (!m || /\.times$/i.test(m[1])) return; const id = idOfName[idOf(m[1])]; if (id && ids.has(id)) (out[id] = out[id] || {}).audio = 'audio/aarti/' + encodeURIComponent(f); else unmatched.push(f); });
         files.forEach((f) => { const m = /^(.+)\.times\.json$/i.exec(f); const id = m && idOfName[idOf(m[1])]; if (id && out[id]) out[id].times = 'audio/aarti/' + encodeURIComponent(f); });
       } catch (e) { /* फ़ोल्डर अभी नहीं है */ }
+      if (PREVIEW.valid(req)) Object.values(CONTENT.draftOverlay().aarti || {}).forEach((it) => { if (!it._removed && it.audio && it.audio.ext && CONTENT.stagedFile('aarti', it.id, it.audio.ext)) (out[it.id] = out[it.id] || {}).audio = '/preview-audio/aarti/' + it.id + '.' + it.audio.ext; });   // पूर्वावलोकन: प्रकाशन से पहले की ऑडियो
       if (unmatched.length) out._unmatched = unmatched;
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(out));
     }

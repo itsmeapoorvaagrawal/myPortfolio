@@ -200,6 +200,8 @@
 </div>
 
 <script src="knowledge/lakshmi.js"></script>
+<script src="/content-overlay.js"></script>
+<script src="content-merge.js"></script>
 <script src="poojas.js"></script>
 <script src="mantras.js"></script>
 <script src="pooja-timing.js"></script>
@@ -381,6 +383,7 @@ const spokenForm = (t) => ($('oRespell').checked && window.UCCHARAN ? UCCHARAN.a
 // public/audio/manifest.json में पाठ के हैश से फ़ाइल का नाम मिलता है (tools/generate-audio.js इसे बनाता है)
 let audioManifest = {};
 fetch('audio/manifest.json').then((r) => (r.ok ? r.json() : {})).then((m) => { audioManifest = m || {}; }).catch(() => {});
+fetch('audio/uploads/manifest.json').then((r) => (r.ok ? r.json() : {})).then((m) => { audioManifest = Object.assign({}, audioManifest, m || {}); }).catch(() => {});   // व्यवस्थापक की अपलोड की रिकॉर्डिंग
 const clip = new Audio();
 function stopClip() { try { clip.pause(); clip.currentTime = 0; } catch (e) {} }
 const _cancel = synth.cancel.bind(synth);

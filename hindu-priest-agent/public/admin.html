@@ -77,14 +77,14 @@ async function showLogin(msg) {
 }
 $('#logout').onclick = async () => { try { await api('logout', { method: 'POST' }); } catch (e) { /* ignore */ } CSRF = ''; showLogin('Signed out.'); };
 // ---------- ढांचा ----------
-const TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['analytics', 'Analytics'], ['concurrency', 'Concurrency'], ['workflow', 'Pooja workflow'], ['config', 'Pooja settings'], ['runs', 'Pooja runs'], ['searches', 'Searches'], ['reports', 'Reports'], ['settings', 'Settings']];
+const TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['analytics', 'Analytics'], ['concurrency', 'Concurrency'], ['workflow', 'Pooja workflow'], ['content', 'Content'], ['config', 'Pooja settings'], ['runs', 'Pooja runs'], ['searches', 'Searches'], ['reports', 'Reports'], ['settings', 'Settings']];
 function start() {
   $('#logout').hidden = false;
   $('#root').innerHTML = '<div class="tabs" role="tablist">' + TABS.map(([k, n]) => '<button type="button" role="tab" data-t="' + k + '" aria-selected="' + (k === TAB) + '">' + n + '</button>').join('') + '</div>'
     + '<div class="bar"><label>Range <select id="rng">' + ['1h', '6h', '24h', '7d', '30d'].map((r) => '<option' + (r === RANGE ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label><label><input type="checkbox" id="auto"' + (AUTO ? ' checked' : '') + '> auto-refresh (10 s)</label><button class="b" id="rf" type="button">Refresh</button><span id="stamp" style="color:var(--ink-soft);font-size:12.5px"></span></div><div id="view"></div>';
   $('.tabs').onclick = (e) => { const b = e.target.closest('button[data-t]'); if (b) { TAB = b.dataset.t; document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); render(); } };
   $('#rng').onchange = () => { RANGE = $('#rng').value; render(); }; $('#auto').onchange = () => { AUTO = $('#auto').checked; }; $('#rf').onclick = () => render();
-  clearInterval(timer); timer = setInterval(() => { if (AUTO && !document.hidden && !$('.drawer') && TAB !== 'settings' && TAB !== 'config' && TAB !== 'workflow') render(true); }, 10000); render();
+  clearInterval(timer); timer = setInterval(() => { if (AUTO && !document.hidden && !$('.drawer') && TAB !== 'settings' && TAB !== 'config' && TAB !== 'workflow' && TAB !== 'content') render(true); }, 10000); render();
 }
 async function render(quiet) {
   const v = $('#view'); if (!v) return; if (!quiet) v.innerHTML = '<div class="empty">Loading…</div>';
@@ -340,5 +340,6 @@ AFTER.settings = () => {
 // ---------- शुरुआत ----------
 (async () => { try { const j = await api('me'); CSRF = j.csrf; TOTP = j.totp; start(); } catch (e) { if (e.message !== 'unauthorized') showLogin(); } })();
 </script>
+<script src="/admin-content.js"></script>
 </body>
 </html>

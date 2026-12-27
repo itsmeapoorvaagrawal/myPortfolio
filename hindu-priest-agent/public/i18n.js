@@ -394,15 +394,18 @@
   }
   // पूजा और मंत्र-संग्रह की सामग्री (नाम, चरण, अर्थ, सामग्री...) चुनी भाषा में; श्लोक/मंत्र का पाठ (sloka, text) कभी नहीं बदलता
   function localize(POOJAS, MANTRAS, AARTIS) {
-    const L = lang(), g = GENL.includes(L) && gen(L); if (!g) return;
-    const C = g.content, set1 = (o, f, id) => { const v = C[id]; if (v != null && typeof o[f] === 'string') o[f] = v; };
+    const L = lang(), g = GENL.includes(L) && gen(L); if (!GENL.includes(L)) return;
+    const C = (g && g.content) || {}, trOf = (o) => (o && o.tr && o.tr[L] && o.tr[L].ok ? o.tr[L] : null), set1 = (o, f, id) => { const v = C[id]; if (v != null && typeof o[f] === 'string') o[f] = v; };
+    // व्यवस्थापक की जोड़ी सामग्री: उसके अपने (स्वीकृत) अनुवाद, वस्तु के भीतर tr में
+    const own = (o, t, fields) => { if (!t) return; fields.forEach((f) => { if (typeof t[f] === 'string' && t[f]) o[f] = t[f]; }); };
     (POOJAS || []).forEach((p) => {
+      const tp = trOf(p); if (tp) { own(p, tp, ['name', 'desc', 'benefit']); ['samagri', 'prep', 'do', 'dont'].forEach((f) => { if (Array.isArray(tp[f]) && tp[f].length === (p[f] || []).length) p[f] = tp[f].slice(); }); (p.steps || []).forEach((st, i) => own(st, tp.steps && tp.steps[i], ['title', 'instruction', 'meaning'])); return; }
       ['name', 'desc', 'benefit'].forEach((f) => set1(p, f, 'p.' + p.id + '.' + f));
       ['samagri', 'prep', 'do', 'dont'].forEach((f) => (p[f] || []).forEach((x, i) => { const v = C['p.' + p.id + '.' + f + '.' + i]; if (v != null) p[f][i] = v; }));
       (p.steps || []).forEach((st, i) => ['title', 'instruction', 'meaning'].forEach((f) => set1(st, f, 'p.' + p.id + '.steps.' + i + '.' + f)));
     });
-    if (AARTIS) { Object.keys(AARTIS.DEITIES).forEach((d) => { const v = C['a.d.' + d]; if (v != null) AARTIS.DEITIES[d] = v; }); AARTIS.LIST.forEach((x) => set1(x, 'title', 'a.' + x.id + '.title')); }
-    (MANTRAS || []).forEach((d) => { set1(d, 'name', 'm.' + d.id + '.name'); d.items.forEach((it) => ['title', 'meaning', 'use'].forEach((f) => set1(it, f, 'm.' + it.id + '.' + f))); });
+    if (AARTIS) { Object.keys(AARTIS.DEITIES).forEach((d) => { const v = C['a.d.' + d]; if (v != null) AARTIS.DEITIES[d] = v; }); AARTIS.LIST.forEach((x) => { const t = trOf(x); if (t) own(x, t, ['title']); else set1(x, 'title', 'a.' + x.id + '.title'); }); }
+    (MANTRAS || []).forEach((d) => { set1(d, 'name', 'm.' + d.id + '.name'); d.items.forEach((it) => { const t = trOf(it); if (t) own(it, t, ['title', 'meaning', 'use']); else ['title', 'meaning', 'use'].forEach((f) => set1(it, f, 'm.' + it.id + '.' + f)); }); });
   }
   const api = { t, lang, menuLang, set, apply, D, localize, NAMES, gen, GENL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.I18N = api;

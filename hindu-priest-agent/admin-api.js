@@ -1,7 +1,7 @@
 // /admin/api/*: व्यवस्थापक के JSON endpoints। लॉगिन के सिवा हर endpoint पर सत्र (cookie) ज़रूरी; बदलाव वाले (POST) पर CSRF-टोकन भी।
 'use strict';
 const OBS = require('./obs.js'), AUTH = require('./admin-auth.js');
-const PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js'), CFG = require('./pooja-config.js');
+const CONTENT_API = require('./admin-content-api.js'), PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js'), CFG = require('./pooja-config.js');
 const send = (res, code, obj, headers) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' }, headers || {})); res.end(JSON.stringify(obj)); };
 async function body(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 60000) throw new Error('too large'); } try { return b ? JSON.parse(b) : {}; } catch (e) { return {}; } }
 const num = (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; };
@@ -90,6 +90,7 @@ async function handle(req, res) {   // True लौटाता है यदि 
     }
     if (p === 'workflow') return send(res, 200, workflow(q)), true;
     if (p.startsWith('config/version/') && req.method === 'GET') { const v = CFG.getVersion(num(p.slice(15), 0)); return v ? send(res, 200, { version: v.version, ts: v.ts, by: v.by, note: v.note, from: v.from, detail: v.detail || [] }) : send(res, 404, { error: 'not_found' }), true; }
+    if (p.startsWith('content/')) { if (await CONTENT_API.handle(req, res, p, q, s)) return true; }
     if (p === 'config' && req.method === 'GET') return send(res, 200, cfgState()), true;
     if (p === 'config/draft' && req.method === 'POST') { const b = await body(req), by = CFG.who(b.by), r = CFG.saveDraft(b.config, by), st0 = cfgState(); OBS.audit('pooja_config_draft', { ip: s.ip, by, changes: st0.draft ? st0.draft.changes.slice(0, 60) : [] }); return send(res, 200, Object.assign({ dropped: r.dropped }, cfgState())), true; }
     if (p === 'config/discard' && req.method === 'POST') { const by = CFG.who((await body(req)).by); CFG.discardDraft(); OBS.audit('pooja_config_discard', { ip: s.ip, by }); return send(res, 200, cfgState()), true; }
@@ -103,4 +104,4 @@ async function handle(req, res) {   // True लौटाता है यदि 
     return send(res, 404, { error: 'not_found' }), true;
   } catch (e) { console.error('admin:', String(e.message).slice(0, 160)); return send(res, 500, { error: 'server' }), true; }
 }
-module.exports = { handle };
+module.exports = { handle, setHooks: CONTENT_API.setHooks };

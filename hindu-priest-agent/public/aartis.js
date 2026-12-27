@@ -127,5 +127,9 @@
       'ॐ नमः शिवाय, ॐ नमः शिवाय,\nॐ नमः शिवाय, ॐ नमः शिवाय॥'] },
   ];
   const api = { DEITIES, LIST: A };
+  // व्यवस्थापक की सामग्री (content-merge.js): मूल सूची की नकल रखकर overlay चढ़ाई जाती है; ब्राउज़र में पेज के साथ आया CONTENT_OVERLAY लगता है
+  const CM = typeof module !== 'undefined' && module.exports ? require('./content-merge.js') : root.CONTENT_MERGE, BASE = JSON.parse(JSON.stringify(A));
+  api.__apply = (ov) => CM.fill(A, CM.aartis(BASE, ov));
+  if (root.CONTENT_OVERLAY && CM) api.__apply(root.CONTENT_OVERLAY);
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AARTIS = api;
 })(typeof self !== 'undefined' ? self : this);

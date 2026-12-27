@@ -289,6 +289,9 @@
     };
   };
 
+  const CM = typeof module !== 'undefined' && module.exports ? require('./content-merge.js') : root.CONTENT_MERGE, BASE = JSON.parse(JSON.stringify(POOJAS));
+  POOJAS.__apply = (ov) => CM.fill(POOJAS, CM.poojas(BASE, ov));
+  if (root.CONTENT_OVERLAY && CM) POOJAS.__apply(root.CONTENT_OVERLAY);
   if (typeof module !== 'undefined' && module.exports) module.exports = POOJAS;
   else root.POOJAS = POOJAS;
 })(typeof self !== 'undefined' ? self : this);

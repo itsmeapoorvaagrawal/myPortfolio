@@ -35,6 +35,7 @@
     const l = L(), g = window.I18N && I18N.gen && I18N.gen(l);
     if (it.k === 'help') return t(it.hq);
     if (l === 'en' && it.en) return it.en;
+    if (it.trt && it.trt[l]) return it.trt[l];
     if (g && it.lid && g.content && g.content[it.lid]) return g.content[it.lid];
     if (g && it.pid && g.pan && g.pan[it.hi]) return g.pan[it.hi];
     return it.hi;
