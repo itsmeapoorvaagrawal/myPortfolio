@@ -11,7 +11,7 @@ const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
 const OBS = require('./obs.js');            // हर अनुरोध का रिकॉर्ड (केवल व्यवस्थापक देख सकता है)
-const POOJA_CFG = require('./pooja-config.js');
+const POOJA_CFG = require('./pooja-config.js'), SEARCH_IX = require('./search-index.js');
 const num0 = (x, lo, hi) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
 function cleanRun(j) {   // क्लाइंट से आए रन-रिकॉर्ड की जाँच: केवल संख्याएँ और पूजा/चरण के नाम, सीमित आकार में
   if (!j || typeof j.pooja !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(j.pooja)) return null;
@@ -402,6 +402,24 @@ const handle = async (req, res) => {
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'content-length': buf.length, 'cache-control': 'private, max-age=86400' });
         return res.end(buf);
       } catch (e) { const msg = String(e.message).slice(0, 300); console.error(msg); OBS.fail(e); TRACE.clientEvent(jb.trace_id, { kind: 'tts', provider: TTS.name, text: text.slice(0, 80), error: msg, ms: Date.now() - t0 }); res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' }); return res.end(msg); }
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/find-index') {   // पूरे ऐप की खोज का सूचकांक (ब्राउज़र अपने भीतर खोजता है)
+      const ix = SEARCH_IX.get(); if (req.headers['if-none-match'] === '"' + ix.version + '"') { res.writeHead(304); return res.end(); }
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache', etag: '"' + ix.version + '"' }); return res.end(JSON.stringify(ix));
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/find-fest') {    // किसी वर्ष (2020-2100) की त्योहार-तारीख़ें: "दिवाली 2030" जैसी खोज के लिए
+      const y = parseInt(new URL(req.url, 'http://x').searchParams.get('year'), 10);
+      if (!(y >= 2020 && y <= 2100)) { res.writeHead(400); return res.end(); }
+      const out = {}; try { const m = PANCHANG.festivalMap(y, ''); Object.keys(m).sort().forEach((d) => (m[d] || []).forEach((f) => { if (!out[f.hi]) out[f.hi] = d; })); } catch (e) { /* खाली */ }
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400' }); return res.end(JSON.stringify(out));
+    }
+    if (req.method === 'POST' && req.url === '/api/find-log') {                  // खोज का शब्द (केवल शब्द, कोई नाम नहीं), परिणाम-संख्या और क्या खुला: व्यवस्थापक को कमी दिखाने के लिए
+      let body = ''; for await (const c of req) { body += c; if (body.length > 2000) throw new Error('too large'); }
+      const j = JSON.parse(body || '{}'); let q = String(j.q || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60);
+      q = q.replace(/[^\s@]+@[^\s@]+/g, '[email]').replace(/\d[\d\s-]{6,}\d/g, '[number]');
+      if (q.length < 2) { res.writeHead(204); return res.end(); }
+      OBS.setIO({ q, lang: String(j.lang || '').slice(0, 5) }, { results: Math.max(0, Math.min(999, parseInt(j.n, 10) || 0)), opened: j.opened ? String(j.opened).slice(0, 60) : null, ask: !!j.ask });
+      res.writeHead(204); return res.end();
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/pooja-config') {   // ऐप को केवल प्रकाशित (published) समय-सेटिंग मिलती है
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify(POOJA_CFG.publicConfig()));

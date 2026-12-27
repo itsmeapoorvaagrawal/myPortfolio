@@ -51,6 +51,15 @@ function runs(range, poojaId) {
     return { id: b.id, name: b.name, runs: b.runs, completed: b.completed, abandoned: b.abandoned, completionPct: b.runs ? Math.round(100 * b.completed / b.runs) : 0, medianMs: b.ms.length ? b.ms.sort((x, y) => x - y)[Math.floor(b.ms.length / 2)] : null, versions: b.versions, steps, flags }; }).sort((x, y) => y.runs - x.runs);
   return { total: recs.length, poojas: out };
 }
+// खोज (ऐप के भीतर): लोग क्या खोजते हैं और किसका परिणाम नहीं मिला: जोड़ने लायक सामग्री की सूची
+function searches(range) {
+  const recs = OBS.records(range, 'search-log').filter((r) => r.input && r.input.q), by = new Map();
+  recs.forEach((r) => { const k = String(r.input.q).toLowerCase().replace(/\s+/g, ' ').trim(), o = r.output || {}, e = by.get(k) || { q: k, times: 0, results: 0, opened: 0, asked: 0, langs: {}, last: 0 };
+    e.times++; e.results = Math.max(e.results, o.results || 0); if (o.opened) e.opened++; if (o.ask) e.asked++; e.langs[r.input.lang || '?'] = 1; e.last = Math.max(e.last, r.ts); by.set(k, e); });
+  const all = [...by.values()].map((e) => ({ q: e.q, times: e.times, results: e.results, opened: e.opened, asked: e.asked, langs: Object.keys(e.langs).join(' '), last: e.last })).sort((x, y) => y.times - x.times);
+  const zero = all.filter((x) => x.results === 0), tot = recs.length, noRes = recs.filter((r) => !((r.output || {}).results > 0)).length, asked = recs.filter((r) => (r.output || {}).ask).length, opened = recs.filter((r) => (r.output || {}).opened).length;
+  return { total: tot, unique: all.length, noResultPct: tot ? Math.round(100 * noRes / tot) : 0, openedPct: tot ? Math.round(100 * opened / tot) : 0, askedPct: tot ? Math.round(100 * asked / tot) : 0, top: all.slice(0, 40), zero: zero.slice(0, 40) };
+}
 function cfgState() { const p = CFG.published(), d = CFG.draft(); return { published: p ? { version: p.version, ts: p.ts, note: p.note, by: p.by, config: p.config } : { version: 0, config: { global: {}, poojas: {} } }, previous: CFG.previous(), health: CFG.health(), draft: d ? { config: d.config, updated: d.updated, by: d.by, changes: CFG.diff(p && p.config, d.config) } : null, versions: CFG.versions().slice(0, 50), ranges: Object.fromEntries(Object.entries(PT.RANGE)), stepKeys: PT.STEP_KEYS, stepExtra: PT.STEP_EXTRA, defaults: PT.T, poojas: POOJAS.map((p) => ({ id: p.id, name: p.name, steps: (p.steps || []).map((st, i) => ({ n: i + 1, title: st.title, chars: (st.instruction || '').length, sentences: PT.sentences(st.instruction).length, echoLetters: st.echo ? PT.letters(st.echo) : 0, wait: st.wait || null, act: typeof st.act === 'number' ? st.act : null, echo: !!st.echo, optional: !!st.optional })) })) }; }
 async function handle(req, res) {   // True लौटाता है यदि अनुरोध यहीं निपटा
   const u = new URL(req.url, 'http://x'); if (!u.pathname.startsWith('/admin/api/')) return false;
@@ -86,6 +95,7 @@ async function handle(req, res) {   // True लौटाता है यदि 
     if (p === 'config/discard' && req.method === 'POST') { const by = CFG.who((await body(req)).by); CFG.discardDraft(); OBS.audit('pooja_config_discard', { ip: s.ip, by }); return send(res, 200, cfgState()), true; }
     if (p === 'config/publish' && req.method === 'POST') { const b = await body(req), by = CFG.who(b.by), r = CFG.publish(b.note, by); if (!r) return send(res, 400, { error: 'no_draft' }), true; OBS.audit('pooja_config_publish', { ip: s.ip, by, version: r.version, note: r.note, changes: r.detail.slice(0, 60) }); return send(res, 200, cfgState()), true; }
     if (p === 'config/rollback' && req.method === 'POST') { const b = await body(req), by = CFG.who(b.by), r = CFG.rollback(num(b.version, 0), b.note, by); if (!r) return send(res, 404, { error: 'not_found' }), true; OBS.audit('pooja_config_rollback', { ip: s.ip, by, to: num(b.version, 0), version: r.version, changes: r.detail.slice(0, 60) }); return send(res, 200, cfgState()), true; }
+    if (p === 'searches') return send(res, 200, searches(q.get('range'))), true;
     if (p === 'runs') return send(res, 200, runs(q.get('range'), q.get('pooja') || '')), true;
     if (p === 'settings' && req.method === 'GET') return send(res, 200, { settings: OBS.getSettings(), audit: OBS.auditList(50) }), true;
     if (p === 'settings' && req.method === 'POST') { const b = await body(req), st = OBS.saveSettings({ redact: b.redact, retentionDays: b.retentionDays }); OBS.audit('settings', { ip: s.ip, settings: st }); return send(res, 200, { settings: st }), true; }

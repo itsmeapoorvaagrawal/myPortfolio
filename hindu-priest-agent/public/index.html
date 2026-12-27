@@ -209,6 +209,7 @@
 <script src="profile-store.js"></script>
 <script>try { I18N.localize(POOJAS, MANTRAS); I18N.apply(); } catch (e) {}</script>
 <script src="help.js"></script>
+<script src="search.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -1321,9 +1322,16 @@ async function enterApp(greet = true) {
   const run = async () => {
     if (h.startsWith('ask=')) { await enterApp(false); handleUser(h.slice(4), undefined, 'होम पेज की खोज'); }
     else if (h === 'library') { await enterApp(false); S.libFromHome = true; openLibrary(); }
+    else if (h.startsWith('library=')) { await enterApp(false); S.libFromHome = true; const [dd, mm] = h.slice(8).split('/'); openLibrary(dd, mm); }
     else enterApp(true);
   };
   setTimeout(run, 0);
+  // खोज से इसी पेज के भीतर आने पर (सिर्फ़ # बदलता है): पेज दोबारा खुले बिना वही काम
+  addEventListener('hashchange', () => {
+    const x = decodeURIComponent(location.hash.slice(1));
+    if (x.startsWith('ask=')) handleUser(x.slice(4), undefined, 'ऐप की खोज');
+    else if (x.startsWith('library=')) { S.libFromHome = false; const [dd, mm] = x.slice(8).split('/'); openLibrary(dd, mm); }
+  });
 })();
 </script>
 <script src="i18n-app.js"></script>
