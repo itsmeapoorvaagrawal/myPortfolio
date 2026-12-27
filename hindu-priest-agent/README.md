@@ -239,3 +239,7 @@ Admin → **Content** has four pages (Aarti, Bhajan, Mantra, Pooja) to add or ed
 - **Languages:** write in Hindi, press **Auto-translate** for Marathi, Gujarati, Tamil and Telugu, read them, then **Approve all**. Unapproved translations are never shown to visitors (they see Hindi).
 - **Everywhere:** new items appear in the Aarti/Bhajan page, the Mantra library, the pooja menu, app search, the Pooja workflow/settings/runs tabs and AcharyaJi's pooja and mantra list, with no restart.
 - Book-based poojas (the licensed Lakshmi data) are locked and cannot be edited here.
+
+## Profile: name in your language's script
+
+If the app language is Hindi, Marathi, Gujarati, Tamil or Telugu and the name, gotra or town is typed in English letters, Profile shows an editable spelling in that script (Apoorva → अपूर्वा) from `POST /api/translit` (transliteration by the AI service, rate-limited, text not stored; the request log hides the model text). Both the original and the confirmed spelling are kept in the browser (`loc` in the profile); poojas, the home greeting and AcharyaJi use the spelling in the current language, while lookups such as the Panchang town keep the original. Changing the typed text drops the old spelling. The Privacy text mentions this.

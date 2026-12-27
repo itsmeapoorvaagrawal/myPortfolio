@@ -19,6 +19,7 @@ function cleanRun(j) {   // क्लाइंट से आए रन-रिक
   return { pooja: j.pooja, name: String(j.name || '').slice(0, 60), ver: num0(j.ver || 0, 0, 9999), lang: String(j.lang || '').slice(0, 5), outcome: j.outcome === 'completed' ? 'completed' : 'abandoned', totalMs: num0(j.totalMs, 0, 864e5), lastStep: num0(j.lastStep || 0, 0, 99), steps };
 }
 const ADMIN = require('./admin-api.js');
+const TL_HITS = new Map();   // लिप्यंतरण की दर-सीमा (प्रति पता)
 const AARTIS = require('./public/aartis.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
 const AUDIOKEY = require('./public/audiokey.js');
@@ -440,6 +441,22 @@ const handle = async (req, res) => {
       const st = fs.statSync(f), type = { mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', aac: 'audio/aac', jpg: 'image/jpeg', png: 'image/png' }[m[4]], rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
       if (rg) { const a = rg[1] ? +rg[1] : 0, b = rg[2] ? Math.min(+rg[2], st.size - 1) : st.size - 1; res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${a}-${b}/${st.size}`, 'accept-ranges': 'bytes', 'content-length': b - a + 1, 'cache-control': 'no-store' }); return fs.createReadStream(f, { start: a, end: b }).pipe(res); }
       res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': st.size, 'cache-control': 'no-store' }); return fs.createReadStream(f).pipe(res);
+    }
+    if (req.method === 'POST' && req.url === '/api/translit') {   // प्रोफ़ाइल का नाम/गोत्र/नगर: लिप्यंतरण (अनुवाद नहीं), जैसे Apoorva -> अपूर्वा। पाठ सहेजा या लॉग नहीं होता
+      let body = ''; for await (const c of req) { body += c; if (body.length > 2000) throw new Error('too large'); }
+      const jb = JSON.parse(body || '{}'), script = { hi: 'Devanagari (Hindi)', mr: 'Devanagari (Marathi)', gu: 'Gujarati', ta: 'Tamil', te: 'Telugu' }[jb.lang], ip = req.socket.remoteAddress, now = Date.now();
+      const hits = (TL_HITS.get(ip) || []).filter((x) => now - x < 60000); hits.push(now); TL_HITS.set(ip, hits);
+      const send = (o, code) => { res.writeHead(code || 200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(o)); };
+      OBS.sensitive(); OBS.setIO({ lang: jb.lang });
+      if (!script) return send({ error: 'lang' }, 400); if (hits.length > 12) return send({ error: 'rate' }, 429);
+      const src = {}; ['name', 'gotra', 'place'].forEach((k) => { const v = String(jb.items && jb.items[k] || '').replace(/[\u0000-\u001f<>{}"\\]/g, ' ').trim().slice(0, 60); if (v && /[A-Za-z]/.test(v)) src[k] = v; });
+      if (!Object.keys(src).length) return send({});
+      try {
+        const system = 'You transliterate (do NOT translate) Indian personal names, gotras and place names from Roman letters into ' + script + ' script, spelled the way they are pronounced and the way they are normally written in that script (for example Apoorva -> अपूर्वा, Kashyap -> कश्यप, Mumbai -> मुंबई). Keep every word; do not add titles. Reply with ONLY a JSON object with the same keys as the input.';
+        const out = parse(await withTimeout(callClaude(system, [{ role: 'user', content: JSON.stringify(src) }]), 20000)), res2 = {};
+        Object.keys(src).forEach((k) => { const v = out && typeof out[k] === 'string' ? out[k].trim().slice(0, 80) : ''; if (v && !/[A-Za-z]/.test(v) && !/[<>]/.test(v)) res2[k] = v; });
+        return send(res2);
+      } catch (e) { OBS.fail(e); return send({ error: 'fail' }, 502); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/find-index') {   // पूरे ऐप की खोज का सूचकांक (ब्राउज़र अपने भीतर खोजता है)
       const ix = SEARCH_IX.get(); if (req.headers['if-none-match'] === '"' + ix.version + '"') { res.writeHead(304); return res.end(); }

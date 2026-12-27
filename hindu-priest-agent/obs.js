@@ -15,7 +15,7 @@ const newId = () => Date.now().toString(36) + crypto.randomBytes(3).toString('he
 const idTs = (id) => parseInt(String(id).slice(0, 8), 36);
 
 // ---- अनुरोध का वर्गीकरण: कौन-सा लॉग हो ----
-const API_TYPES = { '/api/chat': 'chat', '/api/daily': 'daily', '/api/help': 'help', '/api/tts': 'tts', '/api/panchang': 'panchang', '/api/panchang-month': 'panchang-month', '/api/contact': 'contact', '/api/search': 'search', '/api/summary': 'summary', '/api/pooja-run': 'pooja-run', '/api/find-log': 'search-log' };
+const API_TYPES = { '/api/chat': 'chat', '/api/daily': 'daily', '/api/help': 'help', '/api/tts': 'tts', '/api/panchang': 'panchang', '/api/panchang-month': 'panchang-month', '/api/contact': 'contact', '/api/search': 'search', '/api/summary': 'summary', '/api/pooja-run': 'pooja-run', '/api/find-log': 'search-log', '/api/translit': 'translit' };
 const PAGES = new Set(['/', '/index.html', '/home.html', '/aarti.html', '/panchang.html', '/profile.html', '/contact.html', '/privacy', '/terms', '/account/support', '/privacy.html', '/terms.html', '/methodology', '/methodology.html']);
 function classify(req) {
   const u = req.url.split('?')[0].replace(/\/$/, '') || '/';
@@ -60,8 +60,10 @@ function setIO(input, output) { const c = current(); if (!c) return; if (input !
 function step(name, kind, detail, ms, ok) { const c = current(); if (!c) return; c.steps.push({ n: c.steps.length + 1, name, kind: kind || 'tool', at: Date.now() - c.ts, ms: ms == null ? null : Math.round(ms), ok: ok !== false, detail }); }
 function timed(name, kind, fn, detailOf) { const t0 = Date.now(); try { const r = fn(); step(name, kind, detailOf ? detailOf(r) : undefined, Date.now() - t0, true); return r; } catch (e) { step(name, kind, { error: String(e.message).slice(0, 200) }, Date.now() - t0, false); throw e; } }
 function promptRef(system) { const h = crypto.createHash('sha256').update(String(system)).digest('hex').slice(0, 12), f = path.join(DIR, 'prompts', h + '.txt'); if (!fs.existsSync(f)) { try { fs.writeFileSync(f, String(system)); } catch (e) { /* ignore */ } } return { hash: h, chars: String(system).length }; }
+function sensitive() { const c = current(); if (c) c.sensitive = true; }   // इस अनुरोध की मॉडल-बातचीत लॉग में न रखें (निजी नाम)
 function model(rec) {   // AI मॉडल का अनुरोध/उत्तर (callClaude से)
   const c = current(); const ms = rec.ms;
+  if (c && c.sensitive) rec = Object.assign({}, rec, { messages: '[hidden: personal text]', response: '[hidden: personal text]' });
   if (c) { c.model.count++; c.model.ms += ms || 0; c.model.tokensIn += rec.usage && rec.usage.in || 0; c.model.tokensOut += rec.usage && rec.usage.out || 0; c.model.cost += rec.cost || 0; }
   step('model.' + (rec.provider || 'call'), 'model', { provider: rec.provider, model: rec.model, system: rec.system ? promptRef(rec.system) : undefined, messages: rec.messages, response: rec.response, usage: rec.usage, cost: rec.cost, error: rec.error }, ms, !rec.error);
 }
@@ -193,4 +195,4 @@ function audit(event, detail) { try { fs.appendFileSync(path.join(DIR, 'audit.js
 function auditList(n) { try { return fs.readFileSync(path.join(DIR, 'audit.jsonl'), 'utf8').split('\n').filter(Boolean).slice(-(n || 100)).reverse().map((l) => JSON.parse(l)); } catch (e) { return []; } }
 purge(); setInterval(() => purge(), 6 * 3600 * 1000).unref();
 
-module.exports = { records, wrap, current, setIO, step, timed, model, fail, list, get, prompt, overview, analytics, concurrency, csv, getSettings, saveSettings, purge, purgeAll, audit, auditList, DIR, SECRET };
+module.exports = { sensitive, records, wrap, current, setIO, step, timed, model, fail, list, get, prompt, overview, analytics, concurrency, csv, getSettings, saveSettings, purge, purgeAll, audit, auditList, DIR, SECRET };

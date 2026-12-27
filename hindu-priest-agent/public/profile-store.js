@@ -5,7 +5,17 @@
   const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
   const api = {
     get: () => safe(() => JSON.parse(localStorage.getItem(KP) || '{}') || {}, {}),
-    save: (p) => safe(() => { localStorage.setItem(KP, JSON.stringify({ name: (p.name || '').trim(), gotra: (p.gotra || '').trim(), place: (p.place || '').trim(), dob: (p.dob || '').trim(), rashi: (p.rashi || '').trim() })); return true; }, false),
+    save: (p) => safe(() => {
+      const old = api.get(), n = { name: (p.name || '').trim(), gotra: (p.gotra || '').trim(), place: (p.place || '').trim(), dob: (p.dob || '').trim(), rashi: (p.rashi || '').trim() }, loc = {}, from = p.loc || old.loc || {};
+      Object.keys(from).forEach((l) => { Object.keys(from[l] || {}).forEach((f) => { const e = from[l][f]; if (e && e.val && e.src === n[f]) (loc[l] = loc[l] || {})[f] = e; }); });   // मूल पाठ बदलने पर पुरानी वर्तनी हटती है
+      if (Object.keys(loc).length) n.loc = loc; localStorage.setItem(KP, JSON.stringify(n)); return true;
+    }, false),
+    // नाम/गोत्र/नगर को चुनी लिपि में (जैसे Apoorva → अपूर्वा), अगर बनाया जा चुका हो; वरना जैसा लिखा था। पूजा के पाठ, बोलने और अभिवादन के लिए
+    local: (f, lang) => { const p = api.get(), l = lang || (root.I18N && root.I18N.lang && root.I18N.lang()) || 'hi', e = p.loc && p.loc[l] && p.loc[l][f]; return e && e.val && e.src === p[f] ? e.val : (p[f] || ''); },
+    setLocal: (lang, f, src, val) => safe(() => { const p = api.get(); p.loc = p.loc || {}; (p.loc[lang] = p.loc[lang] || {})[f] = { src, val }; localStorage.setItem(KP, JSON.stringify(p)); return true; }, false),
+    // किस लिपि में बदलना है: अंग्रेज़ी में कुछ नहीं; पाठ में पहले से उसी भाषा के अक्षर हों तो भी नहीं
+    scriptOf: (lang) => ({ hi: 'Devanagari', mr: 'Devanagari', gu: 'Gujarati', ta: 'Tamil', te: 'Telugu' }[lang] || ''),
+    needsLocal: (text, lang) => !!api.scriptOf(lang) && /[A-Za-z]/.test(text || '') && !/[\u0900-\u0DFF]/.test(text || ''),
     photo: () => safe(() => localStorage.getItem(KF) || '', ''),
     setPhoto: (d) => safe(() => { if (d) localStorage.setItem(KF, d); else localStorage.removeItem(KF); return true; }, false),
     // चुनी हुई तस्वीर को बीच से वर्गाकार काटकर 256 px की छोटी JPEG बनाना (localStorage में कम जगह लगे)
@@ -20,7 +30,7 @@
       img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('तस्वीर पढ़ी नहीं जा सकी')); };
       img.src = url;
     }),
-    initial: () => { const n = (api.get().name || '').trim(); return n ? Array.from(n)[0] : ''; },
+    initial: () => { const n = (api.local('name') || '').trim(); return n ? Array.from(n)[0] : ''; },
     signedIn: () => !!(api.get().name || api.photo()),
     signOut: () => { safe(() => localStorage.clear()); safe(() => sessionStorage.clear()); },
     // अवतार का HTML-रहित भराव: फ़ोटो हो तो वह, वरना पहला अक्षर, वरना कमल

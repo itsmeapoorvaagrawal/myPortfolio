@@ -182,7 +182,7 @@ const DKEY = 'acharya.daily';
 function fmt(ms, tz) { return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: tz }).format(ms).toUpperCase(); }
 function dayOf(ms, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(ms); }
 function paintDaily() {
-  const lang = I18N.lang(), t = (k, v) => I18N.t(k, v), pr = PROFILE.get(), name = (pr.name || '').trim();
+  const lang = I18N.lang(), t = (k, v) => I18N.t(k, v), pr = PROFILE.get(), name = (PROFILE.local('name') || '').trim();
   $('hello').textContent = name ? t('d.hello.n', { name }) : t('d.hello');
   if (!PC) return;
   const tz = PC.tz, L = (o) => o[lang] || o.en || o.hi;
