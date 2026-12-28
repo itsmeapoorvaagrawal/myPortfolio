@@ -1,4 +1,192 @@
 {
-  "_note": "Live darshan temples. Add a temple only after confirming its OFFICIAL YouTube channel (the temple trust's own channel) and that live videos allow embedding. channelId is the UC... id; hi/en are display names; timings is a free text hint (darshan hours), the stream may be offline outside it.",
-  "temples": []
+ "_note": "Live darshan temples. Add a temple only after confirming its OFFICIAL YouTube channel (the temple trust's own channel) and that live videos allow embedding. channelId is the UC... id; hi/en are display names; timings is a free text hint (darshan hours), the stream may be offline outside it.",
+ "temples": [
+  {
+   "id": "somnath",
+   "hi": "सोमनाथ मंदिर",
+   "en": "Somnath Temple",
+   "place": {
+    "hi": "सोमनाथ",
+    "en": "Somnath"
+   },
+   "state": {
+    "hi": "गुजरात",
+    "en": "Gujarat"
+   },
+   "channelId": "UCT1egsvA08YcdMLiEu1DTRg",
+   "channelTitle": "Somnath Temple - Official Channel",
+   "timings": "6:00 AM - 10:00 PM"
+  },
+  {
+   "id": "dwarkadhish",
+   "hi": "द्वारकाधीश मंदिर",
+   "en": "Dwarkadhish Temple",
+   "place": {
+    "hi": "द्वारका",
+    "en": "Dwarka"
+   },
+   "state": {
+    "hi": "गुजरात",
+    "en": "Gujarat"
+   },
+   "channelId": "UCBAvMHZO3BIfMMhOK9LMOYQ",
+   "channelTitle": "Shri Dwarkadhish Mandir",
+   "timings": "6:30 AM - 1:00 PM"
+  },
+  {
+   "id": "srisailam",
+   "hi": "श्रीशैलम मंदिर",
+   "en": "Srisailam Temple",
+   "place": {
+    "hi": "श्रीशैलम",
+    "en": "Srisailam"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCNIzL2dT2gZxQae2LHXvl0A",
+   "channelTitle": "Srisaila Tv"
+  },
+  {
+   "id": "kanakadurga",
+   "hi": "श्री कनकदुर्गा मंदिर",
+   "en": "Sri Kanaka Durga Temple",
+   "place": {
+    "hi": "विजयवाड़ा",
+    "en": "Vijayawada"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCh82LJ6iwg68CLTHmy4BX1w",
+   "channelTitle": "Kanakadurga temple"
+  },
+  {
+   "id": "mantralayam",
+   "hi": "मंत्रालयम मंदिर",
+   "en": "Mantralayam Temple",
+   "place": {
+    "hi": "मंत्रालयम",
+    "en": "Mantralayam"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCc3Qt9Uwwg19RnvpEAHUMTA",
+   "channelTitle": "Mantralaya Vahini"
+  },
+  {
+   "id": "kanipakam",
+   "hi": "कनिपाकम विनायक मंदिर",
+   "en": "Kanipakam Vinayaka Temple",
+   "place": {
+    "hi": "कनिपाकम",
+    "en": "Kanipakam"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCqwX6GoSx3sIfx3UzY1AUig",
+   "channelTitle": "Kanipakam Official"
+  },
+  {
+   "id": "srikalahasti",
+   "hi": "श्रीकालहस्ती मंदिर",
+   "en": "Srikalahasti Temple",
+   "place": {
+    "hi": "श्रीकालहस्ती",
+    "en": "Srikalahasti"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCOd6QWk4msomHg1Ijv6r3KQ",
+   "channelTitle": "Srikalahasti Devasthanam"
+  },
+  {
+   "id": "shirdi-sai",
+   "hi": "शिरडी साईं बाबा",
+   "en": "Shirdi Sai Baba",
+   "place": {
+    "hi": "शिरडी",
+    "en": "Shirdi"
+   },
+   "state": {
+    "hi": "महाराष्ट्र",
+    "en": "Maharashtra"
+   },
+   "channelId": "UCKGvJDh7g_Kzocbwy7aKicA",
+   "channelTitle": "Shree Saibaba Sansthan Trust",
+   "timings": "4:45 AM - 10:00 PM"
+  },
+  {
+   "id": "dagdusheth",
+   "hi": "श्रीमंत दगडूशेठ हलवाई गणपति",
+   "en": "Shrimant Dagdusheth Halwai Ganpati",
+   "place": {
+    "hi": "पुणे",
+    "en": "Pune"
+   },
+   "state": {
+    "hi": "महाराष्ट्र",
+    "en": "Maharashtra"
+   },
+   "channelId": "UCFUYpQptYcTT_IKWf2GlESg",
+   "channelTitle": "Official Shrimant Dagdusheth Halwai Ganpati Trust",
+   "timings": "6:00 AM - 11:00 PM"
+  },
+  {
+   "id": "pashupatinath-mandsaur",
+   "hi": "पशुपतिनाथ मंदिर, मंदसौर",
+   "en": "Pashupatinath Temple, Mandsaur",
+   "place": {
+    "hi": "मंदसौर",
+    "en": "Mandsaur"
+   },
+   "state": {
+    "hi": "मध्य प्रदेश",
+    "en": "Madhya Pradesh"
+   },
+   "channelId": "UC5AftTLtLX2j2kdiBHtZBeg",
+   "channelTitle": "Pashupatinath Temple Mandsaur",
+   "timings": "6:00 AM - 10:00 PM"
+  },
+  {
+   "id": "khatu-shyam",
+   "hi": "खाटूश्यामजी",
+   "en": "Khatu Shyam Ji",
+   "place": {
+    "hi": "खाटू (सीकर)",
+    "en": "Khatu (Sikar)"
+   },
+   "state": {
+    "hi": "राजस्थान",
+    "en": "Rajasthan"
+   },
+   "channelId": "UCT-3fEwrrxlwMrWgMvoqt-w",
+   "channelTitle": "श्री श्याम दर्शन - खाटूश्यामजी",
+   "timings": "5:00 AM - 10:00 PM"
+  },
+  {
+   "id": "haridwar-ganga-aarti",
+   "hi": "हरिद्वार गंगा आरती",
+   "en": "Haridwar Ganga Aarti",
+   "place": {
+    "hi": "हरिद्वार",
+    "en": "Haridwar"
+   },
+   "state": {
+    "hi": "उत्तराखंड",
+    "en": "Uttarakhand"
+   },
+   "channelId": "UCKi6NnIyqlz3jBqcCQJ4b0A",
+   "channelTitle": "Shri Ganga Sabha Reg. Haridwar",
+   "timings": "6:00 PM - 7:00 PM (evening aarti)"
+  }
+ ]
 }
