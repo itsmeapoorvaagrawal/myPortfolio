@@ -83,3 +83,6 @@ body.sr-open{overflow:hidden}
   .sr-box{inset:auto;top:64px;right:calc(50% - 480px + 16px);width:440px;max-height:min(70dvh,640px);border:1px solid var(--line,#F0CFA6);border-radius:16px;box-shadow:0 12px 36px rgba(58,19,12,.28);overflow:hidden}
   .sr-bar{padding-top:10px}#srPanel .sr-scrim{background:transparent}
 }
+
+/* सूचना-घंटी (notify.js) */
+.sh-btn.ntBell{position:relative}.nt-dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--kumkum,#A4161A);color:#fff;font:700 11px/18px var(--font-body,sans-serif);text-align:center}.nt-dot[hidden]{display:none}

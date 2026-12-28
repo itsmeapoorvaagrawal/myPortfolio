@@ -42,6 +42,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
   <h2 id="vname" style="margin:0 0 6px;font:400 22px/30px var(--font-display,serif)"></h2>
   <div class="vframe" id="vframe"></div>
   <div class="vmeta" id="vmeta" aria-live="polite"></div>
+  <div id="vfollow" style="margin:8px 0"></div>
   <div id="vsched"></div>
 </section>
 <section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
@@ -52,6 +53,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
 <script src="i18n.js"></script>
 <script src="help.js"></script>
 <script src="search.js"></script>
+<script src="notify.js"></script>
 <script>
 const $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let TEMPLES = [], CHECKED = false, cur = null;
@@ -67,6 +69,12 @@ function renderList() {
 // YouTube का आधिकारिक प्लेयर: बिना छेड़े, उस पर कुछ नहीं बैठता। चलना तभी शुरू होता है जब यजमान "लाइव देखें" दबाए (उससे पहले YouTube को कोई डेटा नहीं जाता)
 const embed = (q) => '<iframe src="https://www.youtube-nocookie.com/embed/' + q + '&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin) + '" title="' + esc(tname(cur)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 function links(x) { return '<a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a> · <a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.channel')) + '</a>' + (x.officialUrl ? ' · <a href="' + esc(x.officialUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.official')) + '</a>' : ''); }
+function paintFollow() {
+  const b = $('vfollow'); if (!cur || !window.AcharyaNotify) { b.innerHTML = ''; return; }
+  const P = AcharyaNotify.getPrefs(), on = P.dar.on && P.dar.temples.includes(cur.id);
+  b.innerHTML = '<button type="button" class="chip" id="follow" aria-pressed="' + on + '" style="min-height:40px;padding:0 14px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:' + (on ? 'var(--saffron,#F28C28)' : 'transparent') + ';color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);cursor:pointer">🔔 ' + esc(t(on ? 'nd.following' : 'nd.follow')) + '</button>';
+  $('follow').onclick = () => { const Q = AcharyaNotify.getPrefs(), a = Q.dar.temples, i = a.indexOf(cur.id); if (i >= 0) a.splice(i, 1); else a.push(cur.id); const was = Q.dar.on; Q.dar.on = a.length > 0; if (Q.dar.on && !was) Q.dar.since = Date.now(); AcharyaNotify.setPrefs(Q); if (Q.dar.on && AcharyaNotify.permission() === 'default') AcharyaNotify.askPermission(); paintFollow(); };
+}
 function renderSched(x) {
   const s = x.schedule; if (!s) { $('vsched').innerHTML = ''; return; }
   const g = (s.groups || []).map((gr) => '<h4>' + esc(L(gr.title)) + '</h4><table>' + gr.rows.map((r) => '<tr><td>' + esc(L(r.label)) + '</td><td>' + esc(r.time === 'Sunset' ? t('dr.sunset') : r.time) + '</td></tr>').join('') + '</table>').join('');
@@ -75,7 +83,7 @@ function renderSched(x) {
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
   $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = links(cur) + (cur.timings ? '<br>' + esc(t('dr.hours')) + ': ' + esc(cur.timings) : '') + '<br>' + esc(t('dr.agree'));
-  renderSched(cur);
+  renderSched(cur); paintFollow();
   $('vframe').innerHTML = '<div class="vposter"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
 }
 async function play() {
@@ -95,7 +103,7 @@ function showList() { $('vsched').innerHTML = ''; $('viewer').hidden = true; $('
 window.addEventListener('popstate', () => { if (cur && !(history.state && history.state.darshan)) showList(); else if (history.state && history.state.darshan && TEMPLES.some((x) => x.id === history.state.darshan)) openTemple(history.state.darshan); });
 $('backBtn').onclick = (e) => { if (!cur) return; e.preventDefault(); if (pushed) { pushed = false; history.back(); } else { showList(); history.replaceState(null, '', location.pathname); } };
 $('q').oninput = renderList;
-document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); renderSched(cur); } });
+document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); renderSched(cur); paintFollow(); } });
 I18N.apply();
 fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; CHECKED = !!j.checked; renderList(); const h = decodeURIComponent(location.hash.slice(1)); if (h && TEMPLES.some((x) => x.id === h)) openTemple(h); }).catch(() => { $('empty').hidden = false; $('empty').textContent = t('dr.err'); });
 </script>

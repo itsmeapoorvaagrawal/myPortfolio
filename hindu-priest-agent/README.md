@@ -263,3 +263,12 @@ Search (🔍) finds temples, and the Admin → Requests tab shows `darshan` requ
 ## Mantra Jaap: live counter (full-screen jaap mode)
 
 Starting a jaap (count or minutes) opens a full-screen "जप" view with one ring: the large number is what is **left** (repeats left in count mode, time left in timer mode) and a small line inside the ring gives the other figure ("पूर्ण 3 / 108" in count mode, "अब तक 12 बार" in timer mode). There are no estimate boxes. The number turns red for the last 5 repeats (or 30 seconds); pause shows a "Paused" tag; screen readers are updated every 10 repeats (every minute in timer mode). The screen is kept awake where the browser supports it. Completion shows the total repeats and time with "फिर से करें" / "बंद करें". The ⌄ button minimizes it to a pill at the bottom (above the mantra library, which used to hide the old bar); "पूरी स्क्रीन" reopens it.
+
+## सूचनाएँ, रिमाइंडर और मेरा कैलेंडर
+
+- **कहाँ:** हर पेज के शीर्ष में 🔔 (अपठित गिनती) → `notifications.html`; ☰ मेनू में "सूचनाएँ और रिमाइंडर", "सूचना सेटिंग", "मेरा कैलेंडर"; पंचांग पेज में 📅, "+ रिमाइंडर" और "राहुकाल से पहले याद दिलाएँ"; लाइव दर्शन के मंदिर में "लाइव होने पर बताएँ"।
+- **कोड:** `public/notify.js` (इंजन, हर पेज में), `notifications.html` (इनबॉक्स: सभी/आज/आने वाले), `notify-settings.html` (श्रेणी-वार चालू/बंद + समय, शांत समय, परीक्षण), `my-calendar.html` (महीना, तिथि/तारीख़ अनुसार रिमाइंडर, सुझाव, `.ics` निर्यात), `notify.css`।
+- **डेटा:** सब कुछ ब्राउज़र के localStorage में (`acharya.notif.*`, `acharya.reminders`); सर्वर पर कोई नाम/तारीख़ नहीं जाती। पंचांग `/api/panchang-month` और `/api/panchang` से।
+- **सीमा (वेब):** सूचना तभी दिखती है जब ऐप खुला हो। छूटी हुई सूचनाएँ लौटने पर इनबॉक्स में मूल समय के साथ जुड़ती हैं (सिर्फ़ चालू करने के बाद की)। पीछे चलने वाली सूचना के लिए फ़ोन ऐप (स्थानीय अलार्म + push) चाहिए।
+- **व्रत की तारीख़:** सूर्योदय की तिथि से (एकादशी, प्रदोष=त्रयोदशी, संकष्टी=कृष्ण चतुर्थी, पूर्णिमा, अमावस्या)। प्रदोष/संकष्टी का सटीक दिन कभी पिछले दिन हो सकता है; किसी पंचांग से मिलान करवाइए। तिथि-रिमाइंडर में अगर सूर्योदय पर वह तिथि पड़ी ही नहीं (क्षय तिथि), उस माह कोई तारीख़ नहीं दिखती।
+- **भाषा:** नई कुंजियाँ `nt.* ns.* nm.* nv.* nc.* sg.* nd.*` (`tools/notify-strings.py` से `public/i18n.js` में); mr/gu/ta/te मशीन-अनुवाद हैं, जानकार से पढ़वाइए।

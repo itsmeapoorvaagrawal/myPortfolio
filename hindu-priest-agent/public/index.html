@@ -238,6 +238,7 @@
 <script>try { I18N.localize(POOJAS, MANTRAS); I18N.apply(); } catch (e) {}</script>
 <script src="help.js"></script>
 <script src="search.js"></script>
+<script src="notify.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -1197,6 +1198,7 @@ async function japaLoop() {
   }
   if (!japa || japa.loop !== id) return;
   const t = japa.it.title, sum = { title: t, count: japa.count, ms: activeMs() }; stopJapa(true); showJapaDone(sum);
+  try { if (window.AcharyaNotify && AcharyaNotify.getPrefs().jaap.on) AcharyaNotify.push({ id: 'jaapdone:' + Date.now(), cat: 'jaap', title: I18N.t('nm.jaap.done'), body: t + ' · ' + I18N.t('nm.jaap.done.b', { n: sum.count }), href: 'index.html#library' }, { silent: !document.hidden }); } catch (e) { /* सूचना कभी जप नहीं रोकती */ }
   await say(tok, 'जप पूर्ण हुआ। ' + t + '। ॐ शांतिः शांतिः शांतिः।');
 }
 async function startJapa(it, { count, minutes }) {

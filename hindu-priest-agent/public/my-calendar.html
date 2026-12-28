@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-title-key="nc.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My calendar</title>
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="notify.css">
+</head>
+<body data-no-bell="">
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="notifications.html" aria-label="Back" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="nc.title">My calendar</h1></div></header>
+<main class="sh-fill">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="cal" aria-selected="true" data-i18n="nc.tab.cal">Calendar</button><button type="button" role="tab" data-tab="list" aria-selected="false" data-i18n="nc.tab.list">My reminders</button></div>
+  <section id="vCal">
+    <div class="mnav"><button type="button" class="sh-btn" id="prev" aria-label="Previous month">‹</button><h2 id="mt"></h2><button type="button" class="sh-btn" id="next" aria-label="Next month">›</button></div>
+    <div class="cal" id="grid"></div>
+    <div class="lgd"><span><i style="background:var(--saffron)"></i><span data-i18n="nc.lg.f">Vrat or festival</span></span><span><i style="background:var(--kumkum)"></i><span data-i18n="nc.lg.r">My reminder</span></span><span><i style="background:var(--ok)"></i><span data-i18n="nc.lg.b">Birthday or anniversary</span></span></div>
+    <div class="hd" id="dh"></div><div id="day"></div>
+    <p class="help" data-i18n="nc.rule">For tithi reminders the date is the day on which the tithi is at sunrise.</p>
+  </section>
+  <section id="vList" hidden>
+    <div id="chips" style="margin-bottom:var(--space-2)"></div><div id="rl"></div>
+    <div class="hd" data-i18n="nc.sugg">Suggestions, one tap</div><div id="sg"></div>
+    <div class="hd">&nbsp;</div>
+    <section class="card"><div class="set" style="padding-top:0"><div class="tx"><b data-i18n="nc.export">Send to phone calendar (.ics)</b><small data-i18n="nc.export.s">Dates for the next 2 years, works with Google and Apple Calendar</small></div><button type="button" class="btn" id="ics" style="min-height:40px;padding:0 var(--space-4)">⤓</button></div>
+    <p class="help" style="margin:0" data-i18n="nc.local">Your reminders stay on this device only.</p></section>
+  </section>
+</main>
+<button type="button" class="fab" id="fab" data-i18n="nc.add">+ Reminder</button>
+<div class="sheetbg" id="sbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh2"><h2 id="sh2"></h2>
+  <div class="field"><label for="fn" data-i18n="nc.name">Name</label><input type="text" id="fn" maxlength="60"></div>
+  <div class="field"><label data-i18n="nc.type">Type</label><div id="ftype"></div></div>
+  <div class="field"><label data-i18n="nc.by">Based on</label><div id="fby"></div></div>
+  <div id="fT"><div class="two field"><div><label for="fm" data-i18n="nc.month">Month</label><select class="fld" id="fm"></select></div><div><label for="fp" data-i18n="nc.paksha">Paksha</label><select class="fld" id="fp"><option value="1" data-i18n="nc.shukla">Shukla</option><option value="0" data-i18n="nc.krishna">Krishna</option></select></div></div>
+    <div class="field"><label for="ft" data-i18n="nc.tithi">Tithi</label><select class="fld" id="ft"></select></div></div>
+  <div id="fD" class="field"><label for="fd" data-i18n="nc.date">Date</label><input type="date" id="fd"></div>
+  <div class="two field"><div><label for="ftm" data-i18n="nc.time">Time</label><input type="time" id="ftm" value="07:00"></div><div><label for="fr" data-i18n="nc.repeat">Repeat</label><select class="fld" id="fr"></select></div></div>
+  <div class="field"><label for="fl" data-i18n="nc.lead">Remind me</label><select class="fld" id="fl"><option value="0" data-i18n="nc.lead.0">On the day</option><option value="1" data-i18n="nc.lead.1">One day before and on the day</option></select></div>
+  <p class="status err" id="ferr" role="alert"></p>
+  <div class="row"><button type="button" class="btn primary" id="fs" data-i18n="nc.save">Save</button><button type="button" class="btn" id="fc" data-i18n="nc.cancel">Cancel</button><button type="button" class="btn danger" id="fx" data-i18n="nc.delete" hidden>Delete</button></div>
+</div></div>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script src="search.js"></script>
+<script src="notify.js"></script>
+<script>
+I18N.apply();
+const AN = AcharyaNotify, $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v), L = AN.L;
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MONTHS = [['Chaitra', 'चैत्र'], ['Vaishakha', 'वैशाख'], ['Jyeshtha', 'ज्येष्ठ'], ['Ashadha', 'आषाढ़'], ['Shravana', 'श्रावण'], ['Bhadrapada', 'भाद्रपद'], ['Ashwin', 'आश्विन'], ['Kartika', 'कार्तिक'], ['Margashirsha', 'मार्गशीर्ष'], ['Pausha', 'पौष'], ['Magha', 'माघ'], ['Phalguna', 'फाल्गुन']];
+const TN = [['Pratipada', 'प्रतिपदा'], ['Dwitiya', 'द्वितीया'], ['Tritiya', 'तृतीया'], ['Chaturthi', 'चतुर्थी'], ['Panchami', 'पंचमी'], ['Shashthi', 'षष्ठी'], ['Saptami', 'सप्तमी'], ['Ashtami', 'अष्टमी'], ['Navami', 'नवमी'], ['Dashami', 'दशमी'], ['Ekadashi', 'एकादशी'], ['Dwadashi', 'द्वादशी'], ['Trayodashi', 'त्रयोदशी'], ['Chaturdashi', 'चतुर्दशी'], ['Purnima', 'पूर्णिमा']];
+const TYPES = { shraddh: ['🙏', 'nc.ty.shraddh'], bday: ['🎂', 'nc.ty.bday'], anniv: ['💐', 'nc.ty.anniv'], vrat: ['🪔', 'nc.ty.vrat'], jaap: ['📿', 'nc.ty.jaap'], other: ['✎', 'nc.ty.other'] };
+const hi = () => ['hi', 'mr'].includes(I18N.lang());
+const mName = (en) => { const m = MONTHS.find((x) => x[0] === en); return m ? (hi() ? m[1] : m[0]) : en || ''; };
+const tName = (i, shukla) => (i === 14 && !shukla ? (hi() ? 'अमावस्या' : 'Amavasya') : TN[i][hi() ? 1 : 0]);
+const now = new Date(); let vy = now.getFullYear(), vm = now.getMonth() + 1, sel = AN.ymd(now), tab = 'cal', cur = null, ftype = 'other', fby = 'tithi', filt = 'all', md = null, seq = 0;
+
+async function paintCal() {
+  const my = ++seq; $('mt').textContent = new Date(vy, vm - 1, 1).toLocaleDateString(I18N.lang(), { month: 'long', year: 'numeric' });
+  try { md = await AN.monthData(vy, vm); } catch (e) { md = null; } if (my !== seq) return;
+  const first = new Date(vy, vm - 1, 1), last = new Date(vy, vm, 0), dots = {};
+  for (const r of AN.getRem()) { if (r.off) continue; (await AN.dates(r, first, last).catch(() => [])).forEach((s) => { (dots[s] = dots[s] || []).push(r); }); } if (my !== seq) return;
+  let h = ''; for (let i = 0; i < 7; i++) h += '<div class="w">' + new Date(2024, 0, 7 + i).toLocaleDateString(I18N.lang(), { weekday: 'narrow' }) + '</div>';
+  for (let i = 0; i < (md ? md.first : first.getDay()); i++) h += '<span></span>';
+  for (let d = 1; d <= last.getDate(); d++) {
+    const s = vy + '-' + String(vm).padStart(2, '0') + '-' + String(d).padStart(2, '0'), x = md && md.days[d - 1], rs = dots[s] || [];
+    const f = x && ((x.fest || []).length || AN.VRAT(x).length), b = rs.some((r) => r.type === 'bday' || r.type === 'anniv'), r2 = rs.some((r) => r.type !== 'bday' && r.type !== 'anniv');
+    h += '<button type="button" data-d="' + s + '" class="' + (s === AN.ymd(now) ? 'today' : '') + '" aria-pressed="' + (s === sel) + '">' + d + '<small>' + esc(x ? L(x.tithi) : '') + '</small><span class="dots">' + (f ? '<i class="dt f"></i>' : '') + (r2 ? '<i class="dt r"></i>' : '') + (b ? '<i class="dt b"></i>' : '') + '</span></button>';
+  }
+  $('grid').innerHTML = h; paintDay(dots);
+}
+function paintDay(dots) {
+  const d = AN.parse(sel); $('dh').textContent = d.toLocaleDateString(I18N.lang(), { day: 'numeric', month: 'long', weekday: 'long' });
+  const x = md && vy === d.getFullYear() && vm === d.getMonth() + 1 ? md.days[d.getDate() - 1] : null; let h = '';
+  if (x) {
+    h += '<div class="item"><span class="ic" aria-hidden="true">🌙</span><span><b>' + esc(L(x.tithi)) + '</b><span>' + esc(L(x.month)) + ' · ' + (x.shukla ? esc(t('nc.shukla')) : esc(t('nc.krishna'))) + '</span></span></div>';
+    (x.fest || []).forEach((f) => { h += '<div class="item"><span class="ic" aria-hidden="true">🎉</span><span><b>' + esc(L(f)) + '</b></span></div>'; });
+    AN.VRAT(x).forEach((v) => { h += '<div class="item"><span class="ic" aria-hidden="true">🌙</span><span><b>' + esc(t('nv.' + v)) + '</b></span></div>'; });
+  }
+  ((dots || {})[sel] || []).forEach((r) => { h += '<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer" data-edit="' + esc(r.id) + '"><span class="ic" aria-hidden="true">' + TYPES[r.type || 'other'][0] + '</span><span><b>' + esc(r.name) + '</b><span>' + esc(summary(r)) + '</span></span></button>'; });
+  $('day').innerHTML = h || '<p class="empty">' + esc(t('nc.none')) + '</p>';
+}
+const summary = (r) => (r.by === 'tithi' ? (r.repeat === 'year' && r.month ? mName(r.month) + ' · ' : '') + (r.shukla ? t('nc.shukla') : t('nc.krishna')) + ' ' + tName(r.idx, r.shukla) : AN.parse(r.date).toLocaleDateString(I18N.lang(), { day: 'numeric', month: 'short' })) + ' · ' + t('nc.rep.' + r.repeat) + ' · ' + r.time;
+async function paintList() {
+  $('chips').innerHTML = ['all', 'shraddh', 'bday', 'vrat'].map((k) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(k === 'all' ? t('nt.tab.all') : t(TYPES[k][1])) + '</button>').join('');
+  const rs = AN.getRem().filter((r) => filt === 'all' || r.type === filt); let h = '';
+  for (const r of rs) {
+    const nx = (await AN.dates(r, new Date(), new Date(now.getFullYear() + 2, now.getMonth(), now.getDate())).catch(() => []))[0];
+    h += '<div class="item" style="align-items:center"><span class="ic" aria-hidden="true">' + TYPES[r.type || 'other'][0] + '</span><span style="flex:1"><b>' + esc(r.name) + '</b><span>' + esc(summary(r)) + '</span><small>' + esc(nx ? t('nc.next', { date: AN.parse(nx).toLocaleDateString(I18N.lang(), { day: 'numeric', month: 'short', year: 'numeric' }) }) : t('nc.nonext')) + '</small></span><button type="button" class="sw" role="switch" data-off="' + esc(r.id) + '" aria-checked="' + !r.off + '" aria-label="' + esc(r.name) + '"></button><button type="button" class="sh-btn" data-edit="' + esc(r.id) + '" aria-label="' + esc(t('nc.edit')) + '">✎</button></div>';
+  }
+  $('rl').innerHTML = h || '<p class="empty">' + esc(t('nc.empty')) + '</p>';
+  $('sg').innerHTML = ['eka', 'sank', 'purn', 'amav'].map((k) => '<button type="button" class="chip" data-sg="' + k + '"' + (AN.getRem().some((r) => r.sg === k) ? ' aria-pressed="true"' : '') + '>' + (AN.getRem().some((r) => r.sg === k) ? '✓ ' : '+ ') + esc(t('sg.' + k)) + '</button>').join('');
+}
+function setTab(x) { tab = x; document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === x))); $('vCal').hidden = x !== 'cal'; $('vList').hidden = x !== 'list'; if (x === 'cal') paintCal(); else paintList(); }
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+$('prev').onclick = () => { vm--; if (vm < 1) { vm = 12; vy--; } paintCal(); }; $('next').onclick = () => { vm++; if (vm > 12) { vm = 1; vy++; } paintCal(); };
+
+// ---- जोड़ने/बदलने की शीट ----
+function fillSelects() {
+  const mk = $('fm').value; $('fm').innerHTML = '<option value="">—</option>' + MONTHS.map((m) => '<option value="' + m[0] + '">' + esc(hi() ? m[1] : m[0]) + '</option>').join(''); $('fm').value = mk;
+  const sh = $('fp').value === '1', tk = $('ft').value; $('ft').innerHTML = TN.map((_, i) => '<option value="' + i + '">' + esc(tName(i, sh)) + '</option>').join(''); if (tk) $('ft').value = tk;
+  const reps = fby === 'tithi' ? ['once', 'year', 'month'] : ['once', 'year', 'month', 'week']; const keep = $('fr').value;
+  $('fr').innerHTML = reps.map((k) => '<option value="' + k + '">' + esc(t('nc.rep.' + k)) + '</option>').join(''); if (reps.includes(keep)) $('fr').value = keep;
+  $('ftype').innerHTML = Object.keys(TYPES).map((k) => '<button type="button" class="chip" data-ty="' + k + '" aria-pressed="' + (ftype === k) + '">' + TYPES[k][0] + ' ' + esc(t(TYPES[k][1])) + '</button>').join('');
+  $('fby').innerHTML = ['tithi', 'date'].map((k) => '<button type="button" class="chip" data-by="' + k + '" aria-pressed="' + (fby === k) + '">' + esc(t('nc.by.' + k)) + '</button>').join('');
+  $('fT').hidden = fby !== 'tithi'; $('fD').hidden = fby !== 'date';
+}
+async function openSheet(r) {
+  cur = r || null; $('sh2').textContent = t(r ? 'nc.edit' : 'nc.new'); $('ferr').textContent = ''; $('fx').hidden = !r;
+  ftype = r ? r.type || 'other' : 'other'; fby = r ? r.by : 'tithi';
+  $('fn').value = r ? r.name : ''; $('ftm').value = r ? r.time : '07:00'; $('fl').value = String(r ? r.lead : 1);
+  let x = null; if (!r) { try { x = await AN.dayInfo(AN.parse(sel)); } catch (e) { /* ignore */ } }
+  $('fp').value = r && r.by === 'tithi' ? (r.shukla ? '1' : '0') : x ? (x.shukla ? '1' : '0') : '1';
+  $('fm').value = ''; $('ft').value = ''; fillSelects();
+  $('fm').value = r && r.by === 'tithi' ? r.month || '' : x && x.month ? x.month.en : ''; $('ft').value = String(r && r.by === 'tithi' ? r.idx : x ? x.idx : 0);
+  $('fd').value = r && r.by === 'date' ? r.date : sel; $('fr').value = r ? r.repeat : 'year';
+  $('sbg').hidden = false; $('fn').focus();
+}
+const closeSheet = () => { $('sbg').hidden = true; cur = null; };
+$('fp').onchange = fillSelects;
+$('sbg').addEventListener('click', (e) => {
+  const ty = e.target.closest('[data-ty]'), by = e.target.closest('[data-by]');
+  if (ty) { ftype = ty.dataset.ty; fillSelects(); } if (by) { fby = by.dataset.by; fillSelects(); }
+  if (e.target === $('sbg')) closeSheet();
+});
+$('fc').onclick = closeSheet;
+$('fx').onclick = () => { if (cur && confirm(t('nc.del.q'))) { AN.setRem(AN.getRem().filter((r) => r.id !== cur.id)); closeSheet(); refresh(); } };
+$('fs').onclick = async () => {
+  const name = $('fn').value.trim(); if (!name) { $('ferr').textContent = t('nc.name'); $('fn').focus(); return; }
+  const r = { id: cur ? cur.id : AN.newId(), name, type: ftype, by: fby, time: $('ftm').value || '07:00', repeat: $('fr').value, lead: +$('fl').value, created: cur ? cur.created : Date.now(), off: cur ? cur.off : false };
+  if (fby === 'tithi') { r.idx = +$('ft').value; r.shukla = $('fp').value === '1'; if ($('fm').value) r.month = $('fm').value; }
+  else { r.date = $('fd').value; if (!r.date) { $('ferr').textContent = t('nc.date'); return; } }
+  if (fby === 'tithi' && r.repeat === 'once') {   // एक बार की तिथि: अगली आने वाली तारीख़ तय करके तारीख़ वाला रिमाइंडर बना देना
+    const probe = Object.assign({}, r, { repeat: 'year' }), ds = await AN.dates(probe, new Date(), new Date(now.getFullYear() + 2, now.getMonth(), now.getDate())).catch(() => []);
+    if (!ds.length) { $('ferr').textContent = t('nc.nonext'); return; } r.by = 'date'; r.date = ds[0]; delete r.idx; delete r.shukla; delete r.month;
+  }
+  const all = AN.getRem().filter((x) => !cur || x.id !== cur.id); all.push(r); AN.setRem(all); closeSheet(); refresh(); AN.tick();
+};
+$('fab').onclick = () => openSheet(null);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sbg').hidden) closeSheet(); });
+document.addEventListener('click', (e) => {
+  const dd = e.target.closest('[data-d]'), ed = e.target.closest('[data-edit]'), f = e.target.closest('[data-f]'), sg = e.target.closest('[data-sg]'), off = e.target.closest('[data-off]');
+  if (dd) { sel = dd.dataset.d; paintCal(); }
+  if (ed) { const r = AN.getRem().find((x) => x.id === ed.dataset.edit); if (r) openSheet(r); }
+  if (f) { filt = f.dataset.f; paintList(); }
+  if (off) { const all = AN.getRem(), r = all.find((x) => x.id === off.dataset.off); if (r) { r.off = !r.off; AN.setRem(all); paintList(); } }
+  if (sg) {
+    const k = sg.dataset.sg, all = AN.getRem();
+    if (all.some((r) => r.sg === k)) AN.setRem(all.filter((r) => r.sg !== k));
+    else {
+      const mk = (idx, shukla) => ({ id: AN.newId(), sg: k, name: t('sg.' + k), type: 'vrat', by: 'tithi', idx, shukla, time: '06:30', repeat: 'month', lead: 1, created: Date.now(), off: false });
+      if (k === 'eka') { all.push(mk(10, true)); all.push(mk(10, false)); } else if (k === 'sank') all.push(mk(3, false)); else if (k === 'purn') all.push(mk(14, true)); else all.push(mk(14, false));
+      AN.setRem(all); AN.tick();
+    }
+    paintList();
+  }
+});
+$('ics').onclick = async () => { const txt = await AN.exportIcs(AN.getRem().filter((r) => !r.off), 2), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'acharyaji-reminders.ics'; document.body.appendChild(a); a.click(); a.remove(); };
+const refresh = () => (tab === 'cal' ? paintCal() : paintList());
+document.addEventListener('langchange', () => { fillSelects(); refresh(); });
+// पता: #YYYY-MM-DD (सूचना से) और ?new=1&date= (पंचांग से)
+const hs = /^#(\d{4})-(\d{2})-(\d{2})$/.exec(location.hash), qs = new URLSearchParams(location.search), qd = qs.get('date');
+if (hs) { sel = hs[0].slice(1); vy = +hs[1]; vm = +hs[2]; } else if (/^\d{4}-\d{2}-\d{2}$/.test(qd || '')) { sel = qd; vy = +qd.slice(0, 4); vm = +qd.slice(5, 7); }
+fillSelects(); setTab('cal'); if (qs.get('new')) openSheet(null);
+</script>

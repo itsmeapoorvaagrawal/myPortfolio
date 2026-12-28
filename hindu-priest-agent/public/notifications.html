@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-title-key="nt.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Notifications</title>
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="notify.css">
+</head>
+<body data-no-bell="1">
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/" aria-label="Back" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="nt.title">Notifications</h1><div class="sh-act"><a class="sh-btn" href="notify-settings.html" aria-label="Notification settings" data-i18n-attr="aria-label:nt.settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="sh-btn" href="my-calendar.html" aria-label="My calendar" data-i18n-attr="aria-label:nt.calendar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div></header>
+<main class="sh-fill">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="all" aria-selected="true" data-i18n="nt.tab.all">All</button><button type="button" role="tab" data-tab="today" aria-selected="false" data-i18n="nt.tab.today">Today</button><button type="button" role="tab" data-tab="soon" aria-selected="false" data-i18n="nt.tab.soon">Upcoming</button></div>
+  <div id="list" aria-live="polite"></div>
+  <p class="help" style="text-align:center;margin-top:var(--space-4)"><span data-i18n="nt.keep">Notifications are kept for 30 days</span><br><button type="button" id="markAll" class="btn" style="min-height:40px;margin-top:var(--space-2)" data-i18n="nt.markall">Mark all read</button></p>
+</main>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script src="search.js"></script>
+<script src="notify.js"></script>
+<script>
+I18N.apply();
+const AN = AcharyaNotify, $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v);
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICON = { pan: '📜', rahu: '⏳', vrat: '🌙', fest: '🎉', pooja: '🪔', aarti: '🔔', jaap: '📿', dar: '🔴', rem: '🙏' };
+let tab = 'all', seq = 0;
+const dayLabel = (ts) => { const d = new Date(ts), a = AN.ymd(d), n = new Date(), td = AN.ymd(n), tm = AN.ymd(AN.addDays(n, 1)), y = AN.ymd(AN.addDays(n, -1)); return a === td ? t('nt.today') : a === tm ? t('nt.tmrw') : a === y ? t('nt.yday') : d.toLocaleDateString(I18N.lang(), { day: 'numeric', month: 'short', weekday: 'short' }); };
+const row = (x, soon) => '<a class="item' + (x.read === false ? ' un' : '') + '" href="' + esc(x.href || '#') + '" data-id="' + esc(x.id) + '"><span class="ic" aria-hidden="true">' + (ICON[x.cat] || '🔔') + '</span><span><b>' + esc(x.title) + '</b>' + (x.body ? '<span>' + esc(x.body) + '</span>' : '') + '<small>' + new Date(x.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</small></span></a>';
+async function paint() {
+  const my = ++seq, box = $('list'); let items;
+  if (tab === 'soon') { items = await AN.upcoming(7).catch(() => []); if (my !== seq) return; items = items.map((x) => Object.assign({ read: true }, x)); }
+  else { items = AN.getInbox(); if (tab === 'today') { const td = AN.ymd(new Date()); items = items.filter((x) => AN.ymd(new Date(x.ts)) === td); } }
+  if (!items.length) { box.innerHTML = '<p class="empty">' + esc(t(tab === 'soon' ? 'nt.empty.soon' : 'nt.empty')) + ' <a href="notify-settings.html">' + esc(t('nt.settings')) + '</a></p>'; return; }
+  let last = '', html = '';
+  items.forEach((x) => { const k = dayLabel(x.ts); if (k !== last) { html += '<div class="hd">' + esc(k) + '</div>'; last = k; } html += row(x); });
+  box.innerHTML = html;
+}
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); paint(); }));
+$('list').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (a) AN.markRead(a.dataset.id); });
+$('markAll').addEventListener('click', () => { AN.markRead(); paint(); });
+document.addEventListener('langchange', paint); document.addEventListener('notifychange', () => { if (tab !== 'soon') paint(); });
+AN.tick().then(paint); paint();
+</script>

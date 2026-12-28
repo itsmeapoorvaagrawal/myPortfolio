@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-title-key="ns.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Notification settings</title>
+<meta name="theme-color" content="#FFF9F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F0E0A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="notify.css">
+</head>
+<body data-no-bell="">
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="notifications.html" aria-label="Back" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="ns.title">Notification settings</h1></div></header>
+<main class="sh-fill">
+  <div id="perm"></div>
+  <p class="help" data-i18n="ns.note">On the web, alerts appear while the app is open, and missed ones show up here when you return. The phone app will deliver them in the background.</p>
+  <div class="row" style="margin:var(--space-3) 0"><button type="button" class="btn primary" id="rec" data-i18n="ns.rec">Turn on recommended: vrat and festivals</button></div>
+  <div id="groups"></div>
+  <div class="hd" data-i18n="ns.g.quiet">Quiet hours</div>
+  <section class="card" id="quiet"></section>
+  <div class="hd" data-i18n="ns.g.pv">Privacy</div>
+  <section class="card"><p style="margin:0" data-i18n="ns.pv">Alerts never show your name, birth details or questions on the lock screen. Your reminders stay on this device.</p></section>
+  <div class="row"><button type="button" class="btn" id="test" data-i18n="ns.test">Send a test notification</button><button type="button" class="btn danger" id="off" data-i18n="ns.alloff">Turn all off</button></div>
+  <p class="status" id="st" role="status" aria-live="polite"></p>
+</main>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script src="search.js"></script>
+<script src="notify.js"></script>
+<script>
+I18N.apply();
+const AN = AcharyaNotify, $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v);
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const GROUPS = [
+  ['ns.g.pan', [['📜', 'pan', 'ns.pan', 'ns.pan.s', ['time']], ['⏳', 'rahu', 'ns.rahu', 'ns.rahu.s', []]]],
+  ['ns.g.vrat', [['🌙', 'vrat', 'ns.vrat', 'ns.vrat.s', []], ['🎉', 'fest', 'ns.fest', 'ns.fest.s', []]]],
+  ['ns.g.pooja', [['🪔', 'pooja', 'ns.pooja', '', ['time']], ['🔔', 'aarti', 'ns.aarti', '', ['am', 'pm']], ['📿', 'jaap', 'ns.jaap', 'ns.jaap.s', ['time']]]],
+  ['ns.g.dar', [['🔴', 'dar', 'ns.dar', 'ns.dar.s', []]]],
+];
+let temples = [];
+function paintPerm() {
+  const p = AN.permission(), box = $('perm');
+  if (p === 'granted') { box.innerHTML = ''; return; }
+  box.innerHTML = p === 'default' ? '<div class="banner"><span aria-hidden="true">🔕</span><div><b>' + esc(t('ns.perm.off.h')) + '</b><br>' + esc(t('ns.perm.off.b')) + '<div><button type="button" class="btn primary" id="allow" style="margin-top:8px;min-height:40px">' + esc(t('ns.perm.btn')) + '</button></div></div></div>'
+    : '<div class="banner"><span aria-hidden="true">🔕</span><div>' + esc(t(p === 'denied' ? 'ns.perm.blocked' : 'ns.perm.unsup')) + '</div></div>';
+  const a = $('allow'); if (a) a.onclick = () => AN.askPermission().then(paintPerm);
+}
+function paint() {
+  const P = AN.getPrefs();
+  $('groups').innerHTML = GROUPS.map(([g, rows]) => '<div class="hd">' + esc(t(g)) + '</div><section class="card" style="padding-top:0;padding-bottom:0">' + rows.map(([ic, cat, name, sub, times]) =>
+    '<div class="set"><span class="item" style="margin:0;padding:0;border:0;background:none"><span class="ic" aria-hidden="true">' + ic + '</span></span><div class="tx"><b>' + esc(t(name)) + '</b>' + (sub ? '<small>' + esc(t(sub)) + '</small>' : '') +
+    (cat === 'dar' && P.dar.on ? '<div style="margin-top:6px">' + temples.map((x) => '<button type="button" class="chip" data-tp="' + esc(x.id) + '" aria-pressed="' + P.dar.temples.includes(x.id) + '">' + esc(x[I18N.lang()] || x.en || x.hi) + '</button>').join('') + '</div>' : '') + '</div>' +
+    (times.length ? '<span class="tms">' + times.map((k) => '<input type="time" data-cat="' + cat + '" data-k="' + k + '" value="' + esc(P[cat][k]) + '" aria-label="' + esc(t('ns.time')) + '">').join('') + '</span>' : '') +
+    '<button type="button" class="sw" role="switch" data-sw="' + cat + '" aria-checked="' + P[cat].on + '" aria-label="' + esc(t(name)) + '"></button></div>').join('') + '</section>').join('');
+  $('quiet').innerHTML = '<div class="set" style="padding-top:0"><div class="tx"><b>' + esc(t('ns.quiet')) + '</b></div><button type="button" class="sw" role="switch" data-sw="quiet" aria-checked="' + P.quiet.on + '" aria-label="' + esc(t('ns.g.quiet')) + '"></button></div>' +
+    '<div class="two"><label>' + esc(t('ns.from')) + '<input type="time" data-cat="quiet" data-k="from" value="' + esc(P.quiet.from) + '" style="width:100%"></label><label>' + esc(t('ns.to')) + '<input type="time" data-cat="quiet" data-k="to" value="' + esc(P.quiet.to) + '" style="width:100%"></label></div>';
+}
+document.addEventListener('click', (e) => {
+  const sw = e.target.closest('[data-sw]'), tp = e.target.closest('[data-tp]');
+  if (sw) { const cat = sw.dataset.sw, on = sw.getAttribute('aria-checked') !== 'true'; AN.setCat(cat, { on }); if (on && cat !== 'quiet' && AN.permission() === 'default') AN.askPermission().then(paintPerm); if (on) AN.tick(); paint(); }
+  if (tp) { const P = AN.getPrefs(), a = P.dar.temples, i = a.indexOf(tp.dataset.tp); if (i >= 0) a.splice(i, 1); else a.push(tp.dataset.tp); AN.setPrefs(P); paint(); }
+});
+document.addEventListener('change', (e) => { const i = e.target.closest('input[type=time][data-cat]'); if (i && i.value) { const o = {}; o[i.dataset.k] = i.value; AN.setCat(i.dataset.cat, o); $('st').textContent = t('ns.saved'); AN.tick(); } });
+$('rec').onclick = () => { AN.setCat('vrat', { on: true }); AN.setCat('fest', { on: true }); if (AN.permission() === 'default') AN.askPermission().then(paintPerm); AN.tick(); paint(); };
+$('off').onclick = () => { const P = AN.getPrefs(); Object.keys(P).forEach((k) => { if (k !== 'quiet') P[k].on = false; }); AN.setPrefs(P); paint(); };
+$('test').onclick = async () => { if (AN.permission() === 'default') await AN.askPermission(); paintPerm(); const it = { id: 'test:' + Date.now(), cat: 'pan', title: t('ns.test.t'), body: t('ns.test.b'), href: 'notifications.html', ts: Date.now() }; AN.push(it); if (AN.inQuiet(it.ts)) AN.system(it); $('st').textContent = t('ns.test.b'); };
+document.addEventListener('langchange', () => { paintPerm(); paint(); }); document.addEventListener('notifychange', paintPerm);
+fetch('/api/darshan').then((r) => r.json()).then((j) => { temples = j.temples || []; paint(); }).catch(() => {}); paintPerm(); paint();
+</script>
