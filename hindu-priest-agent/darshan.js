@@ -14,7 +14,7 @@ async function yt(pathq) { const r = await fetch(API + pathq + '&key=' + encodeU
 // चैनल का अभी चालू लाइव वीडियो। पहले uploads प्लेलिस्ट (UU...) के हाल के वीडियो और उनकी स्थिति (कुल 2 quota इकाइयाँ); न मिले तो, सीमित संख्या में, YouTube की खोज (eventType=live, 100 इकाइयाँ): कुछ चैनलों का चालू लाइव uploads में नहीं दिखता
 const vinfo = (x) => ({ checked: true, live: true, videoId: x.id, title: x.snippet && x.snippet.title, embeddable: !!(x.status && x.status.embeddable), madeForKids: !!(x.status && x.status.madeForKids) });
 const VFIELDS = '&fields=items(id,snippet(title,liveBroadcastContent),status(embeddable,madeForKids,privacyStatus))';
-let searchLog = [];   // पिछले घंटे की खोज-कॉल के समय: quota बचाने की सीमा
+let searchLog = [];   // पिछले 24 घंटे की खोज-कॉल के समय: quota बचाने की सीमा
 async function status(id) {
   const t = temples().find((x) => x.id === id); if (!t) return null;
   const c = live.get(id); if (c && Date.now() - c.at < TTL) return c.v;
@@ -28,8 +28,8 @@ async function status(id) {
       if (ids.length) { const vd = await yt('/videos?part=snippet,status' + '&id=' + ids.join(',') + VFIELDS); hit = (vd.items || []).find((x) => x.snippet && x.snippet.liveBroadcastContent === 'live'); }
       if (hit) v = Object.assign(vinfo(hit), { via: 'uploads', scanned: ids.length });
       else {
-        const now = Date.now(); searchLog = searchLog.filter((x) => now - x < 3600000);
-        if (searchLog.length < 40) {   // घंटे में अधिकतम 40 खोज (4000 इकाइयाँ)
+        const now = Date.now(); searchLog = searchLog.filter((x) => now - x < 86400000);
+        if (searchLog.length < 50) {   // दिन में अधिकतम 50 खोज (5000 इकाइयाँ): YouTube की मुफ़्त सीमा 10,000 इकाइयाँ/दिन में बाकी जाँच (2 इकाइयाँ) भी समाएँ
           searchLog.push(now);
           const sr = await yt('/search?part=id&type=video&eventType=live&maxResults=3&channelId=' + encodeURIComponent(t.channelId) + '&fields=items(id(videoId))');
           const sid = (sr.items || []).map((i) => i.id && i.id.videoId).filter(Boolean);
