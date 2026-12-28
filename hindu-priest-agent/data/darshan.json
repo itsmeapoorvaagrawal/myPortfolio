@@ -193,36 +193,6 @@
    }
   },
   {
-   "id": "srisailam",
-   "hi": "श्रीशैलम मंदिर",
-   "en": "Srisailam Temple",
-   "place": {
-    "hi": "श्रीशैलम",
-    "en": "Srisailam"
-   },
-   "state": {
-    "hi": "आंध्र प्रदेश",
-    "en": "Andhra Pradesh"
-   },
-   "channelId": "UCNIzL2dT2gZxQae2LHXvl0A",
-   "channelTitle": "Srisaila Tv"
-  },
-  {
-   "id": "kanakadurga",
-   "hi": "श्री कनकदुर्गा मंदिर",
-   "en": "Sri Kanaka Durga Temple",
-   "place": {
-    "hi": "विजयवाड़ा",
-    "en": "Vijayawada"
-   },
-   "state": {
-    "hi": "आंध्र प्रदेश",
-    "en": "Andhra Pradesh"
-   },
-   "channelId": "UCh82LJ6iwg68CLTHmy4BX1w",
-   "channelTitle": "Kanakadurga temple"
-  },
-  {
    "id": "mantralayam",
    "hi": "मंत्रालयम मंदिर",
    "en": "Mantralayam Temple",
@@ -290,36 +260,6 @@
      "en": "Timings change on Aradhana days."
     }
    }
-  },
-  {
-   "id": "kanipakam",
-   "hi": "कनिपाकम विनायक मंदिर",
-   "en": "Kanipakam Vinayaka Temple",
-   "place": {
-    "hi": "कनिपाकम",
-    "en": "Kanipakam"
-   },
-   "state": {
-    "hi": "आंध्र प्रदेश",
-    "en": "Andhra Pradesh"
-   },
-   "channelId": "UCqwX6GoSx3sIfx3UzY1AUig",
-   "channelTitle": "Kanipakam Official"
-  },
-  {
-   "id": "srikalahasti",
-   "hi": "श्रीकालहस्ती मंदिर",
-   "en": "Srikalahasti Temple",
-   "place": {
-    "hi": "श्रीकालहस्ती",
-    "en": "Srikalahasti"
-   },
-   "state": {
-    "hi": "आंध्र प्रदेश",
-    "en": "Andhra Pradesh"
-   },
-   "channelId": "UCOd6QWk4msomHg1Ijv6r3KQ",
-   "channelTitle": "Srikalahasti Devasthanam"
   },
   {
    "id": "shirdi-sai",
@@ -494,21 +434,6 @@
    }
   },
   {
-   "id": "pashupatinath-mandsaur",
-   "hi": "पशुपतिनाथ मंदिर, मंदसौर",
-   "en": "Pashupatinath Temple, Mandsaur",
-   "place": {
-    "hi": "मंदसौर",
-    "en": "Mandsaur"
-   },
-   "state": {
-    "hi": "मध्य प्रदेश",
-    "en": "Madhya Pradesh"
-   },
-   "channelId": "UC5AftTLtLX2j2kdiBHtZBeg",
-   "channelTitle": "Pashupatinath Temple Mandsaur"
-  },
-  {
    "id": "khatu-shyam",
    "hi": "खाटूश्यामजी",
    "en": "Khatu Shyam Ji",
@@ -624,21 +549,6 @@
      "en": "This table does not give darshan hours."
     }
    }
-  },
-  {
-   "id": "haridwar-ganga-aarti",
-   "hi": "हरिद्वार गंगा आरती",
-   "en": "Haridwar Ganga Aarti",
-   "place": {
-    "hi": "हरिद्वार",
-    "en": "Haridwar"
-   },
-   "state": {
-    "hi": "उत्तराखंड",
-    "en": "Uttarakhand"
-   },
-   "channelId": "UCKi6NnIyqlz3jBqcCQJ4b0A",
-   "channelTitle": "Shri Ganga Sabha Reg. Haridwar"
   }
  ]
 }
