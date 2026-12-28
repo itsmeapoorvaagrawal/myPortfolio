@@ -3,6 +3,7 @@
 // काम: DOM के पाठ-नोड और title/placeholder/aria-label पर शब्दकोश का सटीक मेल (या नीचे के पैटर्न); बदलाव MutationObserver से पकड़े जाते हैं।
 (function () {
   const EX = {
+    'बार शेष': 'repeats left', 'शेष': 'left', 'पूर्ण': 'Done', 'अब तक': 'So far', 'लगभग शेष समय': 'Time left (about)', 'लगभग और': 'About more', 'मिनट': 'min', 'बार': 'repeats', 'एक मिनट से कम': 'Under a minute', 'गिनती': 'COUNT', 'समय': 'TIMER', 'जप': 'Jaap', 'छोटा करें': 'Minimize', 'पूरी स्क्रीन': 'Full screen', 'स्क्रीन जागती रहेगी': 'The screen stays awake while chanting', 'जप संपन्न': 'Jaap complete', '✔ जप संपन्न': '✔ Jaap complete', 'फिर से करें': 'Do again', 'बंद करें': 'Close', 'रुका है': 'Paused', 'कुल समय': 'Total time',
     'प्रवेश करें': 'Enter', 'आचार्य जी': 'AcharyaJi',
     'पूजा करवाने के लिए आगे बढ़ें। आवाज़ सुनने के लिए ध्वनि चालू रखें। बीच में रोकने और मंत्र दोहराने के लिए माइक का उपयोग करें, और हेडफ़ोन लगाएँ तो बेहतर रहेगा।': 'Continue to have a pooja performed. Keep the sound on to hear the priest. Use the microphone to interrupt and to repeat mantras; headphones work best.',
     'होम पर जाएँ': 'Go to home', 'होम': 'Home', 'होम पर लौटें': 'Back to home',

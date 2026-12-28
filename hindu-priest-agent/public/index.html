@@ -126,8 +126,17 @@
   .chips { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-top:var(--space-2); font-size:.875rem; color:var(--muted); }
   .chips button { min-height:var(--touch-min); min-width:var(--touch-min); border:1px solid var(--border-strong); background:var(--bg); color:var(--ink); border-radius:var(--radius-full); padding:0 var(--space-3); cursor:pointer; font:inherit; }
   .chips button:hover { background:var(--surface-300); }
-  #japaBar { display:none; align-items:center; gap:var(--space-3); padding:var(--space-2) max(var(--space-4), var(--safe-r)) var(--space-2) max(var(--space-4), var(--safe-l)); background:var(--saffron); color:var(--on-saffron); font-size:.9375rem; flex-wrap:wrap; }
-  #japaBar b { flex:1; min-width:140px; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:600 15px var(--font-body); background:var(--surface-200); color:var(--ink); }
+  #japaScreen { position:fixed; inset:0; z-index:60; background:#2b0f09; color:#fff; display:flex; flex-direction:column; padding:max(var(--safe-t,0px), env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px)); overflow:auto; text-align:center; } #japaScreen[hidden] { display:none; }
+  .js-top { display:flex; align-items:center; gap:10px; min-height:56px; text-align:left; } .js-top b { flex:1; font:400 20px var(--font-display); } #jsMin { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; }
+  .js-chip { font:700 11px/1 var(--font-body); letter-spacing:.05em; color:#FFD9A0; border:1px solid #5a2a1f; border-radius:999px; padding:4px 10px; }
+  .js-title { font:400 24px/1.4 var(--font-display); margin-top:8px; } .js-text { color:#d9b9a2; font:14px/1.7 var(--font-body); margin:6px auto 0; max-width:460px; max-height:4.6em; overflow:hidden; }
+  .js-ring { position:relative; width:min(70vw,260px); aspect-ratio:1; margin:18px auto 8px; } .js-ring svg { width:100%; height:100%; transform:rotate(-90deg); } #jsArc { transition:stroke-dashoffset .5s linear; }
+  .js-c { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } #jsBig { font:400 clamp(48px,16vw,72px)/1 var(--font-display); font-variant-numeric:tabular-nums; } #jsBig.low { color:#ff8a78; } #jsUnit { color:#FFD9A0; font:600 15px var(--font-body); }
+  .js-stats { display:flex; gap:10px; max-width:440px; margin:10px auto 0; } .js-stats>div { flex:1; background:#3d1a12; border-radius:12px; padding:8px 10px; } .js-stats small { display:block; color:#c9a589; font-size:12.5px; } .js-stats b { font:600 18px var(--font-body); }
+  .js-btns { display:flex; gap:10px; max-width:440px; margin:22px auto 0; width:100%; } .js-btns button { flex:1; min-height:52px; border-radius:999px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:600 16px var(--font-body); cursor:pointer; } .js-btns button.p { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
+  .js-note { color:#c9a589; font-size:12.5px; margin:14px 0 0; } .js-ok { font:600 22px var(--font-body); color:#8fe08f; margin-top:28px; } .js-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  #japaBar { display:none; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:58; align-items:center; gap:var(--space-2); padding:8px 12px; background:#2b0f09; color:#fff; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.35); font-size:.9375rem; flex-wrap:wrap; max-width:744px; margin:0 auto; }
+  #japaBar > b { flex:1; min-width:120px; } #japaInfo { color:#FFD9A0; } #jiN { color:#fff; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:999px; padding:0 var(--space-3); cursor:pointer; font:600 14px var(--font-body); background:var(--saffron); color:var(--ink); } #japaBar #japaStop { background:#3d1a12; color:#fff; }
   label.opt { font-size:.875rem; color:var(--muted); display:flex; gap:var(--space-2); align-items:center; min-height:var(--touch-min); }
   @media (min-width:700px) { header h1 { font-size:26px; } .yajman { max-width:78%; } .acharya { max-width:100%; } }
 </style>
@@ -167,7 +176,25 @@
   </div>
 </aside>
 <header class="sh-top"><div class="sh-in"><a class="sh-btn" id="backHome" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" id="logoBtn" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" id="pageTitle" data-i18n="tile.pooja">पूजन</h1></div></header>
-<div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"></span><button id="japaPause">रोकें</button><button id="japaStop">समाप्त</button></div>
+<div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"><b id="jiN"></b> <span id="jiU"></span><span id="jiS"> · </span><span id="jiP"></span> <span id="jiPU"></span><span id="jiPaused"></span></span><button id="japaFull">पूरी स्क्रीन</button><button id="japaPause">रोकें</button><button id="japaStop">समाप्त</button></div>
+<div id="japaScreen" role="dialog" aria-modal="true" aria-labelledby="jsTitle" hidden>
+  <div class="js-top"><button type="button" id="jsMin" aria-label="छोटा करें">⌄</button><b>जप</b><span id="jsMode" class="js-chip"></span></div>
+  <div id="jsRun">
+    <div id="jsTitle" class="js-title"></div><div id="jsText" class="js-text"></div>
+    <div class="js-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5a2a1f" stroke-width="9"/><circle id="jsArc" cx="60" cy="60" r="52" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+      <div class="js-c"><div id="jsBig">0</div><div id="jsUnit">बार शेष</div><span id="jsPaused" class="js-chip" hidden>रुका है</span></div></div>
+    <div class="js-stats"><div><small id="jsL1"></small><b><span id="jsV1"></span> <span id="jsU1"></span></b></div><div><small id="jsL2"></small><b><span id="jsV2"></span> <span id="jsU2"></span></b></div></div>
+    <div class="js-btns"><button type="button" id="jsPause">रोकें</button><button type="button" id="jsStop" class="p">समाप्त</button></div>
+    <p class="js-note">स्क्रीन जागती रहेगी</p>
+  </div>
+  <div id="jsDone" hidden>
+    <div class="js-ok">✔ जप संपन्न</div><div id="jsDoneTitle" class="js-title"></div>
+    <div class="js-stats"><div><small>पूर्ण</small><b><span id="jsDoneN"></span> <span>बार</span></b></div><div><small>कुल समय</small><b id="jsDoneT"></b></div></div>
+    <p class="js-text">ॐ शांतिः शांतिः शांतिः</p>
+    <div class="js-btns"><button type="button" id="jsAgain" class="p">फिर से करें</button><button type="button" id="jsClose">बंद करें</button></div>
+  </div>
+  <div id="jsLive" class="js-sr" aria-live="polite"><span id="jsLiveN"></span> <span id="jsLiveU"></span></div>
+</div>
 <main id="chat">
   <div id="stage">
     <h2 id="stTitle"></h2>
@@ -1116,17 +1143,55 @@ async function playMantra(it) {
 // ---------- जप: गिनती या समय के अनुसार बार-बार सुनाना ----------
 let japa = null, japaTick = null;
 const fmt = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const activeMs = () => (japa ? japa.active + (japa.since ? Date.now() - japa.since : 0) : 0);
+let jsWake = null, lastJapa = null, jsMilestone = -1;
+async function jsKeepAwake() { try { if ('wakeLock' in navigator && !jsWake) { jsWake = await navigator.wakeLock.request('screen'); jsWake.addEventListener('release', () => { jsWake = null; }); } } catch (e) { /* न मिले तो स्क्रीन सामान्य */ } }
+function jsRelease() { try { if (jsWake) jsWake.release(); } catch (e) { /* ignore */ } jsWake = null; }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && japa && !$('japaScreen').hidden) jsKeepAwake(); });
+function openJapaScreen() { $('jsRun').hidden = false; $('jsDone').hidden = true; $('japaScreen').hidden = false; document.body.style.overflow = 'hidden'; jsKeepAwake(); jsMilestone = -1; japaUpdate(); setTimeout(() => $('jsPause').focus(), 50); }
+function closeJapaScreen() { $('japaScreen').hidden = true; document.body.style.overflow = ''; if (!japa) jsRelease(); }
+const mins = (ms) => { const m = Math.ceil(ms / 60000); return m; };
+function japaScreenUpdate() {
+  if (!japa || $('japaScreen').hidden) return;
+  const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : (japa.paused ? japa.remaining : 0), act = activeMs(), avg = japa.count >= 1 ? act / japa.count : 0, total = japa.minutes * 60000;
+  $('jsTitle').textContent = japa.it.title; $('jsText').textContent = japa.it.text; $('jsMode').textContent = japa.target ? 'गिनती' : 'समय'; $('jsPaused').hidden = !japa.paused; $('jsPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
+  let prog, big, unit, low;
+  if (japa.target) {
+    const rem = Math.max(0, japa.target - japa.count); prog = japa.count / japa.target; big = String(rem); unit = 'बार शेष'; low = rem <= 5;
+    $('jsL1').textContent = 'पूर्ण'; $('jsV1').textContent = japa.count + ' / ' + japa.target; $('jsU1').textContent = '';
+    $('jsL2').textContent = 'लगभग शेष समय';
+    if (avg) { const ms = rem * avg; if (ms < 60000) { $('jsV2').textContent = ''; $('jsU2').textContent = 'एक मिनट से कम'; } else { $('jsV2').textContent = '≈ ' + mins(ms); $('jsU2').textContent = 'मिनट'; } } else { $('jsV2').textContent = '—'; $('jsU2').textContent = ''; }
+  } else {
+    prog = total ? 1 - Math.max(0, left) / total : 0; big = fmt(left); unit = 'शेष'; low = left <= 30000;
+    $('jsL1').textContent = 'अब तक'; $('jsV1').textContent = String(japa.count); $('jsU1').textContent = 'बार';
+    $('jsL2').textContent = 'लगभग और'; if (avg) { $('jsV2').textContent = '≈ ' + Math.max(0, Math.floor(Math.max(0, left) / avg)); $('jsU2').textContent = 'बार'; } else { $('jsV2').textContent = '—'; $('jsU2').textContent = ''; }
+  }
+  $('jsBig').textContent = big; $('jsBig').classList.toggle('low', low); $('jsUnit').textContent = unit;
+  $('jsArc').style.strokeDashoffset = String(326.73 * (1 - Math.min(1, Math.max(0, prog))));
+  // स्क्रीन-रीडर: हर 10 बार (या अंतिम 5) पर / समय-मोड में हर मिनट पर, हर सेकंड नहीं
+  const ms = japa.target ? (low ? japa.count : Math.floor(japa.count / 10)) : Math.floor(Math.max(0, left) / 60000);
+  if (ms !== jsMilestone) { jsMilestone = ms; $('jsLiveN').textContent = big; $('jsLiveU').textContent = unit; }
+}
 function japaUpdate() {
   if (!japa) return;
+  japaScreenUpdate();
   const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : 0;
   $('japaTitle').textContent = japa.it.title;
-  $('japaInfo').textContent = (japa.target ? japa.count + ' / ' + japa.target + ' बार' : japa.count + ' बार · शेष ' + fmt(left)) + (japa.paused ? ' · रुका है' : '');
+  if (japa.target) { $('jiN').textContent = String(Math.max(0, japa.target - japa.count)); $('jiU').textContent = 'बार शेष'; $('jiP').textContent = japa.count + ' / ' + japa.target; $('jiPU').textContent = ''; }
+  else { $('jiN').textContent = fmt(left); $('jiU').textContent = 'शेष'; $('jiP').textContent = String(japa.count); $('jiPU').textContent = 'बार'; }
+  $('jiPaused').textContent = japa.paused ? ' · रुका है' : '';
   $('japaPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
 }
 function japaDone() { return japa.target ? japa.count >= japa.target : Date.now() >= japa.endAt; }
-function stopJapa() { japa = null; clearInterval(japaTick); $('japaBar').style.display = 'none'; markPlaying(null); }
+function stopJapa(keepScreen) { japa = null; clearInterval(japaTick); $('japaBar').style.display = 'none'; markPlaying(null); if (!keepScreen && !$('japaScreen').hidden) closeJapaScreen(); else if (!keepScreen) jsRelease(); }
+function showJapaDone(s) {
+  if ($('japaScreen').hidden) { jsRelease(); return; }
+  $('jsRun').hidden = true; $('jsDone').hidden = false; $('jsDoneTitle').textContent = s.title; $('jsDoneN').textContent = String(s.count);
+  const m = Math.floor(s.ms / 60000), sec = Math.round((s.ms % 60000) / 1000); $('jsDoneT').textContent = m + ':' + String(sec).padStart(2, '0');
+  jsRelease();
+}
 async function japaLoop() {
-  const id = ++japa.loop, tok = ++S.token; synth.cancel(); japa.tok = tok;
+  const id = ++japa.loop, tok = ++S.token; synth.cancel(); japa.tok = tok; if (!japa.since) japa.since = Date.now();
   if (japa.endAt === 0 && japa.minutes) japa.endAt = Date.now() + japa.remaining;
   while (japa && japa.loop === id) {
     if (!await say(tok, japa.it.text, 'sloka', false, true)) { if (japa && japa.loop === id && !japa.paused) stopJapa(); return; }
@@ -1135,15 +1200,15 @@ async function japaLoop() {
     if (!await wait(tok, PT.JAPA_GAP_MS)) { if (japa && japa.loop === id && !japa.paused) stopJapa(); return; }
   }
   if (!japa || japa.loop !== id) return;
-  const t = japa.it.title; stopJapa();
+  const t = japa.it.title, sum = { title: t, count: japa.count, ms: activeMs() }; stopJapa(true); showJapaDone(sum);
   await say(tok, 'जप पूर्ण हुआ। ' + t + '। ॐ शांतिः शांतिः शांतिः।');
 }
 async function startJapa(it, { count, minutes }) {
   if (S.echo) S.echo.finish('interrupted'); if (S.ask) S.ask.finish('interrupted');
   if (S.phase === 'running') { S.phase = 'paused'; setStatus('पूजा रुकी है। जप के बाद "आगे बढ़ें" दबाइए।'); }
   stopJapa();
-  japa = { it, count: 0, target: count || 0, minutes: minutes || 0, endAt: 0, remaining: (minutes || 0) * 60000, paused: false, loop: 0, tok: 0 };
-  $('japaBar').style.display = 'flex'; markPlaying(it.id);
+  japa = { it, count: 0, target: count || 0, minutes: minutes || 0, endAt: 0, remaining: (minutes || 0) * 60000, paused: false, loop: 0, tok: 0, active: 0, since: 0 }; lastJapa = { it, count: count || 0, minutes: minutes || 0 };
+  $('japaBar').style.display = 'flex'; markPlaying(it.id); openJapaScreen();
   clearInterval(japaTick); japaTick = setInterval(japaUpdate, 1000);
   japaUpdate();
   const tok = ++S.token; synth.cancel();
@@ -1155,9 +1220,13 @@ async function startJapa(it, { count, minutes }) {
 function toggleJapa() {
   if (!japa) return;
   if (japa.paused) { japa.paused = false; japa.endAt = japa.minutes ? Date.now() + japa.remaining : 0; if (!japa.minutes) japa.endAt = 0; japaUpdate(); japaLoop(); }
-  else { japa.paused = true; japa.remaining = japa.minutes ? Math.max(0, japa.endAt - Date.now()) : 0; japa.endAt = 0; S.token++; synth.cancel(); japaUpdate(); }
+  else { japa.active = activeMs(); japa.since = 0; japa.paused = true; japa.remaining = japa.minutes ? Math.max(0, japa.endAt - Date.now()) : 0; japa.endAt = 0; S.token++; synth.cancel(); japaUpdate(); }
 }
-$('japaPause').onclick = toggleJapa;
+$('japaPause').onclick = toggleJapa; $('jsPause').onclick = toggleJapa;
+$('japaFull').onclick = openJapaScreen; $('jsMin').onclick = closeJapaScreen;
+$('jsStop').onclick = () => { stopJapa(); interrupt(); };
+$('jsClose').onclick = closeJapaScreen; $('jsAgain').onclick = () => { const l = lastJapa; closeJapaScreen(); if (l) startJapa(l.it, { count: l.count, minutes: l.minutes }); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('japaScreen').hidden) closeJapaScreen(); });
 $('japaStop').onclick = () => { stopJapa(); interrupt(); };
 
 function renderLibrary() {
