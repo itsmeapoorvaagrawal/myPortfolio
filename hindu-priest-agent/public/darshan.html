@@ -34,11 +34,10 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
 </head>
 <body>
 <div class="toran" aria-hidden="true"></div>
-<header class="sh-top"><div class="sh-in"><a class="sh-btn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="dr.title">Live Darshan</h1></div></header>
+<header class="sh-top"><div class="sh-in"><a class="sh-btn" id="backBtn" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="dr.title">Live Darshan</h1></div></header>
 <main class="sh-fill">
 <p class="note" data-i18n="dr.sub">Watch live darshan from temples' own YouTube channels.</p>
 <section id="viewer" hidden>
-  <button type="button" class="b" id="vback" style="min-height:44px;border:1px solid var(--line,#F0CFA6);border-radius:999px;background:var(--surface-200,#fff);padding:0 14px;margin:0 0 8px;cursor:pointer;font:600 14px var(--font-body,sans-serif)" data-i18n="dr.back">All temples</button>
   <h2 id="vname" style="margin:0 0 6px;font:400 22px/30px var(--font-display,serif)"></h2>
   <div class="vframe" id="vframe"></div>
   <div class="vmeta" id="vmeta" aria-live="polite"></div>
@@ -67,7 +66,7 @@ function renderList() {
 const embed = (q) => '<iframe src="https://www.youtube-nocookie.com/embed/' + q + '&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin) + '" title="' + esc(tname(cur)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 function links(x) { return '<a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a> · <a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.channel')) + '</a>' + (x.officialUrl ? ' · <a href="' + esc(x.officialUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.official')) + '</a>' : ''); }
 function openTemple(id) {
-  cur = TEMPLES.find((x) => x.id === id); if (!cur) return; history.replaceState(null, '', '#' + id);
+  cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
   $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = links(cur) + (cur.timings ? '<br>' + esc(t('dr.hours')) + ': ' + esc(cur.timings) : '') + '<br>' + esc(t('dr.agree'));
   $('vframe').innerHTML = '<div class="vposter"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
 }
@@ -82,7 +81,11 @@ async function play() {
     else f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1');   // स्थिति जाँचने की चाबी नहीं: चैनल का चालू लाइव, जो हो
   } catch (e) { f.innerHTML = '<div class="vposter">' + esc(t('dr.err')) + '</div>'; }
 }
-$('vback').onclick = () => { $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; history.replaceState(null, '', location.pathname); };
+// पीछे जाना: खुला मंदिर बंद होकर सूची पर लौटता है (ऊपर का ← बटन और ब्राउज़र का वापस, दोनों); सूची में हों तो पिछले पन्ने पर
+let pushed = false;
+function showList() { $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; }
+window.addEventListener('popstate', () => { if (cur && !(history.state && history.state.darshan)) showList(); else if (history.state && history.state.darshan && TEMPLES.some((x) => x.id === history.state.darshan)) openTemple(history.state.darshan); });
+$('backBtn').onclick = (e) => { if (!cur) return; e.preventDefault(); if (pushed) { pushed = false; history.back(); } else { showList(); history.replaceState(null, '', location.pathname); } };
 $('q').oninput = renderList;
 document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); } });
 I18N.apply();
