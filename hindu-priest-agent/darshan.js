@@ -11,20 +11,33 @@ function temples() {
 const publicT = (t) => ({ id: t.id, channelId: t.channelId, hi: t.hi, en: t.en, place: t.place || {}, state: t.state || {}, deity: t.deity || '', timings: t.timings || '', channelUrl: 'https://www.youtube.com/channel/' + t.channelId, officialUrl: t.officialUrl || '', note: t.note || {} });
 const list = () => temples().map(publicT);
 async function yt(pathq) { const r = await fetch(API + pathq + '&key=' + encodeURIComponent(process.env.YOUTUBE_API_KEY), { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('youtube ' + r.status); return r.json(); }
-// चैनल का अभी चालू लाइव वीडियो: uploads प्लेलिस्ट (UU...) से हाल के वीडियो, फिर उनकी स्थिति (कुल 2 quota इकाइयाँ)
+// चैनल का अभी चालू लाइव वीडियो। पहले uploads प्लेलिस्ट (UU...) के हाल के वीडियो और उनकी स्थिति (कुल 2 quota इकाइयाँ); न मिले तो, सीमित संख्या में, YouTube की खोज (eventType=live, 100 इकाइयाँ): कुछ चैनलों का चालू लाइव uploads में नहीं दिखता
+const vinfo = (x) => ({ checked: true, live: true, videoId: x.id, title: x.snippet && x.snippet.title, embeddable: !!(x.status && x.status.embeddable), madeForKids: !!(x.status && x.status.madeForKids) });
+const VFIELDS = '&fields=items(id,snippet(title,liveBroadcastContent),status(embeddable,madeForKids,privacyStatus))';
+let searchLog = [];   // पिछले घंटे की खोज-कॉल के समय: quota बचाने की सीमा
 async function status(id) {
   const t = temples().find((x) => x.id === id); if (!t) return null;
   const c = live.get(id); if (c && Date.now() - c.at < TTL) return c.v;
   let v;
-  if (!process.env.YOUTUBE_API_KEY) v = { checked: false, live: null, channelEmbed: true };   // स्थिति अज्ञात: ब्राउज़र चैनल-embed आज़माएगा
+  if (!process.env.YOUTUBE_API_KEY) v = { checked: false, live: null, channelEmbed: true, via: 'nokey' };   // स्थिति अज्ञात: ब्राउज़र चैनल-embed आज़माएगा
   else {
     try {
-      const pl = await yt('/playlistItems?part=contentDetails&maxResults=6&playlistId=UU' + t.channelId.slice(2) + '&fields=items(contentDetails(videoId))');
+      const pl = await yt('/playlistItems?part=contentDetails&maxResults=15&playlistId=UU' + t.channelId.slice(2) + '&fields=items(contentDetails(videoId))');
       const ids = (pl.items || []).map((i) => i.contentDetails && i.contentDetails.videoId).filter(Boolean);
       let hit = null;
-      if (ids.length) { const vd = await yt('/videos?part=snippet,status,liveStreamingDetails&id=' + ids.join(',') + '&fields=items(id,snippet(title,liveBroadcastContent),status(embeddable,madeForKids,privacyStatus))'); hit = (vd.items || []).find((x) => x.snippet && x.snippet.liveBroadcastContent === 'live'); }
-      v = hit ? { checked: true, live: true, videoId: hit.id, title: hit.snippet.title, embeddable: !!(hit.status && hit.status.embeddable), madeForKids: !!(hit.status && hit.status.madeForKids) } : { checked: true, live: false };
-    } catch (e) { v = { checked: false, live: null, error: String(e.message).slice(0, 60), channelEmbed: true }; }
+      if (ids.length) { const vd = await yt('/videos?part=snippet,status' + '&id=' + ids.join(',') + VFIELDS); hit = (vd.items || []).find((x) => x.snippet && x.snippet.liveBroadcastContent === 'live'); }
+      if (hit) v = Object.assign(vinfo(hit), { via: 'uploads', scanned: ids.length });
+      else {
+        const now = Date.now(); searchLog = searchLog.filter((x) => now - x < 3600000);
+        if (searchLog.length < 40) {   // घंटे में अधिकतम 40 खोज (4000 इकाइयाँ)
+          searchLog.push(now);
+          const sr = await yt('/search?part=id&type=video&eventType=live&maxResults=3&channelId=' + encodeURIComponent(t.channelId) + '&fields=items(id(videoId))');
+          const sid = (sr.items || []).map((i) => i.id && i.id.videoId).filter(Boolean);
+          if (sid.length) { const vd = await yt('/videos?part=snippet,status&id=' + sid.join(',') + VFIELDS); const h2 = (vd.items || []).find((x) => x.snippet && x.snippet.liveBroadcastContent === 'live'); if (h2) v = Object.assign(vinfo(h2), { via: 'search' }); }
+        }
+        if (!v) v = { checked: true, live: false, via: 'none', scanned: ids.length };
+      }
+    } catch (e) { v = { checked: false, live: null, error: String(e.message).slice(0, 60), channelEmbed: true, via: 'error' }; }
   }
   live.set(id, { at: Date.now(), v }); return v;
 }

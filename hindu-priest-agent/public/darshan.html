@@ -78,7 +78,7 @@ async function play() {
     if (s.live === true && s.embeddable && !s.madeForKids) f.innerHTML = embed(encodeURIComponent(s.videoId) + '?autoplay=1');
     else if (s.live === true && s.madeForKids) f.innerHTML = '<div class="vposter">' + esc(t('dr.mfk')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
     else if (s.live === true) f.innerHTML = '<div class="vposter">' + esc(t('dr.noembed')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
-    else if (s.live === false) f.innerHTML = '<div class="vposter">' + esc(t('dr.offline', { t: x.timings || '—' })) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
+    else if (s.live === false) { f.innerHTML = '<div class="vposter">' + esc(t('dr.offline', { t: x.timings || '—' })) + '<button type="button" class="pbtn" id="tryyt">' + esc(t('dr.tryyt')) + '</button><a style="color:#fff" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>'; $('tryyt').onclick = () => { f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1'); }; }
     else f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1');   // स्थिति जाँचने की चाबी नहीं: चैनल का चालू लाइव, जो हो
   } catch (e) { f.innerHTML = '<div class="vposter">' + esc(t('dr.err')) + '</div>'; }
 }
