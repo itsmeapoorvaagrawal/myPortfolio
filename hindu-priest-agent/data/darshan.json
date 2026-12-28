@@ -15,7 +15,78 @@
    },
    "channelId": "UCT1egsvA08YcdMLiEu1DTRg",
    "channelTitle": "Somnath Temple - Official Channel",
-   "timings": "6:00 AM - 10:00 PM"
+   "timings": "6:00 AM - 10:00 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री सोमनाथ ट्रस्ट",
+      "en": "Shree Somnath Trust"
+     },
+     "url": "https://somnath.org/faq"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "दर्शन",
+       "en": "Darshan"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "दर्शन का समय",
+         "en": "Darshan hours"
+        },
+        "time": "6:00 AM - 10:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "आरती",
+       "en": "Aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "प्रातः आरती",
+         "en": "Morning aarti"
+        },
+        "time": "7:00 AM"
+       },
+       {
+        "label": {
+         "hi": "मध्याह्न आरती",
+         "en": "Noon aarti"
+        },
+        "time": "12:00 PM"
+       },
+       {
+        "label": {
+         "hi": "सायं आरती",
+         "en": "Evening aarti"
+        },
+        "time": "7:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "अन्य",
+       "en": "Other"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "लाइट एंड साउंड शो (वर्षा ऋतु को छोड़कर)",
+         "en": "Light and sound show (not in the rainy season)"
+        },
+        "time": "8:00 PM - 9:00 PM"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "dwarkadhish",
@@ -31,7 +102,95 @@
    },
    "channelId": "UCBAvMHZO3BIfMMhOK9LMOYQ",
    "channelTitle": "Shri Dwarkadhish Mandir",
-   "timings": "6:30 AM - 1:00 PM"
+   "timings": "6:30 AM - 1:00 PM, 5:00 PM - 9:30 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री द्वारकाधीश मंदिर (आधिकारिक समय-सारणी)",
+      "en": "Shri Dwarkadhish Mandir (official time table)"
+     },
+     "url": "https://www.dwarkadhish.org/jagad-mandir/time-table/"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "प्रातः",
+       "en": "Morning"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंगला आरती",
+         "en": "Mangla aarti"
+        },
+        "time": "6:30 AM"
+       },
+       {
+        "label": {
+         "hi": "मंगला दर्शन",
+         "en": "Mangla darshan"
+        },
+        "time": "7:00 AM - 8:00 AM"
+       },
+       {
+        "label": {
+         "hi": "श्रृंगार आरती",
+         "en": "Shringar aarti"
+        },
+        "time": "10:30 AM - 10:45 AM"
+       },
+       {
+        "label": {
+         "hi": "दोपहर में दर्शन बंद (अनोसर)",
+         "en": "Darshan closes for the afternoon (Anosar)"
+        },
+        "time": "1:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "सायं",
+       "en": "Evening"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "उत्थापन, पहला दर्शन",
+         "en": "Uthappan, first darshan"
+        },
+        "time": "5:00 PM"
+       },
+       {
+        "label": {
+         "hi": "संध्या आरती",
+         "en": "Sandhya aarti"
+        },
+        "time": "7:30 PM - 7:45 PM"
+       },
+       {
+        "label": {
+         "hi": "शयन आरती",
+         "en": "Shayan aarti"
+        },
+        "time": "8:30 PM - 8:35 PM"
+       },
+       {
+        "label": {
+         "hi": "मंदिर बंद",
+         "en": "Temple closes"
+        },
+        "time": "9:30 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "भोग और अभिषेक के समय दर्शन कुछ देर बंद रहता है।",
+     "en": "Darshan is closed for short spells during bhog and abhishek."
+    }
+   }
   },
   {
    "id": "srisailam",
@@ -76,7 +235,61 @@
     "en": "Andhra Pradesh"
    },
    "channelId": "UCc3Qt9Uwwg19RnvpEAHUMTA",
-   "channelTitle": "Mantralaya Vahini"
+   "channelTitle": "Mantralaya Vahini",
+   "timings": "6:00 AM - 2:00 PM, 4:00 PM - 9:00 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री राघवेंद्र स्वामी मठ, मंत्रालयम",
+      "en": "Sri Raghavendra Swamy Matha, Mantralayam"
+     },
+     "url": "https://srsmatha.org/brundavanadarshana.php"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "दर्शन",
+       "en": "Darshan"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मूल बृंदावन दर्शन",
+         "en": "Moola Brindavana darshan"
+        },
+        "time": "6:00 AM - 2:00 PM"
+       },
+       {
+        "label": {
+         "hi": "सायं दर्शन",
+         "en": "Evening darshan"
+        },
+        "time": "4:00 PM - 9:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "श्री स्वामीजी (जब मठ में हों)",
+       "en": "Sri Swamiji (when in residence)"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंत्राक्षत आशीर्वाद",
+         "en": "Mantrakshata blessing"
+        },
+        "time": "10:00 AM - 11:30 AM, 6:30 PM - 8:30 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "आराधना के दिनों में समय बदलते हैं।",
+     "en": "Timings change on Aradhana days."
+    }
+   }
   },
   {
    "id": "kanipakam",
@@ -122,7 +335,70 @@
    },
    "channelId": "UCKGvJDh7g_Kzocbwy7aKicA",
    "channelTitle": "Shree Saibaba Sansthan Trust",
-   "timings": "4:45 AM - 10:00 PM"
+   "timings": "6:00 AM - 9:30 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री साईबाबा संस्थान ट्रस्ट, शिर्डी",
+      "en": "Shri Saibaba Sansthan Trust, Shirdi"
+     },
+     "url": "https://sai.org.in/en/faq"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "दर्शन",
+       "en": "Darshan"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "समाधि मंदिर दर्शन-पंक्ति",
+         "en": "Samadhi Mandir darshan queue"
+        },
+        "time": "6:00 AM - 9:30 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "आरती",
+       "en": "Aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "काकड़ आरती",
+         "en": "Kakad aarti"
+        },
+        "time": "5:15 AM"
+       },
+       {
+        "label": {
+         "hi": "माध्यान्ह आरती",
+         "en": "Madhyan aarti"
+        },
+        "time": "12:00 PM"
+       },
+       {
+        "label": {
+         "hi": "धूप आरती",
+         "en": "Dhoop aarti"
+        },
+        "time": "Sunset"
+       },
+       {
+        "label": {
+         "hi": "शेज आरती",
+         "en": "Shej aarti"
+        },
+        "time": "10:00 PM"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "dagdusheth",
@@ -138,7 +414,84 @@
    },
    "channelId": "UCFUYpQptYcTT_IKWf2GlESg",
    "channelTitle": "Official Shrimant Dagdusheth Halwai Ganpati Trust",
-   "timings": "6:00 AM - 11:00 PM"
+   "timings": "5:30 AM - 11:00 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "दगडूशेठ गणपति ट्रस्ट",
+      "en": "Dagdusheth Ganpati Trust"
+     },
+     "url": "https://www.dagdushethganpati.com/temple-schedule"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "दर्शन",
+       "en": "Darshan"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "भक्तों के लिए दर्शन",
+         "en": "Darshan for devotees"
+        },
+        "time": "5:30 AM - 11:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "आरती और पूजा",
+       "en": "Aarti and rituals"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "अभिषेक श्रृंगार",
+         "en": "Abhishek Shrungar"
+        },
+        "time": "6:00 AM - 7:15 AM"
+       },
+       {
+        "label": {
+         "hi": "सुप्रभातम् आरती",
+         "en": "Suprabhatam aarti"
+        },
+        "time": "7:30 AM - 7:45 AM"
+       },
+       {
+        "label": {
+         "hi": "नैवेद्यम आरती",
+         "en": "Naivedyam aarti"
+        },
+        "time": "1:30 PM - 2:00 PM"
+       },
+       {
+        "label": {
+         "hi": "मध्याह्न आरती",
+         "en": "Madhyana aarti"
+        },
+        "time": "3:00 PM - 3:15 PM"
+       },
+       {
+        "label": {
+         "hi": "महामंगल आरती",
+         "en": "Mahamangal aarti"
+        },
+        "time": "8:00 PM - 9:00 PM"
+       },
+       {
+        "label": {
+         "hi": "शेजारती",
+         "en": "Shejarti"
+        },
+        "time": "10:30 PM - 10:45 PM"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "pashupatinath-mandsaur",
@@ -153,8 +506,7 @@
     "en": "Madhya Pradesh"
    },
    "channelId": "UC5AftTLtLX2j2kdiBHtZBeg",
-   "channelTitle": "Pashupatinath Temple Mandsaur",
-   "timings": "6:00 AM - 10:00 PM"
+   "channelTitle": "Pashupatinath Temple Mandsaur"
   },
   {
    "id": "khatu-shyam",
@@ -170,7 +522,108 @@
    },
    "channelId": "UCT-3fEwrrxlwMrWgMvoqt-w",
    "channelTitle": "श्री श्याम दर्शन - खाटूश्यामजी",
-   "timings": "5:00 AM - 10:00 PM"
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री श्याम मंदिर कमेटी, खाटूश्यामजी (आरती समय सारणी)",
+      "en": "Shri Shyam Mandir Committee, Khatu Shyam Ji (aarti time table)"
+     },
+     "url": "https://www.shrishyammandir.com/"
+    },
+    "checked": "2026-12-28",
+    "groups": [
+     {
+      "title": {
+       "hi": "शीतकालीन आरती",
+       "en": "Winter aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंगला आरती",
+         "en": "Mangla aarti"
+        },
+        "time": "5:30 AM"
+       },
+       {
+        "label": {
+         "hi": "श्रृंगार आरती",
+         "en": "Shringar aarti"
+        },
+        "time": "8:00 AM"
+       },
+       {
+        "label": {
+         "hi": "भोग आरती",
+         "en": "Bhog aarti"
+        },
+        "time": "12:30 PM"
+       },
+       {
+        "label": {
+         "hi": "संध्या आरती",
+         "en": "Sandhya aarti"
+        },
+        "time": "6:30 PM"
+       },
+       {
+        "label": {
+         "hi": "शयन आरती",
+         "en": "Shayan aarti"
+        },
+        "time": "9:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "ग्रीष्मकालीन आरती",
+       "en": "Summer aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंगला आरती",
+         "en": "Mangla aarti"
+        },
+        "time": "4:30 AM"
+       },
+       {
+        "label": {
+         "hi": "श्रृंगार आरती",
+         "en": "Shringar aarti"
+        },
+        "time": "7:00 AM"
+       },
+       {
+        "label": {
+         "hi": "भोग आरती",
+         "en": "Bhog aarti"
+        },
+        "time": "12:30 PM"
+       },
+       {
+        "label": {
+         "hi": "संध्या आरती",
+         "en": "Sandhya aarti"
+        },
+        "time": "7:30 PM"
+       },
+       {
+        "label": {
+         "hi": "शयन आरती",
+         "en": "Shayan aarti"
+        },
+        "time": "10:00 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "दर्शन के घंटे इस सारणी में नहीं हैं।",
+     "en": "This table does not give darshan hours."
+    }
+   }
   },
   {
    "id": "haridwar-ganga-aarti",
@@ -185,8 +638,7 @@
     "en": "Uttarakhand"
    },
    "channelId": "UCKi6NnIyqlz3jBqcCQJ4b0A",
-   "channelTitle": "Shri Ganga Sabha Reg. Haridwar",
-   "timings": "6:00 PM - 7:00 PM (evening aarti)"
+   "channelTitle": "Shri Ganga Sabha Reg. Haridwar"
   }
  ]
 }

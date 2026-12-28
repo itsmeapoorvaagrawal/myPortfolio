@@ -261,3 +261,5 @@ Bottom-nav **Darshan** (`/darshan`) lists temples from `data/darshan.json` and p
 - The temples' channels remain theirs: we link to the channel and the official site, show their timings as a hint, and a stream can be offline or removed at any time.
 
 Search (🔍) finds temples, and the Admin → Requests tab shows `darshan` requests (which temple and whether it was live).
+
+**Tentative timings per temple.** A temple's `schedule` in `data/darshan.json` (groups of label/time rows, optional note, `source` {name, url} and `checked` date) is shown under the player with a "tentative" note. Only add timings read from the temple's OWN official page (or its trust/committee), with the page URL and the date checked; never copy aggregator sites. Do not compute "typical" live hours from YouTube data: YouTube's Developer Policies forbid derived metrics and storing API data beyond 30 days. A temple with no `schedule` simply shows none.

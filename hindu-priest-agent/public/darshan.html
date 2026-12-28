@@ -30,6 +30,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
 .pbtn{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--saffron,#F28C28);color:var(--on-saffron,#3A130C);font:600 16px var(--font-body,sans-serif);cursor:pointer}
 .vmeta a{color:inherit}.vmeta{font-size:13.5px;line-height:22px;color:var(--ink-soft,#7B4B3A);margin:8px 2px}
 .ytb{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink,#3A130C)}.ytb i{display:inline-block;width:22px;height:15px;border-radius:4px;background:#f00;position:relative}.ytb i:after{content:"";position:absolute;left:8px;top:3.5px;border-left:7px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+#vsched .sc{border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:12px 14px;margin:0 0 12px}#vsched h3{margin:0 0 6px;font:400 18px/26px var(--font-display,serif)}#vsched h4{margin:10px 0 2px;font:700 12px/16px var(--font-body,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft,#7B4B3A)}#vsched table{width:100%;border-collapse:collapse;font-size:14.5px}#vsched table,#vsched tr,#vsched td{border:0;background:transparent}#vsched td{padding:5px 0;border-bottom:1px dashed var(--line,#F0CFA6);vertical-align:top}#vsched td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}#vsched .sn{font-size:12.5px;color:var(--ink-soft,#7B4B3A);margin:8px 0 0;line-height:19px}
 </style>
 </head>
 <body>
@@ -41,6 +42,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
   <h2 id="vname" style="margin:0 0 6px;font:400 22px/30px var(--font-display,serif)"></h2>
   <div class="vframe" id="vframe"></div>
   <div class="vmeta" id="vmeta" aria-live="polite"></div>
+  <div id="vsched"></div>
 </section>
 <section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
 <p class="meta" style="margin-top:14px"><span data-i18n="dr.notice"></span></p>
@@ -65,9 +67,15 @@ function renderList() {
 // YouTube का आधिकारिक प्लेयर: बिना छेड़े, उस पर कुछ नहीं बैठता। चलना तभी शुरू होता है जब यजमान "लाइव देखें" दबाए (उससे पहले YouTube को कोई डेटा नहीं जाता)
 const embed = (q) => '<iframe src="https://www.youtube-nocookie.com/embed/' + q + '&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin) + '" title="' + esc(tname(cur)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 function links(x) { return '<a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a> · <a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.channel')) + '</a>' + (x.officialUrl ? ' · <a href="' + esc(x.officialUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.official')) + '</a>' : ''); }
+function renderSched(x) {
+  const s = x.schedule; if (!s) { $('vsched').innerHTML = ''; return; }
+  const g = (s.groups || []).map((gr) => '<h4>' + esc(L(gr.title)) + '</h4><table>' + gr.rows.map((r) => '<tr><td>' + esc(L(r.label)) + '</td><td>' + esc(r.time === 'Sunset' ? t('dr.sunset') : r.time) + '</td></tr>').join('') + '</table>').join('');
+  $('vsched').innerHTML = '<div class="sc"><h3>' + esc(t('dr.tentative')) + '</h3>' + g + (s.note ? '<p class="sn">' + esc(L(s.note)) + '</p>' : '') + '<p class="sn">' + esc(t('dr.tnote')) + '<br>' + esc(t('dr.source')) + ': <a href="' + esc(s.source.url) + '" target="_blank" rel="noopener">' + esc(L(s.source.name)) + '</a> · ' + esc(t('dr.checked')) + ': ' + esc(s.checked) + '</p></div>';
+}
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
   $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = links(cur) + (cur.timings ? '<br>' + esc(t('dr.hours')) + ': ' + esc(cur.timings) : '') + '<br>' + esc(t('dr.agree'));
+  renderSched(cur);
   $('vframe').innerHTML = '<div class="vposter"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
 }
 async function play() {
@@ -77,17 +85,17 @@ async function play() {
     if (s.live === true && s.embeddable && !s.madeForKids) f.innerHTML = embed(encodeURIComponent(s.videoId) + '?autoplay=1');
     else if (s.live === true && s.madeForKids) f.innerHTML = '<div class="vposter">' + esc(t('dr.mfk')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
     else if (s.live === true) f.innerHTML = '<div class="vposter">' + esc(t('dr.noembed')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
-    else if (s.live === false) { f.innerHTML = '<div class="vposter">' + esc(t('dr.offline', { t: x.timings || '—' })) + '<button type="button" class="pbtn" id="tryyt">' + esc(t('dr.tryyt')) + '</button><a style="color:#fff" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>'; $('tryyt').onclick = () => { f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1'); }; }
+    else if (s.live === false) { f.innerHTML = '<div class="vposter">' + esc(x.timings ? t('dr.offline', { t: x.timings }) : t('dr.offline0')) + '<button type="button" class="pbtn" id="tryyt">' + esc(t('dr.tryyt')) + '</button><a style="color:#fff" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>'; $('tryyt').onclick = () => { f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1'); }; }
     else f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1');   // स्थिति जाँचने की चाबी नहीं: चैनल का चालू लाइव, जो हो
   } catch (e) { f.innerHTML = '<div class="vposter">' + esc(t('dr.err')) + '</div>'; }
 }
 // पीछे जाना: खुला मंदिर बंद होकर सूची पर लौटता है (ऊपर का ← बटन और ब्राउज़र का वापस, दोनों); सूची में हों तो पिछले पन्ने पर
 let pushed = false;
-function showList() { $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; }
+function showList() { $('vsched').innerHTML = ''; $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; }
 window.addEventListener('popstate', () => { if (cur && !(history.state && history.state.darshan)) showList(); else if (history.state && history.state.darshan && TEMPLES.some((x) => x.id === history.state.darshan)) openTemple(history.state.darshan); });
 $('backBtn').onclick = (e) => { if (!cur) return; e.preventDefault(); if (pushed) { pushed = false; history.back(); } else { showList(); history.replaceState(null, '', location.pathname); } };
 $('q').oninput = renderList;
-document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); } });
+document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); renderSched(cur); } });
 I18N.apply();
 fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; CHECKED = !!j.checked; renderList(); const h = decodeURIComponent(location.hash.slice(1)); if (h && TEMPLES.some((x) => x.id === h)) openTemple(h); }).catch(() => { $('empty').hidden = false; $('empty').textContent = t('dr.err'); });
 </script>

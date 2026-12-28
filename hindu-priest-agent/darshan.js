@@ -8,7 +8,7 @@ function temples() {
   try { const st = fs.statSync(FILE); if (st.mtimeMs !== cache.mtime) { const j = JSON.parse(fs.readFileSync(FILE, 'utf8')); cache = { mtime: st.mtimeMs, temples: (j.temples || []).filter((t) => t && /^[a-z0-9-]{2,60}$/.test(t.id || '') && /^UC[\w-]{22}$/.test(t.channelId || '') && t.hi && t.en) }; } } catch (e) { /* फ़ाइल न हो तो खाली */ }
   return cache.temples;
 }
-const publicT = (t) => ({ id: t.id, channelId: t.channelId, hi: t.hi, en: t.en, place: t.place || {}, state: t.state || {}, deity: t.deity || '', timings: t.timings || '', channelUrl: 'https://www.youtube.com/channel/' + t.channelId, officialUrl: t.officialUrl || '', note: t.note || {} });
+const publicT = (t) => ({ id: t.id, channelId: t.channelId, hi: t.hi, en: t.en, place: t.place || {}, state: t.state || {}, deity: t.deity || '', timings: t.timings || '', schedule: t.schedule || null, channelUrl: 'https://www.youtube.com/channel/' + t.channelId, officialUrl: t.officialUrl || '', note: t.note || {} });
 const list = () => temples().map(publicT);
 async function yt(pathq) { const r = await fetch(API + pathq + '&key=' + encodeURIComponent(process.env.YOUTUBE_API_KEY), { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('youtube ' + r.status); return r.json(); }
 // चैनल का अभी चालू लाइव वीडियो। पहले uploads प्लेलिस्ट (UU...) के हाल के वीडियो और उनकी स्थिति (कुल 2 quota इकाइयाँ); न मिले तो, सीमित संख्या में, YouTube की खोज (eventType=live, 100 इकाइयाँ): कुछ चैनलों का चालू लाइव uploads में नहीं दिखता
