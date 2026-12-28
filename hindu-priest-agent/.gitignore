@@ -30,3 +30,4 @@ tools/i18n-work/
 .content/
 public/audio/uploads/
 public/img/uploads/
+.env.local

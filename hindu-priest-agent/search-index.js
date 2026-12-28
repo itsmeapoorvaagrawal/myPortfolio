@@ -2,7 +2,7 @@
 // कॉपीराइट पुस्तक (public/knowledge) से बनी सामग्री का पाठ इसमें नहीं जाता; केवल नाम।
 'use strict';
 const POOJAS = require('./public/poojas.js'), MANTRAS = require('./public/mantras.js'), AARTIS = require('./public/aartis.js'), PAN = require('./panchang.js');
-const crypto = require('crypto');
+const crypto = require('crypto'), DARSHAN = require('./darshan.js');
 // रोमन/वैकल्पिक नाम: लोग जैसा लिखते या बोलते हैं (हिंदी नाम के अलावा)। नया जोड़ना हो तो यहीं एक पंक्ति बढ़ाइए।
 const ALIASES = {
   'p.ganesh': ['ganesh pooja', 'ganesh puja', 'ganpati puja', 'ganpati', 'ganesha', 'vinayak', 'गणपति पूजा'], 'p.lakshmi': ['lakshmi puja', 'laxmi pooja', 'laxmi puja', 'diwali puja', 'diwali pooja', 'लक्ष्मी पूजा'],
@@ -43,6 +43,7 @@ function build(now) {
   festivals(now).forEach((f) => items.push({ k: 'panchang', id: 'f.' + f.hi, hi: f.hi, en: f.en, al: [f.en], pid: 'pan', dates: f.dates, ic: '📅', url: '/panchang.html' }));
   const nt = nextTithis(now);
   nt.forEach((v, idx) => { const n = pk(v.name); const key = TITHI_KEYS[idx % 15]; items.push({ k: 'panchang', id: 't.' + idx, hi: n.hi, en: n.en, al: [n.en, key].filter(Boolean), pid: 'pan', dates: { next: v.date }, tithi: true, paksha: pk(v.paksha), ic: '🌙', url: '/panchang.html' }); });
+  DARSHAN.list().forEach((d) => items.push({ k: 'darshan', id: 'dr.' + d.id, hi: d.hi, en: d.en, al: [d.en, 'live darshan', 'लाइव दर्शन'], kw: [(d.place && (d.place.hi + ' ' + d.place.en)) || '', (d.state && (d.state.hi + ' ' + d.state.en)) || ''].join(' '), sn: [(d.place && d.place.hi) || '', (d.state && d.state.hi) || ''].filter(Boolean).join(', ') + ' · LIVE', ic: '🛕', url: '/darshan.html#' + d.id }));
   items.push({ k: 'panchang', id: 'today', hi: 'आज का पंचांग', al: ['aaj ka panchang', 'today panchang', 'panchang', 'पंचांग', 'आज की तिथि', 'tithi today'], pid: 'pan0', ic: '📅', dates: {}, url: '/panchang.html', today: true });
   HELP_Q.forEach((n) => items.push({ k: 'help', id: 'h' + n, hq: 'h.q' + n, ha: 'h.a' + n, hi: '', ic: '❓', url: '#help' + n }));
   const json = JSON.stringify(items), version = crypto.createHash('sha1').update(json).digest('hex').slice(0, 10);

@@ -1,7 +1,7 @@
 // हिंदू पुजारी एजेंट: बिना किसी बाहरी पैकेज के चलने वाला सर्वर।
 // चलाने के लिए: ANTHROPIC_API_KEY सेट करें, फिर `node server.js`
-// .env.admin (gitignored): tools/admin-setup.js इसे लिखता है; पहले से सेट पर्यावरण-चर को यह बदलता नहीं
-try { require('fs').readFileSync(require('path').join(__dirname, '.env.admin'), 'utf8').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2'); }); } catch (e) { /* फ़ाइल नहीं है */ }
+// .env.admin (admin-setup लिखता है) और .env.local (आपकी अपनी चाबियाँ, जैसे YOUTUBE_API_KEY): दोनों gitignored; पहले से सेट पर्यावरण-चर को ये बदलते नहीं
+['.env.admin', '.env.local'].forEach((f) => { try { require('fs').readFileSync(require('path').join(__dirname, f), 'utf8').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2'); }); } catch (e) { /* फ़ाइल नहीं है */ } });
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,7 @@ const RAG = require('./public/rag.js');
 const TRACE = require('./trace.js');
 const PANCHANG = require('./panchang.js');
 const OBS = require('./obs.js');            // हर अनुरोध का रिकॉर्ड (केवल व्यवस्थापक देख सकता है)
-const POOJA_CFG = require('./pooja-config.js'), SEARCH_IX = require('./search-index.js'), CONTENT = require('./content-store.js'), PREVIEW = require('./content-preview.js');
+const POOJA_CFG = require('./pooja-config.js'), SEARCH_IX = require('./search-index.js'), DARSHAN = require('./darshan.js'), CONTENT = require('./content-store.js'), PREVIEW = require('./content-preview.js');
 const num0 = (x, lo, hi) => { const n = Math.round(Number(x)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
 function cleanRun(j) {   // क्लाइंट से आए रन-रिकॉर्ड की जाँच: केवल संख्याएँ और पूजा/चरण के नाम, सीमित आकार में
   if (!j || typeof j.pooja !== 'string' || !/^[a-z0-9_-]{1,40}$/i.test(j.pooja)) return null;
@@ -378,7 +378,7 @@ async function chatInner({ messages, image, state, lang }, T) {
 
 const contactHits = new Map();
 // सुंदर पते: z-acharyaji.com/privacy, /terms, /account/support (संपर्क पृष्ठ)
-const ROUTES = { '/admin': 'admin.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html', '/methodology': 'methodology.html' };
+const ROUTES = { '/admin': 'admin.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/account/support': 'contact.html', '/methodology': 'methodology.html', '/darshan': 'darshan.html' };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 const handle = async (req, res) => {
@@ -457,6 +457,14 @@ const handle = async (req, res) => {
         Object.keys(src).forEach((k) => { const v = out && typeof out[k] === 'string' ? out[k].trim().slice(0, 80) : ''; if (v && !/[A-Za-z]/.test(v) && !/[<>]/.test(v)) res2[k] = v; });
         return send(res2);
       } catch (e) { OBS.fail(e); return send({ error: 'fail' }, 502); }
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/darshan') {   // लाइव दर्शन: मंदिरों की सूची (वीडियो नहीं; वह सीधे YouTube के प्लेयर से चलता है)
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify({ temples: DARSHAN.list(), checked: !!process.env.YOUTUBE_API_KEY }));
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/darshan-live') {   // एक मंदिर का अभी का लाइव वीडियो (5 मिनट कैश)
+      const id = String(new URL(req.url, 'http://x').searchParams.get('id') || '').slice(0, 60), st = await DARSHAN.status(id);
+      if (!st) { res.writeHead(404); return res.end(); }
+      OBS.setIO({ q: id }, { live: st.live, checked: st.checked }); res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(st));
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/find-index') {   // पूरे ऐप की खोज का सूचकांक (ब्राउज़र अपने भीतर खोजता है)
       const ix = SEARCH_IX.get(); if (req.headers['if-none-match'] === '"' + ix.version + '"') { res.writeHead(304); return res.end(); }

@@ -4,7 +4,7 @@
   const t = (k, v) => (window.I18N ? I18N.t(k, v) : k), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const LOC = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN', gu: 'gu-IN', ta: 'ta-IN', te: 'te-IN' };
   const ICON = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.500 4.500" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>';
-  const CATS = [['pooja', '🪔', 's.c.pooja'], ['mantra', '📿', 's.c.mantra'], ['aarti', '🔔', 's.c.aarti'], ['panchang', '📅', 's.c.panchang'], ['help', '❓', 's.c.help']];
+  const CATS = [['pooja', '🪔', 's.c.pooja'], ['mantra', '📿', 's.c.mantra'], ['aarti', '🔔', 's.c.aarti'], ['panchang', '📅', 's.c.panchang'], ['darshan', '🛕', 's.c.darshan'], ['help', '❓', 's.c.help']];
   const POPULAR = ['गणेश पूजन', 'लक्ष्मी आरती', 'महामृत्युंजय मंत्र', 'आज की तिथि', 'दिवाली'];
   let IX = null, ixPromise = null, panel = null, opener = null, cat = '', last = { q: '', n: 0, opened: null, ask: false, sent: true }, fest = {}, timer = null, rec = null;
 
@@ -77,7 +77,7 @@
     });
     res.sort((a, b) => b.score - a.score);
     const exactTop = res.length && !res[0].fuzzy; if (res.length && res[0].viaSk && res.length <= 6) dym = localTitle(res[0].it);   // सब शब्द केवल उच्चारण से मिले (वर्तनी अलग): "क्या आप ... खोज रहे थे"
-    const filtered = cat ? res.filter((r) => r.it.k === cat) : res, order = ['pooja', 'mantra', 'aarti', 'panchang', 'help'];
+    const filtered = cat ? res.filter((r) => r.it.k === cat) : res, order = ['pooja', 'mantra', 'aarti', 'darshan', 'panchang', 'help'];
     const groups = order.map((k) => ({ k, rows: filtered.filter((r) => r.it.k === k) })).filter((g) => g.rows.length);
     loose.sort((a, b) => b.score - a.score);
     return { groups, total: filtered.length, dym, year, maybe: loose.filter((x) => x.it.k === 'pooja' || x.it.k === 'mantra').slice(0, 2).map((x) => x.it), toks, exactTop };
@@ -97,6 +97,7 @@
     if (it.k === 'pooja') sub = (it.n ? t('s.steps', { n: it.n }) + ' · ' : '') + (it.sn || '');
     else if (it.k === 'mantra') sub = (it.dn ? it.dn + ' · ' : '') + '▶ ' + t('s.listen');
     else if (it.k === 'aarti') sub = (it.sn || '') + ' · ▶ ' + t('s.listen');
+    else if (it.k === 'darshan') { sub = it.sn || ''; }
     else if (it.k === 'panchang') {
       if (it.today) { sub = fmtDate(new Date(Date.now() + 19800000).toISOString().slice(0, 10)); url = '/panchang.html'; }
       else { let d = it.dates && (year ? (fest[year] && fest[year][it.hi]) || it.dates[year] : null); if (!d && it.dates) { const ys = Object.keys(it.dates).filter((x) => x !== 'next').sort(); const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10); d = it.dates.next || ys.map((y) => it.dates[y]).find((x) => x >= today) || it.dates[ys[ys.length - 1]]; }
@@ -146,7 +147,7 @@
         + '<h3>' + esc(t('s.popular')) + '</h3><div class="sr-chips">' + POPULAR.map((x) => '<button type="button" class="sr-chip" data-q="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div><h3>' + esc(t('s.bycat')) + '</h3>' + cats + '<p class="sr-hint">' + esc(t('s.hint')) + '</p>'; return;
     }
     const r = search(q), toks = r.toks || []; last = { q, n: r.total, opened: null, ask: false, sent: false };
-    const secName = { pooja: 's.c.pooja', mantra: 's.c.mantra', aarti: 's.c.aarti', panchang: 's.c.panchang', help: 's.c.help' };
+    const secName = { pooja: 's.c.pooja', mantra: 's.c.mantra', aarti: 's.c.aarti', panchang: 's.c.panchang', darshan: 's.c.darshan', help: 's.c.help' };
     const questionLike = toks.length >= 4 || /[?？]\s*$/.test(q), askCard = '<div class="sr-ask-card"><b>' + esc(t('s.asktitle')) + '</b><p>' + esc(t('s.askbody')) + '</p><a class="sr-ask" href="/index.html#ask=' + encodeURIComponent(q.trim()) + '">💬 ' + esc(t('s.askbtn')) + '</a></div>';
     let html = '<div class="sr-count" role="status">' + esc(t('s.count', { n: r.total })) + '</div>' + cats;
     if (r.dym) html += '<p class="sr-dym">' + esc(t('s.dym')) + ' <b>' + esc(r.dym) + '</b>?</p>';

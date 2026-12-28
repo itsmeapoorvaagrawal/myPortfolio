@@ -243,3 +243,21 @@ Admin → **Content** has four pages (Aarti, Bhajan, Mantra, Pooja) to add or ed
 ## Profile: name in your language's script
 
 If the app language is Hindi, Marathi, Gujarati, Tamil or Telugu and the name, gotra or town is typed in English letters, Profile shows an editable spelling in that script (Apoorva → अपूर्वा) from `POST /api/translit` (transliteration by the AI service, rate-limited, text not stored; the request log hides the model text). Both the original and the confirmed spelling are kept in the browser (`loc` in the profile); poojas, the home greeting and AcharyaJi use the spelling in the current language, while lookups such as the Panchang town keep the original. Changing the typed text drops the old spelling. The Privacy text mentions this.
+
+## Live darshan (YouTube)
+
+Bottom-nav **Darshan** (`/darshan`) lists temples from `data/darshan.json` and plays each temple's own YouTube live stream with YouTube's official player. Nothing is downloaded, recorded, proxied or overlaid.
+
+**Add a temple:** add an entry to `data/darshan.json` (restart not needed): `id` (small English letters, digits, -), `hi`, `en`, `place`/`state` ({hi,en}), `channelId` (the `UC…` id of the temple's OFFICIAL YouTube channel), `timings` (text hint), optional `officialUrl`, `deity`. Only add a temple whose official trust runs the channel, and check that its live videos can be embedded (open one on YouTube, Share → Embed). Entries with a bad `id` or `channelId` are ignored.
+
+**How it plays.** The player is created only after the visitor presses *Watch live*, so nothing goes to YouTube before that (autoplay with a tap). With a `YOUTUBE_API_KEY` (put it in `.env.local`, which is gitignored, or set the variable) the server asks the YouTube Data API, at most once per temple per 5 minutes and about 2 quota units each, whether the channel is live now, whether that video allows embedding and whether it is marked made for kids (such videos are not embedded; a "Watch on YouTube" link is shown instead). Without a key the page falls back to YouTube's channel live embed (`embed/live_stream?channel=…`), which is not in YouTube's documented parameter list, so a key is recommended. The key never reaches the browser.
+
+**YouTube terms the feature follows** (YouTube API Services Terms, Developer Policies, Required Minimum Functionality; re-read them when they change):
+- Use the official embedded player (`youtube-nocookie.com`), unmodified, at least 200×200 (we use 16:9, full width); nothing over or in front of it; no hover/touch actions on it; one autoplaying player at a time; autoplay only after the user's tap.
+- Referer must be sent so YouTube can identify us: `referrerpolicy="strict-origin-when-cross-origin"` and the `origin` parameter.
+- Do not download, cache, store, separate audio, or play from a background player; do not charge or gate viewing; no ads or sponsorship on or around the player without YouTube's approval.
+- Show that YouTube is the source ("Video: YouTube …") and link the YouTube Terms of Service and the Google Privacy Policy; our Terms say users agree to the YouTube Terms of Service when using Live Darshan; our Privacy page discloses the YouTube/Google data collection and ads (both added in this feature and translated; have them reviewed).
+- Check embeddability and Made-for-Kids status before embedding (done when a key is set); no tracking for made-for-kids videos.
+- The temples' channels remain theirs: we link to the channel and the official site, show their timings as a hint, and a stream can be offline or removed at any time.
+
+Search (🔍) finds temples, and the Admin → Requests tab shows `darshan` requests (which temple and whether it was live).
