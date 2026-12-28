@@ -134,6 +134,7 @@
   .js-c { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } #jsBig { font:400 clamp(48px,16vw,72px)/1 var(--font-display); font-variant-numeric:tabular-nums; } #jsBig.low { color:#ff8a78; } #jsUnit { color:#FFD9A0; font:600 15px var(--font-body); }
   .js-stats { display:flex; gap:10px; max-width:440px; margin:10px auto 0; } .js-stats>div { flex:1; background:#3d1a12; border-radius:12px; padding:8px 10px; } .js-stats small { display:block; color:#c9a589; font-size:12.5px; } .js-stats b { font:600 18px var(--font-body); }
   .js-btns { display:flex; gap:10px; max-width:440px; margin:22px auto 0; width:100%; } .js-btns button { flex:1; min-height:52px; border-radius:999px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:600 16px var(--font-body); cursor:pointer; } .js-btns button.p { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
+  .js-sec { color:#d9b9a2; font:14px var(--font-body); margin-top:4px; min-height:1.4em; } .js-sec b { color:#fff; font-weight:600; }
   .js-note { color:#c9a589; font-size:12.5px; margin:14px 0 0; } .js-ok { font:600 22px var(--font-body); color:#8fe08f; margin-top:28px; } .js-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   #japaBar { display:none; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:58; align-items:center; gap:var(--space-2); padding:8px 12px; background:#2b0f09; color:#fff; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.35); font-size:.9375rem; flex-wrap:wrap; max-width:744px; margin:0 auto; }
   #japaBar > b { flex:1; min-width:120px; } #japaInfo { color:#FFD9A0; } #jiN { color:#fff; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:999px; padding:0 var(--space-3); cursor:pointer; font:600 14px var(--font-body); background:var(--saffron); color:var(--ink); } #japaBar #japaStop { background:#3d1a12; color:#fff; }
@@ -182,10 +183,8 @@
   <div id="jsRun">
     <div id="jsTitle" class="js-title"></div><div id="jsText" class="js-text"></div>
     <div class="js-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5a2a1f" stroke-width="9"/><circle id="jsArc" cx="60" cy="60" r="52" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
-      <div class="js-c"><div id="jsBig">0</div><div id="jsUnit">बार शेष</div><span id="jsPaused" class="js-chip" hidden>रुका है</span></div></div>
-    <div class="js-stats"><div><small id="jsL1"></small><b><span id="jsV1"></span> <span id="jsU1"></span></b></div><div><small id="jsL2"></small><b><span id="jsV2"></span> <span id="jsU2"></span></b></div></div>
+      <div class="js-c"><div id="jsBig">0</div><div id="jsUnit">बार शेष</div><div class="js-sec"><span id="jsSecL"></span> <b id="jsSecV"></b> <span id="jsSecU"></span></div><span id="jsPaused" class="js-chip" hidden>रुका है</span></div></div>
     <div class="js-btns"><button type="button" id="jsPause">रोकें</button><button type="button" id="jsStop" class="p">समाप्त</button></div>
-    <p class="js-note">स्क्रीन जागती रहेगी</p>
   </div>
   <div id="jsDone" hidden>
     <div class="js-ok">✔ जप संपन्न</div><div id="jsDoneTitle" class="js-title"></div>
@@ -1158,13 +1157,10 @@ function japaScreenUpdate() {
   let prog, big, unit, low;
   if (japa.target) {
     const rem = Math.max(0, japa.target - japa.count); prog = japa.count / japa.target; big = String(rem); unit = 'बार शेष'; low = rem <= 5;
-    $('jsL1').textContent = 'पूर्ण'; $('jsV1').textContent = japa.count + ' / ' + japa.target; $('jsU1').textContent = '';
-    $('jsL2').textContent = 'लगभग शेष समय';
-    if (avg) { const ms = rem * avg; if (ms < 60000) { $('jsV2').textContent = ''; $('jsU2').textContent = 'एक मिनट से कम'; } else { $('jsV2').textContent = '≈ ' + mins(ms); $('jsU2').textContent = 'मिनट'; } } else { $('jsV2').textContent = '—'; $('jsU2').textContent = ''; }
+    $('jsSecL').textContent = 'पूर्ण'; $('jsSecV').textContent = japa.count + ' / ' + japa.target; $('jsSecU').textContent = '';
   } else {
     prog = total ? 1 - Math.max(0, left) / total : 0; big = fmt(left); unit = 'शेष'; low = left <= 30000;
-    $('jsL1').textContent = 'अब तक'; $('jsV1').textContent = String(japa.count); $('jsU1').textContent = 'बार';
-    $('jsL2').textContent = 'लगभग और'; if (avg) { $('jsV2').textContent = '≈ ' + Math.max(0, Math.floor(Math.max(0, left) / avg)); $('jsU2').textContent = 'बार'; } else { $('jsV2').textContent = '—'; $('jsU2').textContent = ''; }
+    $('jsSecL').textContent = 'अब तक'; $('jsSecV').textContent = String(japa.count); $('jsSecU').textContent = 'बार';
   }
   $('jsBig').textContent = big; $('jsBig').classList.toggle('low', low); $('jsUnit').textContent = unit;
   $('jsArc').style.strokeDashoffset = String(326.73 * (1 - Math.min(1, Math.max(0, prog))));
