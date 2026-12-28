@@ -156,7 +156,7 @@
     if (r.total > shown) html += '<button type="button" class="sr-link sr-more" data-more>' + esc(t('s.more', { n: r.total })) + ' ›</button>';
     if (!r.total) { html += (r.maybe.length ? '<h3>' + esc(t('s.maybe')) + '</h3><div class="sr-list">' + r.maybe.map((it) => rowHtml({ it }, [], null)).join('') + '</div>' : '<p class="sr-none">' + esc(t('s.none')) + '</p>') + askCard + '<p class="sr-hint"><a href="/account/support">' + esc(t('s.contact')) + '</a></p>'; }
     else if (questionLike) html += askCard;
-    if (r.year) html += '<p class="sr-hint">' + esc(t('s.datenote')) + ' <a href="/methodology">' + esc(t('s.method')) + ' ›</a></p>';
+    if (r.year) html += '<p class="sr-hint">' + esc(t('s.datenote')) + '</p>';
     body.innerHTML = html;
   }
   function initMic(d) {
