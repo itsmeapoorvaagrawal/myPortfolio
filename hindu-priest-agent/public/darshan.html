@@ -86,7 +86,13 @@ const fol = () => (AN ? AN.getPrefs().dar.temples : []);
 const aname = (a) => L(a.label), imgOf = (x) => 'img/temples/' + encodeURIComponent(x.id) + '.jpg';
 const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
 const hasAarti = (x) => !!(x.schedule && (x.schedule.groups || []).some((g) => (g.rows || []).some(DT.isAarti)));
-const nextOf = (x) => DT.next(x);
+// "अभी चल रही" आरती तभी जब स्ट्रीम सच में लाइव हो (जाँच के बाद); वरना अगली आने वाली आरती
+const nextOf = (x) => {
+  const n = DT.next(x); if (!n || n.state !== 'now') return n;
+  const st = STATUS[x.id]; if (st && st.live === true) return n;
+  const q = DT.nowIST(), up = DT.aartis(x, q.dow).find((a) => a.start > q.min);
+  return up ? { item: up, state: 'next', in: up.start - q.min } : null;
+};
 function nextLine(x) {
   const n = nextOf(x);
   if (n) return n.state === 'now' ? t('dd.nowrun') + ' · ' + aname(n.item) : t('dd.next') + ': ' + aname(n.item) + ' ' + DT.fmt(n.item.start);
@@ -128,7 +134,7 @@ async function ensureStatus(x) {
   catch (e) { STATUS[x.id] = { live: null, at: Date.now() - 240000 }; }   // विफल रहे तो जल्द दोबारा कोशिश
   return STATUS[x.id];
 }
-async function refreshStatus() { await Promise.all(TEMPLES.map(ensureStatus)); if (!cur) renderList(); }
+async function refreshStatus() { await Promise.all(TEMPLES.map(ensureStatus)); if (!cur) renderList(); else paintNext(); }
 document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-open]'), bl = e.target.closest('[data-bell]'), f = e.target.closest('[data-f]');
   if (o) openTemple(o.dataset.open); if (bl) { toggleFollow(bl.dataset.bell); renderList(); } if (f) { filt = f.dataset.f; renderList(); }

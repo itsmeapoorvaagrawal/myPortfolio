@@ -32,7 +32,7 @@ I18N.apply();
 const AN = AcharyaNotify, DT = DarshanTimes, $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v);
 const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const L = (o) => { const l = I18N.lang(); return (o && (l === 'hi' || l === 'mr' ? o.hi || o.en : o.en || o.hi)) || ''; };
-let TEMPLES = [], filt = 'all';
+let TEMPLES = [], filt = 'all'; const STATUS = {};
 const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
 function paint() {
   const F = AN.getPrefs().dar.temples, PRE = AN.getPrefs().dar.pre || [], n = DT.nowIST(), rows = [];
@@ -42,10 +42,10 @@ function paint() {
   if (!rows.length) { $('list').innerHTML = '<p class="empty">' + esc(t(filt === 'fol' && !F.length ? 'dd.empty.fol' : 'dd.none.today')) + '</p>'; return; }
   $('list').innerHTML = rows.map(({ x, a }) => {
     const end = a.end != null ? a.end : a.start + 15, st = n.min >= end ? 'done' : n.min >= a.start ? 'now' : 'next';
-    const sub = st === 'done' ? t('dd.done') : st === 'now' ? t('dd.nowrun') : t('dd.in', { t: cd(a.start - n.min) });
+    const sl = STATUS[x.id], sub = st === 'done' ? t('dd.done') : st === 'now' ? (!sl ? t('dd.checking') : sl.live === true ? t('dd.live') : sl.live === false ? t('dd.notlive') : t('dd.unchecked')) : t('dd.in', { t: cd(a.start - n.min) });
     const pre = PRE.includes(x.id);
-    return '<div class="item" style="align-items:center;' + (st === 'done' ? 'opacity:.55;' : '') + (st === 'now' ? 'border-color:var(--kumkum);' : '') + '"><span style="width:74px;flex:none;font-weight:700;font-size:14px;text-align:right">' + esc(DT.fmt(a.start)) + '</span>' +
-      '<a href="darshan.html#' + esc(x.id) + '" style="flex:1;color:inherit;text-decoration:none"><b>' + esc(L({ hi: x.hi, en: x.en }) + ' · ' + L(a.label)) + '</b><small>' + (st === 'now' ? '<b style="display:inline;color:var(--kumkum)">' + esc(sub) + '</b>' : esc(sub)) + '</small></a>' +
+    return '<div class="item" style="align-items:center;' + (st === 'done' ? 'opacity:.55;' : '') + (st === 'now' && sl && sl.live === true ? 'border-color:var(--kumkum);' : '') + '"><span style="width:74px;flex:none;font-weight:700;font-size:14px;text-align:right">' + esc(DT.fmt(a.start)) + '</span>' +
+      '<a href="darshan.html#' + esc(x.id) + '" style="flex:1;color:inherit;text-decoration:none"><b>' + esc(L({ hi: x.hi, en: x.en }) + ' · ' + L(a.label)) + '</b><small>' + (st === 'now' && sl && sl.live === true ? '<b style="display:inline;color:var(--kumkum)">' + esc(sub) + '</b>' : esc(sub)) + '</small></a>' +
       (st === 'done' ? '' : '<button type="button" class="chip" data-pre="' + esc(x.id) + '" aria-pressed="' + pre + '" aria-label="' + esc(t(pre ? 'dd.pre.on' : 'dd.pre')) + '" style="margin:0">⏰</button>') + '</div>';
   }).join('');
 }
@@ -55,5 +55,11 @@ document.addEventListener('click', (e) => {
   if (p) { const Q = AN.getPrefs(), a = Q.dar.pre = Q.dar.pre || [], i = a.indexOf(p.dataset.pre); if (i >= 0) a.splice(i, 1); else { a.push(p.dataset.pre); Q.dar.preSince = Date.now(); } AN.setPrefs(Q); if (a.length && AN.permission() === 'default') AN.askPermission(); AN.tick(); paint(); }
 });
 document.addEventListener('langchange', paint); setInterval(() => { if (!document.hidden) paint(); }, 30000);
-fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; paint(); }).catch(() => { $('list').innerHTML = '<p class="empty">' + esc(t('dr.err')) + '</p>'; });
+async function check() {   // जिन मंदिरों की आरती का समय अभी है, उनकी स्थिति जाँचकर ही "लाइव" कहना
+  const n = DT.nowIST(), ids = new Set(); TEMPLES.forEach((x) => DT.aartis(x, n.dow).forEach((a) => { if (n.min >= a.start && n.min < (a.end != null ? a.end : a.start + 15)) ids.add(x.id); }));
+  await Promise.all([...ids].map(async (id) => { const o = STATUS[id]; if (o && Date.now() - o.at < 290000) return; try { const j = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(id))).json(); STATUS[id] = { live: j.live === true ? true : j.live === false ? false : null, at: Date.now() }; } catch (e) { STATUS[id] = { live: null, at: Date.now() - 240000 }; } }));
+  paint();
+}
+setInterval(() => { if (!document.hidden) check(); }, 60000);
+fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; paint(); check(); }).catch(() => { $('list').innerHTML = '<p class="empty">' + esc(t('dr.err')) + '</p>'; });
 </script>
