@@ -65,7 +65,9 @@
     ctx.font = weight + ' ' + to + 'px ' + FONT; return { size: to, lines: wrap(ctx, text, maxW) };
   }
   function draw(canvas, th, o) {
-    const W = 1080, H = 1920, st = styleOf(th, o.style), ctx = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
+    const W = 1080, H = 1920, ctx = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
+    const dei = deityOf(o.style); if (dei) { drawPhoto(ctx, W, H, dei, th, o); return; }
+    const st = styleOf(th, typeof o.style === 'number' ? o.style : 0);
     const g = ctx.createLinearGradient(0, 0, W * 0.4, H); st.bg.forEach((c, i) => g.addColorStop(i / (st.bg.length - 1), c)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     const rg = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 760); rg.addColorStop(0, st.glow); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = st.soft; ctx.globalAlpha = 0.35; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108); ctx.globalAlpha = 1;
@@ -81,13 +83,40 @@
     let y = Math.max(300, (H - total) / 2 - 20);
     blocks.forEach((b) => { ctx.fillStyle = b.color; ctx.font = (b.k === 'v' ? '400 ' : (deep ? '600 ' : '700 ')) + b.size + 'px ' + FONT; b.lines.forEach((ln) => { y += b.size * 1.5; ctx.fillText(ln, W / 2, y - b.size * 0.3); }); y += b.k === 'v' ? 50 : 0; });
     if (o.src && th.src) { ctx.fillStyle = st.soft; ctx.font = '600 42px ' + FONT; ctx.fillText('— ' + th.src, W / 2, y + 70); }
-    if (o.logo) {   // आचार्य जी का लोगो (सफ़ेद गोले में) + नाम
-      const cx = W / 2, cy = H - 262, r = 86;
-      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = st.soft; ctx.globalAlpha = 0.9; ctx.stroke(); ctx.globalAlpha = 1; ctx.clip();
-      if (LOGO.complete && LOGO.naturalWidth) ctx.drawImage(LOGO, cx - r + 8, cy - r + 8, (r - 8) * 2, (r - 8) * 2); ctx.restore();
-      ctx.fillStyle = st.soft; ctx.font = '600 44px ' + FONT; ctx.fillText('आचार्य जी', W / 2, H - 110);
-    }
+    if (o.logo) logoBlock(ctx, W, st.soft, H - 262, 86, H - 110, 44);
   }
+  // आचार्य जी का लोगो (सफ़ेद गोले में) + नाम
+  function logoBlock(ctx, W, soft, cy, r, nameY, size) {
+    const cx = W / 2; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = soft; ctx.globalAlpha = 0.9; ctx.stroke(); ctx.globalAlpha = 1; ctx.clip();
+    if (LOGO.complete && LOGO.naturalWidth) ctx.drawImage(LOGO, cx - r + 8, cy - r + 8, (r - 8) * 2, (r - 8) * 2); ctx.restore();
+    ctx.fillStyle = soft; ctx.font = '600 ' + size + 'px ' + FONT; ctx.fillText('आचार्य जी', cx, nameY);
+  }
+  // देवता की तस्वीर वाले स्टाइल: फ़ोटो पूरी पृष्ठभूमि; पाठ नीचे के गहरे परदे पर ताकि देवता का मुख न ढके
+  function drawPhoto(ctx, W, H, d, th, o) {
+    const iw = d.img.naturalWidth, ih = d.img.naturalHeight, sc = Math.max(W / iw, H / ih), w = iw * sc, h = ih * sc; ctx.drawImage(d.img, (W - w) / 2, (H - h) / 2, w, h);
+    let g = ctx.createLinearGradient(0, 0, 0, 340); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 340);
+    g = ctx.createLinearGradient(0, H * 0.4, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,.9)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.4, W, H * 0.6);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    if (o.date && o.dateLine) { ctx.fillStyle = '#fff'; ctx.font = '700 60px ' + FONT; ctx.fillText(o.dateLine, W / 2, 150); }
+    const deep = o.tone === 'deep', text = deep ? th.deep : th.simple, q = deep ? fit(ctx, text, 900, 400, 60, 36, '600') : fit(ctx, text, 900, 430, 80, 46, '700');
+    const showSrc = o.src && th.src; let y = (showSrc ? 1470 : 1540) - q.lines.length * q.size * 1.5;
+    ctx.fillStyle = '#fff'; ctx.font = (deep ? '600 ' : '700 ') + q.size + 'px ' + FONT; q.lines.forEach((ln) => { y += q.size * 1.5; ctx.fillText(ln, W / 2, y - q.size * 0.3); });
+    if (showSrc) { ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '600 40px ' + FONT; ctx.fillText('— ' + th.src, W / 2, y + 62); }
+    if (o.logo) logoBlock(ctx, W, 'rgba(255,255,255,.9)', H - 205, 62, H - 92, 38);
+    if (o.src && d.credit) { ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '400 24px ' + FONT; ctx.fillText(t('dd.photo', { c: d.credit }), W / 2, H - 36); }
+  }
+  // देवता की तस्वीरें: img/deities/manifest.json में दर्ज और सच में मौजूद फ़ाइलें ही दिखती हैं (आज के वार वाले पहले)
+  let DEI = null;
+  async function deities() {
+    if (DEI) return DEI; DEI = [];
+    try {
+      const m = await (await fetch('img/deities/manifest.json')).json(), wd = new Date().getDay();
+      const items = await Promise.all((m.deities || []).map((d) => new Promise((res) => { const im = new Image(); im.onload = () => res(Object.assign({}, d, { img: im })); im.onerror = () => res(null); im.src = 'img/deities/' + d.file; })));
+      DEI = items.filter(Boolean).sort((a, b) => (b.days || []).includes(wd) - (a.days || []).includes(wd));
+    } catch (e) { /* कोई तस्वीर नहीं: सिर्फ़ रंग वाले स्टाइल */ }
+    return DEI;
+  }
+  const deityOf = (key) => (typeof key === 'string' && key.startsWith('d:') ? (DEI || []).find((d) => 'd:' + d.id === key) : null);
   const LOGO = new Image(); LOGO.src = 'icons/logo.png';
   async function fonts() { try { if (!LOGO.complete) await new Promise((r) => { LOGO.onload = LOGO.onerror = r; }); await Promise.all(['400 40px "Tiro Devanagari Hindi"', '600 40px "Mukta"', '700 40px "Mukta"'].map((f) => document.fonts.load(f, 'अआॐ कख'))); } catch (e) { /* ignore */ } }
 
@@ -103,16 +132,17 @@
     ov.addEventListener('click', (e) => {
       if (e.target === ov || e.target.closest('[data-x]')) close();
       const s = e.target.closest('[data-st]'), tg = e.target.closest('[data-tg]'), tn = e.target.closest('[data-tn]'), go = e.target.closest('[data-go]');
-      if (s) { OPT.style = +s.dataset.st; refresh(); } if (tg) { OPT[tg.dataset.tg] = !OPT[tg.dataset.tg]; refresh(); } if (tn) { tone = tn.dataset.tn; wr(KT, tone); refresh(); paint(); }
+      if (s) { OPT.style = /^\d+$/.test(s.dataset.st) ? +s.dataset.st : s.dataset.st; refresh(); } if (tg) { OPT[tg.dataset.tg] = !OPT[tg.dataset.tg]; refresh(); } if (tn) { tone = tn.dataset.tn; wr(KT, tone); refresh(); paint(); }
       if (go) act(go.dataset.go);
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov && !ov.hidden) close(); });
   }
   async function refresh() {
-    wr(KO, OPT); const th = cur(); if (!th || !ov) return; await fonts();
+    wr(KO, OPT); const th = cur(); if (!th || !ov) return; await fonts(); const dl = await deities(); if (typeof OPT.style === 'string' && !deityOf(OPT.style)) OPT.style = 0;
     ov.querySelector('#thSh').textContent = t('th.make'); ov.querySelector('.th-hint').textContent = t('th.size');
     ov.querySelector('[data-l=style]').textContent = t('th.style'); ov.querySelector('[data-l=tone]').textContent = t('th.simple') + ' / ' + t('th.deep'); ov.querySelector('[data-l=show]').textContent = t('th.show');
-    ov.querySelector('.th-sw').innerHTML = STYLES.concat(th.color ? [themed(th.color)] : []).map((s, i) => '<button type="button" data-st="' + i + '" aria-pressed="' + (OPT.style === i) + '" aria-label="' + (i + 1) + '" style="background:linear-gradient(160deg,' + s.bg[0] + ',' + s.bg[s.bg.length - 1] + ')"></button>').join('');
+    ov.querySelector('.th-sw').innerHTML = STYLES.concat(th.color ? [themed(th.color)] : []).map((s, i) => '<button type="button" data-st="' + i + '" aria-pressed="' + (OPT.style === i) + '" aria-label="' + (i + 1) + '" style="background:linear-gradient(160deg,' + s.bg[0] + ',' + s.bg[s.bg.length - 1] + ')"></button>').join('') +
+      dl.map((d) => '<button type="button" data-st="d:' + esc(d.id) + '" aria-pressed="' + (OPT.style === 'd:' + d.id) + '" aria-label="' + esc(d[I18N.lang() === 'en' ? 'en' : 'hi'] || d.id) + '" title="' + esc(d[I18N.lang() === 'en' ? 'en' : 'hi'] || d.id) + '" style="background:url(img/deities/' + encodeURIComponent(d.file) + ') center/cover"></button>').join('');
     const one = th.deep === th.simple; ov.querySelector('[data-l=tone]').hidden = one; ov.querySelector('#thTone').hidden = one;
     ov.querySelector('#thTone').innerHTML = ['simple', 'deep'].map((k) => '<button type="button" class="chip" data-tn="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('');
     ov.querySelector('#thShow').innerHTML = [['date', 'th.s.date'], ['src', 'th.s.src'], ['logo', 'th.s.logo']].map(([k, l]) => '<button type="button" class="chip" data-tg="' + k + '" aria-pressed="' + !!OPT[k] + '">' + esc(t(l)) + '</button>').join('');
