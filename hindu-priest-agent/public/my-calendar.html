@@ -19,6 +19,7 @@
 <header class="sh-top"><div class="sh-in"><a class="sh-btn" href="notifications.html" aria-label="Back" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="nc.title">My calendar</h1></div></header>
 <main class="sh-fill">
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="cal" aria-selected="true" data-i18n="nc.tab.cal">Calendar</button><button type="button" role="tab" data-tab="list" aria-selected="false" data-i18n="nc.tab.list">My reminders</button></div>
+  <button type="button" class="addtop" id="fab" data-i18n="nc.add">+ Reminder</button>
   <section id="vCal">
     <div class="mnav"><button type="button" class="sh-btn" id="prev" aria-label="Previous month">‹</button><h2 id="mt"></h2><button type="button" class="sh-btn" id="next" aria-label="Next month">›</button></div>
     <div class="cal" id="grid"></div>
@@ -34,7 +35,6 @@
     <p class="help" style="margin:0" data-i18n="nc.local">Your reminders stay on this device only.</p></section>
   </section>
 </main>
-<button type="button" class="fab" id="fab" data-i18n="nc.add">+ Reminder</button>
 <div class="sheetbg" id="sbg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh2"><h2 id="sh2"></h2>
   <div class="field"><label for="fn" data-i18n="nc.name">Name</label><input type="text" id="fn" maxlength="60"></div>
   <div class="field"><label data-i18n="nc.type">Type</label><div id="ftype"></div></div>

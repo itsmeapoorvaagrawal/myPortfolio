@@ -61,3 +61,5 @@ input[type=time],input[type=date],select.fld{min-height:40px;padding:0 var(--spa
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
 
 main{padding-bottom:88px}.set{flex-wrap:wrap}.set .tx{flex:1 1 150px}.set .tms{order:3;flex-basis:100%;display:flex;gap:var(--space-2);flex-wrap:wrap;padding-left:48px}
+
+.addtop{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:0 0 var(--space-3);border:0;border-radius:var(--radius-md);background:var(--kumkum);color:#fff;font:700 16px var(--font-body,sans-serif);box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
