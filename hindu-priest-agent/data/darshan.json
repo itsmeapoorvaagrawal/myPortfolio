@@ -581,6 +581,22 @@
    "channelId": "UCFYQr1l7ereS27SrLJ8bBtw",
    "channelTitle": "Shri Mata Vaishno Devi Shrine Board",
    "deity": ""
+  },
+  {
+   "id": "siddhivinayak",
+   "hi": "सिद्धिविनायक मंदिर",
+   "en": "Siddhivinayak Temple",
+   "place": {
+    "hi": "प्रभादेवी, मुंबई",
+    "en": "Prabhadevi, Mumbai"
+   },
+   "state": {
+    "hi": "महाराष्ट्र",
+    "en": "Maharashtra"
+   },
+   "channelId": "UCF9FdiMBENIbM6jb44zWmCQ",
+   "channelTitle": "Shree Siddhivinayak Ganapati Temple Trust",
+   "deity": ""
   }
  ]
 }
