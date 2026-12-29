@@ -22,7 +22,7 @@
   const DEF = () => ({
     pan: { on: false, time: '06:30' }, rahu: { on: false }, vrat: { on: false }, fest: { on: false },
     pooja: { on: false, time: '07:00' }, aarti: { on: false, am: '06:45', pm: '19:00' }, jaap: { on: false, time: '05:30' },
-    dar: { on: false, temples: [] }, quiet: { on: true, from: '22:00', to: '05:00' },
+    dar: { on: false, temples: [], pre: [] }, quiet: { on: true, from: '22:00', to: '05:00' },
   });
   const getPrefs = () => { const d = DEF(), s = read(K.prefs, {}); Object.keys(d).forEach((k) => { d[k] = Object.assign(d[k], s[k] || {}); }); return d; };
   const setPrefs = (p) => { write(K.prefs, p); document.dispatchEvent(new CustomEvent('notifychange')); };
@@ -96,8 +96,27 @@
   }
 
   // ---- अगले दिनों की सूचनाओं की सूची ----
+  // आरती से 10 मिनट पहले: मंदिर की समय-सारणी (/api/darshan) और darshan-times.js से (समय IST में)
+  let TLIST = null, DTP = null;
+  const loadDT = () => (root.DarshanTimes ? Promise.resolve(root.DarshanTimes) : DTP || (DTP = new Promise((res) => { const e = document.createElement('script'); e.src = 'darshan-times.js'; e.onload = () => res(root.DarshanTimes); e.onerror = () => res(null); document.head.appendChild(e); })));
+  async function preItems(P, from, to, items) {
+    if (!P.dar.pre || !P.dar.pre.length) return;
+    const DT = await loadDT(); if (!DT) return;
+    if (!TLIST) TLIST = (await (await fetch('/api/darshan')).json()).temples || [];
+    for (let d = new Date(from.getFullYear(), from.getMonth(), from.getDate()); d <= to; d = addDays(d, 1)) {
+      const dow = d.getDay(), day = ymd(d);
+      P.dar.pre.forEach((id) => {
+        const tp = TLIST.find((x) => x.id === id); if (!tp) return;
+        DT.aartis(tp, dow).forEach((a) => {
+          const ts = DT.ts(day, a.start - 10), nm = L({ hi: tp.hi, en: tp.en }) + ' · ' + L(a.label);
+          if (P.dar.preSince && ts < P.dar.preSince) return;
+          items.push({ id: 'dpre:' + id + ':' + day + ':' + a.start, ts, cat: 'dar', title: nm, body: t('dd.pre.b'), href: 'darshan.html#' + id });
+        });
+      });
+    }
+  }
   async function build(from, to) {
-    const P = getPrefs(), items = [], R = getRem();
+    const P = getPrefs(), R = getRem(), items = [];
     const add = (cat, key, ts, title, body, href, since) => { if (since && ts < since) return; items.push({ id: cat + ':' + key + ':' + ymd(new Date(ts)), ts, cat, title, body, href }); };
     const today = addDays(new Date(), 0);
     for (let d = new Date(from.getFullYear(), from.getMonth(), from.getDate()); d <= to; d = addDays(d, 1)) {
@@ -136,6 +155,7 @@
         if (r.lead === 1) { const p = addDays(d, -1); if (p >= from && p <= to) add('rem', r.id + 'b', at(p, time), r.name, t('nm.rem.1', { time: hm(at(d, time)) }), PAGE.rem + '#' + s, r.created); }
       });
     }
+    await preItems(P, from, to, items).catch(() => {});
     return items.sort((a, b) => a.ts - b.ts);
   }
 

@@ -67,6 +67,21 @@ S = {
 'nc.rahu.btn':('Remind before Rahu Kaal','राहुकाल से पहले याद दिलाएँ'),'nc.rahu.on':('Rahu Kaal reminder is on','राहुकाल की याद चालू है'),
 'nd.follow':('Tell me when live','लाइव होने पर बताएँ'),'nd.following':('Following','फ़ॉलो कर रहे हैं'),
 'nc.on':('On','चालू'),'nc.off':('Off','बंद'),
+'dd.f.all':('All {n}','सभी {n}'),'dd.f.live':('Live now {n}','अभी लाइव {n}'),'dd.f.fol':('Following {n}','फ़ॉलो किए {n}'),'dd.f.state':('State','राज्य'),'dd.f.states':('All states','सभी राज्य'),
+'dd.next':('Next aarti','अगली आरती'),'dd.next.fol':('Next aarti at temples you follow','अगली आरती, आपके फ़ॉलो किए मंदिरों में'),'dd.next.all':('Next aarti today','आज की अगली आरती'),
+'dd.in':('in {t}','{t} में'),'dd.hm':('{h} h {m} min','{h} घं {m} मि'),'dd.m':('{m} min','{m} मि'),'dd.now':('Now','अभी'),'dd.nowrun':('Aarti is on now','आरती अभी चल रही है'),
+'dd.live':('LIVE','लाइव'),'dd.notlive':('Not live right now','अभी लाइव नहीं'),'dd.unchecked':('Not checked','जाँच नहीं हुई'),
+'dd.livesec':('Live now','अभी लाइव'),'dd.all':('All temples','सभी मंदिर'),
+'dd.nonext':('No more aartis today','आज और आरती नहीं'),'dd.nosched':('Timings not published yet','समय अभी उपलब्ध नहीं'),
+'dd.today':('All aartis today','आज की सभी आरतियाँ'),'dd.done':('Done','बीत गई'),
+'dd.pre':('Remind me 10 min before aarti','आरती से 10 मिनट पहले याद दिलाएँ'),'dd.pre.on':('Reminder on, 10 min before','10 मिनट पहले की याद चालू'),
+'dd.photo':('Photo: {c}','फ़ोटो: {c}'),
+'dd.ist':('Times are in Indian time (IST).','समय भारतीय समय (IST) में हैं।'),
+'dd.tnote':('All times come from each temple\'s own page and can change.','सभी समय हर मंदिर के अपने पेज से हैं और बदल सकते हैं।'),
+'dd.pre.b':('Starts in 10 minutes','10 मिनट में शुरू'),
+'dd.empty.fol':('You are not following any temple yet. Tap the bell on a temple.','अभी कोई मंदिर फ़ॉलो नहीं किया। मंदिर पर घंटी दबाएँ।'),
+'dd.none.today':('No aarti timings available for these temples.','इन मंदिरों के आरती समय उपलब्ध नहीं।'),
+'dd.hours':('Hours','समय'),
 }
 p='public/i18n.js'; s=open(p,encoding='utf-8').read()
 def ins(s, lang_idx, marker_val):
@@ -75,7 +90,7 @@ def ins(s, lang_idx, marker_val):
     block=''.join('      %s: %s,\n'%(json.dumps(k),json.dumps(v[lang_idx],ensure_ascii=False)) for k,v in S.items())
     start=s.index(m)+len(m)
     # remove any previous insertion
-    old=re.compile(r'(      "(?:nt|ns|nm|nv|nc|sg|nd)\.[^"]+": .*\n)+')
+    old=re.compile(r'(      "(?:nt|ns|nm|nv|nc|sg|nd|dd)\.[^"]+": .*\n)+')
     mm=old.match(s,start)
     if mm: s=s[:start]+s[mm.end():]
     return s[:start]+block+s[start:]

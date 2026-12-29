@@ -31,6 +31,24 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
 .vmeta a{color:inherit}.vmeta{font-size:13.5px;line-height:22px;color:var(--ink-soft,#7B4B3A);margin:8px 2px}
 .ytb{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink,#3A130C)}.ytb i{display:inline-block;width:22px;height:15px;border-radius:4px;background:#f00;position:relative}.ytb i:after{content:"";position:absolute;left:8px;top:3.5px;border-left:7px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
 #vsched .sc{border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:12px 14px;margin:0 0 12px}#vsched h3{margin:0 0 6px;font:400 18px/26px var(--font-display,serif)}#vsched h4{margin:10px 0 2px;font:700 12px/16px var(--font-body,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft,#7B4B3A)}#vsched table{width:100%;border-collapse:collapse;font-size:14.5px}#vsched table,#vsched tr,#vsched td{border:0;background:transparent}#vsched td{padding:5px 0;border-bottom:1px dashed var(--line,#F0CFA6);vertical-align:top}#vsched td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}#vsched .sn{font-size:12.5px;color:var(--ink-soft,#7B4B3A);margin:8px 0 0;line-height:19px}
+
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.fchip{min-height:38px;padding:0 13px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:var(--surface-200,#fff);color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--saffron,#F28C28);border-color:var(--saffron,#F28C28);color:var(--on-saffron,#3A130C)}
+select.fsel{min-height:38px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:var(--surface-200,#fff);color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);padding:0 10px}
+.nxt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:16px;background:#A4161A;color:#fff;text-align:left;font:inherit;cursor:pointer}
+div.nxt{cursor:default}.nxt small{display:block;opacity:.88;font-size:12.5px;line-height:18px}.nxt b{display:block;font:600 16px/22px var(--font-body,sans-serif)}.nxt .cd{font:800 20px/24px var(--font-body,sans-serif);text-align:right;white-space:nowrap}
+.hd2{margin:14px 2px 6px;font:700 12.5px/18px var(--font-body,sans-serif);letter-spacing:.04em;color:var(--ink-soft,#7B4B3A)}
+.lvrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 0 6px}.lvc{flex:none;width:132px;border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:6px;text-align:center;font:600 13px/18px var(--font-body,sans-serif);color:inherit;cursor:pointer}
+.lvc .th{width:100%;height:58px;margin-bottom:4px}
+.th{position:relative;flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#F28C28,#A4161A);display:grid;place-items:center;font-size:24px;overflow:hidden}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc2{display:flex;gap:6px;align-items:stretch;margin:0 0 10px}.tc2 .tmain{display:flex;gap:12px;align-items:center;flex:1;min-width:0;text-align:left;border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:10px 12px;cursor:pointer;color:inherit;font:inherit;min-height:72px}
+.tc2 .tmain:hover,.tc2 .tmain:focus-visible{background:var(--surface-300,#FFE9CF)}.tc2 b{display:block;font:400 18px/26px var(--font-display,serif)}.tc2 small{display:block;color:var(--ink-soft,#7B4B3A);font-size:13.5px;line-height:20px}
+.tc2 .tx{min-width:0;flex:1}.bell{flex:none;width:46px;border:1px solid var(--border-strong,#A9714A);border-radius:14px;background:var(--surface-200,#fff);color:var(--ink,#3A130C);font-size:19px;cursor:pointer}.bell[aria-pressed="true"]{background:var(--saffron,#F28C28);border-color:var(--saffron,#F28C28)}
+.lv{display:inline-block;background:#A4161A;color:#fff;font:800 10.5px/16px var(--font-body,sans-serif);padding:1px 7px;border-radius:6px;letter-spacing:.04em}.nl{display:inline-block;background:var(--surface-300,#FFE9CF);color:var(--ink-soft,#7B4B3A);font:700 11px/16px var(--font-body,sans-serif);padding:1px 7px;border-radius:6px}
+.alink{display:block;text-align:center;margin:4px 0 12px;font-weight:600;color:var(--kumkum,#A4161A)}
+.credit{font-size:12px;color:var(--ink-soft,#7B4B3A);margin:2px 2px 6px}
+.vposter.img{background-size:cover;background-position:center}
 </style>
 </head>
 <body>
@@ -42,10 +60,12 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
   <h2 id="vname" style="margin:0 0 6px;font:400 22px/30px var(--font-display,serif)"></h2>
   <div class="vframe" id="vframe"></div>
   <div class="vmeta" id="vmeta" aria-live="polite"></div>
+  <div id="vnext"></div>
   <div id="vfollow" style="margin:8px 0"></div>
+  <div id="vcredit" class="credit"></div>
   <div id="vsched"></div>
 </section>
-<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
+<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div class="fchips" id="filters"></div><div id="nextcard" aria-live="polite"></div><div id="livestrip"></div><a class="alink" href="darshan-aarti.html" id="todaylink"></a><div class="hd2" id="allhd"></div><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
 <p class="meta" style="margin-top:14px"><span data-i18n="dr.notice"></span></p>
 <p class="meta"><span class="ytb"><i aria-hidden="true"></i><span data-i18n="dr.src">Video: YouTube</span></span> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.tos">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.privacy">Google Privacy Policy</a></p>
 </main>
@@ -53,6 +73,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 8px;box-sizing:border-box}
 <script src="i18n.js"></script>
 <script src="help.js"></script>
 <script src="search.js"></script>
+<script src="darshan-times.js"></script>
 <script src="notify.js"></script>
 <script>
 const $ = (id) => document.getElementById(id), t = (k, v) => I18N.t(k, v), esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -60,19 +81,76 @@ let TEMPLES = [], CHECKED = false, cur = null;
 const L = (o) => { const l = I18N.lang(); return (o && (l === 'hi' || l === 'mr' ? o.hi || o.en : o.en || o.hi)) || ''; };
 const tname = (x) => L({ hi: x.hi, en: x.en });
 const sub = (x) => [L(x.place), L(x.state)].filter(Boolean).join(', ');
-function renderList() {
-  const q = $('q').value.trim().toLowerCase(), rows = TEMPLES.filter((x) => !q || (x.hi + ' ' + x.en + ' ' + JSON.stringify(x.place) + ' ' + JSON.stringify(x.state)).toLowerCase().includes(q));
-  $('list').innerHTML = rows.map((x) => '<button type="button" class="tc" data-id="' + esc(x.id) + '"><span><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + (x.timings ? ' · ' + esc(x.timings) : '') + '</small></span><span class="go" aria-hidden="true">›</span></button>').join('');
-  $('empty').hidden = TEMPLES.length > 0; if (TEMPLES.length && !rows.length) { $('list').innerHTML = '<p class="meta">' + esc(t('dr.none')) + '</p>'; }
-  document.querySelectorAll('.tc').forEach((b) => { b.onclick = () => openTemple(b.dataset.id); });
+const DT = window.DarshanTimes, AN = window.AcharyaNotify, STATUS = {};
+let filt = 'all', stSel = '';
+const fol = () => (AN ? AN.getPrefs().dar.temples : []);
+const aname = (a) => L(a.label), imgOf = (x) => 'img/temples/' + encodeURIComponent(x.id) + '.jpg';
+const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
+const hasAarti = (x) => !!(x.schedule && (x.schedule.groups || []).some((g) => (g.rows || []).some(DT.isAarti)));
+const nextOf = (x) => DT.next(x);
+function nextLine(x) {
+  const n = nextOf(x);
+  if (n) return n.state === 'now' ? t('dd.nowrun') + ' · ' + aname(n.item) : t('dd.next') + ': ' + aname(n.item) + ' ' + DT.fmt(n.item.start);
+  if (hasAarti(x)) return t('dd.nonext');
+  return x.timings ? t('dd.hours') + ': ' + x.timings : t('dd.nosched');
 }
+const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + esc(t('dd.live')) + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : '<span class="nl">' + esc(t('dd.unchecked')) + '</span>'; };
+const thumb = (x) => '<span class="th" aria-hidden="true">🛕<img src="' + imgOf(x) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
+function bestNext(list) {
+  let best = null;
+  list.forEach((x) => { const n = nextOf(x); if (!n) return; const k = n.state === 'now' ? -1 : n.in; if (!best || k < best.k) best = { k, x, n }; });
+  return best;
+}
+function renderList() {
+  const q = $('q').value.trim().toLowerCase(), F = fol(), states = [...new Set(TEMPLES.map((x) => L(x.state)).filter(Boolean))];
+  const base = TEMPLES.filter((x) => !q || (x.hi + ' ' + x.en + ' ' + JSON.stringify(x.place) + ' ' + JSON.stringify(x.state)).toLowerCase().includes(q));
+  const nLive = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true).length, nFol = TEMPLES.filter((x) => F.includes(x.id)).length;
+  if (stSel && !states.includes(stSel)) stSel = '';
+  const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true) && (!stSel || L(x.state) === stSel));
+  $('filters').innerHTML = [['all', t('dd.f.all', { n: TEMPLES.length })], ['live', '🔴 ' + t('dd.f.live', { n: nLive })], ['fol', '🔔 ' + t('dd.f.fol', { n: nFol })]].map(([k, l]) => '<button type="button" class="fchip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('') +
+    (states.length > 1 ? '<select class="fsel" id="stsel" aria-label="' + esc(t('dd.f.state')) + '"><option value="">' + esc(t('dd.f.states')) + '</option>' + states.map((x) => '<option' + (x === stSel ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' : '');
+  const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
+  $('nextcard').innerHTML = best ? '<button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><small>' + esc(t(scopeFol ? 'dd.next.fol' : 'dd.next.all')) + '</small><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
+  const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
+  $('livestrip').innerHTML = live.length ? '<div class="hd2">🔴 ' + esc(t('dd.livesec')) + '</div><div class="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + esc(tname(x)) + '<br><span class="lv">' + esc(t('dd.live')) + '</span></button>').join('') + '</div>' : '';
+  $('todaylink').textContent = TEMPLES.some(hasAarti) ? t('dd.today') + ' ›' : ''; $('allhd').textContent = TEMPLES.length ? t('dd.all') : '';
+  $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small><small>' + esc(nextLine(x)) + '</small>' + badge(x) + '</span></button>' +
+    (AN ? '<button type="button" class="bell" data-bell="' + esc(x.id) + '" aria-pressed="' + F.includes(x.id) + '" aria-label="' + esc(t('nd.follow') + ': ' + tname(x)) + '">🔔</button>' : '') + '</div>').join('');
+  $('empty').hidden = TEMPLES.length > 0;
+  if (TEMPLES.length && !rows.length) $('list').innerHTML = '<p class="meta">' + esc(t(filt === 'fol' && !nFol ? 'dd.empty.fol' : 'dr.none')) + '</p>';
+}
+function toggleFollow(id) {
+  if (!AN) return; const Q = AN.getPrefs(), a = Q.dar.temples, i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id);
+  const was = Q.dar.on; Q.dar.on = a.length > 0; if (Q.dar.on && !was) Q.dar.since = Date.now(); AN.setPrefs(Q); if (Q.dar.on && AN.permission() === 'default') AN.askPermission();
+}
+// स्थिति सिर्फ़ फ़ॉलो किए, अभी/जल्द आरती वाले और खुले मंदिर की जाँचते हैं (YouTube कोटा बचाने के लिए); बाकी "जाँच नहीं हुई"
+async function refreshStatus() {
+  const F = fol(), want = TEMPLES.filter((x) => F.includes(x.id) || (cur && cur.id === x.id) || (() => { const n = nextOf(x); return n && (n.state === 'now' || n.in <= 60); })());
+  await Promise.all(want.map(async (x) => {
+    const o = STATUS[x.id]; if (o && Date.now() - o.at < 290000) return;
+    try { const s = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(x.id))).json(); STATUS[x.id] = { live: s.live === true ? true : s.live === false ? false : null, at: Date.now() }; } catch (e) { /* ignore */ }
+  }));
+  if (!cur) renderList();
+}
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'), bl = e.target.closest('[data-bell]'), f = e.target.closest('[data-f]');
+  if (o) openTemple(o.dataset.open); if (bl) { toggleFollow(bl.dataset.bell); renderList(); } if (f) { filt = f.dataset.f; renderList(); }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'stsel') { stSel = e.target.value; renderList(); } });
+setInterval(() => { if (!document.hidden) { if (cur) paintNext(); else renderList(); } }, 30000);
+setInterval(() => { if (!document.hidden && TEMPLES.length) refreshStatus(); }, 60000);
 // YouTube का आधिकारिक प्लेयर: बिना छेड़े, उस पर कुछ नहीं बैठता। चलना तभी शुरू होता है जब यजमान "लाइव देखें" दबाए (उससे पहले YouTube को कोई डेटा नहीं जाता)
 const embed = (q) => '<iframe src="https://www.youtube-nocookie.com/embed/' + q + '&playsinline=1&rel=0&origin=' + encodeURIComponent(location.origin) + '" title="' + esc(tname(cur)) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 function links(x) { return '<a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a> · <a href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.channel')) + '</a>' + (x.officialUrl ? ' · <a href="' + esc(x.officialUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.official')) + '</a>' : ''); }
+function paintNext() {
+  const b = $('vnext'); if (!cur) { b.innerHTML = ''; return; } const n = nextOf(cur);
+  b.innerHTML = n ? '<div class="nxt"><span><small>' + esc(t(n.state === 'now' ? 'dd.nowrun' : 'dd.next')) + '</small><b>' + esc(aname(n.item)) + '</b><small>' + esc(DT.fmt(n.item.start)) + ' · ' + esc(t('dd.ist')) + '</small></span><span class="cd">' + esc(n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(n.in) })) + '</span></div>' : '';
+}
 function paintFollow() {
   const b = $('vfollow'); if (!cur || !window.AcharyaNotify) { b.innerHTML = ''; return; }
-  const P = AcharyaNotify.getPrefs(), on = P.dar.on && P.dar.temples.includes(cur.id);
-  b.innerHTML = '<button type="button" class="chip" id="follow" aria-pressed="' + on + '" style="min-height:40px;padding:0 14px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:' + (on ? 'var(--saffron,#F28C28)' : 'transparent') + ';color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);cursor:pointer">🔔 ' + esc(t(on ? 'nd.following' : 'nd.follow')) + '</button>';
+  const P = AcharyaNotify.getPrefs(), on = P.dar.on && P.dar.temples.includes(cur.id), pre = (P.dar.pre || []).includes(cur.id);
+  b.innerHTML = '<button type="button" class="chip" id="follow" aria-pressed="' + on + '" style="min-height:40px;padding:0 14px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:' + (on ? 'var(--saffron,#F28C28)' : 'transparent') + ';color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);cursor:pointer">🔔 ' + esc(t(on ? 'nd.following' : 'nd.follow')) + '</button>' + (hasAarti(cur) ? ' <button type="button" class="chip" id="prebtn" aria-pressed="' + pre + '" style="min-height:40px;padding:0 14px;border:1px solid var(--border-strong,#A9714A);border-radius:999px;background:' + (pre ? 'var(--saffron,#F28C28)' : 'transparent') + ';color:var(--ink,#3A130C);font:600 14px var(--font-body,sans-serif);cursor:pointer">⏰ ' + esc(t(pre ? 'dd.pre.on' : 'dd.pre')) + '</button>' : '');
+  if ($('prebtn')) $('prebtn').onclick = () => { const Q = AcharyaNotify.getPrefs(), a = Q.dar.pre = Q.dar.pre || [], i = a.indexOf(cur.id); if (i >= 0) a.splice(i, 1); else { a.push(cur.id); Q.dar.preSince = Date.now(); } AcharyaNotify.setPrefs(Q); if (a.length && AcharyaNotify.permission() === 'default') AcharyaNotify.askPermission(); AcharyaNotify.tick(); paintFollow(); };
   $('follow').onclick = () => { const Q = AcharyaNotify.getPrefs(), a = Q.dar.temples, i = a.indexOf(cur.id); if (i >= 0) a.splice(i, 1); else a.push(cur.id); const was = Q.dar.on; Q.dar.on = a.length > 0; if (Q.dar.on && !was) Q.dar.since = Date.now(); AcharyaNotify.setPrefs(Q); if (Q.dar.on && AcharyaNotify.permission() === 'default') AcharyaNotify.askPermission(); paintFollow(); };
 }
 function renderSched(x) {
@@ -83,8 +161,9 @@ function renderSched(x) {
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
   $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = links(cur) + (cur.timings ? '<br>' + esc(t('dr.hours')) + ': ' + esc(cur.timings) : '') + '<br>' + esc(t('dr.agree'));
-  renderSched(cur); paintFollow();
-  $('vframe').innerHTML = '<div class="vposter"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
+  renderSched(cur); paintNext(); paintFollow(); refreshStatus();
+  $('vcredit').textContent = cur.imageCredit ? t('dd.photo', { c: cur.imageCredit }) : '';
+  $('vframe').innerHTML = '<div class="vposter img" style="background-image:linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(cur) + ')"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
 }
 async function play() {
   const x = cur, f = $('vframe'); f.innerHTML = '<div class="vposter">' + esc(t('dr.checking')) + '</div>';
@@ -99,13 +178,13 @@ async function play() {
 }
 // पीछे जाना: खुला मंदिर बंद होकर सूची पर लौटता है (ऊपर का ← बटन और ब्राउज़र का वापस, दोनों); सूची में हों तो पिछले पन्ने पर
 let pushed = false;
-function showList() { $('vsched').innerHTML = ''; $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; }
+function showList() { $('vsched').innerHTML = ''; $('vnext').innerHTML = ''; $('vcredit').textContent = ''; $('viewer').hidden = true; $('listwrap').hidden = false; $('vframe').innerHTML = ''; cur = null; renderList(); }
 window.addEventListener('popstate', () => { if (cur && !(history.state && history.state.darshan)) showList(); else if (history.state && history.state.darshan && TEMPLES.some((x) => x.id === history.state.darshan)) openTemple(history.state.darshan); });
 $('backBtn').onclick = (e) => { if (!cur) return; e.preventDefault(); if (pushed) { pushed = false; history.back(); } else { showList(); history.replaceState(null, '', location.pathname); } };
 $('q').oninput = renderList;
-document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); renderSched(cur); paintFollow(); } });
+document.addEventListener('langchange', () => { renderList(); if (cur) { $('vname').textContent = tname(cur); renderSched(cur); paintNext(); paintFollow(); } else renderList(); });
 I18N.apply();
-fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; CHECKED = !!j.checked; renderList(); const h = decodeURIComponent(location.hash.slice(1)); if (h && TEMPLES.some((x) => x.id === h)) openTemple(h); }).catch(() => { $('empty').hidden = false; $('empty').textContent = t('dr.err'); });
+fetch('/api/darshan').then((r) => r.json()).then((j) => { TEMPLES = j.temples || []; CHECKED = !!j.checked; renderList(); refreshStatus(); const h = decodeURIComponent(location.hash.slice(1)); if (h && TEMPLES.some((x) => x.id === h)) openTemple(h); }).catch(() => { $('empty').hidden = false; $('empty').textContent = t('dr.err'); });
 </script>
 
 </body>
