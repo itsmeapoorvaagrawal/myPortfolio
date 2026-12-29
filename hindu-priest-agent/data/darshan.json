@@ -897,6 +897,22 @@
      "en": "The Shayan aarti time and darshan hours are not stated on the committee's page. Bhasma aarti entry is by booking."
     }
    }
+  },
+  {
+   "id": "salasar-balaji",
+   "hi": "सालासर बालाजी मंदिर",
+   "en": "Salasar Balaji Temple",
+   "place": {
+    "hi": "सालासर, चूरू",
+    "en": "Salasar, Churu"
+   },
+   "state": {
+    "hi": "राजस्थान",
+    "en": "Rajasthan"
+   },
+   "channelId": "UC82-0zBQho_hyV10fFAAeQA",
+   "channelTitle": "Shree Salasar Balaji Mandir",
+   "deity": ""
   }
  ]
 }
