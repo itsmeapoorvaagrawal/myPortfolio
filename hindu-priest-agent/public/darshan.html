@@ -177,8 +177,7 @@ async function play() {
   const x = cur, f = $('vframe'); f.innerHTML = '<div class="vposter">' + esc(t('dr.checking')) + '</div>';
   try {
     const s = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(x.id))).json(); if (cur !== x) return;
-    if (s.live === true && s.embeddable && !s.madeForKids) f.innerHTML = embed(encodeURIComponent(s.videoId) + '?autoplay=1');
-    else if (s.live === true && s.madeForKids) f.innerHTML = '<div class="vposter">' + esc(t('dr.mfk')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
+    if (s.live === true && s.embeddable) f.innerHTML = embed(encodeURIComponent(s.videoId) + '?autoplay=1');
     else if (s.live === true) f.innerHTML = '<div class="vposter">' + esc(t('dr.noembed')) + '<a class="pbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + esc(x.channelUrl) + '" target="_blank" rel="noopener">' + esc(t('dr.ytopen')) + '</a></div>';
     else if (s.live === false) { STATUS[x.id] = { live: false, at: Date.now() }; f.innerHTML = '<div class="vposter">' + esc(t('dd.notlive')) + '</div>'; }
     else f.innerHTML = embed('live_stream?channel=' + encodeURIComponent(x.channelId) + '&autoplay=1');   // स्थिति जाँचने की चाबी नहीं: चैनल का चालू लाइव, जो हो

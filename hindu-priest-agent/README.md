@@ -253,7 +253,7 @@ Bottom-nav **Darshan** (`/darshan`) lists temples from `data/darshan.json` and p
 - Referer must be sent so YouTube can identify us: `referrerpolicy="strict-origin-when-cross-origin"` and the `origin` parameter.
 - Do not download, cache, store, separate audio, or play from a background player; do not charge or gate viewing; no ads or sponsorship on or around the player without YouTube's approval.
 - Show that YouTube is the source ("Video: YouTube …") and link the YouTube Terms of Service and the Google Privacy Policy; our Terms say users agree to the YouTube Terms of Service when using Live Darshan; our Privacy page discloses the YouTube/Google data collection and ads (both added in this feature and translated; have them reviewed).
-- Check embeddability and Made-for-Kids status before embedding (done when a key is set); no tracking for made-for-kids videos.
+- Check embeddability and Made-for-Kids status before embedding (done when a key is set). Made-for-Kids videos may be embedded if tracking is off (Developer Policies III.E.4.j): we use youtube-nocookie.com, the player is created only after the visitor taps, we do not use the IFrame API and send no player events anywhere. Please have this reviewed with the other legal text.
 - The temples' channels remain theirs: we link to the channel and the official site, show their timings as a hint, and a stream can be offline or removed at any time.
 
 Search (🔍) finds temples, and the Admin → Requests tab shows `darshan` requests (which temple and whether it was live).
