@@ -67,7 +67,7 @@ S = {
 'nc.rahu.btn':('Remind before Rahu Kaal','राहुकाल से पहले याद दिलाएँ'),'nc.rahu.on':('Rahu Kaal reminder is on','राहुकाल की याद चालू है'),
 'nd.follow':('Tell me when live','लाइव होने पर बताएँ'),'nd.following':('Following','फ़ॉलो कर रहे हैं'),
 'nc.on':('On','चालू'),'nc.off':('Off','बंद'),
-'dd.f.all':('All {n}','सभी {n}'),'dd.f.live':('Live now {n}','अभी लाइव {n}'),'dd.f.fol':('Following {n}','फ़ॉलो किए {n}'),'dd.f.state':('State','राज्य'),'dd.f.states':('All states','सभी राज्य'),
+'dd.f.all':('All ({n})','सभी ({n})'),'dd.f.live':('Live ({n})','लाइव ({n})'),'dd.f.fol':('Following {n}','फ़ॉलो किए {n}'),'dd.f.state':('State','राज्य'),'dd.f.states':('All states','सभी राज्य'),
 'dd.next':('Next aarti','अगली आरती'),'dd.next.fol':('Next aarti at temples you follow','अगली आरती, आपके फ़ॉलो किए मंदिरों में'),'dd.next.all':('Next aarti today','आज की अगली आरती'),
 'dd.in':('in {t}','{t} में'),'dd.hm':('{h} h {m} min','{h} घं {m} मि'),'dd.m':('{m} min','{m} मि'),'dd.now':('Now','अभी'),'dd.nowrun':('Aarti is on now','आरती अभी चल रही है'),
 'dd.live':('LIVE','लाइव'),'dd.notlive':('Not live right now','अभी लाइव नहीं'),'dd.unchecked':('Not checked','जाँच नहीं हुई'),

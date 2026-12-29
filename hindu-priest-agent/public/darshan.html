@@ -81,7 +81,7 @@ const L = (o) => { const l = I18N.lang(); return (o && (l === 'hi' || l === 'mr'
 const tname = (x) => L({ hi: x.hi, en: x.en });
 const sub = (x) => [L(x.place), L(x.state)].filter(Boolean).join(', ');
 const DT = window.DarshanTimes, AN = window.AcharyaNotify, STATUS = {};
-let filt = 'all', stSel = '';
+let filt = 'all';
 const fol = () => (AN ? AN.getPrefs().dar.temples : []);
 const aname = (a) => L(a.label), imgOf = (x) => 'img/temples/' + encodeURIComponent(x.id) + '.jpg';
 const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
@@ -107,13 +107,11 @@ function bestNext(list) {
   return best;
 }
 function renderList() {
-  const q = $('q').value.trim().toLowerCase(), F = fol(), states = [...new Set(TEMPLES.map((x) => L(x.state)).filter(Boolean))];
+  const q = $('q').value.trim().toLowerCase(), F = fol();
   const base = TEMPLES.filter((x) => !q || (x.hi + ' ' + x.en + ' ' + JSON.stringify(x.place) + ' ' + JSON.stringify(x.state)).toLowerCase().includes(q));
   const nLive = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true).length, nFol = TEMPLES.filter((x) => F.includes(x.id)).length;
-  if (stSel && !states.includes(stSel)) stSel = '';
-  const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true) && (!stSel || L(x.state) === stSel));
-  $('filters').innerHTML = [['all', t('dd.f.all', { n: TEMPLES.length })], ['live', '🔴 ' + t('dd.f.live', { n: nLive })], ['fol', '🔔 ' + t('dd.f.fol', { n: nFol })]].map(([k, l]) => '<button type="button" class="fchip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('') +
-    (states.length > 1 ? '<select class="fsel" id="stsel" aria-label="' + esc(t('dd.f.state')) + '"><option value="">' + esc(t('dd.f.states')) + '</option>' + states.map((x) => '<option' + (x === stSel ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' : '');
+  const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true));
+  $('filters').innerHTML = [['all', t('dd.f.all', { n: TEMPLES.length })], ['live', t('dd.f.live', { n: nLive })]].map(([k, l]) => '<button type="button" class="fchip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('');
   const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
   $('nextcard').innerHTML = best ? '<button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><small>' + esc(t(scopeFol ? 'dd.next.fol' : 'dd.next.all')) + '</small><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
@@ -139,7 +137,6 @@ document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-open]'), bl = e.target.closest('[data-bell]'), f = e.target.closest('[data-f]');
   if (o) openTemple(o.dataset.open); if (bl) { toggleFollow(bl.dataset.bell); renderList(); } if (f) { filt = f.dataset.f; renderList(); }
 });
-document.addEventListener('change', (e) => { if (e.target.id === 'stsel') { stSel = e.target.value; renderList(); } });
 setInterval(() => { if (!document.hidden) { if (cur) paintNext(); else renderList(); } }, 30000);
 setInterval(() => { if (!document.hidden && TEMPLES.length) refreshStatus(); }, 60000);
 // YouTube का आधिकारिक प्लेयर: बिना छेड़े, उस पर कुछ नहीं बैठता। चलना तभी शुरू होता है जब यजमान "लाइव देखें" दबाए (उससे पहले YouTube को कोई डेटा नहीं जाता)
