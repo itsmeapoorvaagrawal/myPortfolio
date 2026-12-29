@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
 <link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="thought.css">
 <style>
 /* Landing page, Kesar system: token names match the design system (tokens.json). Layout: toran edge, menu top left, wordmark and a pill search centred, four topic tiles below. */
 :root{
@@ -126,6 +127,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
   <p class="tag" data-i18n="tagline">Your own Pandit Ji</p>
 
 
+  <section class="card" id="thought" hidden aria-live="polite"></section>
   <section class="card" id="panchang" aria-live="polite">
     <p class="hello" id="hello"></p>
     <p class="sub" id="dateline"></p>
@@ -168,6 +170,7 @@ body.menu-open .drawer{transform:none;visibility:visible}
 <script src="help.js"></script>
 <script src="search.js"></script>
 <script src="notify.js"></script>
+<script src="thought.js"></script>
 <script src="profile-store.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);

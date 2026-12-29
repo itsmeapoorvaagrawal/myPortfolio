@@ -77,7 +77,7 @@ async function showLogin(msg) {
 }
 $('#logout').onclick = async () => { try { await api('logout', { method: 'POST' }); } catch (e) { /* ignore */ } CSRF = ''; showLogin('Signed out.'); };
 // ---------- ढांचा ----------
-const TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['analytics', 'Analytics'], ['concurrency', 'Concurrency'], ['workflow', 'Pooja workflow'], ['content', 'Content'], ['config', 'Pooja settings'], ['runs', 'Pooja runs'], ['searches', 'Searches'], ['reports', 'Reports'], ['settings', 'Settings']];
+const TABS = [['overview', 'Overview'], ['requests', 'Requests'], ['analytics', 'Analytics'], ['concurrency', 'Concurrency'], ['workflow', 'Pooja workflow'], ['content', 'Content'], ['config', 'Pooja settings'], ['runs', 'Pooja runs'], ['searches', 'Searches'], ['thoughts', 'Thoughts'], ['reports', 'Reports'], ['settings', 'Settings']];
 function start() {
   $('#logout').hidden = false;
   $('#root').innerHTML = '<div class="tabs" role="tablist">' + TABS.map(([k, n]) => '<button type="button" role="tab" data-t="' + k + '" aria-selected="' + (k === TAB) + '">' + n + '</button>').join('') + '</div>'
@@ -303,6 +303,16 @@ VIEWS.runs = async () => {
 };
 AFTER.runs = () => { $('#rp').onchange = () => { RUNS.pooja = $('#rp').value; render(); }; document.querySelectorAll('tr[data-rp]').forEach((tr) => { tr.onclick = () => { RUNS.pooja = tr.dataset.rp; render(); }; }); };
 // ---------- Searches (what visitors look for in the app's search) ----------
+VIEWS.thoughts = async () => {
+  const r = await api('thoughts'), L = r.thoughts, tot = (k) => L.reduce((a, x) => a + x[k], 0);
+  const rate = (x) => (x.views ? Math.round(100 * x.likes / x.views) + '%' : '—');
+  const row = (x) => '<tr' + (x.hidden ? ' style="opacity:.55"' : '') + '><td><b>' + esc(x.simple) + '</b><br><small>' + esc(x.deep) + '</small>' + (x.verse ? '<br><small style="color:#7B4B3A">' + esc(x.verse) + '</small>' : '') + '</td><td>' + esc(x.src || 'आचार्य जी') + '</td><td>' + esc(x.tags.join(', ')) + (x.day ? '<br><small>day ' + x.day.join(',') + '</small>' : '') + (x.tithi ? '<br><small>' + esc(x.tithi.join(',')) + '</small>' : '') + '</td><td>' + x.views + '</td><td>' + x.likes + ' (' + rate(x) + ')</td><td>' + x.shares + '</td><td>' + x.skips + '</td><td>' + x.score + '</td>'
+    + '<td><label><input type="checkbox" data-th="reviewed" data-id="' + esc(x.id) + '"' + (x.reviewed ? ' checked' : '') + '> reviewed</label><br><label><input type="checkbox" data-th="hidden" data-id="' + esc(x.id) + '"' + (x.hidden ? ' checked' : '') + '> hide</label></td></tr>';
+  return '<div class="card"><h3>Thought of the Day</h3><p>Each thought has a short <b>simple</b> line and a <b>deeper</b> one. Counts are anonymous (no names or devices): views, likes, shares and skips. The score decides how often a thought is picked for a day that matches its theme. Tick <b>reviewed</b> once a scholar or priest has checked the text and source; <b>hide</b> removes it from the app right away.</p></div>'
+    + '<div class="grid g4" style="margin-top:12px"><div class="card kpi"><small>Thoughts</small><b>' + L.length + '</b><small>' + L.filter((x) => x.reviewed).length + ' reviewed</small></div><div class="card kpi"><small>Views</small><b>' + tot('views') + '</b></div><div class="card kpi"><small>Likes</small><b>' + tot('likes') + '</b></div><div class="card kpi"><small>Shares</small><b>' + tot('shares') + '</b></div></div>'
+    + '<div class="card" style="margin-top:12px">' + table(['Thought (simple / deeper / verse)', 'Source', 'Themes', 'Views', 'Likes', 'Shares', 'Skips', 'Score', 'Review'], L.map(row)) + '</div>';
+};
+AFTER.thoughts = () => { document.querySelectorAll('input[data-th]').forEach((i) => { i.onchange = async () => { const b = { id: i.dataset.id }; b[i.dataset.th] = i.checked; try { await api('thoughts/flag', { method: 'POST', body: b }); } catch (e) { i.checked = !i.checked; } }; }); };
 VIEWS.searches = async () => {
   const r = await api('searches?range=' + RANGE);
   const row = (x) => '<tr' + (x.results === 0 ? ' style="background:#FFF1F1"' : '') + '><td><b>' + esc(x.q) + '</b></td><td>' + x.times + '</td><td>' + (x.results === 0 ? '<b style="color:#b00020">0</b>' : x.results) + '</td><td>' + (x.opened || '—') + '</td><td>' + (x.asked || '—') + '</td><td>' + esc(x.langs) + '</td><td>' + fmtT(x.last) + '</td></tr>';

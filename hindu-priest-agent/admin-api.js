@@ -1,7 +1,7 @@
 // /admin/api/*: व्यवस्थापक के JSON endpoints। लॉगिन के सिवा हर endpoint पर सत्र (cookie) ज़रूरी; बदलाव वाले (POST) पर CSRF-टोकन भी।
 'use strict';
 const OBS = require('./obs.js'), AUTH = require('./admin-auth.js');
-const CONTENT_API = require('./admin-content-api.js'), PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js'), CFG = require('./pooja-config.js');
+const THOUGHTS = require('./thoughts.js'), CONTENT_API = require('./admin-content-api.js'), PT = require('./public/pooja-timing.js'), POOJAS = require('./public/poojas.js'), CFG = require('./pooja-config.js');
 const send = (res, code, obj, headers) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' }, headers || {})); res.end(JSON.stringify(obj)); };
 async function body(req) { let b = ''; for await (const c of req) { b += c; if (b.length > 60000) throw new Error('too large'); } try { return b ? JSON.parse(b) : {}; } catch (e) { return {}; } }
 const num = (v, d) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; };
@@ -96,6 +96,8 @@ async function handle(req, res) {   // True लौटाता है यदि 
     if (p === 'config/discard' && req.method === 'POST') { const by = CFG.who((await body(req)).by); CFG.discardDraft(); OBS.audit('pooja_config_discard', { ip: s.ip, by }); return send(res, 200, cfgState()), true; }
     if (p === 'config/publish' && req.method === 'POST') { const b = await body(req), by = CFG.who(b.by), r = CFG.publish(b.note, by); if (!r) return send(res, 400, { error: 'no_draft' }), true; OBS.audit('pooja_config_publish', { ip: s.ip, by, version: r.version, note: r.note, changes: r.detail.slice(0, 60) }); return send(res, 200, cfgState()), true; }
     if (p === 'config/rollback' && req.method === 'POST') { const b = await body(req), by = CFG.who(b.by), r = CFG.rollback(num(b.version, 0), b.note, by); if (!r) return send(res, 404, { error: 'not_found' }), true; OBS.audit('pooja_config_rollback', { ip: s.ip, by, to: num(b.version, 0), version: r.version, changes: r.detail.slice(0, 60) }); return send(res, 200, cfgState()), true; }
+    if (p === 'thoughts' && req.method === 'GET') return send(res, 200, { thoughts: THOUGHTS.adminList() }), true;
+    if (p === 'thoughts/flag' && req.method === 'POST') { const b = await body(req); if (!THOUGHTS.setFlag(String(b.id || ''), { hidden: b.hidden, reviewed: b.reviewed })) return send(res, 404, { error: 'not_found' }), true; OBS.audit('thought_flag', { ip: s.ip, id: String(b.id || '').slice(0, 60), hidden: b.hidden, reviewed: b.reviewed }); return send(res, 200, { ok: true }), true; }
     if (p === 'searches') return send(res, 200, searches(q.get('range'))), true;
     if (p === 'runs') return send(res, 200, runs(q.get('range'), q.get('pooja') || '')), true;
     if (p === 'settings' && req.method === 'GET') return send(res, 200, { settings: OBS.getSettings(), audit: OBS.auditList(50) }), true;

@@ -18,7 +18,7 @@ function cleanRun(j) {   // क्लाइंट से आए रन-रिक
   const steps = (Array.isArray(j.steps) ? j.steps : []).slice(0, 80).map((s) => ({ n: num0(s.n, 1, 99), title: String(s.title || '').slice(0, 60), ms: num0(s.ms, 0, 36e5), planMs: s.planMs == null ? null : num0(s.planMs, 0, 36e5), int: num0(s.int || 0, 0, 50), done: !!s.done, skipped: !!s.skipped })).filter((s) => s.n);
   return { pooja: j.pooja, name: String(j.name || '').slice(0, 60), ver: num0(j.ver || 0, 0, 9999), lang: String(j.lang || '').slice(0, 5), outcome: j.outcome === 'completed' ? 'completed' : 'abandoned', totalMs: num0(j.totalMs, 0, 864e5), lastStep: num0(j.lastStep || 0, 0, 99), steps };
 }
-const ADMIN = require('./admin-api.js');
+const ADMIN = require('./admin-api.js'), THOUGHTS = require('./thoughts.js');
 const TL_HITS = new Map();   // लिप्यंतरण की दर-सीमा (प्रति पता)
 const AARTIS = require('./public/aartis.js');
 const BOOK = require('./book.js');   // knowledge-src/kb.json हो तभी चालू (कॉपीराइट पुस्तक, repo में नहीं)
@@ -483,6 +483,18 @@ const handle = async (req, res) => {
       if (q.length < 2) { res.writeHead(204); return res.end(); }
       OBS.setIO({ q, lang: String(j.lang || '').slice(0, 5) }, { results: Math.max(0, Math.min(999, parseInt(j.n, 10) || 0)), opened: j.opened ? String(j.opened).slice(0, 60) : null, ask: !!j.ask });
       res.writeHead(204); return res.end();
+    }
+    if (req.method === 'GET' && req.url.split('?')[0] === '/api/thought') {      // आज का विचार: सूची से चुनाव (कोई मॉडल नहीं), दिन भर एक ही
+      const u = new URL(req.url, 'http://x'), date = /^\d{4}-\d{2}-\d{2}$/.test(u.searchParams.get('date') || '') ? u.searchParams.get('date') : new Date().toISOString().slice(0, 10);
+      try { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' }); return res.end(JSON.stringify(THOUGHTS.today(date, (u.searchParams.get('place') || '').slice(0, 80), (u.searchParams.get('lang') || 'hi').slice(0, 2)))); }
+      catch (e) { res.writeHead(500); return res.end('error'); }
+    }
+    if (req.method === 'POST' && req.url === '/api/thought-signal') {           // गुमनाम गिनती: केवल (विचार-id, प्रकार); कोई पहचान नहीं
+      const ip = req.socket.remoteAddress || '?', now = Date.now(), b = (globalThis.__thSig = globalThis.__thSig || new Map()), e = b.get(ip) || { t: now, n: 0 };
+      if (now - e.t > 60000) { e.t = now; e.n = 0; } e.n++; b.set(ip, e); if (b.size > 5000) b.clear();
+      let body = ''; for await (const c of req) { body += c; if (body.length > 400) throw new Error('too large'); }
+      if (e.n > 40) { res.writeHead(429); return res.end(); }
+      const j = JSON.parse(body || '{}'); res.writeHead(THOUGHTS.signal(String(j.id || '').slice(0, 60), String(j.type || '')) ? 204 : 400); return res.end();
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/pooja-config') {   // ऐप को केवल प्रकाशित (published) समय-सेटिंग मिलती है
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify(POOJA_CFG.publicConfig()));

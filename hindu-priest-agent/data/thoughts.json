@@ -1,0 +1,874 @@
+{
+ "_note": "Thought of the Day bank. simple = short plain line (younger readers); deep = meaning grounded in the verse/tradition (older readers). verse+src are traditional texts (public domain); reflections are in our own words. reviewed=false until a scholar/priest has checked it (admin > Thoughts). day: weekdays 0=Sun..6=Sat; tithi: ekadashi|purnima|amavasya.",
+ "thoughts": [
+  {
+   "id": "gita-2-47",
+   "tags": [
+    "karma",
+    "patience",
+    "peace"
+   ],
+   "simple": {
+    "hi": "मेहनत अपने हाथ में है, नतीजा नहीं। पूरी मेहनत करो, बाकी छोड़ दो।",
+    "en": "Effort is in your hands, results are not. Give your best and let go."
+   },
+   "deep": {
+    "hi": "गीता कहती है कि अधिकार केवल कर्म पर है, फल पर नहीं। जब फल की चिंता हटती है, तब मन काम में पूरा लगता है और घबराहट घटती है।",
+    "en": "The Gita says your right is to the work, not its fruit. When worry about the result drops, attention returns to the work and anxiety eases."
+   },
+   "verse": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 2.47",
+    "en": "Bhagavad Gita 2.47"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "gita-2-14",
+   "tags": [
+    "patience",
+    "peace",
+    "courage"
+   ],
+   "simple": {
+    "hi": "सुख भी गुज़र जाता है, दुख भी। जो टिकता नहीं, उस पर इतना बोझ मत डालो।",
+    "en": "Happy times pass, hard times pass. Don't carry what never stays."
+   },
+   "deep": {
+    "hi": "गीता 2.14 सुख-दुख को सर्दी-गर्मी की तरह आने-जाने वाला बताती है। उन्हें शांति से सहना ही सहनशीलता है।",
+    "en": "Gita 2.14 compares joy and pain to heat and cold: they come and go. Bearing them calmly is endurance."
+   },
+   "verse": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 2.14",
+    "en": "Bhagavad Gita 2.14"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "gita-6-5",
+   "tags": [
+    "courage",
+    "discipline",
+    "hope"
+   ],
+   "simple": {
+    "hi": "आज खुद पर शक नहीं, भरोसा करो। इंसान अपना सबसे अच्छा साथी भी हो सकता है और सबसे बड़ी रुकावट भी।",
+    "en": "Trust yourself today. You can be your own best friend or your own biggest obstacle."
+   },
+   "deep": {
+    "hi": "गीता 6.5: अपने आप को ऊपर उठाओ, खुद को गिराओ मत। मन ही मित्र है और मन ही शत्रु।",
+    "en": "Gita 6.5: lift yourself up, do not pull yourself down. The mind can be your friend or your enemy."
+   },
+   "verse": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 6.5",
+    "en": "Bhagavad Gita 6.5"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "gita-2-48",
+   "tags": [
+    "peace",
+    "discipline",
+    "karma"
+   ],
+   "simple": {
+    "hi": "जीत में इतराओ मत, हार में टूटो मत। बीच का संतुलन ही असली ताकत है।",
+    "en": "Don't get carried away by wins or crushed by losses. Balance is real strength."
+   },
+   "deep": {
+    "hi": "गीता 2.48 सफलता और असफलता में समान रहने को ही योग कहती है।",
+    "en": "Gita 2.48 calls staying even-minded in success and failure itself yoga."
+   },
+   "verse": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 2.48",
+    "en": "Bhagavad Gita 2.48"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "gita-12-13",
+   "tags": [
+    "kindness",
+    "bhakti"
+   ],
+   "simple": {
+    "hi": "किसी से द्वेष मत पालो। आज किसी एक के लिए दोस्त बन जाओ।",
+    "en": "Hold no grudge. Be a friend to someone today."
+   },
+   "deep": {
+    "hi": "गीता 12.13 उस भक्त को प्रिय बताती है जो किसी से द्वेष नहीं रखता, सबका मित्र और करुणावान है।",
+    "en": "Gita 12.13 describes the dear devotee as one without hatred, friendly and compassionate to all."
+   },
+   "verse": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 12.13",
+    "en": "Bhagavad Gita 12.13"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "gita-18-66",
+   "tags": [
+    "bhakti",
+    "peace",
+    "hope"
+   ],
+   "simple": {
+    "hi": "जब सब कुछ भारी लगे, भरोसे के साथ किसी को सौंप दो। चिंता अकेले ढोने के लिए नहीं बनी।",
+    "en": "When everything feels heavy, hand it over with trust. Worry isn't meant to be carried alone."
+   },
+   "deep": {
+    "hi": "गीता 18.66 में भगवान शरण लेने को कहते हैं और चिंता न करने का आश्वासन देते हैं। समर्पण भरोसे की पराकाष्ठा है।",
+    "en": "In Gita 18.66 the Lord asks for surrender and says do not grieve. Surrender is trust at its fullest."
+   },
+   "verse": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज। अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+   "src": {
+    "hi": "श्रीमद्भगवद्गीता 18.66",
+    "en": "Bhagavad Gita 18.66"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "taittiriya-satyam",
+   "tags": [
+    "truth",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सच बोलो, पर नरमी से। और जो सही है, वही करो।",
+    "en": "Speak the truth, gently, and do what is right."
+   },
+   "deep": {
+    "hi": "तैत्तिरीय उपनिषद् की सीख: सत्य बोलो, धर्म का आचरण करो। कहना और करना एक हों।",
+    "en": "The teaching of the Taittiriya Upanishad: speak truth, practise dharma. Let words and actions match."
+   },
+   "verse": "सत्यं वद। धर्मं चर।",
+   "src": {
+    "hi": "तैत्तिरीय उपनिषद्",
+    "en": "Taittiriya Upanishad"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "brihad-jyoti",
+   "tags": [
+    "hope",
+    "knowledge",
+    "truth"
+   ],
+   "simple": {
+    "hi": "अँधेरा कोई भी हो, एक छोटा दीया भी काफ़ी है। आज एक अच्छा काम करो।",
+    "en": "Whatever the darkness, one small lamp is enough. Do one good thing today."
+   },
+   "deep": {
+    "hi": "बृहदारण्यक उपनिषद् की प्रार्थना: असत्य से सत्य की ओर, अंधकार से प्रकाश की ओर।",
+    "en": "A prayer from the Brihadaranyaka Upanishad: from untruth to truth, from darkness to light."
+   },
+   "verse": "असतो मा सद्गमय। तमसो मा ज्योतिर्गमय। मृत्योर्मा अमृतं गमय॥",
+   "src": {
+    "hi": "बृहदारण्यक उपनिषद्",
+    "en": "Brihadaranyaka Upanishad"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "mundaka-satyameva",
+   "tags": [
+    "truth",
+    "courage"
+   ],
+   "simple": {
+    "hi": "सच देर से जीतता है, पर जीतता वही है।",
+    "en": "The truth may win late, but it is the one that wins."
+   },
+   "deep": {
+    "hi": "मुण्डक उपनिषद्: सत्य की ही विजय होती है, झूठ की नहीं।",
+    "en": "Mundaka Upanishad: truth alone prevails, not falsehood."
+   },
+   "verse": "सत्यमेव जयते नानृतम्।",
+   "src": {
+    "hi": "मुण्डक उपनिषद्",
+    "en": "Mundaka Upanishad"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "shanti-sarve",
+   "tags": [
+    "peace",
+    "kindness",
+    "unity"
+   ],
+   "simple": {
+    "hi": "अपनी खुशी माँगते हुए आज सबके लिए भी एक दुआ माँग लो।",
+    "en": "While asking for your own happiness, ask for everyone's too."
+   },
+   "deep": {
+    "hi": "पारंपरिक शांति पाठ: सब सुखी हों, सब निरोगी हों। सबसे बड़ी प्रार्थना वही है जिसमें सब शामिल हों।",
+    "en": "A traditional peace prayer: may all be happy, may all be free from illness. The widest prayer includes everyone."
+   },
+   "verse": "सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।",
+   "src": {
+    "hi": "परंपरागत शांति पाठ",
+    "en": "Traditional peace invocation"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hitopadesha-vasudha",
+   "tags": [
+    "unity",
+    "kindness"
+   ],
+   "simple": {
+    "hi": "अपना-पराया छोड़ो। जो आज सामने है, उसके साथ परिवार जैसा बर्ताव करो।",
+    "en": "Drop 'mine' and 'theirs'. Treat whoever is in front of you like family."
+   },
+   "deep": {
+    "hi": "हितोपदेश: यह अपना, वह पराया, यह छोटे मन की गिनती है; उदार लोगों के लिए पूरी पृथ्वी ही परिवार है।",
+    "en": "Hitopadesha: 'this one is mine, that one a stranger' is the thinking of the narrow-minded; for the generous, the whole earth is family."
+   },
+   "verse": "अयं निजः परो वेति गणना लघुचेतसाम्। उदारचरितानां तु वसुधैव कुटुम्बकम्॥",
+   "src": {
+    "hi": "हितोपदेश",
+    "en": "Hitopadesha"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hitopadesha-udyam",
+   "tags": [
+    "karma",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सिर्फ़ सोचने से कुछ नहीं होता। आज एक छोटा कदम उठाओ।",
+    "en": "Wishing alone gets nothing done. Take one small step today."
+   },
+   "deep": {
+    "hi": "हितोपदेश: काम परिश्रम से सिद्ध होते हैं, केवल इच्छा से नहीं; सोए हुए शेर के मुँह में हिरण अपने आप नहीं आते।",
+    "en": "Hitopadesha: tasks are accomplished by effort, not by wishes; deer don't walk into the mouth of a sleeping lion."
+   },
+   "verse": "उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।",
+   "src": {
+    "hi": "हितोपदेश",
+    "en": "Hitopadesha"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hitopadesha-vidya",
+   "tags": [
+    "knowledge",
+    "humility"
+   ],
+   "simple": {
+    "hi": "जितना सीखो, उतना नरम बनो। सीखने का असली फल विनम्रता है।",
+    "en": "The more you learn, the humbler you get. Humility is learning's real reward."
+   },
+   "deep": {
+    "hi": "हितोपदेश: विद्या से विनय आता है, विनय से योग्यता, योग्यता से धन, और फिर धर्म और सुख।",
+    "en": "Hitopadesha: learning gives humility, humility gives worthiness, worthiness brings means, and then dharma and happiness."
+   },
+   "verse": "विद्या ददाति विनयं विनयाद्याति पात्रताम्।",
+   "src": {
+    "hi": "हितोपदेश",
+    "en": "Hitopadesha"
+   },
+   "day": [
+    3,
+    4
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "mahabharata-ahimsa",
+   "tags": [
+    "kindness",
+    "peace",
+    "speech"
+   ],
+   "simple": {
+    "hi": "जुबान से भी किसी को चोट न पहुँचे, आज यह ध्यान रखो।",
+    "en": "Make sure your words don't hurt anyone today."
+   },
+   "deep": {
+    "hi": "महाभारत: अहिंसा परम धर्म है। इसकी शुरुआत अपनी वाणी और अपने विचारों से होती है।",
+    "en": "Mahabharata: non-violence is the highest dharma. It begins with your speech and your thoughts."
+   },
+   "verse": "अहिंसा परमो धर्मः।",
+   "src": {
+    "hi": "महाभारत",
+    "en": "Mahabharata"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "kabir-bura",
+   "tags": [
+    "humility",
+    "truth"
+   ],
+   "simple": {
+    "hi": "दूसरों की कमियाँ बाद में, पहले अपने अंदर झाँको।",
+    "en": "Look inward before pointing at others' flaws."
+   },
+   "deep": {
+    "hi": "कबीर: बुरा खोजने चला तो कोई बुरा नहीं मिला; अपने भीतर देखा तो मुझसे बुरा कोई नहीं।",
+    "en": "Kabir: I set out to find the bad and found none; I looked within and found no one worse than me."
+   },
+   "verse": "बुरा जो देखन मैं चला, बुरा न मिलिया कोय। जो दिल खोजा आपना, मुझसे बुरा न कोय॥",
+   "src": {
+    "hi": "कबीर",
+    "en": "Kabir"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "kabir-dheere",
+   "tags": [
+    "patience",
+    "hope"
+   ],
+   "simple": {
+    "hi": "सब कुछ अभी नहीं होता। बीज को भी पेड़ बनने में समय लगता है।",
+    "en": "Not everything happens now. Even a seed needs time to become a tree."
+   },
+   "deep": {
+    "hi": "कबीर: माली सौ घड़े सींच ले, फल तो ऋतु आने पर ही लगता है। इसलिए धैर्य रखो।",
+    "en": "Kabir: the gardener may water a hundred pots, but fruit comes only in its season. Have patience."
+   },
+   "verse": "धीरे-धीरे रे मना, धीरे सब कुछ होय। माली सींचै सौ घड़ा, ऋतु आए फल होय॥",
+   "src": {
+    "hi": "कबीर",
+    "en": "Kabir"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "kabir-bani",
+   "tags": [
+    "speech",
+    "kindness",
+    "humility"
+   ],
+   "simple": {
+    "hi": "ऐसे बोलो कि सुनने वाला भी हल्का महसूस करे और तुम भी।",
+    "en": "Speak in a way that lightens both the listener and you."
+   },
+   "deep": {
+    "hi": "कबीर: ऐसी वाणी बोलो जिससे अहंकार छूटे और सुनने वाले को भी शीतलता मिले, और खुद को भी।",
+    "en": "Kabir: speak words that drop ego and bring coolness to the listener and to yourself."
+   },
+   "verse": "ऐसी बानी बोलिए, मन का आपा खोय। औरन को सीतल करे, आपहुँ सीतल होय॥",
+   "src": {
+    "hi": "कबीर",
+    "en": "Kabir"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "kabir-dhai",
+   "tags": [
+    "bhakti",
+    "knowledge",
+    "kindness"
+   ],
+   "simple": {
+    "hi": "ज्ञान से बड़ा है प्यार। जिसने प्रेम के ढाई अक्षर समझ लिए, वही सच्चा समझदार।",
+    "en": "Love is bigger than knowledge. One who understands the two and a half letters of love is truly wise."
+   },
+   "deep": {
+    "hi": "कबीर: किताबें पढ़-पढ़कर लोग थक गए, पर पंडित वही हुआ जिसने प्रेम के ढाई अक्षर पढ़ लिए।",
+    "en": "Kabir: the world wore itself out reading books; the true scholar is one who has read the two and a half letters of love."
+   },
+   "verse": "पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय। ढाई आखर प्रेम का, पढ़े सो पंडित होय॥",
+   "src": {
+    "hi": "कबीर",
+    "en": "Kabir"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "rahim-dhaga",
+   "tags": [
+    "kindness",
+    "patience"
+   ],
+   "simple": {
+    "hi": "रिश्ते को झटके से मत खींचो। टूटा धागा जुड़ता भी है तो गाँठ रह जाती है।",
+    "en": "Don't yank a relationship. A broken thread, even rejoined, keeps a knot."
+   },
+   "deep": {
+    "hi": "रहीम: प्रेम का धागा झटके से मत तोड़ो; टूटने पर जुड़ता नहीं, और जुड़े भी तो गाँठ पड़ जाती है।",
+    "en": "Rahim: don't snap the thread of love; once broken it does not join, and if it does, a knot remains."
+   },
+   "verse": "रहिमन धागा प्रेम का, मत तोरो चटकाय। टूटे पे फिर ना जुरे, जुरे गाँठ परि जाय॥",
+   "src": {
+    "hi": "रहीम",
+    "en": "Rahim"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "rahim-sui",
+   "tags": [
+    "humility",
+    "unity"
+   ],
+   "simple": {
+    "hi": "बड़ों के आगे छोटों को मत भूलो। कभी सुई काम आती है, तलवार नहीं।",
+    "en": "Don't forget the small while admiring the big. Sometimes a needle helps, not a sword."
+   },
+   "deep": {
+    "hi": "रहीम: बड़े को देखकर छोटे को मत छोड़ो; जहाँ सुई काम आती है, वहाँ तलवार क्या करेगी।",
+    "en": "Rahim: seeing the big, don't discard the small; where a needle helps, what can a sword do?"
+   },
+   "verse": "रहिमन देखि बड़ेन को, लघु न दीजिए डारि। जहाँ काम आवै सुई, कहा करै तरवारि॥",
+   "src": {
+    "hi": "रहीम",
+    "en": "Rahim"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tulsi-meethe",
+   "tags": [
+    "speech",
+    "kindness"
+   ],
+   "simple": {
+    "hi": "मीठा बोलने में कुछ खर्च नहीं होता, पर बदले में बहुत कुछ मिलता है।",
+    "en": "Speaking kindly costs nothing but gains a great deal."
+   },
+   "deep": {
+    "hi": "तुलसीदास: मीठे वचन से चारों ओर सुख उपजता है; कठोर बोलना छोड़ देना ही सबका मन जीतने का मंत्र है।",
+    "en": "Tulsidas: sweet words bring joy all around; giving up harsh speech is the one charm that wins hearts."
+   },
+   "verse": "तुलसी मीठे बचन ते सुख उपजत चहुँ ओर। बसीकरन इक मंत्र है परिहरु बचन कठोर॥",
+   "src": {
+    "hi": "तुलसीदास",
+    "en": "Tulsidas"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "tulsi-daya",
+   "tags": [
+    "kindness",
+    "humility"
+   ],
+   "simple": {
+    "hi": "ताक़त का मतलब दया रखना भी है। घमंड हर बुराई की जड़ है।",
+    "en": "Strength includes kindness. Pride is the root of every wrong."
+   },
+   "deep": {
+    "hi": "तुलसीदास: दया धर्म की जड़ है और अभिमान पाप की; जब तक प्राण हैं, दया मत छोड़ो।",
+    "en": "Tulsidas: compassion is the root of dharma, pride the root of sin; never give up compassion while life lasts."
+   },
+   "verse": "दया धर्म का मूल है, पाप मूल अभिमान। तुलसी दया न छाँड़िए, जब लग घट में प्रान॥",
+   "src": {
+    "hi": "तुलसीदास",
+    "en": "Tulsidas"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "manas-parhit",
+   "tags": [
+    "kindness",
+    "karma"
+   ],
+   "simple": {
+    "hi": "दूसरे का भला करने से बड़ा कोई धर्म नहीं, और किसी को दुख देने से बड़ा कोई पाप नहीं।",
+    "en": "No dharma is greater than helping another, no wrong greater than hurting one."
+   },
+   "deep": {
+    "hi": "रामचरितमानस: परोपकार के समान कोई धर्म नहीं और दूसरों को पीड़ा देने के समान कोई पाप नहीं।",
+    "en": "Ramcharitmanas: there is no dharma like helping others and no wrong like causing them pain."
+   },
+   "verse": "परहित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥",
+   "src": {
+    "hi": "रामचरितमानस (तुलसीदास)",
+    "en": "Ramcharitmanas (Tulsidas)"
+   },
+   "reviewed": false
+  },
+  {
+   "id": "hanuman-bal",
+   "tags": [
+    "courage",
+    "bhakti",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "आज हिम्मत भी चाहिए, समझ भी। दोनों माँगो और दोनों जुटाओ।",
+    "en": "Today you need courage and good judgement. Ask for both, and build both."
+   },
+   "deep": {
+    "hi": "हनुमान चालीसा के अंत की प्रार्थना: मुझे बल, बुद्धि और विद्या दीजिए और मेरे क्लेश और विकार हर लीजिए।",
+    "en": "The closing prayer of the Hanuman Chalisa: grant me strength, wisdom and learning, and remove my troubles and flaws."
+   },
+   "verse": "बल बुद्धि बिद्या देहु मोहिं, हरहु कलेस बिकार॥",
+   "src": {
+    "hi": "हनुमान चालीसा",
+    "en": "Hanuman Chalisa"
+   },
+   "day": [
+    2
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "hanuman-sankat",
+   "tags": [
+    "courage",
+    "bhakti",
+    "hope"
+   ],
+   "simple": {
+    "hi": "डर लगे तो नाम लो। जब मन को सहारा मिलता है, तब रास्ता दिखने लगता है।",
+    "en": "When afraid, take the Name. When the mind has support, the path becomes visible."
+   },
+   "deep": {
+    "hi": "हनुमान चालीसा: जो बलवीर हनुमान जी का स्मरण करता है, उसके संकट और पीड़ा मिट जाते हैं।",
+    "en": "Hanuman Chalisa: for one who remembers the mighty Hanuman, troubles and pains are removed."
+   },
+   "verse": "संकट कटै मिटै सब पीरा, जो सुमिरै हनुमत बलबीरा॥",
+   "src": {
+    "hi": "हनुमान चालीसा",
+    "en": "Hanuman Chalisa"
+   },
+   "day": [
+    2,
+    6
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ganesh-nirvighna",
+   "tags": [
+    "karma",
+    "knowledge",
+    "hope"
+   ],
+   "simple": {
+    "hi": "कुछ नया शुरू करना है? आज ही शुरू करो। शुरुआत की सबसे बड़ी रुकावट हिचक है।",
+    "en": "Have something new to start? Start today. The biggest obstacle at the start is hesitation."
+   },
+   "deep": {
+    "hi": "गणेश जी की पारंपरिक प्रार्थना: हे देव, मेरे सब कार्य सदा बिना विघ्न के पूरे करें। हर शुभ आरंभ विघ्नहर्ता के स्मरण से होता है।",
+    "en": "A traditional prayer to Ganesha: O Lord, let all my undertakings be free of obstacles. Every good beginning starts with remembering the remover of obstacles."
+   },
+   "verse": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+   "src": {
+    "hi": "गणेश जी की पारंपरिक प्रार्थना",
+    "en": "Traditional prayer to Ganesha"
+   },
+   "day": [
+    3
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "guru-stotra",
+   "tags": [
+    "knowledge",
+    "gratitude",
+    "humility"
+   ],
+   "simple": {
+    "hi": "आज किसी ऐसे को याद करके धन्यवाद कहो जिसने तुम्हें कुछ सिखाया।",
+    "en": "Remember and thank someone who taught you something."
+   },
+   "deep": {
+    "hi": "गुरु स्तोत्र: गुरु ही ब्रह्मा, विष्णु और महेश्वर हैं। जिसने राह दिखाई, उसके प्रति कृतज्ञता ही सच्ची श्रद्धा है।",
+    "en": "Guru Stotra: the guru is Brahma, Vishnu and Maheshwara. Gratitude to the one who showed the way is true reverence."
+   },
+   "verse": "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः। गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः॥",
+   "src": {
+    "hi": "गुरु स्तोत्र",
+    "en": "Guru Stotra"
+   },
+   "day": [
+    4
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "devi-stuti-lakshmi",
+   "tags": [
+    "gratitude",
+    "bhakti"
+   ],
+   "simple": {
+    "hi": "जो कुछ तुम्हारे पास है, उसके लिए शुक्रिया कहो। कृतज्ञ मन में ही समृद्धि टिकती है।",
+    "en": "Say thanks for what you have. Prosperity stays in a grateful mind."
+   },
+   "deep": {
+    "hi": "देवी स्तुति: जो देवी सब प्राणियों में लक्ष्मी के रूप में स्थित हैं, उन्हें नमन। समृद्धि को सम्मान और संयम के साथ अपनाइए।",
+    "en": "Devi Stuti: salutations to the Goddess present in all beings as Lakshmi. Welcome prosperity with respect and restraint."
+   },
+   "verse": "या देवी सर्वभूतेषु लक्ष्मीरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥",
+   "src": {
+    "hi": "देवी स्तुति (दुर्गा सप्तशती)",
+    "en": "Devi Stuti (Durga Saptashati)"
+   },
+   "day": [
+    5
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-monday",
+   "tags": [
+    "peace",
+    "bhakti"
+   ],
+   "simple": {
+    "hi": "शांत रहना भी एक साधना है। किसी बात पर प्रतिक्रिया देने से पहले आज तीन साँस लो।",
+    "en": "Staying calm is a practice. Before reacting to anything today, take three breaths."
+   },
+   "deep": {
+    "hi": "सोमवार शिवजी का दिन माना जाता है, और शिव शांति और वैराग्य के रूप हैं। आज कुछ देर मन को स्थिर करके 'ॐ नमः शिवाय' का जप करें।",
+    "en": "Monday is considered Shiva's day, and Shiva stands for calm and detachment. Settle the mind for a few minutes today and chant 'Om Namah Shivaya'."
+   },
+   "day": [
+    1
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-saturday",
+   "tags": [
+    "patience",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "जो काम अधूरा है, उसे आज थोड़ा-थोड़ा करके पूरा करो। अनुशासन चमकदार नहीं होता, पर टिकता है।",
+    "en": "Finish what's pending, bit by bit, today. Discipline isn't flashy, but it lasts."
+   },
+   "deep": {
+    "hi": "शनिवार को धैर्य और अनुशासन का दिन माना जाता है। छोटे-छोटे नियम निभाते रहना ही बड़ी साधना है।",
+    "en": "Saturday is seen as a day of patience and discipline. Keeping small rules faithfully is a great practice."
+   },
+   "day": [
+    6
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-sunday",
+   "tags": [
+    "gratitude",
+    "discipline",
+    "hope"
+   ],
+   "simple": {
+    "hi": "सुबह की रोशनी मुफ़्त है। उसे देखकर कहो: आज का दिन मेरे लिए एक उपहार है।",
+    "en": "Morning light is free. Look at it and say: today is a gift."
+   },
+   "deep": {
+    "hi": "रविवार सूर्य देव का दिन माना जाता है। सूर्य नियम से उगते हैं; हम भी अपने काम में नियम और समय की पाबंदी सीखें।",
+    "en": "Sunday is considered the Sun's day. The Sun rises on schedule; we too can learn regularity and punctuality in our work."
+   },
+   "day": [
+    0
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-ekadashi",
+   "tags": [
+    "discipline",
+    "bhakti",
+    "peace"
+   ],
+   "simple": {
+    "hi": "आज थोड़ा कम खाओ, थोड़ा कम बोलो, और थोड़ा ज़्यादा सुनो।",
+    "en": "Eat a little less today, speak a little less, listen a little more."
+   },
+   "deep": {
+    "hi": "एकादशी संयम का दिन है। व्रत का अर्थ केवल भोजन छोड़ना नहीं, मन को भटकने से रोककर प्रभु के नाम में लगाना भी है।",
+    "en": "Ekadashi is a day of restraint. A fast is not only about food; it is about holding the mind back from wandering and turning it to the Lord's name."
+   },
+   "tithi": [
+    "ekadashi"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-purnima",
+   "tags": [
+    "gratitude",
+    "kindness"
+   ],
+   "simple": {
+    "hi": "पूरा चाँद देखकर सोचो: मेरे अंदर क्या पूरा है? उसके लिए आज शुक्रिया कहो।",
+    "en": "Looking at the full moon, ask: what in me is complete? Be thankful for it today."
+   },
+   "deep": {
+    "hi": "पूर्णिमा पूर्णता का प्रतीक है। जो मिला है उसके लिए कृतज्ञ रहिए, और दान या सेवा से आज का दिन पूरा कीजिए।",
+    "en": "The full moon stands for completeness. Be grateful for what you've received, and complete the day with some giving or service."
+   },
+   "tithi": [
+    "purnima"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-amavasya",
+   "tags": [
+    "gratitude",
+    "hope",
+    "humility"
+   ],
+   "simple": {
+    "hi": "अँधेरी रात के बाद ही चाँद बढ़ता है। जहाँ अटके हो, वहीं से नई शुरुआत करो।",
+    "en": "The moon grows after the darkest night. Begin again from wherever you're stuck."
+   },
+   "deep": {
+    "hi": "अमावस्या पितरों को स्मरण करने का दिन माना जाता है। उन्हें याद करना और उनके दिए संस्कारों के लिए आभार मानना ही श्रद्धा है।",
+    "en": "Amavasya is a day for remembering ancestors. Remembering them and being thankful for the values they gave is reverence."
+   },
+   "tithi": [
+    "amavasya"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "o-compare",
+   "tags": [
+    "patience",
+    "hope"
+   ],
+   "simple": {
+    "hi": "आज किसी से तुलना मत करो। तुम्हारा रास्ता तुम्हारा अपना है।",
+    "en": "Don't compare yourself to anyone today. Your path is your own."
+   },
+   "deep": {
+    "hi": "हर बीज की अपनी ऋतु होती है। जैसे हर फूल अपने समय पर खिलता है, वैसे ही आपकी सफलता का भी अपना समय है।",
+    "en": "Every seed has its own season. Just as each flower blooms in its own time, your success has its own time too."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-attention",
+   "tags": [
+    "kindness",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "थोड़ी देर फ़ोन से दूर, अपनों के थोड़ा पास।",
+    "en": "A little away from the phone, a little closer to your people."
+   },
+   "deep": {
+    "hi": "ध्यान सबसे कीमती उपहार है। आज किसी एक व्यक्ति को पूरा ध्यान देकर सुनिए।",
+    "en": "Attention is the most precious gift. Listen to one person today with your full attention."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-forgive",
+   "tags": [
+    "kindness",
+    "humility"
+   ],
+   "simple": {
+    "hi": "गलती हो जाए तो माफ़ी माँगने में देर मत करो। और माफ़ करने में भी नहीं।",
+    "en": "If you slip, don't delay saying sorry. And don't delay forgiving."
+   },
+   "deep": {
+    "hi": "क्षमा करना बड़ों का गुण कहा गया है। क्षमा करने से मन का बोझ सबसे पहले क्षमा करने वाले का ही उतरता है।",
+    "en": "Forgiveness is called a quality of the great. The burden lifts first from the one who forgives."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-parents",
+   "tags": [
+    "gratitude",
+    "kindness",
+    "bhakti"
+   ],
+   "simple": {
+    "hi": "माता-पिता को आज फ़ोन करो। बस हाल पूछने के लिए।",
+    "en": "Call your parents today. Just to ask how they are."
+   },
+   "deep": {
+    "hi": "हमारी परंपरा में माता-पिता की सेवा को बहुत ऊँचा स्थान दिया गया है। आज उनके साथ कुछ समय बिताइए, यह सबसे सरल पूजा है।",
+    "en": "Our tradition gives a very high place to serving parents. Spend some time with them today; it is the simplest worship."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-silence",
+   "tags": [
+    "peace",
+    "discipline",
+    "bhakti"
+   ],
+   "simple": {
+    "hi": "रोज़ थोड़ा मौन रखो। भीतर की आवाज़ तभी सुनाई देती है।",
+    "en": "Keep a little silence each day. The inner voice is heard only then."
+   },
+   "deep": {
+    "hi": "ध्यान और जप का मतलब है मन को लौटाकर अपने पास लाना। पाँच मिनट का मौन भी काफ़ी है।",
+    "en": "Meditation and chanting mean bringing the mind back home. Even five minutes of silence is enough."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-count",
+   "tags": [
+    "gratitude",
+    "peace"
+   ],
+   "simple": {
+    "hi": "जो है, उसे गिनो; जो नहीं है, उसे नहीं।",
+    "en": "Count what you have, not what you lack."
+   },
+   "deep": {
+    "hi": "संतोष को परम सुख कहा गया है। आज तीन ऐसी चीज़ें गिनिए जिनके लिए आप आभारी हैं।",
+    "en": "Contentment is called the highest happiness. Count three things today you are grateful for."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-company",
+   "tags": [
+    "knowledge",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "अच्छी संगत चुनो, क्योंकि संगत का रंग चढ़ता है।",
+    "en": "Choose your company well; it rubs off on you."
+   },
+   "deep": {
+    "hi": "संगति का असर मन पर पड़ता है, इसीलिए सत्संग को श्रेष्ठ कहा गया है।",
+    "en": "Company shapes the mind, which is why good company, satsang, is held in high regard."
+   },
+   "reviewed": false
+  },
+  {
+   "id": "o-seva",
+   "tags": [
+    "kindness",
+    "karma"
+   ],
+   "simple": {
+    "hi": "सेवा के लिए बड़े पैसे नहीं, थोड़ा-सा समय चाहिए।",
+    "en": "Service needs a little time, not a lot of money."
+   },
+   "deep": {
+    "hi": "भूखे को भोजन, प्यासे को पानी और थके को सहारा, ऐसी छोटी सेवा ही सच्चा दान है।",
+    "en": "Food for the hungry, water for the thirsty and support for the tired: such small acts of service are true giving."
+   },
+   "reviewed": false
+  }
+ ]
+}

@@ -81,7 +81,14 @@ S = {
 'dd.pre.b':('Starts in 10 minutes','10 मिनट में शुरू'),
 'dd.empty.fol':('You are not following any temple yet. Open a temple and tap Follow.','अभी कोई मंदिर फ़ॉलो नहीं किया। किसी मंदिर को खोलकर फ़ॉलो दबाएँ।'),
 'dd.none.today':('No aarti timings available for these temples.','इन मंदिरों के आरती समय उपलब्ध नहीं।'),
-'dd.hours':('Hours','समय'),'dd.searchph':('Search, e.g. Somnath Mandir, Khatu Shyam Mandir','खोजें, जैसे: सोमनाथ मंदिर, खाटू श्याम मंदिर'),'dd.checking':('Checking…','जाँच हो रही है…'),
+'dd.hours':('Hours','समय'),'dd.searchph':('Search, e.g. Somnath Mandir, Khatu Shyam Mandir','खोजें, जैसे: सोमनाथ मंदिर, खाटू श्याम मंदिर'),'th.title':('Thought of the Day','आज का विचार'),'th.simple':('Simple','सरल'),'th.deep':('Deeper','गहरा'),
+'th.share':('Share to Status or Story','स्टेटस / स्टोरी पर लगाएँ'),'th.another':('Another thought','दूसरा विचार'),'th.like':('Like','पसंद'),'th.liked':('Liked','पसंद किया'),
+'th.make':('Make your card','अपना कार्ड बनाएँ'),'th.style':('Style','स्टाइल'),'th.show':('Show','दिखाएँ'),'th.s.date':('Date','तिथि'),'th.s.src':('Source','स्रोत'),'th.s.logo':('AcharyaJi logo','आचार्य जी का लोगो'),
+'th.sharebtn':('Share (WhatsApp, Instagram…)','शेयर करें (WhatsApp, Instagram…)'),'th.save':('Save image','तस्वीर सेव करें'),'th.size':('1080 × 1920, the right size for Status and Stories','1080 × 1920, स्टेटस और स्टोरी के लिए ठीक साइज़'),
+'th.noshare':('Direct sharing is not available here. Save the image and post it from your gallery.','यहाँ सीधे शेयर नहीं हो सकता। तस्वीर सेव करके अपनी गैलरी से पोस्ट करें।'),
+'th.close':('Close','बंद करें'),'th.err':("Today's thought could not be loaded",'आज का विचार अभी नहीं मिल सका'),
+'th.p.h':('Thought of the Day','आज का विचार'),'th.p.b':('When you like, skip or share a thought, we add one to an anonymous counter for that thought, nothing else. No name, account or device ID is stored. Your own likes stay on your device. The picture for Status or Story is made on your device, and when you share it, it goes only where you choose.','जब आप किसी विचार को पसंद करते हैं, छोड़ते हैं या साझा करते हैं, तो हम सिर्फ़ उस विचार की एक गुमनाम गिनती में एक जोड़ते हैं। नाम, खाता या डिवाइस की पहचान नहीं रखी जाती। आपकी अपनी पसंद आपके डिवाइस में ही रहती है। स्टेटस या स्टोरी की तस्वीर आपके डिवाइस पर ही बनती है और साझा करने पर वहीं जाती है जहाँ आप भेजें।'),
+'dd.checking':('Checking…','जाँच हो रही है…'),
 }
 p='public/i18n.js'; s=open(p,encoding='utf-8').read()
 def ins(s, lang_idx, marker_val):
@@ -90,7 +97,7 @@ def ins(s, lang_idx, marker_val):
     block=''.join('      %s: %s,\n'%(json.dumps(k),json.dumps(v[lang_idx],ensure_ascii=False)) for k,v in S.items())
     start=s.index(m)+len(m)
     # remove any previous insertion
-    old=re.compile(r'(      "(?:nt|ns|nm|nv|nc|sg|nd|dd)\.[^"]+": .*\n)+')
+    old=re.compile(r'(      "(?:nt|ns|nm|nv|nc|sg|nd|dd|th)\.[^"]+": .*\n)+')
     mm=old.match(s,start)
     if mm: s=s[:start]+s[mm.end():]
     return s[:start]+block+s[start:]
