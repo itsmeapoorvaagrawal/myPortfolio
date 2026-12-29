@@ -114,8 +114,7 @@ function renderList() {
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
   $('livestrip').innerHTML = live.length ? '<div class="hd2">🔴 ' + esc(t('dd.livesec')) + '</div><div class="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + esc(tname(x)) + '<br><span class="lv">' + esc(t('dd.live')) + '</span></button>').join('') + '</div>' : '';
   $('todaylink').textContent = TEMPLES.some(hasAarti) ? t('dd.today') + ' ›' : ''; $('allhd').textContent = TEMPLES.length ? t('dd.all') : '';
-  $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small>' + badge(x) + '</span></button>' +
-    (AN ? '<button type="button" class="bell" data-bell="' + esc(x.id) + '" aria-pressed="' + F.includes(x.id) + '" aria-label="' + esc(t('nd.follow') + ': ' + tname(x)) + '">🔔</button>' : '') + '</div>').join('');
+  $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small>' + badge(x) + '</span></button></div>').join('');
   $('empty').hidden = TEMPLES.length > 0;
   if (TEMPLES.length && !rows.length) $('list').innerHTML = '<p class="meta">' + esc(t(filt === 'fol' && !nFol ? 'dd.empty.fol' : 'dr.none')) + '</p>';
 }
