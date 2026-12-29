@@ -160,7 +160,7 @@ function paintFollow() {
 function renderSched(x) {
   const s = x.schedule; if (!s) { $('vsched').innerHTML = ''; return; }
   const g = (s.groups || []).map((gr) => '<h4>' + esc(L(gr.title)) + '</h4><table>' + gr.rows.map((r) => '<tr><td>' + esc(L(r.label)) + '</td><td>' + esc(r.time === 'Sunset' ? t('dr.sunset') : r.time) + '</td></tr>').join('') + '</table>').join('');
-  $('vsched').innerHTML = '<div class="sc"><h3>' + esc(t('dr.tentative')) + '</h3>' + g + (s.note ? '<p class="sn">' + esc(L(s.note)) + '</p>' : '') + '<p class="sn">' + esc(t('dr.tnote')) + '<br>' + esc(t('dr.source')) + ': <a href="' + esc(s.source.url) + '" target="_blank" rel="noopener">' + esc(L(s.source.name)) + '</a> · ' + esc(t('dr.checked')) + ': ' + esc(s.checked) + '</p></div>';
+  $('vsched').innerHTML = '<div class="sc"><h3>' + esc(t('dr.tentative')) + '</h3>' + g + (s.note ? '<p class="sn">' + esc(L(s.note)) + '</p>' : '') + '<p class="sn">' + esc(t('dr.tnote')) + '<br>' + esc(t('dr.source')) + ': <a href="' + esc(s.source.url) + '" target="_blank" rel="noopener">' + esc(L(s.source.name)) + '</a></p></div>';
 }
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
