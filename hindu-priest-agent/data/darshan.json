@@ -889,6 +889,22 @@
    "channelId": "UCS2Y83GD-fc7qqgNW5uj41g",
    "channelTitle": "SVBC TTD",
    "deity": ""
+  },
+  {
+   "id": "iskcon-vrindavan",
+   "hi": "इस्कॉन वृंदावन (कृष्ण बलराम मंदिर)",
+   "en": "ISKCON Vrindavan (Krishna Balaram Mandir)",
+   "place": {
+    "hi": "वृंदावन",
+    "en": "Vrindavan"
+   },
+   "state": {
+    "hi": "उत्तर प्रदेश",
+    "en": "Uttar Pradesh"
+   },
+   "channelId": "UCAA6IsLVfbHrP1I_lzxv09Q",
+   "channelTitle": "ISKCON Vrindavan",
+   "deity": ""
   }
  ]
 }
