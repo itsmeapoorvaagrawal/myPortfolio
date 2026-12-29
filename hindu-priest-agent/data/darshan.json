@@ -873,6 +873,22 @@
    "channelTitle": "ISKCON Bangalore",
    "officialUrl": "https://www.iskconbangalore.org/live-darshan/",
    "deity": ""
+  },
+  {
+   "id": "tirumala-tirupati",
+   "hi": "तिरुमला तिरुपति देवस्थानम",
+   "en": "Tirumala Tirupati Devasthanams",
+   "place": {
+    "hi": "तिरुपति",
+    "en": "Tirupati"
+   },
+   "state": {
+    "hi": "आंध्र प्रदेश",
+    "en": "Andhra Pradesh"
+   },
+   "channelId": "UCS2Y83GD-fc7qqgNW5uj41g",
+   "channelTitle": "SVBC TTD",
+   "deity": ""
   }
  ]
 }
