@@ -25,8 +25,7 @@
     const box = $('thought'); if (!box) return; const th = cur();
     if (!th) { box.hidden = true; return; } box.hidden = false; seen(th.id);
     const text = tone === 'deep' ? th.deep : th.simple, l = liked(th.id), line = [DATA.weekday, DATA.festival || DATA.tithi].filter(Boolean).join(' · ');
-    box.innerHTML = '<div class="th-top"><span class="th-h">✨ ' + esc(t('th.title')) + '</span><span class="th-tone" role="group">' +
-      ['simple', 'deep'].map((k) => '<button type="button" data-tone="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('') + '</span></div>' +
+    box.innerHTML = '<div class="th-top"><span class="th-h">✨ ' + esc(t('th.title')) + '</span>' + (th.deep !== th.simple ? '<span class="th-tone" role="group">' + ['simple', 'deep'].map((k) => '<button type="button" data-tone="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('') + '</span>' : '') + '</div>' +
       (line ? '<div class="th-date">' + esc(line) + '</div>' : '') +
       (tone === 'deep' && th.verse ? '<div class="th-verse" lang="sa">' + esc(th.verse) + '</div>' : '') +
       '<p class="th-q">' + esc(text) + '</p>' + (th.src ? '<div class="th-src">— ' + esc(th.src) + '</div>' : '') +
@@ -107,6 +106,7 @@
     ov.querySelector('#thSh').textContent = t('th.make'); ov.querySelector('.th-hint').textContent = t('th.size');
     ov.querySelector('[data-l=style]').textContent = t('th.style'); ov.querySelector('[data-l=tone]').textContent = t('th.simple') + ' / ' + t('th.deep'); ov.querySelector('[data-l=show]').textContent = t('th.show');
     ov.querySelector('.th-sw').innerHTML = STYLES.concat(th.color ? [themed(th.color)] : []).map((s, i) => '<button type="button" data-st="' + i + '" aria-pressed="' + (OPT.style === i) + '" aria-label="' + (i + 1) + '" style="background:linear-gradient(160deg,' + s.bg[0] + ',' + s.bg[s.bg.length - 1] + ')"></button>').join('');
+    const one = th.deep === th.simple; ov.querySelector('[data-l=tone]').hidden = one; ov.querySelector('#thTone').hidden = one;
     ov.querySelector('#thTone').innerHTML = ['simple', 'deep'].map((k) => '<button type="button" class="chip" data-tn="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('');
     ov.querySelector('#thShow').innerHTML = [['date', 'th.s.date'], ['src', 'th.s.src'], ['logo', 'th.s.logo']].map(([k, l]) => '<button type="button" class="chip" data-tg="' + k + '" aria-pressed="' + !!OPT[k] + '">' + esc(t(l)) + '</button>').join('');
     ov.querySelector('[data-go=share]').textContent = '📤 ' + t('th.sharebtn'); ov.querySelector('[data-go=save]').textContent = '⬇ ' + t('th.save');
