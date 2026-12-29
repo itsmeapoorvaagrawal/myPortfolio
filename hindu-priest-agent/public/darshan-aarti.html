@@ -36,7 +36,7 @@ let TEMPLES = [], filt = 'all'; const STATUS = {};
 const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
 function paint() {
   const F = AN.getPrefs().dar.temples, PRE = AN.getPrefs().dar.pre || [], n = DT.nowIST(), rows = [];
-  $('chips').innerHTML = [['all', t('nt.tab.all')], ['fol', '🔔 ' + t('dd.f.fol', { n: '' }).trim()]].map(([k, l]) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('');
+  $('chips').innerHTML = [['all', t('nt.tab.all')], ['fol', '♥ ' + t('dd.f.fol', { n: F.length })]].map(([k, l]) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('');
   TEMPLES.filter((x) => filt === 'all' || F.includes(x.id)).forEach((x) => DT.aartis(x, n.dow).forEach((a) => rows.push({ x, a })));
   rows.sort((p, q) => p.a.start - q.a.start);
   if (!rows.length) { $('list').innerHTML = '<p class="empty">' + esc(t(filt === 'fol' && !F.length ? 'dd.empty.fol' : 'dd.none.today')) + '</p>'; return; }
