@@ -14,6 +14,7 @@
     return y && new Date().getFullYear() - y >= 45 ? 'deep' : 'simple';
   }
   let DATA = null, idx = 0, tone = defaultTone(), today = ymd(new Date());
+  const dayLine = () => (DATA && DATA.weekday ? t('th.shubh', { day: DATA.weekday }) : '');
   const list = () => (DATA ? [DATA.main].concat(DATA.alts || []).filter(Boolean) : []);
   const cur = () => list()[idx % Math.max(1, list().length)];
   const send = (id, type) => safe(() => fetch('/api/thought-signal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, type }), keepalive: true }).catch(() => {}));
@@ -24,7 +25,7 @@
   function paint() {
     const box = $('thought'); if (!box) return; const th = cur();
     if (!th) { box.hidden = true; return; } box.hidden = false; seen(th.id);
-    const text = tone === 'deep' ? th.deep : th.simple, l = liked(th.id), line = [DATA.weekday, DATA.festival || DATA.tithi].filter(Boolean).join(' · ');
+    const text = tone === 'deep' ? th.deep : th.simple, l = liked(th.id), line = dayLine();
     box.innerHTML = '<div class="th-top"><span class="th-h">✨ ' + esc(t('th.title')) + '</span>' + (th.deep !== th.simple ? '<span class="th-tone" role="group">' + ['simple', 'deep'].map((k) => '<button type="button" data-tone="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('') + '</span>' : '') + '</div>' +
       (line ? '<div class="th-date">' + esc(line) + '</div>' : '') +
       (tone === 'deep' && th.verse ? '<div class="th-verse" lang="sa">' + esc(th.verse) + '</div>' : '') +
@@ -71,7 +72,7 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = st.fg; ctx.globalAlpha = 0.14; ctx.font = '700 520px ' + FONT; ctx.fillText('ॐ', W / 2, 760); ctx.globalAlpha = 1;
     const text = o.tone === 'deep' ? th.deep : th.simple; let top = 150;
-    if (o.date && o.dateLine) { ctx.fillStyle = st.soft; ctx.font = '600 44px ' + FONT; ctx.fillText(o.dateLine, W / 2, top); }
+    if (o.date && o.dateLine) { ctx.fillStyle = st.fg; ctx.font = '700 60px ' + FONT; ctx.fillText(o.dateLine, W / 2, top + 6); }
     // मुख्य पाठ बीच में
     const maxW = 860, deep = o.tone === 'deep', verse = deep && th.verse ? th.verse : '';
     const blocks = []; let total = 0;
@@ -80,9 +81,15 @@
     let y = Math.max(300, (H - total) / 2 - 20);
     blocks.forEach((b) => { ctx.fillStyle = b.color; ctx.font = (b.k === 'v' ? '400 ' : (deep ? '600 ' : '700 ')) + b.size + 'px ' + FONT; b.lines.forEach((ln) => { y += b.size * 1.5; ctx.fillText(ln, W / 2, y - b.size * 0.3); }); y += b.k === 'v' ? 50 : 0; });
     if (o.src && th.src) { ctx.fillStyle = st.soft; ctx.font = '600 42px ' + FONT; ctx.fillText('— ' + th.src, W / 2, y + 70); }
-    if (o.logo) { ctx.fillStyle = st.soft; ctx.font = '600 44px ' + FONT; ctx.fillText('आचार्य जी  ·  ॐ', W / 2, H - 110); }
+    if (o.logo) {   // आचार्य जी का लोगो (सफ़ेद गोले में) + नाम
+      const cx = W / 2, cy = H - 262, r = 86;
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = st.soft; ctx.globalAlpha = 0.9; ctx.stroke(); ctx.globalAlpha = 1; ctx.clip();
+      if (LOGO.complete && LOGO.naturalWidth) ctx.drawImage(LOGO, cx - r + 8, cy - r + 8, (r - 8) * 2, (r - 8) * 2); ctx.restore();
+      ctx.fillStyle = st.soft; ctx.font = '600 44px ' + FONT; ctx.fillText('आचार्य जी', W / 2, H - 110);
+    }
   }
-  async function fonts() { try { await Promise.all(['400 40px "Tiro Devanagari Hindi"', '600 40px "Mukta"', '700 40px "Mukta"'].map((f) => document.fonts.load(f, 'अआॐ कख'))); } catch (e) { /* ignore */ } }
+  const LOGO = new Image(); LOGO.src = 'icons/logo.png';
+  async function fonts() { try { if (!LOGO.complete) await new Promise((r) => { LOGO.onload = LOGO.onerror = r; }); await Promise.all(['400 40px "Tiro Devanagari Hindi"', '600 40px "Mukta"', '700 40px "Mukta"'].map((f) => document.fonts.load(f, 'अआॐ कख'))); } catch (e) { /* ignore */ } }
 
   // ---------- शेयर स्क्रीन ----------
   let ov = null; const OPT = Object.assign({ style: 0, date: true, src: true, logo: true }, rd(KO, {}));
@@ -110,7 +117,7 @@
     ov.querySelector('#thTone').innerHTML = ['simple', 'deep'].map((k) => '<button type="button" class="chip" data-tn="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('');
     ov.querySelector('#thShow').innerHTML = [['date', 'th.s.date'], ['src', 'th.s.src'], ['logo', 'th.s.logo']].map(([k, l]) => '<button type="button" class="chip" data-tg="' + k + '" aria-pressed="' + !!OPT[k] + '">' + esc(t(l)) + '</button>').join('');
     ov.querySelector('[data-go=share]').textContent = '📤 ' + t('th.sharebtn'); ov.querySelector('[data-go=save]').textContent = '⬇ ' + t('th.save');
-    draw(ov.querySelector('#thCv'), th, { style: OPT.style, tone, date: OPT.date, src: OPT.src, logo: OPT.logo, dateLine: [DATA.weekday, DATA.festival || DATA.tithi].filter(Boolean).join(' · ') });
+    draw(ov.querySelector('#thCv'), th, { style: OPT.style, tone, date: OPT.date, src: OPT.src, logo: OPT.logo, dateLine: dayLine() });
   }
   let opener = null;
   function openShare() { opener = document.activeElement; if (!ov) build(); ov.hidden = false; document.body.style.overflow = 'hidden'; $('thMsg') && ($('thMsg').textContent = ''); refresh(); ov.querySelector('[data-x]').focus(); }
