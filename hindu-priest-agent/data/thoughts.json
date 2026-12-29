@@ -869,6 +869,2063 @@
     "en": "Food for the hungry, water for the thirsty and support for the tired: such small acts of service are true giving."
    },
    "reviewed": false
+  },
+  {
+   "id": "x001",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जो हुआ अच्छा हुआ, जो हो रहा है अच्छा हो रहा है, और जो होगा वह भी अच्छा ही होगा। बस अपने कर्म पर विश्वास रखें।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सुप्रभात",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x002",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "मन की शांति बाहर की चीज़ों में नहीं, बल्कि अपने भीतर के संतोष और ईश्वर पर भरोसे में छिपी होती है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "मन की शांति",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x003",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "प्रार्थना में शब्दों से ज़्यादा भाव महत्वपूर्ण होते हैं, क्योंकि ईश्वर आवाज़ नहीं, आपका हृदय सुनते हैं।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "शुभ दिन",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x004",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "फल की चिंता छोड़कर अपना सर्वश्रेष्ठ प्रयास करना ही सच्ची पूजा और कर्मयोग है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "कर्मयोग",
+   "color": "#FFF3E0",
+   "audience": "युवा और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x005",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जब रास्ते समझ न आएं, तो थोड़ा ठहरें और भीतर झाँकें; सही दिशा हमेशा शांत मन को ही मिलती है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सुप्रभात",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x006",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "परिवर्तन ही संसार का नियम है; जो आज किसी और का है, कल आपका था और परसों किसी और का होगा।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "जीवन दर्शन",
+   "color": "#FFF8E7",
+   "audience": "वरिष्ठ और परिवार",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x007",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "मनुष्य अपने विश्वास से निर्मित होता है; जैसा वह विश्वास करता है, वैसा ही वह बन जाता है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "आत्मविश्वास",
+   "color": "#FCE4EC",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ],
+   "src": {
+    "hi": "भगवद् गीता 17.3 के भाव पर",
+    "en": "भगवद् गीता 17.3 के भाव पर"
+   }
+  },
+  {
+   "id": "x008",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "क्रोध से भ्रम पैदा होता है और भ्रम से बुद्धि नष्ट होती है, इसलिए शांत रहना ही सबसे बड़ी शक्ति है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "संयम",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ],
+   "src": {
+    "hi": "भगवद् गीता 2.63 के भाव पर",
+    "en": "भगवद् गीता 2.63 के भाव पर"
+   }
+  },
+  {
+   "id": "x010",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "आत्मा न कभी जन्म लेती है और न कभी मरती है; शरीर बदलता है, पर चेतना सदा अमर रहती है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "अध्यात्म",
+   "color": "#F3E5F5",
+   "audience": "वरिष्ठ और साधक",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ],
+   "src": {
+    "hi": "भगवद् गीता 2.20 के भाव पर",
+    "en": "भगवद् गीता 2.20 के भाव पर"
+   }
+  },
+  {
+   "id": "x011",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "सच्ची भक्ति दिखावे में नहीं, बल्कि हर प्राणी के प्रति दया और करुणा का भाव रखने में है।"
+   },
+   "srcLabel": "संत वाणी",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "करुणा",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x013",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "ईश्वर पर भरोसा रखने वाले कभी अकेले नहीं होते; हर कठिन मोड़ पर कोई न कोई राह ज़रूर निकल आती है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "आस्था",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x014",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "सुख और दुख जीवन के दो पहिए हैं; दोनों में समान भाव से रहना ही सच्चा योग है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "समभाव",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ],
+   "src": {
+    "hi": "भगवद् गीता 2.48 के भाव पर",
+    "en": "भगवद् गीता 2.48 के भाव पर"
+   }
+  },
+  {
+   "id": "x015",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "मन को वश में करना कठिन ज़रूर है, पर निरंतर अभ्यास और वैराग्य से सब संभव हो जाता है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "मन की शक्ति",
+   "color": "#F3E5F5",
+   "audience": "युवा और साधक",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ],
+   "src": {
+    "hi": "भगवद् गीता 6.35 के भाव पर",
+    "en": "भगवद् गीता 6.35 के भाव पर"
+   }
+  },
+  {
+   "id": "x016",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जब धर्म और सत्य की राह पर चलना कठिन लगे, तो याद रखें कि ईश्वर सदैव सत्य के साथ खड़े रहते हैं।"
+   },
+   "srcLabel": "महाभारत सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सत्यमेव जयते",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x017",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "अहंकार का त्याग करते ही जीवन में सरलता और ईश्वर की कृपा का प्रवेश होने लगता है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "विनम्रता",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x018",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "हर सुबह एक नया जन्म है; आज हम क्या करते हैं, यही हमारे भविष्य को तय करता है।"
+   },
+   "srcLabel": "वैदिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "शुभ प्रभात",
+   "color": "#FFF3E0",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x019",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "दान वही श्रेष्ठ है जो बिना किसी स्वार्थ और दिखावे के सही समय पर ज़रूरतमंद को दिया जाए।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "परोपकार",
+   "color": "#E0F7FA",
+   "audience": "परिवार और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ],
+   "src": {
+    "hi": "भगवद् गीता 17.20 के भाव पर",
+    "en": "भगवद् गीता 17.20 के भाव पर"
+   }
+  },
+  {
+   "id": "x020",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "सत्संग और अच्छे विचारों का साथ मन के सारे अंधकार को वैसे ही मिटा देता है जैसे सूर्य का प्रकाश।"
+   },
+   "srcLabel": "तुलसीदास वाणी",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सत्संग",
+   "color": "#FFF8E7",
+   "audience": "वरिष्ठ और परिवार",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x021",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "संदेह करने वाले व्यक्ति के लिए न इस लोक में सुख है और न ही मन में कभी शांति टिक पाती है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "विश्वास",
+   "color": "#FCE4EC",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ],
+   "src": {
+    "hi": "भगवद् गीता 4.40 के भाव पर",
+    "en": "भगवद् गीता 4.40 के भाव पर"
+   }
+  },
+  {
+   "id": "x022",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "कृतज्ञता (आभार) सबसे बड़ी प्रार्थना है; जो मिला है उसका धन्यवाद करें, जीवन अपने आप समृद्ध होगा।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "आभार",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x023",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "सेवा ही परमो धर्मः—किसी के चेहरे पर मुस्कान लाना मंदिर में दीपक जलाने के समान पुण्य है।"
+   },
+   "srcLabel": "सनातन विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सेवा भाव",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x024",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "अपने कर्तव्यों का निष्ठा से पालन करना ही जीवन की सबसे बड़ी तपस्या है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "कर्तव्य",
+   "color": "#E3F2FD",
+   "audience": "कार्यरत और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x025",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जैसे दीपक की लौ हवा न होने पर स्थिर रहती है, वैसे ही ध्यान में लीन मन अडिग रहता है।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "ध्यान",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ],
+   "src": {
+    "hi": "भगवद् गीता 6.19 के भाव पर",
+    "en": "भगवद् गीता 6.19 के भाव पर"
+   }
+  },
+  {
+   "id": "x026",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "माता-पिता और गुरु का आशीर्वाद जीवन के हर संकट से बचाने वाला सबसे मज़बूत कवच है।"
+   },
+   "srcLabel": "भारतीय संस्कृति",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "आशीर्वाद",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x027",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जो व्यक्ति अपनी इंद्रियों और इच्छाओं पर नियंत्रण पा लेता है, वही सच्चे अर्थों में स्वतंत्र है।"
+   },
+   "srcLabel": "उपनिषद सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "आत्मसंयम",
+   "color": "#E0F7FA",
+   "audience": "युवा और साधक",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x028",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "भविष्य की चिंता और भूतकाल का पछतावा छोड़कर वर्तमान में जीना ही आध्यात्मिक जीवन है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "वर्तमान",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x029",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "जहाँ प्रेम और करुणा है, वहीं ईश्वर का वास है; नफ़रत केवल मन को बोझिल बनाती है।"
+   },
+   "srcLabel": "संत वाणी",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "प्रेम भाव",
+   "color": "#FCE4EC",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x030",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "कठिन समय हमारी परीक्षा लेने नहीं, बल्कि हमें भीतर से और अधिक मज़बूत बनाने आता है।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "धैर्य",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x031",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "सच्चा ज्ञान वही है जो हमें विनम्र बनाए और दूसरों के प्रति संवेदनशील होना सिखाए।"
+   },
+   "srcLabel": "भगवद् गीता सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "ज्ञान",
+   "color": "#E3F2FD",
+   "audience": "विद्यार्थी और शिक्षक",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x032",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "हर जीव में उसी परमात्मा का अंश है, इसलिए किसी का अपमान करना स्वयं ईश्वर से दूर जाना है।"
+   },
+   "srcLabel": "वेदांत सार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "समानता",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x033",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "मौन में बड़ी शक्ति होती है; दिन में कुछ पल शांत बैठकर स्वयं से संवाद ज़रूर करें।"
+   },
+   "srcLabel": "आध्यात्मिक विचार",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "मौन साधना",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x034",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "कर्मों का लेखा-जोखा अटल है, इसलिए हमेशा वही बोएं जो आप भविष्य में काटना चाहते हैं।"
+   },
+   "srcLabel": "कर्म सिद्धांत",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सत्कर्म",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x035",
+   "tags": [
+    "bhakti",
+    "peace",
+    "knowledge"
+   ],
+   "simple": {
+    "hi": "शुभ विचार और सकारात्मक संकल्प से दिन की शुरुआत करें, पूरा दिन मंगलमय रहेगा।"
+   },
+   "srcLabel": "सुभाषित",
+   "cat": "आध्यात्मिक और गीता सार",
+   "shareTag": "सुप्रभात",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x036",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सफलता एक दिन में नहीं मिलती, लेकिन हर दिन की गई छोटी-छोटी मेहनत एक दिन बड़ी कामयाबी ज़रूर लाती है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "लक्ष्य",
+   "color": "#E3F2FD",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x037",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "वक़्त सबका बदलता है, बस मुश्किल दौर में धैर्य और सही कर्म का साथ नहीं छोड़ना चाहिए।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सकारात्मक सोच",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x038",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "दूसरों से अपनी तुलना करना बंद करें; हर फूल अपने समय पर ही खिलता है और अपनी अलग खुशबू देता है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आत्मविश्वास",
+   "color": "#FCE4EC",
+   "audience": "युवा और परिवार",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x039",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "बड़े बदलाव की शुरुआत हमेशा एक छोटे से फ़ैसले और आज के दिन के सही उपयोग से होती है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "शुभ प्रभात",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x040",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "कठिन रास्ते अक्सर खूबसूरत मंज़िल तक ले जाते हैं, बस चलते रहने का हौसला बनाए रखें।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "हौसला",
+   "color": "#FFF8E7",
+   "audience": "युवा और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x041",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "हार तब नहीं होती जब आप गिरते हैं, हार तब होती है जब आप उठने से इनकार कर देते हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "जीत का जज़्बा",
+   "color": "#E0F7FA",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x042",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "उठो, जागो और तब तक मत रुको जब तक कि लक्ष्य की प्राप्ति न हो जाए।"
+   },
+   "srcLabel": "स्वामी विवेकानंद",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "प्रेरणा",
+   "color": "#FFF3E0",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x043",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सपने वो नहीं जो आप नींद में देखते हैं, सपने वो हैं जो आपको सोने नहीं देते।"
+   },
+   "srcLabel": "ए.पी.जे. अब्दुल कलाम",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सपने और लक्ष्य",
+   "color": "#E3F2FD",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x044",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "आपकी आज की मेहनत ही आपके आने वाले कल की मुस्कान और पहचान बनेगी।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "मेहनत",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x045",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "अनुशासन वह पुल है जो आपके लक्ष्यों और आपकी उपलब्धियों को आपस में जोड़ता है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "अनुशासन",
+   "color": "#F3E5F5",
+   "audience": "विद्यार्थी और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x046",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "बहाने बनाने वाले लोग कभी इतिहास नहीं रचते; जो ठान लेते हैं, वे रास्ते खुद बना लेते हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "संकल्प",
+   "color": "#FFF8E7",
+   "audience": "युवा और उद्यमी",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x047",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सीखना कभी बंद न करें, क्योंकि ज़िंदगी हर मोड़ पर कुछ नया सिखाती रहती है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सीख",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x048",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "डर केवल मन का एक भ्रम है; जिस दिन आप इसका सामना कर लेते हैं, यह खत्म हो जाता है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "निडर बनें",
+   "color": "#FCE4EC",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x049",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "छोटे कदम भी सही दिशा में उठाए जाएं तो वे सबसे लंबी यात्रा पूरी कर सकते हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "निरंतरता",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x050",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "असफलता केवल यह सिद्ध करती है कि सफलता का प्रयास पूरे मन से नहीं किया गया—फिर से कोशिश करें।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "नई शुरुआत",
+   "color": "#FFF3E0",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x051",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "खुद पर विश्वास रखें; आपके भीतर इतनी शक्ति है कि आप हर असंभव को संभव कर सकते हैं।"
+   },
+   "srcLabel": "स्वामी विवेकानंद",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आत्मबल",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x052",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "समय सबसे कीमती धन है; इसे व्यर्थ की बातों में नहीं, बल्कि अपने निर्माण में लगाएं।"
+   },
+   "srcLabel": "चाणक्य नीति सार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "समय का महत्व",
+   "color": "#FFF8E7",
+   "audience": "विद्यार्थी और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x053",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "लोगों की आलोचना से घबराएं नहीं, क्योंकि फल उन्हीं पेड़ों पर लगते हैं जिन पर पत्थर फेंके जाते हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आगे बढ़ें",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x054",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "अच्छी सोच और कड़ी मेहनत का कोई विकल्प नहीं होता; यही सफलता की असली कुंजी है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सफलता सूत्र",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x055",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "कल के लिए सबसे अच्छी तैयारी यही है कि आप आज का काम पूरी ईमानदारी से करें।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आज का काम",
+   "color": "#E0F7FA",
+   "audience": "कार्यरत और विद्यार्थी",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x056",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "जहाँ चाह होती है, वहाँ राह अपने आप बन जाती है; बस पहला कदम बढ़ाने की देर होती है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "पहल",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x057",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "समस्याओं पर ध्यान केंद्रित करेंगे तो बहाने मिलेंगे, समाधान पर ध्यान देंगे तो रास्ते मिलेंगे।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "समाधान",
+   "color": "#E3F2FD",
+   "audience": "कार्यरत और परिवार",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x058",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "कामयाबी का शोर तभी मचता है जब आपकी मेहनत खामोशी से की गई हो।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "खामोश मेहनत",
+   "color": "#FCE4EC",
+   "audience": "युवा और उद्यमी",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x059",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सकारात्मक सोच के साथ दिन की शुरुआत करें, आधी मुश्किलें तो वैसे ही हल हो जाएंगी।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "शुभ प्रभात",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x060",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "अपनी क्षमताओं को कभी कम मत आंकिए; शांत समुद्र में कोई भी कुशल नाविक नहीं बन सकता।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "चुनौती",
+   "color": "#E8F5E9",
+   "audience": "युवा और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x061",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "लक्ष्य को पाने के लिए योजना ज़रूरी है, लेकिन उस पर अमल करना उससे भी ज़्यादा ज़रूरी है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "कर्मठता",
+   "color": "#F3E5F5",
+   "audience": "कार्यरत और उद्यमी",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x062",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "जो व्यक्ति अपने समय का सम्मान करता है, समय एक दिन उसका सम्मान ज़रूर करता है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "वक़्त की कद्र",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x063",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "हर दिन अपने बीते हुए कल से थोड़ा बेहतर बनने की कोशिश करें, यही सच्ची तरक्की है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आत्मसुधार",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x064",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "धैर्य कड़वा ज़रूर होता है, लेकिन उसका फल हमेशा मीठा और सुखद होता है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सब्र का फल",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x065",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "सफल लोग कोई अलग काम नहीं करते, वे बस हर काम को अलग और बेहतर ढंग से करते हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "स्मार्ट वर्क",
+   "color": "#FFF8E7",
+   "audience": "कार्यरत और विद्यार्थी",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x066",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "आत्मविश्वास और कड़ी मेहनत आपको हमेशा सफलता दिलाने वाले सबसे अच्छे साथी हैं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "आत्मविश्वास",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x067",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "जब तक आप खुद पर हार नहीं मान लेते, तब तक दुनिया की कोई ताकत आपको हरा नहीं सकती।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "अजेय सोच",
+   "color": "#FCE4EC",
+   "audience": "युवा और कार्यरत",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x068",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "अवसर की प्रतीक्षा मत करें, बल्कि अपने परिश्रम से नए अवसरों का निर्माण करें।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "अवसर",
+   "color": "#F3E5F5",
+   "audience": "युवा और उद्यमी",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x069",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "जीवन में ऊँचा उठने के लिए पंखों की नहीं, बल्कि हौसलों और सही दिशा की ज़रूरत होती है।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "उड़ान",
+   "color": "#E0F7FA",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x070",
+   "tags": [
+    "courage",
+    "karma",
+    "hope",
+    "discipline"
+   ],
+   "simple": {
+    "hi": "नया दिन, नई ऊर्जा और नए अवसर—आज अपने सपनों के एक कदम और करीब जाएं।"
+   },
+   "srcLabel": "प्रेरणादायक विचार",
+   "cat": "मोटिवेशनल और सफलता",
+   "shareTag": "सुप्रभात",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x071",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "अच्छा व्यवहार और मीठी वाणी ही इंसान की असली पहचान है, वरना एक ही नाम के तो हज़ारों लोग हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सुविचार",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x072",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "रिश्तों को वक़्त और सम्मान दीजिए, क्योंकि व्यस्तता के इस दौर में यही सबसे कीमती तोहफ़ा है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "रिश्ते",
+   "color": "#FCE4EC",
+   "audience": "परिवार और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x073",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "जीवन में वही लोग सबसे खुश रहते हैं जो बीती बातों का अफ़सोस छोड़कर आज के पल को जीना सीख लेते हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "खुशियां",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x074",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "किसी की मदद करने के लिए धन की नहीं, बल्कि एक अच्छे मन और सही नीयत की ज़रूरत होती है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "इंसानियत",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x075",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "हर किसी को खुश रखना संभव नहीं है, इसलिए बस इतना ध्यान रखें कि आपकी वजह से किसी का दिल न दुखे।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सुविचार",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x076",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "परिवार वह वृक्ष है जिसकी छांव में जीवन की हर थकान दूर हो जाती है; अपनों को सहेज कर रखें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "परिवार",
+   "color": "#FFF3E0",
+   "audience": "परिवार और वरिष्ठ",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x077",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "माफ़ करना सीखें—क्षमा दूसरों को नहीं, बल्कि आपके अपने मन को सबसे ज़्यादा शांति देती है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "क्षमा",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x078",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "शब्दों का चुनाव सोच-समझकर करें, क्योंकि तलवार के घाव भर जाते हैं पर कड़वी बातों के नहीं।"
+   },
+   "srcLabel": "रहीम वाणी सार",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "मधुर वाणी",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x079",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "सच्चे मित्र और शुभचिंतक वे हैं जो आपकी गैरमौजूदगी में भी आपका सम्मान बनाए रखते हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सच्ची मित्रता",
+   "color": "#E8F5E9",
+   "audience": "युवा और परिवार",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x080",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "रिश्तों में अहंकार की दीवार मत आने दीजिए, झुकने से कोई छोटा नहीं होता बल्कि संबंध मज़बूत होते हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "अपनापन",
+   "color": "#FCE4EC",
+   "audience": "परिवार और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x081",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "खुशियां बांटने से बढ़ती हैं और दुख बांटने से कम होता है—बस सही लोगों के साथ जुड़े रहें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "साथ",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x082",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "दूसरों की गलतियाँ ढूँढने के बजाय उनकी अच्छाइयों को सराहना सीखें, जीवन सुंदर हो जाएगा।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सकारात्मक नज़र",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x083",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "पैसा कमाना ज़रूरी है, पर उससे भी ज़्यादा ज़रूरी है उन लोगों के साथ वक़्त बिताना जिनके लिए आप कमाते हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "जीवन संतुलन",
+   "color": "#F3E5F5",
+   "audience": "कार्यरत और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x084",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "विनम्रता वह आभूषण है जो हर उम्र और हर पद के व्यक्ति की शोभा बढ़ाता है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "संस्कार",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x085",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "किसी के गुस्से में कही गई बात पर तुरंत प्रतिक्रिया न दें; शांत रहकर समझें कि परिस्थिति क्या है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "समझदारी",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x086",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "बड़ों का अनुभव और छोटों का उत्साह—जब दोनों साथ चलते हैं तो घर स्वर्ग बन जाता है।"
+   },
+   "srcLabel": "भारतीय जीवन मूल्य",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "घर परिवार",
+   "color": "#E8F5E9",
+   "audience": "परिवार और वरिष्ठ",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x087",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "भरोसा बनाने में सालों लग जाते हैं और टूटने में एक पल, इसलिए अपने वचन के पक्के रहें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "विश्वास",
+   "color": "#FCE4EC",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x088",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "हर व्यक्ति अपने जीवन में किसी न किसी संघर्ष से जूझ रहा है, इसलिए सबके प्रति दयालु रहें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "दयालुता",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x089",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "सच्ची खुशी महंगी चीज़ों में नहीं, बल्कि अपनों के साथ बैठकर की गई दो मीठी बातों में होती है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "छोटी खुशियां",
+   "color": "#FFF3E0",
+   "audience": "परिवार और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x090",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "जब हम दूसरों को सुनना शुरू करते हैं, तभी हम उन्हें सच में समझना शुरू करते हैं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "संवाद",
+   "color": "#F3E5F5",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x091",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "क्रोध के समय थोड़ा रुक जाएं और गलती के समय थोड़ा झुक जाएं—ज़िंदगी बहुत आसान हो जाएगी।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सुविचार",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    2
+   ]
+  },
+  {
+   "id": "x092",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "अच्छे लोगों की संगति और अच्छी किताबें इंसान को कभी भटकने नहीं देतीं।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "अच्छी संगति",
+   "color": "#FFF8E7",
+   "audience": "विद्यार्थी और युवा",
+   "reviewed": false,
+   "prefDay": [
+    4
+   ]
+  },
+  {
+   "id": "x093",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "जिस घर में बड़ों का सम्मान और स्त्री का आदर होता है, वहाँ सदा सुख-समृद्धि का वास रहता है।"
+   },
+   "srcLabel": "भारतीय संस्कृति सार",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "संस्कार",
+   "color": "#E8F5E9",
+   "audience": "परिवार और समाज",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x094",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "जीवन एक प्रतिध्वनि है; आप जो सम्मान और प्रेम दूसरों को देते हैं, वही लौटकर आपके पास आता है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "व्यवहार",
+   "color": "#FCE4EC",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    3
+   ]
+  },
+  {
+   "id": "x095",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "अपेक्षाएं कम रखिए और प्रयास अधिक कीजिए, जीवन में निराशा कभी पास नहीं आएगी।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "संतोष",
+   "color": "#E3F2FD",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x096",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "मुस्कान एक ऐसा उपहार है जिसे देने में कुछ खर्च नहीं होता, पर पाने वाला निहाल हो जाता है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "मुस्कान",
+   "color": "#FFF3E0",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    5
+   ]
+  },
+  {
+   "id": "x097",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "रिश्ते मोतियों की माला जैसे होते हैं; एक भी धागा टूटे तो सबको फिर से पिरोने की कोशिश करें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "एकता",
+   "color": "#F3E5F5",
+   "audience": "परिवार और गृहस्थ",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
+  },
+  {
+   "id": "x098",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "सच्चाई और ईमानदारी के रास्ते पर चलने वाले को भले ही देर से, पर स्थायी सुख मिलता है।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "ईमानदारी",
+   "color": "#E0F7FA",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    1
+   ]
+  },
+  {
+   "id": "x099",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "बीते कल से सीखें, आज में जिएं और आने वाले कल के लिए अच्छी उम्मीद रखें।"
+   },
+   "srcLabel": "जीवन की सीख",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सुखद जीवन",
+   "color": "#FFF8E7",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    6
+   ]
+  },
+  {
+   "id": "x100",
+   "tags": [
+    "kindness",
+    "gratitude",
+    "unity",
+    "humility"
+   ],
+   "simple": {
+    "hi": "आपका दिन शुभ हो, मन शांत रहे और अपनों का प्यार सदैव आपके साथ बना रहे। शुभ प्रभात!"
+   },
+   "srcLabel": "शुभकामना संदेश",
+   "cat": "जीवन और रिश्तों की सीख",
+   "shareTag": "सुप्रभात",
+   "color": "#E8F5E9",
+   "audience": "सभी आयु वर्ग",
+   "reviewed": false,
+   "prefDay": [
+    0
+   ]
   }
  ]
 }

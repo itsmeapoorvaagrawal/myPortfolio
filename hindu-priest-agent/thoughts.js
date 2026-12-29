@@ -34,7 +34,7 @@ function eligible(t, wd, tk) {
 function weightOf(t, wd, tk) {
   const want = new Set([...(DAYTAGS[wd] || []), ...(tk ? TITHITAGS : [])]);
   const overlap = (t.tags || []).filter((x) => want.has(x)).length;
-  return quality(t.id) * (1 + 2 * overlap) * (t.day ? 5 : 1) * (t.tithi ? 8 : 1);
+  return quality(t.id) * (1 + 2 * overlap) * (t.day ? 5 : 1) * (t.tithi ? 8 : 1) * (t.prefDay && t.prefDay.includes(wd) ? 3 : 1);
 }
 function sample(cands, wd, tk, rand, n, avoid) {
   const pool = cands.filter((t) => !(avoid && avoid.has(t.id))), out = [];
@@ -48,11 +48,11 @@ function sample(cands, wd, tk, rand, n, avoid) {
 }
 function dayInfo(date, place) { const p = PANCHANG.compute(date, place || ''); return { p, wd: p.weekday, tk: tithiKey(p.tithi) }; }
 // किसी तारीख़ का (मुख्य, विकल्प) चुनाव; पिछले 10 दिनों के मुख्य विचारों से बचते हैं
-function choose(date, place) {
-  const key = date, hit = picks[key]; if (hit) return hit;
-  const bank = BANK(), { wd, tk } = dayInfo(date, place), cands = bank.filter((t) => eligible(t, wd, tk));
+function choose(date, place, pl) {
+  pl = pl || 'hi'; const key = date + (pl === 'hi' ? '' : '|' + pl), hit = picks[key]; if (hit) return hit;
+  const bank = BANK(), { wd, tk } = dayInfo(date, place), cands = bank.filter((t) => t.simple && t.simple[pl] && eligible(t, wd, tk));
   const avoid = new Set(); const d0 = new Date(date + 'T00:00:00Z');
-  for (let i = 1; i <= 10; i++) { const d = new Date(d0.getTime() - i * 86400000).toISOString().slice(0, 10); if (picks[d]) avoid.add(picks[d].main); }
+  for (let i = 1; i <= 10; i++) { const d = new Date(d0.getTime() - i * 86400000).toISOString().slice(0, 10), pk = picks[d + (pl === 'hi' ? '' : '|' + pl)]; if (pk) avoid.add(pk.main); }
   const rand = rng(hashStr(date)), special = tk ? cands.filter((t) => t.tithi && t.tithi.includes(tk)) : [];
   // एकादशी/पूर्णिमा/अमावस्या पर उसी तिथि का विचार मुख्य रहता है; बाकी विकल्प में
   const first = special.length ? sample(special, wd, tk, rand, 1) : [], rest = sample(cands.filter((t) => !first.includes(t)), wd, tk, rand, 5 - first.length, avoid);
@@ -61,9 +61,9 @@ function choose(date, place) {
   return res;
 }
 const pickLang = (lang) => (lang === 'en' ? 'en' : 'hi');   // विचार का पाठ अभी हिंदी और अंग्रेज़ी में
-const shape = (t, lang) => t && ({ id: t.id, verse: t.verse || '', src: t.src ? t.src[pickLang(lang)] : '', simple: t.simple[pickLang(lang)], deep: t.deep[pickLang(lang)], textLang: pickLang(lang) });
+const shape = (t, lang) => { if (!t) return t; const l = pickLang(lang), sm = t.simple[l] || t.simple.hi; return { id: t.id, verse: t.verse || '', src: t.src ? (t.src[l] || t.src.hi) : '', simple: sm, deep: (t.deep && (t.deep[l] || t.deep.hi)) || sm, color: t.color || '', textLang: t.simple[l] ? l : 'hi' }; };
 function today(date, place, lang) {
-  const bank = BANK(), c = choose(date, place), byId = (id) => bank.find((t) => t.id === id), { p } = dayInfo(date, place);
+  const bank = BANK(), c = choose(date, place, pickLang(lang)), byId = (id) => bank.find((t) => t.id === id), { p } = dayInfo(date, place);
   const L = (o) => (o && (o[lang] || o.en || o.hi)) || '';
   return { date, main: shape(byId(c.main), lang), alts: (c.alts || []).map(byId).filter(Boolean).map((t) => shape(t, lang)), weekday: L(p.weekdayName), tithi: L(p.tithi.name), paksha: L(p.tithi.paksha), festival: L((p.festivals || [])[0]) };
 }
@@ -76,7 +76,7 @@ function signal(id, type) {
   dirty = true; return true;
 }
 // एडमिन: सूची + गिनतियाँ + छिपाना/जाँचा हुआ
-function adminList() { return BANK().map((t) => { const s = stats[t.id] || {}, f = flags[t.id] || {}; return { id: t.id, src: t.src ? t.src.hi : '', verse: t.verse || '', simple: t.simple.hi, deep: t.deep.hi, tags: t.tags, day: t.day || null, tithi: t.tithi || null, views: s.v || 0, likes: s.l || 0, shares: s.s || 0, skips: s.k || 0, score: Math.round(quality(t.id) * 1000) / 1000, hidden: !!f.hidden, reviewed: !!f.reviewed || !!t.reviewed }; }); }
+function adminList() { return BANK().map((t) => { const s = stats[t.id] || {}, f = flags[t.id] || {}; return { id: t.id, src: t.src ? t.src.hi : '', verse: t.verse || '', simple: t.simple.hi, deep: t.deep ? t.deep.hi : '', srcLabel: t.srcLabel || '', tags: t.tags, day: t.day || null, tithi: t.tithi || null, views: s.v || 0, likes: s.l || 0, shares: s.s || 0, skips: s.k || 0, score: Math.round(quality(t.id) * 1000) / 1000, hidden: !!f.hidden, reviewed: !!f.reviewed || !!t.reviewed }; }); }
 function setFlag(id, patch) {
   if (!BANK().some((t) => t.id === id)) return false;
   const f = flags[id] = flags[id] || {}; if (typeof patch.hidden === 'boolean') f.hidden = patch.hidden; if (typeof patch.reviewed === 'boolean') f.reviewed = patch.reviewed;

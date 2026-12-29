@@ -51,6 +51,9 @@
     { bg: ['#0F5132', '#17693F', '#1F7A3D'], fg: '#FFFFFF', soft: 'rgba(255,255,255,.85)', glow: 'rgba(200,255,200,.3)' },
     { bg: ['#FFFFFF', '#F7F1E8', '#EFE5D6'], fg: '#3A130C', soft: 'rgba(58,19,12,.7)', glow: 'rgba(255,200,120,.35)' },
   ];
+  // फ़ाइल के हर विचार का अपना हल्का रंग (theme color): छठा स्टाइल
+  const themed = (c) => ({ bg: [c, c, c], fg: '#4A2A12', soft: 'rgba(74,42,18,.75)', glow: 'rgba(255,255,255,.75)' });
+  const styleOf = (th, i) => (i === 5 && th.color ? themed(th.color) : STYLES[i % STYLES.length]);
   const FONT = '"Tiro Devanagari Hindi","Mukta","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",serif';
   function wrap(ctx, text, maxW) {
     const words = String(text).split(/\s+/), lines = []; let line = '';
@@ -62,7 +65,7 @@
     ctx.font = weight + ' ' + to + 'px ' + FONT; return { size: to, lines: wrap(ctx, text, maxW) };
   }
   function draw(canvas, th, o) {
-    const W = 1080, H = 1920, st = STYLES[o.style % STYLES.length], ctx = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
+    const W = 1080, H = 1920, st = styleOf(th, o.style), ctx = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
     const g = ctx.createLinearGradient(0, 0, W * 0.4, H); st.bg.forEach((c, i) => g.addColorStop(i / (st.bg.length - 1), c)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     const rg = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 760); rg.addColorStop(0, st.glow); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = st.soft; ctx.globalAlpha = 0.35; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108); ctx.globalAlpha = 1;
@@ -103,7 +106,7 @@
     wr(KO, OPT); const th = cur(); if (!th || !ov) return; await fonts();
     ov.querySelector('#thSh').textContent = t('th.make'); ov.querySelector('.th-hint').textContent = t('th.size');
     ov.querySelector('[data-l=style]').textContent = t('th.style'); ov.querySelector('[data-l=tone]').textContent = t('th.simple') + ' / ' + t('th.deep'); ov.querySelector('[data-l=show]').textContent = t('th.show');
-    ov.querySelector('.th-sw').innerHTML = STYLES.map((s, i) => '<button type="button" data-st="' + i + '" aria-pressed="' + (OPT.style === i) + '" aria-label="' + (i + 1) + '" style="background:linear-gradient(160deg,' + s.bg[0] + ',' + s.bg[s.bg.length - 1] + ')"></button>').join('');
+    ov.querySelector('.th-sw').innerHTML = STYLES.concat(th.color ? [themed(th.color)] : []).map((s, i) => '<button type="button" data-st="' + i + '" aria-pressed="' + (OPT.style === i) + '" aria-label="' + (i + 1) + '" style="background:linear-gradient(160deg,' + s.bg[0] + ',' + s.bg[s.bg.length - 1] + ')"></button>').join('');
     ov.querySelector('#thTone').innerHTML = ['simple', 'deep'].map((k) => '<button type="button" class="chip" data-tn="' + k + '" aria-pressed="' + (tone === k) + '">' + esc(t('th.' + k)) + '</button>').join('');
     ov.querySelector('#thShow').innerHTML = [['date', 'th.s.date'], ['src', 'th.s.src'], ['logo', 'th.s.logo']].map(([k, l]) => '<button type="button" class="chip" data-tg="' + k + '" aria-pressed="' + !!OPT[k] + '">' + esc(t(l)) + '</button>').join('');
     ov.querySelector('[data-go=share]').textContent = '📤 ' + t('th.sharebtn'); ov.querySelector('[data-go=save]').textContent = '⬇ ' + t('th.save');
