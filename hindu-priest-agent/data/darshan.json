@@ -564,7 +564,97 @@
    },
    "channelId": "UCdMj2twWfMHXrWgX5oVdoyA",
    "channelTitle": "Shree Kashi Vishwanath Mandir Trust",
-   "deity": ""
+   "deity": "",
+   "officialUrl": "https://shrikashivishwanath.org/",
+   "timings": "3:00 AM - 11:00 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री काशी विश्वनाथ मंदिर न्यास (FAQ)",
+      "en": "Shri Kashi Vishwanath Temple Trust (FAQ)"
+     },
+     "url": "https://shrikashivishwanath.org/pdffile/FAQ_SHRI_KASHI_VISHWANTH_TEMPLE_2_0_pdf.pdf"
+    },
+    "checked": "2026-12-29",
+    "groups": [
+     {
+      "title": {
+       "hi": "दर्शन",
+       "en": "Darshan"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंदिर खुला",
+         "en": "Temple open"
+        },
+        "time": "3:00 AM - 11:00 PM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "4:00 AM - 11:00 AM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "12:20 PM - 7:00 PM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "8:30 PM - 9:00 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "आरती",
+       "en": "Aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंगला आरती",
+         "en": "Mangala aarti"
+        },
+        "time": "3:00 AM - 4:00 AM"
+       },
+       {
+        "label": {
+         "hi": "मध्याह्न / भोग आरती",
+         "en": "Mid-day / Bhog aarti"
+        },
+        "time": "11:15 AM - 12:20 PM"
+       },
+       {
+        "label": {
+         "hi": "सप्तऋषि आरती",
+         "en": "Sapta-Rishi aarti"
+        },
+        "time": "7:00 PM - 8:15 PM"
+       },
+       {
+        "label": {
+         "hi": "शृंगार / शयन आरती",
+         "en": "Shringar / Night aarti"
+        },
+        "time": "9:00 PM - 10:15 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "मंगला आरती में पहुँचने का समय 2:30 AM बताया गया है।",
+     "en": "Reporting time for Mangala aarti is stated as 2:30 AM."
+    }
+   }
   },
   {
    "id": "vaishno-devi",
@@ -596,7 +686,146 @@
    },
    "channelId": "UCF9FdiMBENIbM6jb44zWmCQ",
    "channelTitle": "Shree Siddhivinayak Ganapati Temple Trust",
-   "deity": ""
+   "deity": "",
+   "officialUrl": "https://siddhivinayak.org/temple-schedule/",
+   "timings": "5:30 AM - 9:50 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री सिद्धिविनायक गणपति मंदिर न्यास",
+      "en": "Shree Siddhivinayak Ganapati Mandir Trust"
+     },
+     "url": "https://siddhivinayak.org/temple-schedule/"
+    },
+    "checked": "2026-12-29",
+    "groups": [
+     {
+      "title": {
+       "hi": "बुधवार से सोमवार",
+       "en": "Wednesday to Monday"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "काकड़ आरती",
+         "en": "Kakad aarti"
+        },
+        "time": "5:30 AM - 6:00 AM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "6:00 AM - 12:00 PM"
+       },
+       {
+        "label": {
+         "hi": "नैवेद्य",
+         "en": "Naivedya"
+        },
+        "time": "12:05 PM - 12:30 PM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "12:30 PM - 7:00 PM"
+       },
+       {
+        "label": {
+         "hi": "सायं धूप आरती",
+         "en": "Evening dhoop aarti"
+        },
+        "time": "7:00 PM - 7:10 PM"
+       },
+       {
+        "label": {
+         "hi": "सायं आरती",
+         "en": "Evening aarti"
+        },
+        "time": "7:30 PM - 8:00 PM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "8:00 PM - 9:50 PM"
+       },
+       {
+        "label": {
+         "hi": "शेज आरती",
+         "en": "Shej aarti"
+        },
+        "time": "9:50 PM"
+       }
+      ]
+     },
+     {
+      "title": {
+       "hi": "मंगलवार",
+       "en": "Tuesday"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Early morning darshan"
+        },
+        "time": "3:15 AM - 4:45 AM"
+       },
+       {
+        "label": {
+         "hi": "काकड़ आरती",
+         "en": "Kakad aarti"
+        },
+        "time": "5:00 AM - 5:30 AM"
+       },
+       {
+        "label": {
+         "hi": "दर्शन",
+         "en": "Darshan"
+        },
+        "time": "5:30 AM - 12:00 PM"
+       },
+       {
+        "label": {
+         "hi": "नैवेद्य",
+         "en": "Naivedya"
+        },
+        "time": "12:05 PM - 12:30 PM"
+       },
+       {
+        "label": {
+         "hi": "सायं धूप आरती",
+         "en": "Evening dhoop aarti"
+        },
+        "time": "7:00 PM - 7:10 PM"
+       },
+       {
+        "label": {
+         "hi": "पूजा और आरती",
+         "en": "Pooja and aarti"
+        },
+        "time": "9:00 PM - 10:10 PM"
+       },
+       {
+        "label": {
+         "hi": "शेज आरती",
+         "en": "Shej aarti"
+        },
+        "time": "11:45 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "विनायकी चतुर्थी, संकष्टी चतुर्थी, गणेश जयंती और गणेश चतुर्थी पर समय अलग होता है; मंदिर का अपना समय-सारणी पृष्ठ देखें।",
+     "en": "Timings differ on Vinayaki Chaturthi, Sankashti Chaturthi, Ganesh Jayanti and Ganesh Chaturthi; see the temple's own schedule page."
+    }
+   }
   },
   {
    "id": "ram-mandir-ayodhya",
@@ -628,7 +857,46 @@
    },
    "channelId": "UCEUuwXHmHckwmdANSy4c7Sw",
    "channelTitle": "Shrimahakaleshwarjyotirlingam",
-   "deity": ""
+   "deity": "",
+   "officialUrl": "https://www.shrimahakaleshwar.mp.gov.in/",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री महाकालेश्वर मंदिर प्रबंध समिति, उज्जैन",
+      "en": "Shri Mahakaleshwar Temple Management Committee, Ujjain"
+     },
+     "url": "https://www.shrimahakaleshwar.mp.gov.in/"
+    },
+    "checked": "2026-12-29",
+    "groups": [
+     {
+      "title": {
+       "hi": "आरती",
+       "en": "Aarti"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "भस्म आरती",
+         "en": "Bhasma aarti"
+        },
+        "time": "4:00 AM"
+       },
+       {
+        "label": {
+         "hi": "संध्या आरती",
+         "en": "Sandhya aarti"
+        },
+        "time": "About 6 PM - 7 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "शयन आरती का समय और दर्शन के घंटे मंदिर के पृष्ठ पर नहीं मिले। भस्म आरती में प्रवेश केवल बुकिंग से।",
+     "en": "The Shayan aarti time and darshan hours are not stated on the committee's page. Bhasma aarti entry is by booking."
+    }
+   }
   }
  ]
 }
