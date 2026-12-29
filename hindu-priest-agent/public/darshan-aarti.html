@@ -42,7 +42,7 @@ function paint() {
   if (!rows.length) { $('list').innerHTML = '<p class="empty">' + esc(t(filt === 'fol' && !F.length ? 'dd.empty.fol' : 'dd.none.today')) + '</p>'; return; }
   $('list').innerHTML = rows.map(({ x, a }) => {
     const end = a.end != null ? a.end : a.start + 15, st = n.min >= end ? 'done' : n.min >= a.start ? 'now' : 'next';
-    const sl = STATUS[x.id], sub = st === 'done' ? t('dd.done') : st === 'now' ? (!sl ? t('dd.checking') : sl.live === true ? t('dd.live') : sl.live === false ? t('dd.notlive') : t('dd.unchecked')) : t('dd.in', { t: cd(a.start - n.min) });
+    const sl = STATUS[x.id], sub = st === 'done' ? t('dd.done') : st === 'now' ? (!sl ? t('dd.checking') : sl.live === true ? 'LIVE' : sl.live === false ? t('dd.notlive') : t('dd.unchecked')) : t('dd.in', { t: cd(a.start - n.min) });
     const pre = PRE.includes(x.id);
     return '<div class="item" style="align-items:center;' + (st === 'done' ? 'opacity:.55;' : '') + (st === 'now' && sl && sl.live === true ? 'border-color:var(--kumkum);' : '') + '"><span style="width:74px;flex:none;font-weight:700;font-size:14px;text-align:right">' + esc(DT.fmt(a.start)) + '</span>' +
       '<a href="darshan.html#' + esc(x.id) + '" style="flex:1;color:inherit;text-decoration:none"><b>' + esc(L({ hi: x.hi, en: x.en }) + ' · ' + L(a.label)) + '</b><small>' + (st === 'now' && sl && sl.live === true ? '<b style="display:inline;color:var(--kumkum)">' + esc(sub) + '</b>' : esc(sub)) + '</small></a>' +
