@@ -159,7 +159,7 @@ function renderSched(x) {
 }
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
-  $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = links(cur) + (cur.timings ? '<br>' + esc(t('dr.hours')) + ': ' + esc(cur.timings) : '') + '<br>' + esc(t('dr.agree'));
+  $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = esc(t('dr.agree'));
   renderSched(cur); paintNext(); paintFollow(); refreshStatus();
   $('vcredit').textContent = cur.imageCredit ? t('dd.photo', { c: cur.imageCredit }) : '';
   $('vframe').innerHTML = '<div class="vposter img" style="background-image:linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(cur) + ')"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
