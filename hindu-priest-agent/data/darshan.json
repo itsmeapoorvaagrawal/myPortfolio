@@ -858,23 +858,6 @@
    "deity": ""
   },
   {
-   "id": "iskcon-bangalore",
-   "hi": "इस्कॉन श्री राधा कृष्ण मंदिर",
-   "en": "ISKCON Sri Radha Krishna Temple",
-   "place": {
-    "hi": "राजाजीनगर, बेंगलुरु",
-    "en": "Rajajinagar, Bengaluru"
-   },
-   "state": {
-    "hi": "कर्नाटक",
-    "en": "Karnataka"
-   },
-   "channelId": "UCPXnayBvF7ynbG_I3VOTgIg",
-   "channelTitle": "ISKCON Bangalore",
-   "officialUrl": "https://www.iskconbangalore.org/live-darshan/",
-   "deity": ""
-  },
-  {
    "id": "tirumala-tirupati",
    "hi": "तिरुमला तिरुपति देवस्थानम",
    "en": "Tirumala Tirupati Devasthanams",
