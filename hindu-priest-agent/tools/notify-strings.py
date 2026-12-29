@@ -81,7 +81,7 @@ S = {
 'dd.pre.b':('Starts in 10 minutes','10 मिनट में शुरू'),
 'dd.empty.fol':('You are not following any temple yet. Tap the bell on a temple.','अभी कोई मंदिर फ़ॉलो नहीं किया। मंदिर पर घंटी दबाएँ।'),
 'dd.none.today':('No aarti timings available for these temples.','इन मंदिरों के आरती समय उपलब्ध नहीं।'),
-'dd.hours':('Hours','समय'),
+'dd.hours':('Hours','समय'),'dd.checking':('Checking…','जाँच हो रही है…'),
 }
 p='public/i18n.js'; s=open(p,encoding='utf-8').read()
 def ins(s, lang_idx, marker_val):

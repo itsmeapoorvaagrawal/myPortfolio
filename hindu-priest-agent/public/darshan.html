@@ -93,7 +93,7 @@ function nextLine(x) {
   if (hasAarti(x)) return t('dd.nonext');
   return x.timings ? t('dd.hours') + ': ' + x.timings : t('dd.nosched');
 }
-const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + esc(t('dd.live')) + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : '<span class="nl">' + esc(t('dd.unchecked')) + '</span>'; };
+const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + esc(t('dd.live')) + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : s ? '<span class="nl">' + esc(t('dd.unchecked')) + '</span>' : '<span class="nl">' + esc(t('dd.checking')) + '</span>'; };
 const thumb = (x) => '<span class="th" aria-hidden="true">🛕<img src="' + imgOf(x) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
 function bestNext(list) {
   let best = null;
@@ -121,15 +121,14 @@ function toggleFollow(id) {
   if (!AN) return; const Q = AN.getPrefs(), a = Q.dar.temples, i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id);
   const was = Q.dar.on; Q.dar.on = a.length > 0; if (Q.dar.on && !was) Q.dar.since = Date.now(); AN.setPrefs(Q); if (Q.dar.on && AN.permission() === 'default') AN.askPermission();
 }
-// स्थिति सिर्फ़ फ़ॉलो किए, अभी/जल्द आरती वाले और खुले मंदिर की जाँचते हैं (YouTube कोटा बचाने के लिए); बाकी "जाँच नहीं हुई"
-async function refreshStatus() {
-  const F = fol(), want = TEMPLES.filter((x) => F.includes(x.id) || (cur && cur.id === x.id) || (() => { const n = nextOf(x); return n && (n.state === 'now' || n.in <= 60); })());
-  await Promise.all(want.map(async (x) => {
-    const o = STATUS[x.id]; if (o && Date.now() - o.at < 290000) return;
-    try { const s = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(x.id))).json(); STATUS[x.id] = { live: s.live === true ? true : s.live === false ? false : null, at: Date.now() }; } catch (e) { /* ignore */ }
-  }));
-  if (!cur) renderList();
+// स्थिति दिखाने से पहले हर मंदिर की जाँच (सर्वर का 5 मिनट का कैश वही; चाबी न हो तो live=null यानी "जाँच नहीं हुई")
+async function ensureStatus(x) {
+  const o = STATUS[x.id]; if (o && Date.now() - o.at < 290000) return o;
+  try { const s = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(x.id))).json(); STATUS[x.id] = { live: s.live === true ? true : s.live === false ? false : null, at: Date.now() }; }
+  catch (e) { STATUS[x.id] = { live: null, at: Date.now() - 240000 }; }   // विफल रहे तो जल्द दोबारा कोशिश
+  return STATUS[x.id];
 }
+async function refreshStatus() { await Promise.all(TEMPLES.map(ensureStatus)); if (!cur) renderList(); }
 document.addEventListener('click', (e) => {
   const o = e.target.closest('[data-open]'), bl = e.target.closest('[data-bell]'), f = e.target.closest('[data-f]');
   if (o) openTemple(o.dataset.open); if (bl) { toggleFollow(bl.dataset.bell); renderList(); } if (f) { filt = f.dataset.f; renderList(); }
@@ -161,7 +160,16 @@ function openTemple(id) {
   $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = esc(t('dr.agree'));
   renderSched(cur); paintNext(); paintFollow(); refreshStatus();
   $('vcredit').textContent = cur.imageCredit ? t('dd.photo', { c: cur.imageCredit }) : '';
-  $('vframe').innerHTML = '<div class="vposter img" style="background-image:linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(cur) + ')"><button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; window.scrollTo(0, 0);
+  window.scrollTo(0, 0); showPoster(cur);
+}
+const posterBg = (x) => 'linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(x) + ')';
+// पहले स्थिति जाँचते हैं; लाइव नहीं हो तो सीधे यही बताते हैं, "देखें" बटन तभी जब लाइव हो या स्थिति पता न चले
+async function showPoster(x) {
+  const f = $('vframe'), bg = '<div class="vposter img" style="background-image:' + posterBg(x) + '">';
+  f.innerHTML = bg + esc(t('dd.checking')) + '</div>';
+  const st = await ensureStatus(x); if (cur !== x) return;
+  if (st.live === false) f.innerHTML = bg + esc(t('dd.notlive')) + '</div>';
+  else { f.innerHTML = bg + '<button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(st.live === true ? t('dd.live') : CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; }
 }
 async function play() {
   const x = cur, f = $('vframe'); f.innerHTML = '<div class="vposter">' + esc(t('dr.checking')) + '</div>';
