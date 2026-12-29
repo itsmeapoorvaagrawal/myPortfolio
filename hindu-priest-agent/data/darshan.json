@@ -597,6 +597,22 @@
    "channelId": "UCF9FdiMBENIbM6jb44zWmCQ",
    "channelTitle": "Shree Siddhivinayak Ganapati Temple Trust",
    "deity": ""
+  },
+  {
+   "id": "ram-mandir-ayodhya",
+   "hi": "श्री राम जन्मभूमि मंदिर, अयोध्या",
+   "en": "Shri Ram Janmabhoomi Mandir, Ayodhya",
+   "place": {
+    "hi": "अयोध्या",
+    "en": "Ayodhya"
+   },
+   "state": {
+    "hi": "उत्तर प्रदेश",
+    "en": "Uttar Pradesh"
+   },
+   "channelId": "UCIbhcJEGjI7fRfKiG_p0Mqg",
+   "channelTitle": "Shri Ram Janmbhoomi Teerth Kshetra",
+   "deity": ""
   }
  ]
 }
