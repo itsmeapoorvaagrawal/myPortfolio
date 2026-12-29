@@ -920,7 +920,86 @@
    },
    "channelId": "UCwh96MUAk0m81vEXaHVm6Ng",
    "channelTitle": "Thakurji Shri Banke Bihari ji",
-   "deity": ""
+   "deity": "",
+   "officialUrl": "https://www.bihariji.org/",
+   "timings": "8:45 AM - 1:00 PM, 4:30 PM - 8:30 PM",
+   "schedule": {
+    "source": {
+     "name": {
+      "hi": "श्री बाँके बिहारी मंदिर (आधिकारिक साइट)",
+      "en": "Shri Banke Bihari Mandir (official site)"
+     },
+     "url": "https://www.bihariji.org/"
+    },
+    "checked": "2026-12-29",
+    "groups": [
+     {
+      "title": {
+       "hi": "शीतकालीन समय (11 नवंबर – 24 मार्च)",
+       "en": "Winter timings (11 Nov – 24 Mar)"
+      },
+      "season": {
+       "from": "11-11",
+       "to": "03-24"
+      },
+      "rows": [
+       {
+        "label": {
+         "hi": "मंदिर खुलता है (सुबह)",
+         "en": "Mandir opens (morning)"
+        },
+        "time": "8:45 AM"
+       },
+       {
+        "label": {
+         "hi": "श्रृंगार आरती",
+         "en": "Shringar aarti"
+        },
+        "time": "9:00 AM"
+       },
+       {
+        "label": {
+         "hi": "भोग (सुबह)",
+         "en": "Bhog (morning)"
+        },
+        "time": "12:00 PM - 12:30 PM"
+       },
+       {
+        "label": {
+         "hi": "आरती और मंदिर बंद (सुबह)",
+         "en": "Aarti and closing (morning)"
+        },
+        "time": "1:00 PM"
+       },
+       {
+        "label": {
+         "hi": "मंदिर खुलता है (शाम)",
+         "en": "Mandir opens (evening)"
+        },
+        "time": "4:30 PM"
+       },
+       {
+        "label": {
+         "hi": "भोग (शाम)",
+         "en": "Bhog (evening)"
+        },
+        "time": "7:30 PM - 8:00 PM"
+       },
+       {
+        "label": {
+         "hi": "आरती और मंदिर बंद (शाम)",
+         "en": "Aarti and closing (evening)"
+        },
+        "time": "8:30 PM"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "hi": "ग्रीष्मकाल के समय मंदिर के मुखपृष्ठ पर मौसम बदलने पर दिखते हैं। समय केवल सूर्य या चंद्र ग्रहण पर बदलते हैं।",
+     "en": "Summer timings appear on the temple's homepage when the season changes. Timings change only during solar or lunar eclipses."
+    }
+   }
   }
  ]
 }

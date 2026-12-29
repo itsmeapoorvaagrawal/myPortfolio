@@ -95,7 +95,7 @@ const hasAarti = (x) => !!(x.schedule && (x.schedule.groups || []).some((g) => (
 const nextOf = (x) => {
   const n = DT.next(x); if (!n || n.state !== 'now') return n;
   const st = STATUS[x.id]; if (st && st.live === true) return n;
-  const q = DT.nowIST(), up = DT.aartis(x, q.dow).find((a) => a.start > q.min);
+  const q = DT.nowIST(), up = DT.aartis(x, q.dow, q.ymd).find((a) => a.start > q.min);
   return up ? { item: up, state: 'next', in: up.start - q.min } : null;
 };
 function nextLine(x) {

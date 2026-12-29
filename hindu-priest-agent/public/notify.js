@@ -107,7 +107,7 @@
       const dow = d.getDay(), day = ymd(d);
       P.dar.pre.forEach((id) => {
         const tp = TLIST.find((x) => x.id === id); if (!tp) return;
-        DT.aartis(tp, dow).forEach((a) => {
+        DT.aartis(tp, dow, day).forEach((a) => {
           const ts = DT.ts(day, a.start - 10), nm = L({ hi: tp.hi, en: tp.en }) + ' · ' + L(a.label);
           if (P.dar.preSince && ts < P.dar.preSince) return;
           items.push({ id: 'dpre:' + id + ':' + day + ':' + a.start, ts, cat: 'dar', title: nm, body: t('dd.pre.b'), href: 'darshan.html#' + id });

@@ -37,7 +37,7 @@ const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 
 function paint() {
   const F = AN.getPrefs().dar.temples, PRE = AN.getPrefs().dar.pre || [], n = DT.nowIST(), rows = [];
   $('chips').innerHTML = [['all', t('nt.tab.all')], ['fol', '♥ ' + t('dd.f.fol', { n: F.length })]].map(([k, l]) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('');
-  TEMPLES.filter((x) => filt === 'all' || F.includes(x.id)).forEach((x) => DT.aartis(x, n.dow).forEach((a) => rows.push({ x, a })));
+  TEMPLES.filter((x) => filt === 'all' || F.includes(x.id)).forEach((x) => DT.aartis(x, n.dow, n.ymd).forEach((a) => rows.push({ x, a })));
   rows.sort((p, q) => p.a.start - q.a.start);
   if (!rows.length) { $('list').innerHTML = '<p class="empty">' + esc(t(filt === 'fol' && !F.length ? 'dd.empty.fol' : 'dd.none.today')) + '</p>'; return; }
   $('list').innerHTML = rows.map(({ x, a }) => {
@@ -56,7 +56,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('langchange', paint); setInterval(() => { if (!document.hidden) paint(); }, 30000);
 async function check() {   // जिन मंदिरों की आरती का समय अभी है, उनकी स्थिति जाँचकर ही "लाइव" कहना
-  const n = DT.nowIST(), ids = new Set(); TEMPLES.forEach((x) => DT.aartis(x, n.dow).forEach((a) => { if (n.min >= a.start && n.min < (a.end != null ? a.end : a.start + 15)) ids.add(x.id); }));
+  const n = DT.nowIST(), ids = new Set(); TEMPLES.forEach((x) => DT.aartis(x, n.dow, n.ymd).forEach((a) => { if (n.min >= a.start && n.min < (a.end != null ? a.end : a.start + 15)) ids.add(x.id); }));
   await Promise.all([...ids].map(async (id) => { const o = STATUS[id]; if (o && Date.now() - o.at < 290000) return; try { const j = await (await fetch('/api/darshan-live?id=' + encodeURIComponent(id))).json(); STATUS[id] = { live: j.live === true ? true : j.live === false ? false : null, at: Date.now() }; } catch (e) { STATUS[id] = { live: null, at: Date.now() - 240000 }; } }));
   paint();
 }

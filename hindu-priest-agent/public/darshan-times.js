@@ -10,12 +10,14 @@
     return a.length ? [a[0], a.length > 1 ? a[1] : null] : null;
   }
   const isAarti = (r) => /aarti|arti\b/i.test((r.label && (r.label.en || '')) || '');
-  const usable = (g, dow) => !/winter|summer/i.test((g.title && g.title.en) || '') && (!g.days || g.days.includes(dow));
+  // season: {from:'MM-DD', to:'MM-DD'} हो तो उसी अवधि में गिना जाता है (साल पार करने वाली अवधि भी, जैसे 11-11 से 03-24); बिना season वाले ऋतु-समूह (Winter/Summer) छोड़े जाते हैं
+  const inSeason = (se, ymd) => { const md = String(ymd || '').slice(5); return se.from <= se.to ? md >= se.from && md <= se.to : md >= se.from || md <= se.to; };
+  const usable = (g, dow, ymd) => (g.season ? inSeason(g.season, ymd) : !/winter|summer/i.test((g.title && g.title.en) || '')) && (!g.days || g.days.includes(dow));
   // उस दिन की सभी आरतियाँ, समय के क्रम में
-  function aartis(t, dow) {
+  function aartis(t, dow, ymd) {
     const out = [];
     ((t && t.schedule && t.schedule.groups) || []).forEach((g) => {
-      if (!usable(g, dow)) return;
+      if (!usable(g, dow, ymd || nowIST().ymd)) return;
       (g.rows || []).forEach((r) => { if (!isAarti(r)) return; const p = parse(r.time); if (p) out.push({ label: r.label, time: r.time, start: p[0], end: p[1] }); });
     });
     return out.sort((x, y) => x.start - y.start);
@@ -26,7 +28,7 @@
   }
   // अभी चल रही आरती (state 'now') या आज की अगली (state 'next', in = मिनट); आज और नहीं तो null
   function next(t, now) {
-    const n = nowIST(now), list = aartis(t, n.dow);
+    const n = nowIST(now), list = aartis(t, n.dow, n.ymd);
     for (const a of list) {
       const end = a.end != null ? a.end : a.start + 15;
       if (n.min >= a.start && n.min < end) return { item: a, state: 'now', in: 0 };
