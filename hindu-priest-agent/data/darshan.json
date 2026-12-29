@@ -549,6 +549,22 @@
      "en": "This table does not give darshan hours."
     }
    }
+  },
+  {
+   "id": "kashi-vishwanath",
+   "hi": "काशी विश्वनाथ मंदिर",
+   "en": "Kashi Vishwanath Temple",
+   "place": {
+    "hi": "वाराणसी",
+    "en": "Varanasi"
+   },
+   "state": {
+    "hi": "उत्तर प्रदेश",
+    "en": "Uttar Pradesh"
+   },
+   "channelId": "UCdMj2twWfMHXrWgX5oVdoyA",
+   "channelTitle": "Shree Kashi Vishwanath Mandir Trust",
+   "deity": ""
   }
  ]
 }
