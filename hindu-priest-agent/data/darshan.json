@@ -565,6 +565,22 @@
    "channelId": "UCdMj2twWfMHXrWgX5oVdoyA",
    "channelTitle": "Shree Kashi Vishwanath Mandir Trust",
    "deity": ""
+  },
+  {
+   "id": "vaishno-devi",
+   "hi": "माता वैष्णो देवी",
+   "en": "Mata Vaishno Devi",
+   "place": {
+    "hi": "कटरा",
+    "en": "Katra"
+   },
+   "state": {
+    "hi": "जम्मू और कश्मीर",
+    "en": "Jammu and Kashmir"
+   },
+   "channelId": "UCFYQr1l7ereS27SrLJ8bBtw",
+   "channelTitle": "Shri Mata Vaishno Devi Shrine Board",
+   "deity": ""
   }
  ]
 }
