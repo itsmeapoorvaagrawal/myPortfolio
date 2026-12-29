@@ -64,7 +64,7 @@ div.nxt{cursor:default}.nxt small{display:block;opacity:.88;font-size:12.5px;lin
   <div id="vcredit" class="credit"></div>
   <div id="vsched"></div>
 </section>
-<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div class="fchips" id="filters"></div><div id="nextcard" aria-live="polite"></div><div id="livestrip"></div><a class="alink" href="darshan-aarti.html" id="todaylink"></a><div class="hd2" id="allhd"></div><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
+<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div class="fchips" id="filters"></div><div id="nextcard" aria-live="polite"></div><div id="livestrip"></div><div class="hd2" id="allhd"></div><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
 <p class="meta" style="margin-top:14px"><span data-i18n="dr.notice"></span></p>
 <p class="meta"><span class="ytb"><i aria-hidden="true"></i><span data-i18n="dr.src">Video: YouTube</span></span> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.tos">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.privacy">Google Privacy Policy</a></p>
 </main>
@@ -118,7 +118,7 @@ function renderList() {
   $('nextcard').innerHTML = best ? '<button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><small>' + esc(t(scopeFol ? 'dd.next.fol' : 'dd.next.all')) + '</small><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
   $('livestrip').innerHTML = live.length ? '<div class="hd2">🔴 ' + esc(t('dd.livesec')) + '</div><div class="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + esc(tname(x)) + '<br><span class="lv">' + esc(t('dd.live')) + '</span></button>').join('') + '</div>' : '';
-  $('todaylink').textContent = TEMPLES.some(hasAarti) ? t('dd.today') + ' ›' : ''; $('allhd').textContent = TEMPLES.length ? t('dd.all') : '';
+  $('allhd').textContent = TEMPLES.length ? t('dd.all') : '';
   $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small>' + badge(x) + '</span></button></div>').join('');
   $('empty').hidden = TEMPLES.length > 0;
   if (TEMPLES.length && !rows.length) $('list').innerHTML = '<p class="meta">' + esc(t(filt === 'fol' && !nFol ? 'dd.empty.fol' : 'dr.none')) + '</p>';
