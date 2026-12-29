@@ -81,7 +81,7 @@ S = {
 'dd.pre.b':('Starts in 10 minutes','10 मिनट में शुरू'),
 'dd.empty.fol':('You are not following any temple yet. Open a temple and tap Follow.','अभी कोई मंदिर फ़ॉलो नहीं किया। किसी मंदिर को खोलकर फ़ॉलो दबाएँ।'),
 'dd.none.today':('No aarti timings available for these temples.','इन मंदिरों के आरती समय उपलब्ध नहीं।'),
-'dd.hours':('Hours','समय'),'dd.checking':('Checking…','जाँच हो रही है…'),
+'dd.hours':('Hours','समय'),'dd.searchph':('Search, e.g. Somnath Mandir, Khatu Shyam Mandir','खोजें, जैसे: सोमनाथ मंदिर, खाटू श्याम मंदिर'),'dd.checking':('Checking…','जाँच हो रही है…'),
 }
 p='public/i18n.js'; s=open(p,encoding='utf-8').read()
 def ins(s, lang_idx, marker_val):
