@@ -613,6 +613,22 @@
    "channelId": "UCIbhcJEGjI7fRfKiG_p0Mqg",
    "channelTitle": "Shri Ram Janmbhoomi Teerth Kshetra",
    "deity": ""
+  },
+  {
+   "id": "mahakaleshwar",
+   "hi": "महाकालेश्वर मंदिर",
+   "en": "Mahakaleshwar Temple",
+   "place": {
+    "hi": "उज्जैन",
+    "en": "Ujjain"
+   },
+   "state": {
+    "hi": "मध्य प्रदेश",
+    "en": "Madhya Pradesh"
+   },
+   "channelId": "UCEUuwXHmHckwmdANSy4c7Sw",
+   "channelTitle": "Shrimahakaleshwarjyotirlingam",
+   "deity": ""
   }
  ]
 }
