@@ -905,6 +905,22 @@
    "channelId": "UCAA6IsLVfbHrP1I_lzxv09Q",
    "channelTitle": "ISKCON Vrindavan",
    "deity": ""
+  },
+  {
+   "id": "banke-bihari",
+   "hi": "ठाकुरजी श्री बाँके बिहारी जी मंदिर",
+   "en": "Thakurji Shri Banke Bihari Ji Temple",
+   "place": {
+    "hi": "वृंदावन",
+    "en": "Vrindavan"
+   },
+   "state": {
+    "hi": "उत्तर प्रदेश",
+    "en": "Uttar Pradesh"
+   },
+   "channelId": "UCwh96MUAk0m81vEXaHVm6Ng",
+   "channelTitle": "Thakurji Shri Banke Bihari ji",
+   "deity": ""
   }
  ]
 }
