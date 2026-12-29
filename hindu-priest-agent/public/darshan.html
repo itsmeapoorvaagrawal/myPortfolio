@@ -64,7 +64,7 @@ div.nxt{cursor:default}.nxt small{display:block;opacity:.88;font-size:12.5px;lin
   <div id="vcredit" class="credit"></div>
   <div id="vsched"></div>
 </section>
-<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div class="fchips" id="filters"></div><div id="nextcard" aria-live="polite"></div><div id="livestrip"></div><div class="hd2" id="allhd"></div><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
+<section id="listwrap"><input type="search" class="srch" id="q" autocomplete="off" data-i18n-attr="placeholder:dr.search;aria-label:dr.search"><div id="nextcard" aria-live="polite"></div><div id="livestrip"></div><div class="hd2" id="allhd"></div><div id="list"></div><p class="meta" id="empty" hidden data-i18n="dr.empty">Temples will be added here soon.</p></section>
 <p class="meta" style="margin-top:14px"><span data-i18n="dr.notice"></span></p>
 <p class="meta"><span class="ytb"><i aria-hidden="true"></i><span data-i18n="dr.src">Video: YouTube</span></span> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.tos">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:inherit" data-i18n="dr.privacy">Google Privacy Policy</a></p>
 </main>
@@ -111,7 +111,6 @@ function renderList() {
   const base = TEMPLES.filter((x) => !q || (x.hi + ' ' + x.en + ' ' + JSON.stringify(x.place) + ' ' + JSON.stringify(x.state)).toLowerCase().includes(q));
   const nLive = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true).length, nFol = TEMPLES.filter((x) => F.includes(x.id)).length;
   const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true));
-  $('filters').innerHTML = [['all', t('dd.f.all', { n: TEMPLES.length })], ['live', t('dd.f.live', { n: nLive })], ['fol', '♥ ' + t('dd.f.fol', { n: nFol })]].map(([k, l]) => '<button type="button" class="fchip" data-f="' + k + '" aria-pressed="' + (filt === k) + '">' + esc(l) + '</button>').join('');
   const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
   $('nextcard').innerHTML = best ? '<button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><small>' + esc(t(scopeFol ? 'dd.next.fol' : 'dd.next.all')) + '</small><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
