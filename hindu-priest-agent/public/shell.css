@@ -15,7 +15,7 @@
 .sh-sub{max-width:760px;margin:0 auto;padding:0 16px 8px}
 /* पाद (footer): सदा अंग्रेज़ी में; पेज की सामग्री जितनी चौड़ाई */
 .sh-foot{width:100%;max-width:760px;margin:var(--space-4,16px) auto 0;padding:0 16px;box-sizing:border-box}
-.sh-foot .box{border-top:1px solid var(--line,#F0CFA6);padding:10px 0 0;text-align:center;color:var(--ink-soft,#7B4B3A);font-size:13px;line-height:20px}
+.sh-foot .box{padding:10px 0 0;text-align:center;color:var(--ink-soft,#7B4B3A);font-size:13px;line-height:20px}
 .sh-foot p{margin:0 0 2px}
 .sh-foot .sh-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
 .sh-foot .sh-links a{display:inline-flex;align-items:center;min-height:36px;color:inherit;text-decoration:underline;text-underline-offset:2px}
