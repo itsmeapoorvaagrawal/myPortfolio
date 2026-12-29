@@ -117,7 +117,7 @@ function renderList() {
   const nLive = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true).length, nFol = TEMPLES.filter((x) => F.includes(x.id)).length;
   const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true));
   const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
-  $('nextcard').innerHTML = best ? '<button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><small>' + 'Upcoming Events' + '</small><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
+  $('nextcard').innerHTML = best ? '<div class="hd2">Upcoming Events</div><button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
   $('livestrip').innerHTML = live.length ? '<div class="hd2">🔴 Live Now</div><div class="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + esc(tname(x)) + '<br><span class="lv">' + 'LIVE' + '</span></button>').join('') + '</div>' : '';
   $('allhd').textContent = TEMPLES.length ? 'All Temples' : '';
