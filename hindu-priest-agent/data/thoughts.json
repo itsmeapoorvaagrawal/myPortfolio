@@ -878,7 +878,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जो हुआ अच्छा हुआ, जो हो रहा है अच्छा हो रहा है, और जो होगा वह भी अच्छा ही होगा। बस अपने कर्म पर विश्वास रखें।"
+    "hi": "जो हुआ अच्छा हुआ, जो हो रहा है अच्छा हो रहा है, और जो होगा वह भी अच्छा ही होगा। बस अपने कर्म पर विश्वास रखें।",
+    "en": "What happened, happened for the best; what is happening is for the best; and what will happen will be for the best too. Just keep faith in your actions."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -898,7 +899,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "मन की शांति बाहर की चीज़ों में नहीं, बल्कि अपने भीतर के संतोष और ईश्वर पर भरोसे में छिपी होती है।"
+    "hi": "मन की शांति बाहर की चीज़ों में नहीं, बल्कि अपने भीतर के संतोष और ईश्वर पर भरोसे में छिपी होती है।",
+    "en": "Peace of mind is not found in outside things, but in inner contentment and trust in God."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -918,7 +920,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "प्रार्थना में शब्दों से ज़्यादा भाव महत्वपूर्ण होते हैं, क्योंकि ईश्वर आवाज़ नहीं, आपका हृदय सुनते हैं।"
+    "hi": "प्रार्थना में शब्दों से ज़्यादा भाव महत्वपूर्ण होते हैं, क्योंकि ईश्वर आवाज़ नहीं, आपका हृदय सुनते हैं।",
+    "en": "In prayer, feeling matters more than words, because God hears not your voice but your heart."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -938,7 +941,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "फल की चिंता छोड़कर अपना सर्वश्रेष्ठ प्रयास करना ही सच्ची पूजा और कर्मयोग है।"
+    "hi": "फल की चिंता छोड़कर अपना सर्वश्रेष्ठ प्रयास करना ही सच्ची पूजा और कर्मयोग है।",
+    "en": "Letting go of worry about the fruit and giving your very best is true worship and karma yoga."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -958,7 +962,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जब रास्ते समझ न आएं, तो थोड़ा ठहरें और भीतर झाँकें; सही दिशा हमेशा शांत मन को ही मिलती है।"
+    "hi": "जब रास्ते समझ न आएं, तो थोड़ा ठहरें और भीतर झाँकें; सही दिशा हमेशा शांत मन को ही मिलती है।",
+    "en": "When the way is unclear, pause a little and look within; the right direction always comes to a calm mind."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -978,7 +983,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "परिवर्तन ही संसार का नियम है; जो आज किसी और का है, कल आपका था और परसों किसी और का होगा।"
+    "hi": "परिवर्तन ही संसार का नियम है; जो आज किसी और का है, कल आपका था और परसों किसी और का होगा।",
+    "en": "Change is the law of the world; what belongs to someone else today was yours yesterday and will belong to someone else tomorrow."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -998,7 +1004,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "मनुष्य अपने विश्वास से निर्मित होता है; जैसा वह विश्वास करता है, वैसा ही वह बन जाता है।"
+    "hi": "मनुष्य अपने विश्वास से निर्मित होता है; जैसा वह विश्वास करता है, वैसा ही वह बन जाता है।",
+    "en": "A person is shaped by their faith; whatever they believe, they become."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1011,7 +1018,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 17.3 के भाव पर",
-    "en": "भगवद् गीता 17.3 के भाव पर"
+    "en": "Based on Bhagavad Gita 17.3"
    }
   },
   {
@@ -1022,7 +1029,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "क्रोध से भ्रम पैदा होता है और भ्रम से बुद्धि नष्ट होती है, इसलिए शांत रहना ही सबसे बड़ी शक्ति है।"
+    "hi": "क्रोध से भ्रम पैदा होता है और भ्रम से बुद्धि नष्ट होती है, इसलिए शांत रहना ही सबसे बड़ी शक्ति है।",
+    "en": "Anger gives rise to confusion, and confusion destroys judgement, so staying calm is the greatest strength."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1035,7 +1043,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 2.63 के भाव पर",
-    "en": "भगवद् गीता 2.63 के भाव पर"
+    "en": "Based on Bhagavad Gita 2.63"
    }
   },
   {
@@ -1046,7 +1054,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "आत्मा न कभी जन्म लेती है और न कभी मरती है; शरीर बदलता है, पर चेतना सदा अमर रहती है।"
+    "hi": "आत्मा न कभी जन्म लेती है और न कभी मरती है; शरीर बदलता है, पर चेतना सदा अमर रहती है।",
+    "en": "The soul is never born and never dies; the body changes, but consciousness remains forever."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1059,7 +1068,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 2.20 के भाव पर",
-    "en": "भगवद् गीता 2.20 के भाव पर"
+    "en": "Based on Bhagavad Gita 2.20"
    }
   },
   {
@@ -1070,7 +1079,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "सच्ची भक्ति दिखावे में नहीं, बल्कि हर प्राणी के प्रति दया और करुणा का भाव रखने में है।"
+    "hi": "सच्ची भक्ति दिखावे में नहीं, बल्कि हर प्राणी के प्रति दया और करुणा का भाव रखने में है।",
+    "en": "True devotion is not in show, but in keeping kindness and compassion for every living being."
    },
    "srcLabel": "संत वाणी",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1090,7 +1100,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "ईश्वर पर भरोसा रखने वाले कभी अकेले नहीं होते; हर कठिन मोड़ पर कोई न कोई राह ज़रूर निकल आती है।"
+    "hi": "ईश्वर पर भरोसा रखने वाले कभी अकेले नहीं होते; हर कठिन मोड़ पर कोई न कोई राह ज़रूर निकल आती है।",
+    "en": "Those who trust in God are never alone; at every hard turn, some way always opens up."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1110,7 +1121,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "सुख और दुख जीवन के दो पहिए हैं; दोनों में समान भाव से रहना ही सच्चा योग है।"
+    "hi": "सुख और दुख जीवन के दो पहिए हैं; दोनों में समान भाव से रहना ही सच्चा योग है।",
+    "en": "Joy and sorrow are the two wheels of life; staying even-minded in both is true yoga."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1123,7 +1135,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 2.48 के भाव पर",
-    "en": "भगवद् गीता 2.48 के भाव पर"
+    "en": "Based on Bhagavad Gita 2.48"
    }
   },
   {
@@ -1134,7 +1146,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "मन को वश में करना कठिन ज़रूर है, पर निरंतर अभ्यास और वैराग्य से सब संभव हो जाता है।"
+    "hi": "मन को वश में करना कठिन ज़रूर है, पर निरंतर अभ्यास और वैराग्य से सब संभव हो जाता है।",
+    "en": "Taming the mind is certainly hard, but with steady practice and detachment everything becomes possible."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1147,7 +1160,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 6.35 के भाव पर",
-    "en": "भगवद् गीता 6.35 के भाव पर"
+    "en": "Based on Bhagavad Gita 6.35"
    }
   },
   {
@@ -1158,7 +1171,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जब धर्म और सत्य की राह पर चलना कठिन लगे, तो याद रखें कि ईश्वर सदैव सत्य के साथ खड़े रहते हैं।"
+    "hi": "जब धर्म और सत्य की राह पर चलना कठिन लगे, तो याद रखें कि ईश्वर सदैव सत्य के साथ खड़े रहते हैं।",
+    "en": "When walking the path of dharma and truth feels hard, remember that God always stands with the truth."
    },
    "srcLabel": "महाभारत सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1178,7 +1192,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "अहंकार का त्याग करते ही जीवन में सरलता और ईश्वर की कृपा का प्रवेश होने लगता है।"
+    "hi": "अहंकार का त्याग करते ही जीवन में सरलता और ईश्वर की कृपा का प्रवेश होने लगता है।",
+    "en": "The moment you let go of ego, simplicity and God's grace begin to enter your life."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1198,7 +1213,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "हर सुबह एक नया जन्म है; आज हम क्या करते हैं, यही हमारे भविष्य को तय करता है।"
+    "hi": "हर सुबह एक नया जन्म है; आज हम क्या करते हैं, यही हमारे भविष्य को तय करता है।",
+    "en": "Every morning is a new birth; what we do today decides our future."
    },
    "srcLabel": "वैदिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1218,7 +1234,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "दान वही श्रेष्ठ है जो बिना किसी स्वार्थ और दिखावे के सही समय पर ज़रूरतमंद को दिया जाए।"
+    "hi": "दान वही श्रेष्ठ है जो बिना किसी स्वार्थ और दिखावे के सही समय पर ज़रूरतमंद को दिया जाए।",
+    "en": "The best giving is the kind done without selfishness or show, at the right time, to someone in need."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1231,7 +1248,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 17.20 के भाव पर",
-    "en": "भगवद् गीता 17.20 के भाव पर"
+    "en": "Based on Bhagavad Gita 17.20"
    }
   },
   {
@@ -1242,7 +1259,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "सत्संग और अच्छे विचारों का साथ मन के सारे अंधकार को वैसे ही मिटा देता है जैसे सूर्य का प्रकाश।"
+    "hi": "सत्संग और अच्छे विचारों का साथ मन के सारे अंधकार को वैसे ही मिटा देता है जैसे सूर्य का प्रकाश।",
+    "en": "The company of satsang and good thoughts removes all the darkness of the mind, just as sunlight does."
    },
    "srcLabel": "तुलसीदास वाणी",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1262,7 +1280,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "संदेह करने वाले व्यक्ति के लिए न इस लोक में सुख है और न ही मन में कभी शांति टिक पाती है।"
+    "hi": "संदेह करने वाले व्यक्ति के लिए न इस लोक में सुख है और न ही मन में कभी शांति टिक पाती है।",
+    "en": "For a doubting person there is neither happiness in this world nor lasting peace in the mind."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1275,7 +1294,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 4.40 के भाव पर",
-    "en": "भगवद् गीता 4.40 के भाव पर"
+    "en": "Based on Bhagavad Gita 4.40"
    }
   },
   {
@@ -1286,7 +1305,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "कृतज्ञता (आभार) सबसे बड़ी प्रार्थना है; जो मिला है उसका धन्यवाद करें, जीवन अपने आप समृद्ध होगा।"
+    "hi": "कृतज्ञता (आभार) सबसे बड़ी प्रार्थना है; जो मिला है उसका धन्यवाद करें, जीवन अपने आप समृद्ध होगा।",
+    "en": "Gratitude is the greatest prayer; give thanks for what you have received and life will enrich itself."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1306,7 +1326,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "सेवा ही परमो धर्मः—किसी के चेहरे पर मुस्कान लाना मंदिर में दीपक जलाने के समान पुण्य है।"
+    "hi": "सेवा ही परमो धर्मः—किसी के चेहरे पर मुस्कान लाना मंदिर में दीपक जलाने के समान पुण्य है।",
+    "en": "Service is the highest dharma; bringing a smile to someone's face earns as much merit as lighting a lamp in a temple."
    },
    "srcLabel": "सनातन विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1326,7 +1347,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "अपने कर्तव्यों का निष्ठा से पालन करना ही जीवन की सबसे बड़ी तपस्या है।"
+    "hi": "अपने कर्तव्यों का निष्ठा से पालन करना ही जीवन की सबसे बड़ी तपस्या है।",
+    "en": "Doing your duties with sincerity is the greatest austerity in life."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1346,7 +1368,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जैसे दीपक की लौ हवा न होने पर स्थिर रहती है, वैसे ही ध्यान में लीन मन अडिग रहता है।"
+    "hi": "जैसे दीपक की लौ हवा न होने पर स्थिर रहती है, वैसे ही ध्यान में लीन मन अडिग रहता है।",
+    "en": "Just as a lamp's flame stays steady where there is no wind, a mind absorbed in meditation stays unshaken."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1359,7 +1382,7 @@
    ],
    "src": {
     "hi": "भगवद् गीता 6.19 के भाव पर",
-    "en": "भगवद् गीता 6.19 के भाव पर"
+    "en": "Based on Bhagavad Gita 6.19"
    }
   },
   {
@@ -1370,7 +1393,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "माता-पिता और गुरु का आशीर्वाद जीवन के हर संकट से बचाने वाला सबसे मज़बूत कवच है।"
+    "hi": "माता-पिता और गुरु का आशीर्वाद जीवन के हर संकट से बचाने वाला सबसे मज़बूत कवच है।",
+    "en": "The blessings of parents and the teacher are the strongest shield against every trouble in life."
    },
    "srcLabel": "भारतीय संस्कृति",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1390,7 +1414,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जो व्यक्ति अपनी इंद्रियों और इच्छाओं पर नियंत्रण पा लेता है, वही सच्चे अर्थों में स्वतंत्र है।"
+    "hi": "जो व्यक्ति अपनी इंद्रियों और इच्छाओं पर नियंत्रण पा लेता है, वही सच्चे अर्थों में स्वतंत्र है।",
+    "en": "One who gains control over their senses and desires is truly free."
    },
    "srcLabel": "उपनिषद सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1410,7 +1435,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "भविष्य की चिंता और भूतकाल का पछतावा छोड़कर वर्तमान में जीना ही आध्यात्मिक जीवन है।"
+    "hi": "भविष्य की चिंता और भूतकाल का पछतावा छोड़कर वर्तमान में जीना ही आध्यात्मिक जीवन है।",
+    "en": "Letting go of worry about the future and regret about the past, and living in the present, is spiritual life."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1430,7 +1456,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "जहाँ प्रेम और करुणा है, वहीं ईश्वर का वास है; नफ़रत केवल मन को बोझिल बनाती है।"
+    "hi": "जहाँ प्रेम और करुणा है, वहीं ईश्वर का वास है; नफ़रत केवल मन को बोझिल बनाती है।",
+    "en": "Where there is love and compassion, there God dwells; hatred only weighs down the mind."
    },
    "srcLabel": "संत वाणी",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1450,7 +1477,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "कठिन समय हमारी परीक्षा लेने नहीं, बल्कि हमें भीतर से और अधिक मज़बूत बनाने आता है।"
+    "hi": "कठिन समय हमारी परीक्षा लेने नहीं, बल्कि हमें भीतर से और अधिक मज़बूत बनाने आता है।",
+    "en": "Hard times don't come to test us, but to make us stronger from within."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1470,7 +1498,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "सच्चा ज्ञान वही है जो हमें विनम्र बनाए और दूसरों के प्रति संवेदनशील होना सिखाए।"
+    "hi": "सच्चा ज्ञान वही है जो हमें विनम्र बनाए और दूसरों के प्रति संवेदनशील होना सिखाए।",
+    "en": "True knowledge is that which makes us humble and teaches us to be sensitive to others."
    },
    "srcLabel": "भगवद् गीता सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1490,7 +1519,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "हर जीव में उसी परमात्मा का अंश है, इसलिए किसी का अपमान करना स्वयं ईश्वर से दूर जाना है।"
+    "hi": "हर जीव में उसी परमात्मा का अंश है, इसलिए किसी का अपमान करना स्वयं ईश्वर से दूर जाना है।",
+    "en": "The same Supreme is present in every being, so insulting anyone is moving away from God himself."
    },
    "srcLabel": "वेदांत सार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1510,7 +1540,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "मौन में बड़ी शक्ति होती है; दिन में कुछ पल शांत बैठकर स्वयं से संवाद ज़रूर करें।"
+    "hi": "मौन में बड़ी शक्ति होती है; दिन में कुछ पल शांत बैठकर स्वयं से संवाद ज़रूर करें।",
+    "en": "There is great power in silence; sit quietly for a few moments each day and talk with yourself."
    },
    "srcLabel": "आध्यात्मिक विचार",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1530,7 +1561,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "कर्मों का लेखा-जोखा अटल है, इसलिए हमेशा वही बोएं जो आप भविष्य में काटना चाहते हैं।"
+    "hi": "कर्मों का लेखा-जोखा अटल है, इसलिए हमेशा वही बोएं जो आप भविष्य में काटना चाहते हैं।",
+    "en": "The account of our deeds is unfailing, so always sow what you want to reap in the future."
    },
    "srcLabel": "कर्म सिद्धांत",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1550,7 +1582,8 @@
     "knowledge"
    ],
    "simple": {
-    "hi": "शुभ विचार और सकारात्मक संकल्प से दिन की शुरुआत करें, पूरा दिन मंगलमय रहेगा।"
+    "hi": "शुभ विचार और सकारात्मक संकल्प से दिन की शुरुआत करें, पूरा दिन मंगलमय रहेगा।",
+    "en": "Begin the day with good thoughts and positive resolve, and the whole day will be auspicious."
    },
    "srcLabel": "सुभाषित",
    "cat": "आध्यात्मिक और गीता सार",
@@ -1571,7 +1604,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "सफलता एक दिन में नहीं मिलती, लेकिन हर दिन की गई छोटी-छोटी मेहनत एक दिन बड़ी कामयाबी ज़रूर लाती है।"
+    "hi": "सफलता एक दिन में नहीं मिलती, लेकिन हर दिन की गई छोटी-छोटी मेहनत एक दिन बड़ी कामयाबी ज़रूर लाती है।",
+    "en": "Success doesn't come in a day, but the small effort made every day will one day surely bring big success."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1592,7 +1626,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "वक़्त सबका बदलता है, बस मुश्किल दौर में धैर्य और सही कर्म का साथ नहीं छोड़ना चाहिए।"
+    "hi": "वक़्त सबका बदलता है, बस मुश्किल दौर में धैर्य और सही कर्म का साथ नहीं छोड़ना चाहिए।",
+    "en": "Time changes for everyone; just don't give up patience and right action in hard times."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1613,7 +1648,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "दूसरों से अपनी तुलना करना बंद करें; हर फूल अपने समय पर ही खिलता है और अपनी अलग खुशबू देता है।"
+    "hi": "दूसरों से अपनी तुलना करना बंद करें; हर फूल अपने समय पर ही खिलता है और अपनी अलग खुशबू देता है।",
+    "en": "Stop comparing yourself with others; every flower blooms in its own time and has its own fragrance."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1634,7 +1670,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "बड़े बदलाव की शुरुआत हमेशा एक छोटे से फ़ैसले और आज के दिन के सही उपयोग से होती है।"
+    "hi": "बड़े बदलाव की शुरुआत हमेशा एक छोटे से फ़ैसले और आज के दिन के सही उपयोग से होती है।",
+    "en": "Big change always begins with one small decision and the right use of today."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1655,7 +1692,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "कठिन रास्ते अक्सर खूबसूरत मंज़िल तक ले जाते हैं, बस चलते रहने का हौसला बनाए रखें।"
+    "hi": "कठिन रास्ते अक्सर खूबसूरत मंज़िल तक ले जाते हैं, बस चलते रहने का हौसला बनाए रखें।",
+    "en": "Hard roads often lead to beautiful destinations; just keep the courage to keep walking."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1676,7 +1714,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "हार तब नहीं होती जब आप गिरते हैं, हार तब होती है जब आप उठने से इनकार कर देते हैं।"
+    "hi": "हार तब नहीं होती जब आप गिरते हैं, हार तब होती है जब आप उठने से इनकार कर देते हैं।",
+    "en": "You are not defeated when you fall; you are defeated when you refuse to get up."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1697,7 +1736,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "उठो, जागो और तब तक मत रुको जब तक कि लक्ष्य की प्राप्ति न हो जाए।"
+    "hi": "उठो, जागो और तब तक मत रुको जब तक कि लक्ष्य की प्राप्ति न हो जाए।",
+    "en": "Arise, awake, and do not stop until the goal is reached."
    },
    "srcLabel": "स्वामी विवेकानंद",
    "cat": "मोटिवेशनल और सफलता",
@@ -1718,7 +1758,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "सपने वो नहीं जो आप नींद में देखते हैं, सपने वो हैं जो आपको सोने नहीं देते।"
+    "hi": "सपने वो नहीं जो आप नींद में देखते हैं, सपने वो हैं जो आपको सोने नहीं देते।",
+    "en": "Dreams are not what you see in sleep; dreams are what don't let you sleep."
    },
    "srcLabel": "ए.पी.जे. अब्दुल कलाम",
    "cat": "मोटिवेशनल और सफलता",
@@ -1739,7 +1780,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "आपकी आज की मेहनत ही आपके आने वाले कल की मुस्कान और पहचान बनेगी।"
+    "hi": "आपकी आज की मेहनत ही आपके आने वाले कल की मुस्कान और पहचान बनेगी।",
+    "en": "Today's effort will become tomorrow's smile and identity."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1760,7 +1802,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "अनुशासन वह पुल है जो आपके लक्ष्यों और आपकी उपलब्धियों को आपस में जोड़ता है।"
+    "hi": "अनुशासन वह पुल है जो आपके लक्ष्यों और आपकी उपलब्धियों को आपस में जोड़ता है।",
+    "en": "Discipline is the bridge that connects your goals to your achievements."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1781,7 +1824,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "बहाने बनाने वाले लोग कभी इतिहास नहीं रचते; जो ठान लेते हैं, वे रास्ते खुद बना लेते हैं।"
+    "hi": "बहाने बनाने वाले लोग कभी इतिहास नहीं रचते; जो ठान लेते हैं, वे रास्ते खुद बना लेते हैं।",
+    "en": "People who make excuses never make history; those who make up their minds build their own roads."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1802,7 +1846,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "सीखना कभी बंद न करें, क्योंकि ज़िंदगी हर मोड़ पर कुछ नया सिखाती रहती है।"
+    "hi": "सीखना कभी बंद न करें, क्योंकि ज़िंदगी हर मोड़ पर कुछ नया सिखाती रहती है।",
+    "en": "Never stop learning, because life keeps teaching something new at every turn."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1823,7 +1868,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "डर केवल मन का एक भ्रम है; जिस दिन आप इसका सामना कर लेते हैं, यह खत्म हो जाता है।"
+    "hi": "डर केवल मन का एक भ्रम है; जिस दिन आप इसका सामना कर लेते हैं, यह खत्म हो जाता है।",
+    "en": "Fear is only an illusion of the mind; the day you face it, it ends."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1844,7 +1890,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "छोटे कदम भी सही दिशा में उठाए जाएं तो वे सबसे लंबी यात्रा पूरी कर सकते हैं।"
+    "hi": "छोटे कदम भी सही दिशा में उठाए जाएं तो वे सबसे लंबी यात्रा पूरी कर सकते हैं।",
+    "en": "Even small steps, taken in the right direction, can complete the longest journey."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1865,7 +1912,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "असफलता केवल यह सिद्ध करती है कि सफलता का प्रयास पूरे मन से नहीं किया गया—फिर से कोशिश करें।"
+    "hi": "असफलता केवल यह सिद्ध करती है कि सफलता का प्रयास पूरे मन से नहीं किया गया—फिर से कोशिश करें।",
+    "en": "Failure only shows that the effort was not made wholeheartedly. Try again."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1886,7 +1934,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "खुद पर विश्वास रखें; आपके भीतर इतनी शक्ति है कि आप हर असंभव को संभव कर सकते हैं।"
+    "hi": "खुद पर विश्वास रखें; आपके भीतर इतनी शक्ति है कि आप हर असंभव को संभव कर सकते हैं।",
+    "en": "Believe in yourself; you have so much strength within that you can make the impossible possible."
    },
    "srcLabel": "स्वामी विवेकानंद",
    "cat": "मोटिवेशनल और सफलता",
@@ -1907,7 +1956,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "समय सबसे कीमती धन है; इसे व्यर्थ की बातों में नहीं, बल्कि अपने निर्माण में लगाएं।"
+    "hi": "समय सबसे कीमती धन है; इसे व्यर्थ की बातों में नहीं, बल्कि अपने निर्माण में लगाएं।",
+    "en": "Time is the most precious wealth; spend it not on idle talk but on building yourself."
    },
    "srcLabel": "चाणक्य नीति सार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1928,7 +1978,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "लोगों की आलोचना से घबराएं नहीं, क्योंकि फल उन्हीं पेड़ों पर लगते हैं जिन पर पत्थर फेंके जाते हैं।"
+    "hi": "लोगों की आलोचना से घबराएं नहीं, क्योंकि फल उन्हीं पेड़ों पर लगते हैं जिन पर पत्थर फेंके जाते हैं।",
+    "en": "Don't be afraid of people's criticism, because fruit grows on the trees that get stones thrown at them."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1949,7 +2000,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "अच्छी सोच और कड़ी मेहनत का कोई विकल्प नहीं होता; यही सफलता की असली कुंजी है।"
+    "hi": "अच्छी सोच और कड़ी मेहनत का कोई विकल्प नहीं होता; यही सफलता की असली कुंजी है।",
+    "en": "There is no substitute for good thinking and hard work; they are the real key to success."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1970,7 +2022,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "कल के लिए सबसे अच्छी तैयारी यही है कि आप आज का काम पूरी ईमानदारी से करें।"
+    "hi": "कल के लिए सबसे अच्छी तैयारी यही है कि आप आज का काम पूरी ईमानदारी से करें।",
+    "en": "The best preparation for tomorrow is to do today's work with full honesty."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -1991,7 +2044,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "जहाँ चाह होती है, वहाँ राह अपने आप बन जाती है; बस पहला कदम बढ़ाने की देर होती है।"
+    "hi": "जहाँ चाह होती है, वहाँ राह अपने आप बन जाती है; बस पहला कदम बढ़ाने की देर होती है।",
+    "en": "Where there is a will, a way appears; all it needs is the first step."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2012,7 +2066,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "समस्याओं पर ध्यान केंद्रित करेंगे तो बहाने मिलेंगे, समाधान पर ध्यान देंगे तो रास्ते मिलेंगे।"
+    "hi": "समस्याओं पर ध्यान केंद्रित करेंगे तो बहाने मिलेंगे, समाधान पर ध्यान देंगे तो रास्ते मिलेंगे।",
+    "en": "If you focus on problems you will find excuses; if you focus on solutions you will find paths."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2033,7 +2088,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "कामयाबी का शोर तभी मचता है जब आपकी मेहनत खामोशी से की गई हो।"
+    "hi": "कामयाबी का शोर तभी मचता है जब आपकी मेहनत खामोशी से की गई हो।",
+    "en": "The noise of success is made only when your hard work was done in silence."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2054,7 +2110,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "सकारात्मक सोच के साथ दिन की शुरुआत करें, आधी मुश्किलें तो वैसे ही हल हो जाएंगी।"
+    "hi": "सकारात्मक सोच के साथ दिन की शुरुआत करें, आधी मुश्किलें तो वैसे ही हल हो जाएंगी।",
+    "en": "Begin the day with positive thinking and half your difficulties will resolve themselves."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2075,7 +2132,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "अपनी क्षमताओं को कभी कम मत आंकिए; शांत समुद्र में कोई भी कुशल नाविक नहीं बन सकता।"
+    "hi": "अपनी क्षमताओं को कभी कम मत आंकिए; शांत समुद्र में कोई भी कुशल नाविक नहीं बन सकता।",
+    "en": "Never underestimate your abilities; no one becomes a skilled sailor on a calm sea."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2096,7 +2154,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "लक्ष्य को पाने के लिए योजना ज़रूरी है, लेकिन उस पर अमल करना उससे भी ज़्यादा ज़रूरी है।"
+    "hi": "लक्ष्य को पाने के लिए योजना ज़रूरी है, लेकिन उस पर अमल करना उससे भी ज़्यादा ज़रूरी है।",
+    "en": "A plan is necessary to reach a goal, but acting on it is even more necessary."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2117,7 +2176,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "जो व्यक्ति अपने समय का सम्मान करता है, समय एक दिन उसका सम्मान ज़रूर करता है।"
+    "hi": "जो व्यक्ति अपने समय का सम्मान करता है, समय एक दिन उसका सम्मान ज़रूर करता है।",
+    "en": "One who respects their time is one day surely respected by time."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2138,7 +2198,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "हर दिन अपने बीते हुए कल से थोड़ा बेहतर बनने की कोशिश करें, यही सच्ची तरक्की है।"
+    "hi": "हर दिन अपने बीते हुए कल से थोड़ा बेहतर बनने की कोशिश करें, यही सच्ची तरक्की है।",
+    "en": "Try to be a little better than your yesterday every day; that is true progress."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2159,7 +2220,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "धैर्य कड़वा ज़रूर होता है, लेकिन उसका फल हमेशा मीठा और सुखद होता है।"
+    "hi": "धैर्य कड़वा ज़रूर होता है, लेकिन उसका फल हमेशा मीठा और सुखद होता है।",
+    "en": "Patience is bitter, but its fruit is always sweet and pleasant."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2180,7 +2242,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "सफल लोग कोई अलग काम नहीं करते, वे बस हर काम को अलग और बेहतर ढंग से करते हैं।"
+    "hi": "सफल लोग कोई अलग काम नहीं करते, वे बस हर काम को अलग और बेहतर ढंग से करते हैं।",
+    "en": "Successful people don't do different things; they just do everything differently and better."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2201,7 +2264,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "आत्मविश्वास और कड़ी मेहनत आपको हमेशा सफलता दिलाने वाले सबसे अच्छे साथी हैं।"
+    "hi": "आत्मविश्वास और कड़ी मेहनत आपको हमेशा सफलता दिलाने वाले सबसे अच्छे साथी हैं।",
+    "en": "Self-confidence and hard work are the best companions to bring you success."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2222,7 +2286,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "जब तक आप खुद पर हार नहीं मान लेते, तब तक दुनिया की कोई ताकत आपको हरा नहीं सकती।"
+    "hi": "जब तक आप खुद पर हार नहीं मान लेते, तब तक दुनिया की कोई ताकत आपको हरा नहीं सकती।",
+    "en": "Until you give up on yourself, no force in the world can defeat you."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2243,7 +2308,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "अवसर की प्रतीक्षा मत करें, बल्कि अपने परिश्रम से नए अवसरों का निर्माण करें।"
+    "hi": "अवसर की प्रतीक्षा मत करें, बल्कि अपने परिश्रम से नए अवसरों का निर्माण करें।",
+    "en": "Don't wait for opportunity; create new opportunities through your own effort."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2264,7 +2330,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "जीवन में ऊँचा उठने के लिए पंखों की नहीं, बल्कि हौसलों और सही दिशा की ज़रूरत होती है।"
+    "hi": "जीवन में ऊँचा उठने के लिए पंखों की नहीं, बल्कि हौसलों और सही दिशा की ज़रूरत होती है।",
+    "en": "To rise in life you don't need wings, you need courage and the right direction."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2285,7 +2352,8 @@
     "discipline"
    ],
    "simple": {
-    "hi": "नया दिन, नई ऊर्जा और नए अवसर—आज अपने सपनों के एक कदम और करीब जाएं।"
+    "hi": "नया दिन, नई ऊर्जा और नए अवसर—आज अपने सपनों के एक कदम और करीब जाएं।",
+    "en": "A new day, new energy and new opportunities; step one step closer to your dreams today."
    },
    "srcLabel": "प्रेरणादायक विचार",
    "cat": "मोटिवेशनल और सफलता",
@@ -2306,7 +2374,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "अच्छा व्यवहार और मीठी वाणी ही इंसान की असली पहचान है, वरना एक ही नाम के तो हज़ारों लोग हैं।"
+    "hi": "अच्छा व्यवहार और मीठी वाणी ही इंसान की असली पहचान है, वरना एक ही नाम के तो हज़ारों लोग हैं।",
+    "en": "Good behaviour and kind speech are a person's real identity; otherwise thousands share the same name."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2327,7 +2396,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "रिश्तों को वक़्त और सम्मान दीजिए, क्योंकि व्यस्तता के इस दौर में यही सबसे कीमती तोहफ़ा है।"
+    "hi": "रिश्तों को वक़्त और सम्मान दीजिए, क्योंकि व्यस्तता के इस दौर में यही सबसे कीमती तोहफ़ा है।",
+    "en": "Give relationships time and respect, because in these busy days it is the most precious gift."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2348,7 +2418,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "जीवन में वही लोग सबसे खुश रहते हैं जो बीती बातों का अफ़सोस छोड़कर आज के पल को जीना सीख लेते हैं।"
+    "hi": "जीवन में वही लोग सबसे खुश रहते हैं जो बीती बातों का अफ़सोस छोड़कर आज के पल को जीना सीख लेते हैं।",
+    "en": "The happiest people are those who have learned to drop regret over the past and live in the present moment."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2369,7 +2440,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "किसी की मदद करने के लिए धन की नहीं, बल्कि एक अच्छे मन और सही नीयत की ज़रूरत होती है।"
+    "hi": "किसी की मदद करने के लिए धन की नहीं, बल्कि एक अच्छे मन और सही नीयत की ज़रूरत होती है।",
+    "en": "To help someone you don't need money, only a good heart and the right intention."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2390,7 +2462,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "हर किसी को खुश रखना संभव नहीं है, इसलिए बस इतना ध्यान रखें कि आपकी वजह से किसी का दिल न दुखे।"
+    "hi": "हर किसी को खुश रखना संभव नहीं है, इसलिए बस इतना ध्यान रखें कि आपकी वजह से किसी का दिल न दुखे।",
+    "en": "It is not possible to keep everyone happy, so just make sure that no one's heart is hurt because of you."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2411,7 +2484,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "परिवार वह वृक्ष है जिसकी छांव में जीवन की हर थकान दूर हो जाती है; अपनों को सहेज कर रखें।"
+    "hi": "परिवार वह वृक्ष है जिसकी छांव में जीवन की हर थकान दूर हो जाती है; अपनों को सहेज कर रखें।",
+    "en": "Family is the tree in whose shade every weariness of life is relieved; cherish your loved ones."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2432,7 +2506,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "माफ़ करना सीखें—क्षमा दूसरों को नहीं, बल्कि आपके अपने मन को सबसे ज़्यादा शांति देती है।"
+    "hi": "माफ़ करना सीखें—क्षमा दूसरों को नहीं, बल्कि आपके अपने मन को सबसे ज़्यादा शांति देती है।",
+    "en": "Learn to forgive; forgiveness gives peace not to others but, most of all, to your own mind."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2453,7 +2528,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "शब्दों का चुनाव सोच-समझकर करें, क्योंकि तलवार के घाव भर जाते हैं पर कड़वी बातों के नहीं।"
+    "hi": "शब्दों का चुनाव सोच-समझकर करें, क्योंकि तलवार के घाव भर जाते हैं पर कड़वी बातों के नहीं।",
+    "en": "Choose your words carefully, because the wounds of a sword heal, but those of bitter words do not."
    },
    "srcLabel": "रहीम वाणी सार",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2474,7 +2550,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "सच्चे मित्र और शुभचिंतक वे हैं जो आपकी गैरमौजूदगी में भी आपका सम्मान बनाए रखते हैं।"
+    "hi": "सच्चे मित्र और शुभचिंतक वे हैं जो आपकी गैरमौजूदगी में भी आपका सम्मान बनाए रखते हैं।",
+    "en": "True friends and well-wishers are those who keep your respect even in your absence."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2495,7 +2572,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "रिश्तों में अहंकार की दीवार मत आने दीजिए, झुकने से कोई छोटा नहीं होता बल्कि संबंध मज़बूत होते हैं।"
+    "hi": "रिश्तों में अहंकार की दीवार मत आने दीजिए, झुकने से कोई छोटा नहीं होता बल्कि संबंध मज़बूत होते हैं।",
+    "en": "Don't let the wall of ego stand in relationships; no one becomes small by bending, relationships become stronger."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2516,7 +2594,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "खुशियां बांटने से बढ़ती हैं और दुख बांटने से कम होता है—बस सही लोगों के साथ जुड़े रहें।"
+    "hi": "खुशियां बांटने से बढ़ती हैं और दुख बांटने से कम होता है—बस सही लोगों के साथ जुड़े रहें।",
+    "en": "Happiness grows when shared and sorrow lessens when shared; just stay connected with the right people."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2537,7 +2616,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "दूसरों की गलतियाँ ढूँढने के बजाय उनकी अच्छाइयों को सराहना सीखें, जीवन सुंदर हो जाएगा।"
+    "hi": "दूसरों की गलतियाँ ढूँढने के बजाय उनकी अच्छाइयों को सराहना सीखें, जीवन सुंदर हो जाएगा।",
+    "en": "Instead of finding others' faults, learn to appreciate their goodness, and life will become beautiful."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2558,7 +2638,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "पैसा कमाना ज़रूरी है, पर उससे भी ज़्यादा ज़रूरी है उन लोगों के साथ वक़्त बिताना जिनके लिए आप कमाते हैं।"
+    "hi": "पैसा कमाना ज़रूरी है, पर उससे भी ज़्यादा ज़रूरी है उन लोगों के साथ वक़्त बिताना जिनके लिए आप कमाते हैं।",
+    "en": "Earning money is necessary, but even more necessary is spending time with the people you earn for."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2579,7 +2660,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "विनम्रता वह आभूषण है जो हर उम्र और हर पद के व्यक्ति की शोभा बढ़ाता है।"
+    "hi": "विनम्रता वह आभूषण है जो हर उम्र और हर पद के व्यक्ति की शोभा बढ़ाता है।",
+    "en": "Humility is the ornament that adorns a person of every age and every position."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2600,7 +2682,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "किसी के गुस्से में कही गई बात पर तुरंत प्रतिक्रिया न दें; शांत रहकर समझें कि परिस्थिति क्या है।"
+    "hi": "किसी के गुस्से में कही गई बात पर तुरंत प्रतिक्रिया न दें; शांत रहकर समझें कि परिस्थिति क्या है।",
+    "en": "Don't react immediately to words said in someone's anger; stay calm and understand the situation."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2621,7 +2704,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "बड़ों का अनुभव और छोटों का उत्साह—जब दोनों साथ चलते हैं तो घर स्वर्ग बन जाता है।"
+    "hi": "बड़ों का अनुभव और छोटों का उत्साह—जब दोनों साथ चलते हैं तो घर स्वर्ग बन जाता है।",
+    "en": "The experience of elders and the enthusiasm of the young: when the two walk together, home becomes heaven."
    },
    "srcLabel": "भारतीय जीवन मूल्य",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2642,7 +2726,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "भरोसा बनाने में सालों लग जाते हैं और टूटने में एक पल, इसलिए अपने वचन के पक्के रहें।"
+    "hi": "भरोसा बनाने में सालों लग जाते हैं और टूटने में एक पल, इसलिए अपने वचन के पक्के रहें।",
+    "en": "Trust takes years to build and a moment to break, so be firm in your word."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2663,7 +2748,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "हर व्यक्ति अपने जीवन में किसी न किसी संघर्ष से जूझ रहा है, इसलिए सबके प्रति दयालु रहें।"
+    "hi": "हर व्यक्ति अपने जीवन में किसी न किसी संघर्ष से जूझ रहा है, इसलिए सबके प्रति दयालु रहें।",
+    "en": "Everyone is fighting some struggle in their life, so be kind to all."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2684,7 +2770,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "सच्ची खुशी महंगी चीज़ों में नहीं, बल्कि अपनों के साथ बैठकर की गई दो मीठी बातों में होती है।"
+    "hi": "सच्ची खुशी महंगी चीज़ों में नहीं, बल्कि अपनों के साथ बैठकर की गई दो मीठी बातों में होती है।",
+    "en": "True happiness is not in expensive things but in a couple of sweet words shared sitting with loved ones."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2705,7 +2792,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "जब हम दूसरों को सुनना शुरू करते हैं, तभी हम उन्हें सच में समझना शुरू करते हैं।"
+    "hi": "जब हम दूसरों को सुनना शुरू करते हैं, तभी हम उन्हें सच में समझना शुरू करते हैं।",
+    "en": "When we begin to listen to others, only then do we truly begin to understand them."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2726,7 +2814,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "क्रोध के समय थोड़ा रुक जाएं और गलती के समय थोड़ा झुक जाएं—ज़िंदगी बहुत आसान हो जाएगी।"
+    "hi": "क्रोध के समय थोड़ा रुक जाएं और गलती के समय थोड़ा झुक जाएं—ज़िंदगी बहुत आसान हो जाएगी।",
+    "en": "Pause a little in anger and bend a little at fault, and life becomes much easier."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2747,7 +2836,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "अच्छे लोगों की संगति और अच्छी किताबें इंसान को कभी भटकने नहीं देतीं।"
+    "hi": "अच्छे लोगों की संगति और अच्छी किताबें इंसान को कभी भटकने नहीं देतीं।",
+    "en": "The company of good people and good books never lets a person go astray."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2768,7 +2858,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "जिस घर में बड़ों का सम्मान और स्त्री का आदर होता है, वहाँ सदा सुख-समृद्धि का वास रहता है।"
+    "hi": "जिस घर में बड़ों का सम्मान और स्त्री का आदर होता है, वहाँ सदा सुख-समृद्धि का वास रहता है।",
+    "en": "In the home where elders are respected and women are honoured, happiness and prosperity always dwell."
    },
    "srcLabel": "भारतीय संस्कृति सार",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2789,7 +2880,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "जीवन एक प्रतिध्वनि है; आप जो सम्मान और प्रेम दूसरों को देते हैं, वही लौटकर आपके पास आता है।"
+    "hi": "जीवन एक प्रतिध्वनि है; आप जो सम्मान और प्रेम दूसरों को देते हैं, वही लौटकर आपके पास आता है।",
+    "en": "Life is an echo; the respect and love you give others come back to you."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2810,7 +2902,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "अपेक्षाएं कम रखिए और प्रयास अधिक कीजिए, जीवन में निराशा कभी पास नहीं आएगी।"
+    "hi": "अपेक्षाएं कम रखिए और प्रयास अधिक कीजिए, जीवन में निराशा कभी पास नहीं आएगी।",
+    "en": "Keep expectations low and effort high, and disappointment will never come near you."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2831,7 +2924,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "मुस्कान एक ऐसा उपहार है जिसे देने में कुछ खर्च नहीं होता, पर पाने वाला निहाल हो जाता है।"
+    "hi": "मुस्कान एक ऐसा उपहार है जिसे देने में कुछ खर्च नहीं होता, पर पाने वाला निहाल हो जाता है।",
+    "en": "A smile is a gift that costs nothing to give, yet delights the one who receives it."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2852,7 +2946,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "रिश्ते मोतियों की माला जैसे होते हैं; एक भी धागा टूटे तो सबको फिर से पिरोने की कोशिश करें।"
+    "hi": "रिश्ते मोतियों की माला जैसे होते हैं; एक भी धागा टूटे तो सबको फिर से पिरोने की कोशिश करें।",
+    "en": "Relationships are like a string of pearls; if even one thread breaks, try to restring them all."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2873,7 +2968,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "सच्चाई और ईमानदारी के रास्ते पर चलने वाले को भले ही देर से, पर स्थायी सुख मिलता है।"
+    "hi": "सच्चाई और ईमानदारी के रास्ते पर चलने वाले को भले ही देर से, पर स्थायी सुख मिलता है।",
+    "en": "One who walks the path of truth and honesty gets lasting happiness, though it may come late."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2894,7 +2990,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "बीते कल से सीखें, आज में जिएं और आने वाले कल के लिए अच्छी उम्मीद रखें।"
+    "hi": "बीते कल से सीखें, आज में जिएं और आने वाले कल के लिए अच्छी उम्मीद रखें।",
+    "en": "Learn from yesterday, live in today, and hold good hope for tomorrow."
    },
    "srcLabel": "जीवन की सीख",
    "cat": "जीवन और रिश्तों की सीख",
@@ -2915,7 +3012,8 @@
     "humility"
    ],
    "simple": {
-    "hi": "आपका दिन शुभ हो, मन शांत रहे और अपनों का प्यार सदैव आपके साथ बना रहे। शुभ प्रभात!"
+    "hi": "आपका दिन शुभ हो, मन शांत रहे और अपनों का प्यार सदैव आपके साथ बना रहे। शुभ प्रभात!",
+    "en": "May your day be auspicious, your mind calm, and the love of your dear ones always be with you. Good morning!"
    },
    "srcLabel": "शुभकामना संदेश",
    "cat": "जीवन और रिश्तों की सीख",
