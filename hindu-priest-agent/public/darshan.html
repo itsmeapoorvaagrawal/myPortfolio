@@ -163,7 +163,7 @@ function renderSched(x) {
 }
 function openTemple(id) {
   cur = TEMPLES.find((x) => x.id === id); if (!cur) return; if (!(history.state && history.state.darshan === id)) { history.pushState({ darshan: id }, '', '#' + id); pushed = true; }
-  $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = esc(t('dr.agree'));
+  $('listwrap').hidden = true; $('viewer').hidden = false; $('vname').textContent = tname(cur); $('vmeta').innerHTML = '';
   renderSched(cur); paintNext(); paintFollow(); refreshStatus();
   $('vcredit').textContent = cur.imageCredit ? t('dd.photo', { c: cur.imageCredit }) : '';
   window.scrollTo(0, 0); showPoster(cur);
