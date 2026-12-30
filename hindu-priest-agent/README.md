@@ -293,3 +293,15 @@ Starting a jaap (count or minutes) opens a full-screen "जप" view with one ri
 - **आपकी फ़ाइल (`Hindi_Thoughts_Of_The_Day_100.xlsx`):** `python3 tools/import-thoughts.py <xlsx>` उसके 100 में से 98 विचार `x001…` नाम से `data/thoughts.json` में जोड़ता है (2 हमारी सूची के दोहराव थे: गीता 2.47 और कबीर का "बुरा जो देखन")। इनका अंग्रेज़ी अनुवाद `data/thoughts-en.json` में है (मैंने लिखा, मशीन-अनुवाद की तरह जाँच लें); import-स्क्रिप्ट उसे साथ जोड़ती है। फ़ाइल का "Recommended Day" कमज़ोर पसंद की तरह लगता है (उस वार पर 3× संभावना), रोक की तरह नहीं; "Card Theme Color" शेयर-कार्ड का छठा स्टाइल बनता है।
 - **स्रोत-लेबल:** फ़ाइल के "Author / Source" में से मैंने सिर्फ़ 8 गीता वाले विचारों पर "गीता X.Y के भाव पर" दिखाया है (श्लोक से मिलाकर)। बाकी लेबल (जैसे "भगवद् गीता सार", विवेकानंद, कलाम, चाणक्य, रहीम, तुलसीदास, "वैदिक विचार") ऐप में नहीं दिखते, क्योंकि कई वायरल पंक्तियाँ ग़लत नाम से चलती हैं; एडमिन > Thoughts में `srcLabel` के रूप में दिखते हैं ताकि जाँचकर चालू किए जा सकें।
 
+
+
+## Poojan tab (poojan.html)
+
+A single hash-routed page (`#/…`) that is now the Poojan tab in the bottom nav (the older chat-with-Acharya-Ji pooja still lives at `index.html` and is reached through "Guided pooja").
+
+- Home: search, two big tiles (Special Poojas, Marwari 12 Months), four small tiles (Daily, Weekly, Tithi Vrat, My Pooja), today's pooja.
+- Special Poojas list, pooja page with four ways (do it yourself, guided / Acharya Ji Plus, real pandit ji, buy samagri), reading page with tabs in the order Vidhi > Samagri > Katha. The text-size control (A-/A+, five sizes, remembered in `acharya.fs`) sits bottom right on reading pages; the Hindi | Marwari switch sits top right on the 12-month katha pages only.
+- Real pandit ji and buy samagri are "coming soon" (the toggle only stores "tell me when it starts" locally); Acharya Ji Plus shows no prices and a disabled buy button until billing exists. The "try free" button opens the existing Acharya Ji pooja chat.
+- Marwari 12 Months: a wheel that starts at the current purnimanta month at the top, a centre arrow for the direction; the month page lists vrat and festival days for the Shukla / Krishna paksha computed from `/api/panchang-month` (via `AcharyaNotify.monthData`).
+- Reminders from Poojan are normal calendar reminders (`pj: true`), so they show in My Calendar.
+- Content: `public/poojan-data.js` (short own-words vidhi and samagri for daily/weekly/tithi items; the six fixed poojas read from `poojas.js`). Katha text and katha audio fields exist but are empty; the pages show "coming soon" until they are filled. New UI strings exist in Hindi and English only (other languages show Hindi).
