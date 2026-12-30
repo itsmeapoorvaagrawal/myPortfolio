@@ -87,3 +87,5 @@ body.has-fs .pj{padding-bottom:76px}
 .kh{margin:14px 2px 6px;font:400 19px/26px var(--font-display)}
 .aud .pb{border:0;cursor:pointer;font-size:16px}.aud .sp{border:1px solid #ffffff80;background:transparent;color:#fff;cursor:pointer;min-height:32px}.aud small{opacity:.85}
 details.orig{margin:10px 0}details.orig summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink-soft)}
+
+.lr .t b .bd{display:inline-block;margin-left:6px;font-size:10px;line-height:16px;vertical-align:middle}

@@ -24,7 +24,7 @@
   const fixPh = (s) => String(s || '').replace(/\{नाम\}/g, 'आपका नाम').replace(/\{गोत्र\}/g, 'आपका गोत्र').replace(/\{[^}]+\}/g, '');
   function buildItems(j) {
     Object.keys(j.items || {}).forEach((id) => {
-      const d = j.items[id], m = d.meta; if (!m) return;
+      const d = j.items[id], m = d.meta; if (!m || m.soon) return;   // जल्द आने वाली पूजाएँ अभी सूची में नहीं
       ITEMS[id] = { id, cat: m.cat, order: m.order || 0, name: m.name, icon: m.icon, sub: m.sub, desc: m.desc, tag: m.tag, soon: !!m.soon, pooja: m.pooja, day: m.day, sg: m.sg, tithi: m.tithi, month: m.month, related: m.related || [], aliases: (m.aliases || []).join(' '), doc: d, own: !!(d.vidhi && d.vidhi.length) || !!d.katha };
     });
     ORDER = Object.keys(ITEMS).sort((a, b) => ITEMS[a].order - ITEMS[b].order);
@@ -77,7 +77,7 @@
   $('fsm').onclick = () => { if (fsi > 0) { fsi--; LS.set('acharya.fs', fsi); applyFs(); } }; $('fsp').onclick = () => { if (fsi < SIZES.length - 1) { fsi++; LS.set('acharya.fs', fsi); applyFs(); } };
   const lr = (ic, t, s, href, extra) => '<a class="lr' + (extra && extra.today ? ' today' : '') + '" href="' + (href || '#') + '"' + (href ? '' : ' aria-disabled="true"') + '><span class="ic" aria-hidden="true">' + ic + '</span><span class="t"><b>' + esc(t) + (extra && extra.bd ? ' <span class="bd ' + (extra.bc || '') + '">' + esc(extra.bd) + '</span>' : '') + '</b><span>' + esc(s || '') + '</span></span><span class="go" aria-hidden="true">›</span></a>';
   const toast = (m) => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); };
-  const itemRow = (it) => lr(it.icon, it.name, it.sub, target(it), { bd: it.soon ? T('soon') : it.tag === 'popular' ? T('popular') : '', bc: it.soon ? 's' : 'k' });
+  const itemRow = (it) => lr(it.icon, it.name, it.sub, target(it));
   function head(title, opts) { ttl.textContent = title; topact.innerHTML = opts && opts.right || ''; document.body.classList.toggle('has-lt', !!(opts && opts.right)); fsBox.hidden = !(opts && opts.fs); document.body.classList.toggle('has-fs', !!(opts && opts.fs)); if (opts && opts.fs) applyFs(); }
   const parentOf = (path) => {
     const [a, b] = path.split('/');
@@ -108,7 +108,7 @@
   // ---------- सूचियाँ ----------
   function listPage(cat, title) {
     head(title); const items = ORDER.map((i) => ITEMS[i]).filter((x) => x.cat === cat);
-    app.innerHTML = items.map((it) => { const today = cat === 'week' && it.day === new Date().getDay(); return lr(it.icon, it.name, it.sub + (it.pooja && cat === 'week' ? '' : ''), target(it), { today, bd: today ? T('today_b') : it.soon ? T('soon') : it.tag === 'popular' ? T('popular') : '', bc: today ? 'k' : it.soon ? 's' : 'k' }); }).join('');
+    app.innerHTML = items.map((it) => { const today = cat === 'week' && it.day === new Date().getDay(); return lr(it.icon, it.name, it.sub + (it.pooja && cat === 'week' ? '' : ''), target(it), { today, bd: today ? T('today_b') : '', bc: 'k' }); }).join('');
     if (cat === 'tithi') items.forEach((it) => { const tt = it.tithi; if (!tt) return; Promise.all(tt.map((x) => nextTithi(x[0], x[1]))).then((ds) => { const d = ds.filter(Boolean).sort((a, b) => a - b)[0]; const a = [...app.querySelectorAll('a.lr')].find((e) => e.getAttribute('href') === target(it)); if (a && d) a.querySelector('.t span').textContent = T('next_d') + ': ' + fdate(d); }); });
   }
 
