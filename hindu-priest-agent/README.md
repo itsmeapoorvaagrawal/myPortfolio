@@ -301,7 +301,11 @@ A single hash-routed page (`#/…`) that is now the Poojan tab in the bottom nav
 
 - Home: search, two big tiles (Special Poojas, Marwari 12 Months), four small tiles (Daily, Weekly, Tithi Vrat, My Pooja), today's pooja.
 - Special Poojas list, pooja page with four ways (do it yourself, guided / Acharya Ji Plus, real pandit ji, buy samagri), reading page with tabs in the order Vidhi > Samagri > Katha. The text-size control (A-/A+, five sizes, remembered in `acharya.fs`) sits bottom right on reading pages; the Hindi | Marwari switch sits top right on the 12-month katha pages only.
-- Real pandit ji and buy samagri are "coming soon" (the toggle only stores "tell me when it starts" locally); Acharya Ji Plus shows no prices and a disabled buy button until billing exists. The "try free" button opens the existing Acharya Ji pooja chat.
+- Real pandit ji and buy samagri are "coming soon" (the toggle only stores "tell me when it starts" locally); The Guided pooja card opens the existing Acharya Ji pooja flow directly (no Plus page for now).
 - Marwari 12 Months: a wheel that starts at the current purnimanta month at the top, a centre arrow for the direction; the month page lists vrat and festival days for the Shukla / Krishna paksha computed from `/api/panchang-month` (via `AcharyaNotify.monthData`).
 - Reminders from Poojan are normal calendar reminders (`pj: true`), so they show in My Calendar.
 - Content: `public/poojan-data.js` (short own-words vidhi and samagri for daily/weekly/tithi items; the six fixed poojas read from `poojas.js`). Katha text and katha audio fields exist but are empty; the pages show "coming soon" until they are filled. New UI strings exist in Hindi and English only (other languages show Hindi).
+
+### Vrat-katha content (poojan-content.json)
+
+`public/poojan-content.json` holds our own-words vidhi, samagri and katha summaries keyed by item id (`w-0`..`w-6` done: the seven weekdays). It is based on the Marwadi Samaaj material kept locally in `knowledge-src/vrat-tyohar/` (git-ignored, used with permission as reference only). Rules: never copy the site's wording or its Marwari text; every entry is `reviewed: false` until a scholar checks it; commercial use needs the Marwadi Samaaj's written permission first. Still to do: barah mahine (32), ekadashi (26), chauth (3), pradosh (7), solah somvar, vaibhav lakshmi, satyanarayan, purnima, somoti amavas (70+ pages), added batch by batch.
