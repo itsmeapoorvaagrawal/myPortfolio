@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "naam",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 9,
+  "name": "नामकरण / अन्नप्राशन",
+  "icon": "👶",
+  "sub": "परिवार के संस्कार",
+  "soon": true
+ }
+}

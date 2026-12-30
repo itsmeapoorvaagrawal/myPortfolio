@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "id": "shiv",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 4,
+  "name": "श्री शिव पूजन और रुद्राभिषेक",
+  "icon": "🔱",
+  "sub": "सोमवार · श्रावण",
+  "desc": "सोमवार, महाशिवरात्रि, श्रावण मास या स्वास्थ्य और मन की शांति के लिए।",
+  "pooja": "shiv",
+  "aliases": [
+   "shiv",
+   "shiva",
+   "rudrabhishek",
+   "mahadev"
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "id": "durga",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 6,
+  "name": "श्री दुर्गा पूजन",
+  "icon": "🦁",
+  "sub": "नवरात्रि और शुक्रवार",
+  "desc": "नवरात्रि, शक्ति उपासना, भय और बाधाओं से रक्षा के लिए।",
+  "pooja": "durga",
+  "aliases": [
+   "durga",
+   "devi",
+   "navratri"
+  ]
+ }
+}

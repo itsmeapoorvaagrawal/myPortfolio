@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "id": "lakshmi",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 2,
+  "name": "श्री लक्ष्मी पूजन",
+  "icon": "🪷",
+  "sub": "दीपावली और शुक्रवार",
+  "desc": "दीपावली, नए व्यापार या घर में सुख, समृद्धि और धन-धान्य के लिए।",
+  "pooja": "lakshmi",
+  "aliases": [
+   "laxmi",
+   "lakshmi",
+   "diwali"
+  ]
+ }
+}

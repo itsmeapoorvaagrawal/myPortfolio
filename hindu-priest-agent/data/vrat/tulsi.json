@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "tulsi",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 8,
+  "name": "तुलसी विवाह",
+  "icon": "🌿",
+  "sub": "कार्तिक",
+  "soon": true
+ }
+}

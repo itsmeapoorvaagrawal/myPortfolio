@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "id": "hanuman",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 5,
+  "name": "श्री हनुमान पूजन",
+  "icon": "🚩",
+  "sub": "मंगलवार और शनिवार",
+  "desc": "मंगलवार या शनिवार, बल, साहस और संकट निवारण के लिए।",
+  "pooja": "hanuman",
+  "aliases": [
+   "hanuman",
+   "bajrang"
+  ]
+ }
+}

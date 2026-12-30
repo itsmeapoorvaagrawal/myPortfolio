@@ -19,25 +19,25 @@
   const soonOn = (k) => LS.get('acharya.poojan.soon', []).includes(k);
   const soonToggle = (k) => { const a = LS.get('acharya.poojan.soon', []), i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); LS.set('acharya.poojan.soon', a); };
 
-  // ---------- सारी वस्तुएँ: एक जैसे रूप में ----------
-  const CAT = {}; const ALIAS = { satyanarayan: 'satyanarayan katha vishnu', lakshmi: 'laxmi lakshmi diwali', ganesh: 'ganesh ganpati', shiv: 'shiv shiva rudrabhishek mahadev', hanuman: 'hanuman bajrang', durga: 'durga devi navratri', 't-ekadashi': 'ekadashi', 't-sankashti': 'sankashti chaturthi', 't-pradosh': 'pradosh', 't-purnima': 'purnima poonam', 't-amavasya': 'amavasya amavas' };
-  const ITEMS = {}; const ORDER = [];
+  // ---------- सारी वस्तुएँ: poojan-content.json के दस्तावेज़ों से (कोड में कोई सामग्री नहीं) ----------
+  const ITEMS = {}; let ORDER = [];
   const fixPh = (s) => String(s || '').replace(/\{नाम\}/g, 'आपका नाम').replace(/\{गोत्र\}/g, 'आपका गोत्र').replace(/\{[^}]+\}/g, '');
-  function addItem(o, cat) { o.cat = cat; ITEMS[o.id] = o; ORDER.push(o.id); return o; }
-  PD.VISHESH.forEach((v) => { const p = v.pooja && PD.byId(v.pooja); addItem({ id: v.id, name: p ? p.name : v.name, icon: p ? p.icon : v.icon, sub: v.sub, tag: v.tag, soon: !!v.soon, pooja: v.pooja, desc: p && p.desc }, 'vishesh'); });
-  PD.DAILY.forEach((x) => addItem(x, 'daily')); PD.WEEK.forEach((x) => addItem(x, 'week')); PD.TITHI.forEach((x) => addItem(x, 'tithi'));
-  const TT = { 't-ekadashi': [[10, true], [10, false]], 't-sankashti': [[3, false]], 't-pradosh': [[12, true], [12, false]], 't-purnima': [[14, true]], 't-amavasya': [[14, false]] };
-  function content(it) {   // विधि, सामग्री, कथा का रूप
-    const p = it.pooja && PD.byId(it.pooja), o = { vidhi: [], samagri: [], katha: it.katha || null };
-    if (it.book) { o.vidhi = it.book.vidhi || []; o.samagri = it.book.samagri || []; o.katha = it.book.katha ? { hi: it.book.katha } : o.katha; return o; }
-    if (p) { o.vidhi = (p.steps || []).map((s) => ({ t: s.title, d: fixPh(s.instruction), sl: s.sloka && !/\{/.test(s.sloka) ? s.sloka : '', m: s.meaning })); o.samagri = (p.samagri || []).map((n) => ({ n, q: '' })); }
-    else { o.vidhi = (it.vidhi || []).map((s) => ({ t: s.t, d: s.d })); o.samagri = it.samagri || []; }
+  function buildItems(j) {
+    Object.keys(j.items || {}).forEach((id) => {
+      const d = j.items[id], m = d.meta; if (!m) return;
+      ITEMS[id] = { id, cat: m.cat, order: m.order || 0, name: m.name, icon: m.icon, sub: m.sub, desc: m.desc, tag: m.tag, soon: !!m.soon, pooja: m.pooja, day: m.day, sg: m.sg, tithi: m.tithi, aliases: (m.aliases || []).join(' '), doc: d, own: !!(d.vidhi && d.vidhi.length) || !!d.katha };
+    });
+    ORDER = Object.keys(ITEMS).sort((a, b) => ITEMS[a].order - ITEMS[b].order);
+  }
+  function content(it) {   // विधि, सामग्री, कथा: दस्तावेज़ से; न हो तो तय पूजा (poojas.js) से
+    const d = it.doc || {}, p = it.pooja && PD.byId(it.pooja), o = { vidhi: [], samagri: [], katha: null };
+    o.vidhi = (d.vidhi && d.vidhi.length) ? d.vidhi : p ? (p.steps || []).map((s) => ({ t: s.title, d: fixPh(s.instruction), sl: s.sloka && !/\{/.test(s.sloka) ? s.sloka : '', m: s.meaning })) : [];
+    o.samagri = (d.samagri && d.samagri.length) ? d.samagri : p ? (p.samagri || []).map((n) => ({ n, q: '' })) : [];
+    o.katha = d.katha ? (typeof d.katha === 'string' ? { hi: d.katha } : d.katha) : null;
     return o;
   }
-  let BOOK = {};   // poojan-content.json: व्रत-कथा सामग्री (हमारे शब्दों में)
-  const mergeBook = (b) => { BOOK = (b && b.items) || {}; Object.keys(BOOK).forEach((id) => { if (ITEMS[id]) { ITEMS[id].book = BOOK[id]; } }); };
-  const todayItem = () => ITEMS['w-' + new Date().getDay()];
-  const target = (it) => (it.soon ? '' : it.book ? '#/r/' + it.id : it.cat === 'vishesh' || it.pooja ? '#/p/' + it.id : '#/r/' + it.id);
+  const todayItem = () => ORDER.map((i) => ITEMS[i]).find((x) => x.cat === 'week' && x.day === new Date().getDay());
+  const target = (it) => (it.soon ? '' : it.cat === 'vishesh' && it.pooja ? '#/p/' + it.id : '#/r/' + it.id);
 
   // ---------- आज की तिथि और महीना (पूर्णिमांत) ----------
   const MN = PD.MONTHS, MNEN = PD.MONTHS_EN, DAYMS = 86400000;
@@ -82,25 +82,25 @@
   const parentOf = (path) => {
     const [a, b] = path.split('/');
     if (!a) return '/'; if (['vishesh', 'daily', 'week', 'tithi', 'meri', 'barah'].includes(a)) return '#/';
-    if (a === 'p') return '#/' + ((ITEMS[b] || {}).cat || 'vishesh'); if (a === 'r') { const it = ITEMS[b]; return it && it.pooja && !it.book ? '#/p/' + b : '#/' + (it ? it.cat : ''); }
+    if (a === 'p') return '#/' + ((ITEMS[b] || {}).cat || 'vishesh'); if (a === 'r') { const it = ITEMS[b]; return it && it.cat === 'vishesh' && it.pooja ? '#/p/' + b : '#/' + (it ? it.cat : ''); }
     if (a === 'pandit' || a === 'buy') return '#/' + (hash().q.from || ''); if (a === 'm') return '#/barah'; if (a === 'f') return '#/m/' + (hash().q.m || '0'); return '#/';
   };
 
   // ---------- होम ----------
   function home() {
     head(T('title'));
-    const td = todayItem();
+    const td = todayItem() || ITEMS[ORDER[0]];
     app.innerHTML = '<div class="srchbox"><span aria-hidden="true">🔍</span><input id="q" type="search" autocomplete="off" placeholder="' + esc(T('ph')) + '" aria-label="' + esc(T('ph')) + '"></div><div id="hb">' +
       '<div class="big2"><a class="bt g1" href="#/vishesh"><span class="e" aria-hidden="true">🪔</span><b>' + esc(T('vishesh')) + '</b><small>' + esc(T('vishesh_s')) + '</small></a><a class="bt g2" href="#/barah"><span class="e" aria-hidden="true">🗓️</span><b>' + esc(T('barah')) + '</b><small>' + esc(T('barah_s')) + '</small></a></div>' +
       '<div class="hd2">' + esc(T('more')) + '</div><div class="tg">' + [['🌅', 'daily', '#/daily'], ['📿', 'week', '#/week'], ['🌙', 'tithi', '#/tithi'], ['⭐', 'meri', '#/meri']].map((x) => '<a class="tl" href="' + x[2] + '"><span class="e" aria-hidden="true">' + x[0] + '</span><b>' + esc(T(x[1])) + '</b><small>' + esc(T(x[1] + '_s')) + '</small></a>').join('') + '</div>' +
-      '<div class="hd2">' + esc(T('today')) + '</div>' + lr(td.icon, td.name, td.sub, target(td)) + '</div><div id="sr"></div>';
+      '<div class="hd2">' + esc(T('today')) + '</div>' + (td ? lr(td.icon, td.name, td.sub, target(td)) : '') + '</div><div id="sr"></div>';
     $('q').oninput = search;
   }
   function search() {
     const q = $('q').value.trim().toLowerCase(), hb = $('hb'), sr = $('sr'); if (!q) { hb.hidden = false; sr.innerHTML = ''; return; }
     hb.hidden = true;
     const rows = [];
-    ORDER.forEach((id) => { const it = ITEMS[id]; if ((it.name + ' ' + (it.sub || '') + ' ' + id + ' ' + (ALIAS[id] || '')).toLowerCase().includes(q)) rows.push(itemRow(it)); });
+    ORDER.forEach((id) => { const it = ITEMS[id]; if ((it.name + ' ' + (it.sub || '') + ' ' + id + ' ' + (it.aliases || '')).toLowerCase().includes(q)) rows.push(itemRow(it)); });
     MN.forEach((m, i) => { if ((m + ' ' + MNEN[i]).toLowerCase().includes(q)) rows.push(lr('🗓️', mname(i), T('barah'), '#/m/' + i)); });
     sr.innerHTML = rows.length ? '<div class="hd2">' + rows.length + ' ' + esc(T('res')) + '</div>' + rows.join('') : '<div class="empty"><div class="e">🔎</div><h3>' + esc(T('none')) + '</h3><p>' + esc(T('none_d')) + '</p></div><div class="big2"><a class="tl" href="#/vishesh"><b>' + esc(T('vishesh')) + '</b></a><a class="tl" href="#/barah"><b>' + esc(T('barah')) + '</b></a></div><a class="btn" href="/account/support">' + esc(T('suggest')) + '</a>';
   }
@@ -109,7 +109,7 @@
   function listPage(cat, title) {
     head(title); const items = ORDER.map((i) => ITEMS[i]).filter((x) => x.cat === cat);
     app.innerHTML = items.map((it) => { const today = cat === 'week' && it.day === new Date().getDay(); return lr(it.icon, it.name, it.sub + (it.pooja && cat === 'week' ? '' : ''), target(it), { today, bd: today ? T('today_b') : it.soon ? T('soon') : it.tag === 'popular' ? T('popular') : '', bc: today ? 'k' : it.soon ? 's' : 'k' }); }).join('');
-    if (cat === 'tithi') items.forEach((it) => { const tt = TT[it.id]; if (!tt) return; Promise.all(tt.map((x) => nextTithi(x[0], x[1]))).then((ds) => { const d = ds.filter(Boolean).sort((a, b) => a - b)[0]; const a = [...app.querySelectorAll('a.lr')].find((e) => e.getAttribute('href') === target(it)); if (a && d) a.querySelector('.t span').textContent = T('next_d') + ': ' + fdate(d); }); });
+    if (cat === 'tithi') items.forEach((it) => { const tt = it.tithi; if (!tt) return; Promise.all(tt.map((x) => nextTithi(x[0], x[1]))).then((ds) => { const d = ds.filter(Boolean).sort((a, b) => a - b)[0]; const a = [...app.querySelectorAll('a.lr')].find((e) => e.getAttribute('href') === target(it)); if (a && d) a.querySelector('.t span').textContent = T('next_d') + ': ' + fdate(d); }); });
   }
 
   // ---------- विशेष पूजा: चार तरीकों वाला पन्ना ----------
@@ -140,7 +140,7 @@
       else if (TAB === 'samagri') body = c.samagri.length ? '<p class="meta">' + tk.length + '/' + c.samagri.length + ' ' + esc(T('ready')) + ' · ' + esc(T('tick')) + '</p>' + c.samagri.map((s, i) => '<button type="button" class="ck' + (tk.includes(i) ? ' on' : '') + '" data-ck="' + i + '"><i aria-hidden="true">' + (tk.includes(i) ? '✓' : '') + '</i><span>' + esc(s.n) + '</span>' + (s.q ? '<small>' + esc(s.q) + '</small>' : '') + '</button>').join('') + '<a class="btn d" href="#/buy?from=r/' + id + '">🛒 ' + esc(T('buy')) + ' · ' + esc(T('coming')) + '</a>' : '<div class="empty"><div class="e">🧺</div><p>' + esc(T('no_sam')) + '</p></div>';
       else { const k = c.katha, tx = k && (k[LNG] || (LNG === 'hi' ? k.hi : '')), au = k && k.audio && k.audio[LNG];
         body = (au ? '<div class="aud"><audio controls preload="none" src="' + esc(au) + '"></audio></div>' : '<div class="aud off">🎙️ ' + esc(LNG === 'mw' ? T('mw_audio') : T('audio') + ' · ' + T('coming')) + '</div>') + (tx ? '<div class="tx">' + esc(tx) + '</div>' : '<div class="empty"><div class="e">📖</div><p>' + esc(T('no_katha')) + '</p></div>'); }
-      app.innerHTML = '<div class="tabs" role="tablist">' + ['vidhi', 'samagri', 'katha'].map((k) => '<button type="button" role="tab" data-t="' + k + '" aria-pressed="' + (TAB === k) + '">' + esc(T(k)) + '</button>').join('') + '</div><div class="rd" id="rd">' + body + '</div>' + (it.book ? '<p class="meta">' + esc(T('book_note')) + '</p>' : '') + (it.pooja && it.book ? '<a class="btn o" href="#/p/' + it.pooja + '">' + esc(T('full_pooja')) + '</a>' : '') + '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" id="sv" type="button">' + esc(T(saved ? 'saved' : 'save')) + '</button><button class="btn o" id="rm" type="button">' + esc(T('remind')) + '</button></div>';
+      app.innerHTML = '<div class="tabs" role="tablist">' + ['vidhi', 'samagri', 'katha'].map((k) => '<button type="button" role="tab" data-t="' + k + '" aria-pressed="' + (TAB === k) + '">' + esc(T(k)) + '</button>').join('') + '</div><div class="rd" id="rd">' + body + '</div>' + ((it.doc && it.doc.source && it.doc.source.ref && /marwadisamaaj/.test(it.doc.source.ref)) ? '<p class="meta">' + esc(T('book_note')) + '</p>' : '') + (it.pooja && it.cat !== 'vishesh' ? '<a class="btn o" href="#/p/' + it.pooja + '">' + esc(T('full_pooja')) + '</a>' : '') + '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" id="sv" type="button">' + esc(T(saved ? 'saved' : 'save')) + '</button><button class="btn o" id="rm" type="button">' + esc(T('remind')) + '</button></div>';
       app.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => { TAB = b.dataset.t; paint(); }; });
       app.querySelectorAll('[data-ck]').forEach((b) => { b.onclick = () => { const i = +b.dataset.ck, j = tk.indexOf(i); if (j >= 0) tk.splice(j, 1); else tk.push(i); LS.set('acharya.poojan.tick.' + id, tk); paint(); }; });
       $('sv').onclick = () => { $('sv').textContent = T(toggleSave(id) ? 'saved' : 'save'); }; $('rm').onclick = () => remSheet(it);
@@ -205,7 +205,7 @@
   }
   function festPage(key, q) {   // किसी पर्व या महीने की कथा का पन्ना: विधि-सामग्री-कथा के ढाँचे में
     const name = q.n || key, d = q.d ? new Date(q.d + 'T00:00:00') : null;
-    ITEMS['fx'] = { id: 'fx', name, icon: '🪔', sub: d ? fdate(d) : '', cat: 'tithi', vidhi: [], samagri: [], katha: null };
+    ITEMS['fx'] = { id: 'fx', name, icon: '🪔', sub: d ? fdate(d) : '', cat: 'tithi', doc: {} };
     readPage('fx', { n: name, mw: '1', t: 'katha' }); const rd = $('rd'); if (rd && d && !app.querySelector('.meta.fx')) app.insertAdjacentHTML('afterbegin', '<p class="meta fx">' + esc(fdate(d)) + '</p>');
   }
 
@@ -226,7 +226,7 @@
 
   // ---------- याद दिलाएँ (कैलेंडर के रिमाइंडर में जुड़ता है; पूजन से बने रिमाइंडर पर pj: true) ----------
   function remSheet(it) {
-    if (!AN) return; const tt = TT[it.id], sh = $('sheet'); let mode = tt ? 'next' : it.day != null ? 'week' : 'date';
+    if (!AN) return; const tt = it.tithi, sh = $('sheet'); let mode = tt ? 'next' : it.day != null ? 'week' : 'date';
     const modes = [].concat(tt ? [['next', 'next_t'], ['every', 'every_t']] : [], it.day != null ? [['week', 'every_w']] : [], [['date', 'on_date']]);
     const d0 = new Date(); d0.setDate(d0.getDate() + 1);
     const paint = () => { sh.innerHTML = '<div class="bx" role="dialog" aria-label="' + esc(T('when')) + '"><h3>' + esc(T('when')) + '</h3><div class="chips">' + modes.map((m) => '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (mode === m[0]) + '">' + esc(T(m[1])) + '</button>').join('') + '</div>' + (mode === 'date' ? '<input class="inp" type="date" id="rd0" value="' + ymd(d0) + '" aria-label="' + esc(T('pick_date')) + '">' : '') + '<label class="meta" for="rt">' + esc(T('time')) + '</label><input class="inp" type="time" id="rt" value="07:00"><button class="btn" id="rok" type="button">' + esc(T('ok')) + '</button><button class="btn o" id="rno" type="button">' + esc(T('cancel')) + '</button></div>'; sh.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { mode = b.dataset.m; paint(); }; }); $('rno').onclick = close; $('rok').onclick = save; };
@@ -256,5 +256,5 @@
   $('backBtn').addEventListener('click', (e) => { const { path } = hash(); if (!path) return; e.preventDefault(); location.hash = parentOf(path); });
   window.addEventListener('hashchange', route); document.addEventListener('langchange', route);
   I18N.apply();
-  fetch('poojan-content.json').then((r) => r.json()).then(mergeBook).catch(() => {}).then(route);
+  fetch('poojan-content.json').then((r) => r.json()).then(buildItems).catch(() => {}).then(route);
 })();

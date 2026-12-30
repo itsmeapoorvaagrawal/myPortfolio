@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "id": "ganesh",
+ "lang": "hi",
+ "kind": "pooja",
+ "version": 1,
+ "updated": "2026-12-30",
+ "reviewed": false,
+ "source": {
+  "ref": "ऐप की अपनी सामग्री",
+  "note": "हमारे शब्दों में"
+ },
+ "meta": {
+  "cat": "vishesh",
+  "order": 3,
+  "name": "श्री गणेश पूजन",
+  "icon": "🐘",
+  "sub": "हर शुभ कार्य से पहले",
+  "desc": "किसी भी शुभ कार्य, नए काम या गृह आरंभ से पहले। विघ्न दूर करने के लिए।",
+  "pooja": "ganesh",
+  "aliases": [
+   "ganesh",
+   "ganpati"
+  ]
+ }
+}
