@@ -10,14 +10,16 @@
   "kind": "vrat" | "pooja" | "katha-only",   // pooja: विधि poojas.js की तय पूजा से; katha-only: केवल कथा जोड़ता है
   "version": 1, "updated": "YYYY-MM-DD", "reviewed": false,
   "meta": {                    // ऐप में कहाँ और कैसे दिखे (कोड में कुछ भी तय नहीं)
-    "cat": "vishesh|daily|week|tithi", "order": 1, "name": "...", "icon": "🪔", "sub": "...",
+    "cat": "vishesh|daily|week|tithi|barah", "order": 1, "name": "...", "icon": "🪔", "sub": "...",
     "desc": "...", "tag": "popular", "soon": true, "pooja": "poojas.js का id", "day": 0-6, "sg": "eka|sank|purn|amav",
-    "tithi": [[तिथि-क्रमांक 0-14, शुक्ल true/false]], "aliases": ["खोज के वैकल्पिक शब्द"]
+    "tithi": [[तिथि-क्रमांक 0-14, शुक्ल true/false]], "aliases": ["खोज के वैकल्पिक शब्द"],
+    "month": 0-11 (मारवाड़ी पूर्णिमांत महीना, चैत्र=0; महीने के पन्ने पर "इस महीने की कथाएँ" में दिखता है),
+    "related": ["दूसरे दस्तावेज़ के id"]  // "यह भी सुनें" पंक्तियाँ
   },
   "source": { "ref": "...", "note": "..." },
   "vidhi":   [ { "t": "शीर्षक", "d": "वर्णन" } ],
   "samagri": [ { "n": "नाम", "q": "मात्रा (वैकल्पिक)" } ],
-  "katha":   "हिंदी पाठ (अपने शब्दों में)" | { "hi": "...", "mw": "मारवाड़ी (हमारा लिखा)", "audio": { "hi": "audio/katha/x.mp3", "mw": "..." } }
+  "katha":   "हिंदी पाठ (अपने शब्दों में)" | [ { "t": "शीर्षक", "hi": "पाठ" } ] (कई कथाएँ) | { "hi": "...", "mw": "मारवाड़ी (हमारा लिखा)", "audio": { "hi": "audio/katha/x.mp3", "mw": "..." } }
 }
 ```
 
