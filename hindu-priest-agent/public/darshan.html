@@ -39,8 +39,14 @@ select.fsel{min-height:38px;border:1px solid var(--border-strong,#A9714A);border
 .nxt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:16px;background:#A4161A;color:#fff;text-align:left;font:inherit;cursor:pointer}
 div.nxt{cursor:default}.nxt small{display:block;opacity:.88;font-size:12.5px;line-height:18px}.nxt b{display:block;font:600 16px/22px var(--font-body,sans-serif)}.nxt .cd{font:800 20px/24px var(--font-body,sans-serif);text-align:right;white-space:nowrap}
 .hd2{margin:14px 2px 6px;font:700 12.5px/18px var(--font-body,sans-serif);letter-spacing:.04em;color:var(--ink-soft,#7B4B3A)}
-.lvrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 0 6px}.lvc{flex:none;width:132px;border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:6px;text-align:center;font:600 13px/18px var(--font-body,sans-serif);color:inherit;cursor:pointer}
-.lvc .th{width:100%;height:58px;margin-bottom:4px}
+.lvcs{position:relative;margin:0 -16px 4px}
+.lvrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 16px 6px;scrollbar-width:none}.lvrow::-webkit-scrollbar{display:none}
+.lvc{position:relative;flex:none;width:min(236px,72vw);scroll-snap-align:center;border:1px solid var(--line,#F0CFA6);border-radius:18px;background:var(--surface-200,#fff);padding:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(58,19,12,.08)}
+.lvc .th{width:100%;height:118px;border-radius:12px;font-size:40px;margin:0}.lvc .lv{position:absolute;left:16px;top:16px}
+.lvc b{display:block;margin:8px 4px 0;font:400 17px/24px var(--font-display,serif)}.lvc small{display:block;margin:0 4px 4px;font-size:12.5px;line-height:18px;color:var(--ink-soft,#7B4B3A)}
+.lvar{position:absolute;top:60px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong,#A9714A);background:rgba(255,255,255,.95);color:var(--ink,#3A130C);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2;display:none}.lvar.l{left:8px}.lvar.r{right:8px}
+@media (hover:hover) and (pointer:fine){.lvar{display:grid;place-items:center}.lvar[hidden]{display:none}}
+.lvdots{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}.lvdots i{width:7px;height:7px;border-radius:50%;background:#d8c7b3;transition:width .15s}.lvdots i.on{width:20px;border-radius:4px;background:var(--saffron,#F28C28)}
 .th{position:relative;flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#F28C28,#A4161A);display:grid;place-items:center;font-size:24px;overflow:hidden}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tc2{display:flex;gap:6px;align-items:stretch;margin:0 0 10px}.tc2 .tmain{display:flex;gap:12px;align-items:center;flex:1;min-width:0;text-align:left;border:1px solid var(--line,#F0CFA6);border-radius:14px;background:var(--surface-200,#fff);padding:10px 12px;cursor:pointer;color:inherit;font:inherit;min-height:72px}
 .tc2 .tmain:hover,.tc2 .tmain:focus-visible{background:var(--surface-300,#FFE9CF)}.tc2 b{display:block;font:400 18px/26px var(--font-display,serif)}.tc2 small{display:block;color:var(--ink-soft,#7B4B3A);font-size:13.5px;line-height:20px}
@@ -111,6 +117,18 @@ function bestNext(list) {
   list.forEach((x) => { const n = nextOf(x); if (!n) return; const k = n.state === 'now' ? -1 : n.in; if (!best || k < best.k) best = { k, x, n }; });
   return best;
 }
+
+function paintLive(live) {   // "Live Now": फ़ोन जैसी कार्ड-पट्टी (स्नैप), कंप्यूटर पर तीर, नीचे बिंदु
+  const box = $('livestrip'), prev = box.querySelector('.lvrow'), keep = prev ? prev.scrollLeft : 0;
+  if (!live.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="hd2">🔴 Live Now · ' + live.length + '</div><div class="lvcs"><div class="lvrow" id="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="lv">LIVE</span><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small></button>').join('') + '</div><button type="button" class="lvar l" id="lvl" aria-label="Previous" hidden>‹</button><button type="button" class="lvar r" id="lvr" aria-label="Next">›</button></div><div class="lvdots" id="lvd">' + live.map(() => '<i></i>').join('') + '</div>';
+  const row = $('lvrow'), cards = [...row.children], dots = [...$('lvd').children], l = $('lvl'), r = $('lvr');
+  const upd = () => { const c = row.scrollLeft + row.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((el, i) => { const m = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (m < bd) { bd = m; best = i; } }); dots.forEach((d, i) => d.classList.toggle('on', i === best)); l.hidden = row.scrollLeft < 8; r.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8; $('lvd').hidden = cards.length < 2; };
+  const step = () => (cards[0] ? cards[0].offsetWidth + 12 : 240);
+  l.onclick = () => row.scrollBy({ left: -step() }); r.onclick = () => row.scrollBy({ left: step() });
+  row.addEventListener('scroll', upd, { passive: true });
+  row.style.scrollBehavior = 'auto'; row.scrollLeft = keep; row.style.scrollBehavior = ''; upd();   // 30 सेकंड के नए चित्र में खिसकी जगह बनी रहे
+}
 function renderList() {
   const q = $('q').value.trim().toLowerCase(), F = fol();
   const base = TEMPLES.filter((x) => !q || (x.hi + ' ' + x.en + ' ' + JSON.stringify(x.place) + ' ' + JSON.stringify(x.state)).toLowerCase().includes(q));
@@ -119,7 +137,7 @@ function renderList() {
   const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
   $('nextcard').innerHTML = best ? '<div class="hd2">Upcoming Events</div><button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
-  $('livestrip').innerHTML = live.length ? '<div class="hd2">🔴 Live Now</div><div class="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + esc(tname(x)) + '<br><span class="lv">' + 'LIVE' + '</span></button>').join('') + '</div>' : '';
+  paintLive(live);
   $('allhd').textContent = TEMPLES.length ? 'All Temples' : '';
   $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small></span></button></div>').join('');
   $('empty').hidden = TEMPLES.length > 0;
