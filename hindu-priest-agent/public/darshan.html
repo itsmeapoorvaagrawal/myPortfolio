@@ -88,7 +88,7 @@ const sub = (x) => [L(x.place), L(x.state)].filter(Boolean).join(', ');
 const DT = window.DarshanTimes, AN = window.AcharyaNotify, STATUS = {};
 let filt = 'all';
 const fol = () => (AN ? AN.getPrefs().dar.temples : []);
-const aname = (a) => L(a.label), imgOf = (x) => 'img/temples/' + encodeURIComponent(x.id) + '.jpg';
+const aname = (a) => L(a.label), imgOf = (x) => (x.photo ? x.photo.full : ''), thumbOf = (x) => (x.photo ? x.photo.thumb : '');
 const cd = (min) => (min >= 60 ? t('dd.hm', { h: Math.floor(min / 60), m: min % 60 }) : t('dd.m', { m: Math.max(1, min) }));
 const hasAarti = (x) => !!(x.schedule && (x.schedule.groups || []).some((g) => (g.rows || []).some(DT.isAarti)));
 // "अभी चल रही" आरती तभी जब स्ट्रीम सच में लाइव हो (जाँच के बाद); वरना अगली आने वाली आरती
@@ -105,7 +105,7 @@ function nextLine(x) {
   return x.timings ? t('dd.hours') + ': ' + x.timings : t('dd.nosched');
 }
 const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + 'LIVE' + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : s ? '<span class="nl">' + esc(t('dd.unchecked')) + '</span>' : '<span class="nl">' + esc(t('dd.checking')) + '</span>'; };
-const thumb = (x) => '<span class="th" aria-hidden="true">🛕<img src="' + imgOf(x) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
+const thumb = (x) => '<span class="th" aria-hidden="true">🛕' + (x.photo ? '<img src="' + thumbOf(x) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span>';
 function bestNext(list) {
   let best = null;
   list.forEach((x) => { const n = nextOf(x); if (!n) return; const k = n.state === 'now' ? -1 : n.in; if (!best || k < best.k) best = { k, x, n }; });
@@ -169,7 +169,7 @@ function openTemple(id) {
   $('vcredit').textContent = cur.imageCredit ? t('dd.photo', { c: cur.imageCredit }) : '';
   window.scrollTo(0, 0); showPoster(cur);
 }
-const posterBg = (x) => 'linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(x) + ')';
+const posterBg = (x) => (x.photo ? 'linear-gradient(rgba(26,10,6,.55),rgba(26,10,6,.7)),url(' + imgOf(x) + ')' : 'linear-gradient(135deg,#7F1D1D,#C2410C)');
 // पहले स्थिति जाँचते हैं; लाइव नहीं हो तो सीधे यही बताते हैं, "देखें" बटन तभी जब लाइव हो या स्थिति पता न चले
 async function showPoster(x) {
   const f = $('vframe'), bg = '<div class="vposter img" style="background-image:' + posterBg(x) + '">';

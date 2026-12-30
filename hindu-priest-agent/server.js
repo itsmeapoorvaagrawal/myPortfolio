@@ -459,7 +459,7 @@ const handle = async (req, res) => {
       } catch (e) { OBS.fail(e); return send({ error: 'fail' }, 502); }
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/darshan') {   // लाइव दर्शन: मंदिरों की सूची (वीडियो नहीं; वह सीधे YouTube के प्लेयर से चलता है)
-      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify({ temples: DARSHAN.list(), checked: !!process.env.YOUTUBE_API_KEY }));
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' }); return res.end(JSON.stringify({ temples: DARSHAN.list().map((t) => { const ex = (p) => { try { return fs.existsSync(path.join(__dirname, 'public', p)); } catch (e) { return false; } }, full = 'img/temples/' + t.id + '.jpg', thumb = 'img/temples/thumb/' + t.id + '.jpg'; return Object.assign({}, t, { photo: ex(full) ? { full, thumb: ex(thumb) ? thumb : full } : null }); }), checked: !!process.env.YOUTUBE_API_KEY }));
     }
     if (req.method === 'GET' && req.url.split('?')[0] === '/api/darshan-live') {   // एक मंदिर का अभी का लाइव वीडियो (5 मिनट कैश)
       const id = String(new URL(req.url, 'http://x').searchParams.get('id') || '').slice(0, 60), st = await DARSHAN.status(id);
@@ -692,6 +692,12 @@ const handle = async (req, res) => {
       if (!(a >= 0 && a <= b && a < size)) { res.writeHead(416, { 'content-range': 'bytes */' + size }); return res.end(); }
       res.writeHead(206, { 'content-type': type, 'cache-control': 'no-store', 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': b - a + 1 });
       return fs.createReadStream(file, { start: a, end: b }).pipe(res);
+    }
+    if (/\.(jpe?g|png|webp|gif|svg|ico|woff2?)$/i.test(file)) {   // चित्र/फ़ॉन्ट: ब्राउज़र में कैश (एक हफ़्ता) + ETag से 304; बदलने पर ETag बदल जाता है
+      const st = fs.statSync(file), etag = 'W/"' + st.size.toString(36) + '-' + Math.floor(st.mtimeMs).toString(36) + '"';
+      if (req.headers['if-none-match'] === etag) { res.writeHead(304, { etag, 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' }); return res.end(); }
+      res.writeHead(200, { 'content-type': type, 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400', etag, 'content-length': size });
+      return fs.createReadStream(file).pipe(res);
     }
     res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'accept-ranges': 'bytes', 'content-length': size });
     fs.createReadStream(file).pipe(res);
