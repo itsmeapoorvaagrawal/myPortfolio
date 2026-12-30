@@ -13,7 +13,8 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   (d.vidhi || []).forEach((s, i) => { if (!s.t || !s.d) errs.push(f + ': vidhi[' + i + '] में t और d चाहिए'); });
   (d.samagri || []).forEach((s, i) => { if (!s.n) errs.push(f + ': samagri[' + i + '] में n चाहिए'); });
   if (d.kind === 'vrat' && !(d.vidhi && d.vidhi.length)) errs.push(f + ': vrat में vidhi चाहिए');
-  const k = d.katha, txt = typeof k === 'string' ? k : k && k.hi; if (d.katha != null && !txt) errs.push(f + ': katha में hi पाठ चाहिए');
+  const k = d.katha, txt = Array.isArray(k) ? k.map((x) => x.t + '\n' + x.hi).join('\n\n') : typeof k === 'string' ? k : k && k.hi;
+  if (Array.isArray(k)) k.forEach((x, i) => { if (!x.t || !x.hi) errs.push(f + ': katha[' + i + '] में t और hi चाहिए'); }); else if (d.katha != null && !txt) errs.push(f + ': katha में hi पाठ चाहिए');
   items[id] = d;
   // RAG टुकड़े: हर टुकड़ा अपने में पूरा (नाम, खंड, पाठ) और आधार दस्तावेज़ का संस्करण साथ में
   const m = d.meta || {}, base = { doc: id, name: m.name || id, cat: m.cat || '', version: d.version, updated: d.updated, reviewed: !!d.reviewed, lang: d.lang || 'hi' };

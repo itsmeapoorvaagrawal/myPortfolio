@@ -84,3 +84,4 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .sh-title{font-size:19px;line-height:25px}
 body.has-fs .pj{padding-bottom:76px}
 @media (max-width:560px){body.has-lt .sh-act>:not(#topact){display:none}}
+.kh{margin:14px 2px 6px;font:400 19px/26px var(--font-display)}
