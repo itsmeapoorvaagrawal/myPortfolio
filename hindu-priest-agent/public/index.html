@@ -127,7 +127,7 @@
   .chips button { min-height:var(--touch-min); min-width:var(--touch-min); border:1px solid var(--border-strong); background:var(--bg); color:var(--ink); border-radius:var(--radius-full); padding:0 var(--space-3); cursor:pointer; font:inherit; }
   .chips button:hover { background:var(--surface-300); }
   #japaScreen { position:fixed; inset:0; z-index:60; background:#2b0f09; color:#fff; display:flex; flex-direction:column; padding:max(var(--safe-t,0px), env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px)); overflow:auto; text-align:center; } #japaScreen[hidden] { display:none; }
-  .js-top { display:flex; align-items:center; gap:10px; min-height:56px; text-align:left; } .js-top b { flex:1; font:400 20px var(--font-display); } #jsMin { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; }
+  .js-top { display:flex; align-items:center; gap:10px; min-height:56px; text-align:left; } .js-top b { flex:1; font:400 20px var(--font-display); } #jsMin { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; padding:0; }
   .js-chip { font:700 11px/1 var(--font-body); letter-spacing:.05em; color:#FFD9A0; border:1px solid #5a2a1f; border-radius:999px; padding:4px 10px; }
   .js-title { font:400 24px/1.4 var(--font-display); margin-top:8px; } .js-text { color:#d9b9a2; font:14px/1.7 var(--font-body); margin:6px auto 0; max-width:460px; max-height:4.6em; overflow:hidden; }
   .js-ring { position:relative; width:min(70vw,260px); aspect-ratio:1; margin:18px auto 8px; } .js-ring svg { width:100%; height:100%; transform:rotate(-90deg); } #jsArc { transition:stroke-dashoffset .5s linear; }
@@ -179,7 +179,7 @@
 <header class="sh-top"><div class="sh-in"><a class="sh-btn" id="backHome" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" id="logoBtn" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" id="pageTitle" data-i18n="tile.pooja">पूजन</h1></div></header>
 <div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"><b id="jiN"></b> <span id="jiU"></span><span id="jiS"> · </span><span id="jiP"></span> <span id="jiPU"></span><span id="jiPaused"></span></span><button id="japaFull">पूरी स्क्रीन</button><button id="japaPause">रोकें</button><button id="japaStop">समाप्त</button></div>
 <div id="japaScreen" role="dialog" aria-modal="true" aria-labelledby="jsTitle" hidden>
-  <div class="js-top"><button type="button" id="jsMin" aria-label="छोटा करें">⌄</button><b>जप</b><span id="jsMode" class="js-chip"></span></div>
+  <div class="js-top"><button type="button" id="jsMin" aria-label="वापस"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>जप</b><span id="jsMode" class="js-chip"></span></div>
   <div id="jsRun">
     <div id="jsTitle" class="js-title"></div><div id="jsText" class="js-text"></div>
     <div class="js-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5a2a1f" stroke-width="9"/><circle id="jsArc" cx="60" cy="60" r="52" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
@@ -1148,8 +1148,10 @@ let jsWake = null, lastJapa = null, jsMilestone = -1;
 async function jsKeepAwake() { try { if ('wakeLock' in navigator && !jsWake) { jsWake = await navigator.wakeLock.request('screen'); jsWake.addEventListener('release', () => { jsWake = null; }); } } catch (e) { /* न मिले तो स्क्रीन सामान्य */ } }
 function jsRelease() { try { if (jsWake) jsWake.release(); } catch (e) { /* ignore */ } jsWake = null; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && japa && !$('japaScreen').hidden) jsKeepAwake(); });
-function openJapaScreen() { $('jsRun').hidden = false; $('jsDone').hidden = true; $('japaScreen').hidden = false; document.body.style.overflow = 'hidden'; jsKeepAwake(); jsMilestone = -1; japaUpdate(); setTimeout(() => $('jsPause').focus(), 50); }
-function closeJapaScreen() { $('japaScreen').hidden = true; document.body.style.overflow = ''; if (!japa) jsRelease(); }
+let jsPushed = false;
+function openJapaScreen() { if (!jsPushed) { try { history.pushState({ jaapScreen: 1 }, ''); jsPushed = true; } catch (e) { /* पुरानी सीमाएँ */ } } $('jsRun').hidden = false; $('jsDone').hidden = true; $('japaScreen').hidden = false; document.body.style.overflow = 'hidden'; jsKeepAwake(); jsMilestone = -1; japaUpdate(); setTimeout(() => $('jsPause').focus(), 50); }
+function closeJapaScreen(fromPop) { $('japaScreen').hidden = true; document.body.style.overflow = ''; if (!japa) jsRelease(); if (jsPushed) { jsPushed = false; if (fromPop !== true) { try { history.back(); } catch (e) { /* कुछ नहीं */ } } } }
+window.addEventListener('popstate', () => { if (!$('japaScreen').hidden) closeJapaScreen(true); });
 const mins = (ms) => { const m = Math.ceil(ms / 60000); return m; };
 function japaScreenUpdate() {
   if (!japa || $('japaScreen').hidden) return;
@@ -1221,10 +1223,10 @@ function toggleJapa() {
   else { japa.active = activeMs(); japa.since = 0; japa.paused = true; japa.remaining = japa.minutes ? Math.max(0, japa.endAt - Date.now()) : 0; japa.endAt = 0; S.token++; synth.cancel(); japaUpdate(); }
 }
 $('japaPause').onclick = toggleJapa; $('jsPause').onclick = toggleJapa;
-$('japaFull').onclick = openJapaScreen; $('jsMin').onclick = closeJapaScreen;
+$('japaFull').onclick = openJapaScreen; $('jsMin').onclick = () => closeJapaScreen();
 $('jsStop').onclick = () => { stopJapa(); interrupt(); };
 $('jsClose').onclick = closeJapaScreen; $('jsAgain').onclick = () => { const l = lastJapa; closeJapaScreen(); if (l) startJapa(l.it, { count: l.count, minutes: l.minutes }); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('japaScreen').hidden) closeJapaScreen(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('japaScreen').hidden) { closeJapaScreen(); e.stopImmediatePropagation(); } });   // Esc से केवल जप की पूरी स्क्रीन बंद हो, पीछे का मंत्र-संग्रह नहीं
 $('japaStop').onclick = () => { stopJapa(); interrupt(); };
 
 function renderLibrary() {
@@ -1256,7 +1258,7 @@ function stepDeity(dir) {
 }
 $('libPrev').onclick = () => stepDeity(-1); $('libNext').onclick = () => stepDeity(1);
 document.addEventListener('keydown', (e) => { if (libOpen() && libDeity && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepDeity(e.key === 'ArrowRight' ? 1 : -1); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && libOpen()) leaveLibrary(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && libOpen() && $('japaScreen').hidden) leaveLibrary(); });
 
 // आचार्य जी से माँगने पर: सूची बोलना या सीधे मंत्र सुनाना
 async function handleLibrary(lib, said = '') {
