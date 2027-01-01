@@ -26,6 +26,7 @@ No app code was changed for the mobile design itself.
 - Aarti/bhajan: player is a dark card above the bottom menu; audio starts only on Play; A-/A+ bottom right;
   the line being sung is dark and bold, the rest faded.
 - Tap jaap: no "Tap" label in the top right; 108-bead ring shows progress.
+- Intro card 1 uses the Acharya Ji logo (not a diya).
 - Chat button is the real Acharya Ji logo. Logo is used wherever Acharya Ji is referred to.
 
 ## 4. Fixes still to do in the design/app
@@ -42,7 +43,6 @@ No app code was changed for the mobile design itself.
 - Hide the chat button on the mantra text pages too (mantra library)? (recommended: yes)
 - Home: add the "upcoming vrat" list and a "Namaste, <name>" greeting? (suggested earlier, no answer yet)
 - Remove the "Ginti / Samay" label in listen-mode jaap as well?
-- Intro card 1 (pooja) shows a diya; use the Acharya Ji logo there too?
 - Use the volume buttons to count taps in tap jaap (optional idea)?
 
 ## 6. Native-app points (differ from web)
