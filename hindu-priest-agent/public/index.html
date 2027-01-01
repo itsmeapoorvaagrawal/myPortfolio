@@ -593,7 +593,7 @@ async function gapWait(tok, ms) { for (let t = 0; t < ms && tok === S.token; t +
 async function playHostedLines(tok, text) {
   const lines = chunks(text);
   setStatus('' + lines[0]);
-  const urls = await Promise.all(lines.map((l) => ttsUrl(l).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; })));
+  const urls = await Promise.all(lines.map((l) => ttsUrl(l).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('आचार्य जी की आवाज़ अभी नहीं चल सकी; फ़ोन की आवाज़ चलेगी।'); return null; })));
   if (tok !== S.token) return 'stopped';
   if (!urls.every(Boolean)) { aud('हॉस्टेड बना नहीं: आगे Aryan रिकॉर्डिंग/ब्राउज़र', text, { बने: urls.filter(Boolean).length + '/' + urls.length }); return 'none'; }
   for (let i = 0; i < urls.length; i++) {
@@ -707,7 +707,7 @@ function sayInner(tok, text, kind, slow, recFirst) {
       let rest = rest0 !== null ? rest0 : text;
       if (ttsOn && !hostedTried) {
         const lines = chunks(text);
-        const nextH = (i) => (lines[i] ? ttsUrl(lines[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
+        const nextH = (i) => (lines[i] ? ttsUrl(lines[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल:', e.message); setStatus('आचार्य जी की आवाज़ अभी नहीं चल सकी; फ़ोन की आवाज़ चलेगी।'); return null; }) : Promise.resolve(null));
         let pend = nextH(0), i = 0;
         for (; i < lines.length; i++) {
           if (tok !== S.token) return resolve(false);
@@ -734,7 +734,7 @@ function sayInner(tok, text, kind, slow, recFirst) {
       return resolve(tok === S.token);
     }
     const parts = chunks(text);
-    const nextUrl = (i) => (ttsOn && parts[i] ? ttsUrl(parts[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल, ब्राउज़र की आवाज़ चलेगी:', e.message); setStatus('हॉस्टेड आवाज़ नहीं चली: ' + e.message.slice(0, 90)); return null; }) : Promise.resolve(null));
+    const nextUrl = (i) => (ttsOn && parts[i] ? ttsUrl(parts[i]).catch((e) => { console.warn('हॉस्टेड आवाज़ विफल, ब्राउज़र की आवाज़ चलेगी:', e.message); setStatus('आचार्य जी की आवाज़ अभी नहीं चल सकी; फ़ोन की आवाज़ चलेगी।'); return null; }) : Promise.resolve(null));
     let pending = nextUrl(0);
     for (let i = 0; i < parts.length; i++) {
       if (tok !== S.token) return resolve(false);
