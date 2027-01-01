@@ -25,7 +25,7 @@ No app code was changed for the mobile design itself.
 - Guided pooja keeps mantras and shlokas. "Khud kare" steps show no mantra/shloka boxes.
 - Aarti/bhajan: player is a dark card above the bottom menu; audio starts only on Play; A-/A+ bottom right;
   the line being sung is dark and bold, the rest faded.
-- Tap jaap: no "Tap" label in the top right; 108-bead ring shows progress.
+- Jaap screen: no mode label ("Tap" / "Ginti" / "Samay") in the top right; 108-bead ring shows progress.
 - Intro card 1 uses the Acharya Ji logo (not a diya).
 - Chat button is the real Acharya Ji logo. Logo is used wherever Acharya Ji is referred to.
 
@@ -42,7 +42,6 @@ No app code was changed for the mobile design itself.
 ## 5. Open questions for the owner
 - Hide the chat button on the mantra text pages too (mantra library)? (recommended: yes)
 - Home: add the "upcoming vrat" list and a "Namaste, <name>" greeting? (suggested earlier, no answer yet)
-- Remove the "Ginti / Samay" label in listen-mode jaap as well?
 - Use the volume buttons to count taps in tap jaap (optional idea)?
 
 ## 6. Native-app points (differ from web)
