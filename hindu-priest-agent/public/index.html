@@ -1191,12 +1191,12 @@ const mins = (ms) => { const m = Math.ceil(ms / 60000); return m; };
 function japaScreenUpdate() {
   if (!japa || $('japaScreen').hidden) return;
   const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : (japa.paused ? japa.remaining : 0), act = activeMs(), avg = japa.count >= 1 ? act / japa.count : 0, total = japa.minutes * 60000;
-  $('jsTitle').textContent = japa.it.title; $('jsText').textContent = japa.it.text; $('jsMode').textContent = japa.target ? 'गिनती' : 'समय'; $('jsPaused').hidden = !japa.paused; $('jsPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
+  $('jsTitle').textContent = japa.it.title; $('jsText').textContent = japa.it.text; $('jsMode').hidden = !!japa.tap; $('jsMode').textContent = japa.target ? 'गिनती' : 'समय'; $('jsPaused').hidden = !japa.paused; $('jsPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
   $('jsArcSvg').toggleAttribute('hidden', !!japa.tap); $('jsBeads').toggleAttribute('hidden', !japa.tap); $('jsTools').hidden = !japa.tap; $('jsTapHint').hidden = !japa.tap; $('japaScreen').classList.toggle('tap', !!japa.tap);
   let prog, big, unit, low;
   if (japa.tap) {
     const ring = tapRing(), c = japa.count, inm = c === 0 ? 0 : ((c - 1) % ring) + 1, malas = Math.max(1, Math.ceil(japa.target / ring)), cur = c === 0 ? 1 : Math.floor((c - 1) / ring) + 1, rem = Math.max(0, japa.target - c);
-    $('jsMode').textContent = 'टैप'; $('jsBig').textContent = String(inm); $('jsBig').classList.remove('low'); $('jsUnit').textContent = '/ ' + ring + ' · टैप करें';
+    $('jsMode').hidden = true; $('jsBig').textContent = String(inm); $('jsBig').classList.remove('low'); $('jsUnit').textContent = '/ ' + ring + ' · टैप करें';
     $('jsSecL').textContent = ''; $('jsSecV').textContent = malas > 1 ? 'माला ' + cur + ' / ' + malas + ' · ' + rem + ' शेष' : rem + ' शेष'; $('jsSecU').textContent = '';
     paintBeads(inm, ring);
     const ms0 = Math.floor(c / 10); if (ms0 !== jsMilestone) { jsMilestone = ms0; $('jsLiveN').textContent = String(rem); $('jsLiveU').textContent = 'बार शेष'; }
