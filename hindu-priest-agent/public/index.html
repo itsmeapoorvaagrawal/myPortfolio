@@ -121,7 +121,8 @@
   .mcard .m { margin-top:var(--space-1); color:var(--muted); font-size:.875rem; line-height:1.6; }
   .mcard .u { font-size:.8125rem; color:var(--muted); }
   .mcard .ctrl { margin-top:var(--space-2); }
-  @media (max-width:480px) { .dh.sh-top .sh-logo { display:none; } .dh.sh-top .sh-title { min-width:80px; } .dh.sh-top .sh-act { gap:4px; } .dh.sh-top .sh-in { gap:6px; } .dh.sh-top .sh-btn { width:40px; min-width:40px; } }
+  @media (max-width:480px) { .dh.sh-top .sh-logo { display:none; } .dh.sh-top .sh-title { min-width:80px; } .dh.sh-top .sh-act { gap:4px; } .dh.sh-top .sh-in { gap:6px; } }
+  .sh-in:has(#libBack) .srBtn, .sh-in:has(#libBack) .ntBell { display:none; }
   .mcard .ctrl button { flex:1; min-height:46px; justify-content:center; }
   .mcard .ctrl [data-a=stop] { display:none; }
   .mcard.playing .ctrl [data-a=stop] { display:inline-flex; }
