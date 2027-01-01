@@ -41,7 +41,9 @@ No app code was changed for the mobile design itself.
 
 ## 5. Open questions for the owner
 - Home: add the "upcoming vrat" list and a "Namaste, <name>" greeting? (suggested earlier, no answer yet)
-- Use the volume buttons to count taps in tap jaap (optional idea)?
+
+## 5b. Dropped ideas
+- Counting jaap with the volume buttons: left out (maybe later).
 
 ## 6. Native-app points (differ from web)
 - Offline: vidhi, samagri, katha can ship inside the app.
