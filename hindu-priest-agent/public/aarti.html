@@ -89,7 +89,7 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .mini[data-off] .pbtn{opacity:.45}
 .player.off{opacity:.5}.row .go.dim{opacity:.45}
 .hint{margin:var(--space-3) 0 0;padding:var(--space-2) var(--space-3);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);font-size:12px;line-height:18px;color:var(--ink-soft);text-align:left;overflow-wrap:anywhere}
-.szFab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:6px}
+.szFab{position:fixed;right:16px;bottom:calc(164px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:6px}
 .szFab .sh-btn{background:var(--surface-200);box-shadow:0 2px 10px rgba(58,19,12,.22);font-weight:700}
 .szFab[hidden]{display:none}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
@@ -97,11 +97,18 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav a .pill{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--radius-full)}
 .nav a.on{color:var(--ink)}.nav a.on .pill{background:var(--saffron);color:var(--on-saffron)}
-.player{display:flex;align-items:center;gap:var(--space-2);font-size:13px;color:var(--ink-soft)}.player input{flex:1;min-width:0;accent-color:var(--saffron);min-height:var(--touch-min)}
+.player{display:flex;align-items:center;gap:var(--space-2);font-size:12px;color:rgba(255,255,255,.75)}.player[hidden]{display:none}
+.player input{flex:1;min-width:0;accent-color:var(--saffron);min-height:28px;margin:0}
+.player.plcard{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),736px);z-index:24;background:#3a130c;border-radius:18px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.player.plcard{background:#3a130c !important;opacity:1}
+@media (max-width:480px){.sh-top .sh-logo{display:none}}
+.player .pm{flex:1;min-width:0}.player .pm b{display:block;font:600 14px/20px var(--font-body);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pr{display:flex;align-items:center;gap:8px}
+.player .ib{background:#5a2a1a;border-color:#7a4a32;color:#fff}.player .ib[aria-pressed="true"]{background:#7a3c12;border-color:var(--saffron)}
 .ib.sm{width:40px;height:40px;font-size:13px}.ib[aria-pressed="true"]{background:var(--surface-300);border-color:var(--kumkum)}
 body.detail .sh-foot{display:none}
 body.detail #listview{display:none}body:not(.detail) #detail{display:none}
-body.detail .mini{display:none}
+body.detail .mini{display:none}body.detail{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 .syncbar{position:sticky;bottom:0;margin-top:var(--space-3)}
 
@@ -116,12 +123,7 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
   <h1 class="sh-title" id="ttl" data-i18n="tile.bhajan">Aarti &amp; Bhajan</h1>
   <div class="sh-act"></div>
 </div>
-<div class="sh-sub player" id="player" hidden>
-    <button class="pbtn" id="pp" type="button" aria-label="Play or pause"></button>
-    <span id="tCur">0:00</span><input id="seekr" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="tTot">0:00</span>
-    <button class="ib sm" id="loop" type="button" aria-pressed="false" aria-label="Repeat" data-i18n-attr="aria-label:a.loop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14 3v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="ib sm" id="spd" type="button" aria-label="Speed">1x</button>
-</div></header>
+</header>
 
 <main id="listview" class="sh-fill">
   <div class="tabs" role="tablist"><button type="button" role="tab" id="tabAarti" data-kind="aarti" data-i18n="a.aarti">Aarti</button><button type="button" role="tab" id="tabBhajan" data-kind="bhajan" data-i18n="a.bhajan">Bhajan</button></div>
@@ -147,6 +149,12 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <div class="szFab" id="szBtn" role="group" aria-label="Text size" data-i18n-attr="aria-label:a.size" hidden><button class="sh-btn" type="button" id="szM" aria-label="A−">A−</button><button class="sh-btn" type="button" id="szP" aria-label="A+">A+</button></div>
+<div class="player plcard" id="player" hidden>
+    <button class="pbtn" id="pp" type="button" aria-label="Play or pause"></button>
+    <div class="pm"><b id="plTitle"></b><div class="pr"><span id="tCur">0:00</span><input id="seekr" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="tTot">0:00</span></div></div>
+    <button class="ib sm" id="loop" type="button" aria-pressed="false" aria-label="Repeat" data-i18n-attr="aria-label:a.loop"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14 3v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ib sm" id="spd" type="button" aria-label="Speed">1x</button>
+</div>
 <nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
   <a href="poojan.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Poojan</span></a>
   <a href="panchang.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span data-i18n="tile.panchang">Panchang</span></a>
@@ -211,7 +219,7 @@ async function openItem(id, play) {
   const it = item(id); if (!it) return;
   const same = cur && cur.id === id; cur = it; TIMES = null; au.loop = !!it.dhun; try { $('loop').setAttribute('aria-pressed', String(!!it.dhun)); } catch (e) { /* ignore */ }
   document.body.classList.add('detail'); $('backBtn').href = '#'; $('backBtn').setAttribute('aria-label', t('a.backlist')); $('szBtn').hidden = false;
-  $('ttl').innerHTML = '<small>' + esc(t(it.kind === 'aarti' ? 'a.aarti' : 'a.bhajan')) + '</small>' + esc(it.title);
+  $('plTitle').textContent = it.title; $('ttl').innerHTML = '<small>' + esc(t(it.kind === 'aarti' ? 'a.aarti' : 'a.bhajan')) + '</small>' + esc(it.title);
   avatar($('dAv'), it.deity, it.cover); $('dDeity').textContent = dname(it.deity);
   const a = AUD[id], has = hasAudio(id);
   $('player').hidden = false; $('player').classList.toggle('off', !has); ['pp', 'seekr', 'loop', 'spd'].forEach((k) => { $(k).disabled = !has; });
