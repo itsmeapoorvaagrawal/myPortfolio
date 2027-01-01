@@ -8,6 +8,8 @@ Design stage only. No app code changes come from this file.
 - Acharya Ji chat: a floating round button with the Acharya Ji logo replaces the header "help" button.
   - It is hidden on reading screens (pooja vidhi/samagri/katha, aarti/bhajan text, jaap) so it never covers
     the A-/A+ text-size buttons or the player. It shows on all other screens.
+- While the user is scrolling, the floating chat button slides out of the way and comes back when scrolling stops,
+  so it never covers text, times or list rows.
 - Header keeps search and bell.
 
 ## First launch
@@ -17,6 +19,12 @@ Design stage only. No app code changes come from this file.
 
 ## Guided pooja
 - Keep mantras and shlokas as they are.
+
+## Notifications (native)
+- Drop the web-only lines in notification settings ("blocked in browser", "web only when app open");
+  use a phone notification-permission button instead. Notifications work when the app is closed.
+- Native-only extras: add a date to the phone calendar, a home-screen "today's panchang" widget.
+- Month calendar: swipe left/right to change month.
 
 ## Native-app points to keep in mind
 - Offline: vidhi, samagri and katha content can ship inside the app.
