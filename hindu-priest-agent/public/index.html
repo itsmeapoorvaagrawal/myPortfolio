@@ -121,6 +121,14 @@
   .mcard .m { margin-top:var(--space-1); color:var(--muted); font-size:.875rem; line-height:1.6; }
   .mcard .u { font-size:.8125rem; color:var(--muted); }
   .mcard .ctrl { margin-top:var(--space-2); }
+  @media (max-width:480px) { .dh.sh-top .sh-logo { display:none; } .dh.sh-top .sh-title { min-width:80px; } .dh.sh-top .sh-act { gap:4px; } .dh.sh-top .sh-in { gap:6px; } .dh.sh-top .sh-btn { width:40px; min-width:40px; } }
+  .mcard .ctrl button { flex:1; min-height:46px; justify-content:center; }
+  .mcard .ctrl [data-a=stop] { display:none; }
+  .mcard.playing .ctrl [data-a=stop] { display:inline-flex; }
+  .mcard .ctrl .jstart { flex:1.4; font-weight:700; background:var(--saffron); border-color:var(--saffron); color:var(--on-saffron); }
+  .mcard .ctrl [data-a=play] { background:transparent; color:var(--ink); border-color:var(--line); }
+  .mcard .t { font-size:22px; line-height:38px; font-weight:500; background:linear-gradient(180deg,rgba(245,143,42,.20),rgba(245,143,42,.08)); border-left-width:5px; }
+  .mcard.playing .t { background:rgba(245,143,42,.32); }
   #drawer label.opt { display:flex; align-items:center; gap:var(--space-2); min-height:var(--touch-min); }
   #drawer label.opt input[type=checkbox] { width:22px; height:22px; accent-color:var(--kumkum); }
   .chips { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin-top:var(--space-2); font-size:.875rem; color:var(--muted); }
@@ -1148,13 +1156,12 @@ function leaveLibrary() {
 }
 function mantraCard(it, deityName) {
   const d = document.createElement('div'); d.className = 'mcard'; d.dataset.mid = it.id;
-  d.innerHTML = '<h4></h4><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button></div><div class="chips" data-k="c"></div><div class="chips" data-k="m"></div>';
+  d.innerHTML = '<h4></h4><div class="t"></div><div class="m"></div><div class="ctrl"><button data-a="play">'+IC.speaker+' एक बार सुनें</button><button data-a="stop">'+IC.stop+' रोकें</button><button type="button" class="jstart">🕉 जप शुरू करें</button></div>';
   d.querySelector('h4').textContent = it.title;
   d.querySelector('.t').textContent = it.text;
   d.querySelector('.m').textContent = 'अर्थ: ' + it.meaning;
   d.querySelector('[data-a=play]').onclick = () => playMantra(it);
   d.querySelector('[data-a=stop]').onclick = () => { stopJapa(); interrupt(); markPlaying(null); };
-  d.querySelector('[data-k=c]').innerHTML = '<button type="button" class="jstart" style="min-height:46px;padding:0 20px;font-weight:700;background:var(--saffron);border-color:var(--saffron);color:var(--ink)">🕉 जप शुरू करें</button>'; d.querySelector('[data-k=m]').remove();
   d.querySelector('.jstart').onclick = () => openJaapSetup(it);
   return d;
 }
