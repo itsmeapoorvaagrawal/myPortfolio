@@ -52,6 +52,10 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .today small{display:block;color:var(--ink-soft);font-size:13px;line-height:20px}.today b{display:block;font:400 20px/28px var(--font-display)}
 .pbtn{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--saffron);color:var(--on-saffron);border:0}
 .chips{display:flex;gap:var(--space-2);overflow-x:auto;padding:var(--space-3) 0 var(--space-1);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chipw{position:relative}
+.cha{display:none;position:absolute;top:50%;margin-top:-14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface-200);color:var(--ink);font:700 20px/1 var(--font-body);cursor:pointer;z-index:2;box-shadow:0 1px 6px rgba(58,19,12,.2);align-items:center;justify-content:center;padding:0}
+.cha.l{left:-6px}.cha.r{right:-6px}
+@media (hover:hover) and (pointer:fine){.cha:not([hidden]){display:flex}}
 .chips button{flex:none;min-height:36px;padding:0 var(--space-4);border:1px solid var(--line);border-radius:var(--radius-full);background:var(--surface-200);color:var(--ink);font:400 14px var(--font-body);cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:var(--on-saffron);font-weight:600}
 .list{display:flex;flex-direction:column;gap:10px;margin:var(--space-2) 0 0;padding:0;list-style:none}
@@ -122,7 +126,7 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 <main id="listview" class="sh-fill">
   <div class="tabs" role="tablist"><button type="button" role="tab" id="tabAarti" data-kind="aarti" data-i18n="a.aarti">Aarti</button><button type="button" role="tab" id="tabBhajan" data-kind="bhajan" data-i18n="a.bhajan">Bhajan</button></div>
   <button class="today" id="today" type="button" hidden></button>
-  <div class="chips" id="chips" role="group"></div>
+  <div class="chipw" id="chipw"><button type="button" class="cha l" id="chL" aria-label="पीछे" hidden>‹</button><div class="chips" id="chips" role="group"></div><button type="button" class="cha r" id="chR" aria-label="आगे" hidden>›</button></div>
   <ul class="list" id="list"></ul>
 </main>
 <footer class="sh-foot" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
@@ -266,6 +270,11 @@ $('lyr').onclick = (e) => { const p = e.target.closest('p[data-i]'); if (!p || S
 // ---- सूची के बटन ----
 $('tabAarti').onclick = () => { kind = 'aarti'; dsel = 'all'; localStorage.setItem('acharya.aartiKind', kind); renderList(); };
 $('tabBhajan').onclick = () => { kind = 'bhajan'; dsel = 'all'; localStorage.setItem('acharya.aartiKind', kind); renderList(); };
+const chipArrows = () => { const c = $('chips'); $('chL').hidden = c.scrollLeft < 4; $('chR').hidden = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4; };
+$('chips').addEventListener('scroll', chipArrows, { passive: true }); window.addEventListener('resize', chipArrows);
+$('chips').addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $('chips').scrollLeft += e.deltaY; } }, { passive: false });
+$('chL').onclick = () => $('chips').scrollBy({ left: -240, behavior: 'smooth' }); $('chR').onclick = () => $('chips').scrollBy({ left: 240, behavior: 'smooth' });
+new MutationObserver(() => setTimeout(chipArrows, 0)).observe($('chips'), { childList: true });
 $('chips').onclick = (e) => { const b = e.target.closest('button[data-d]'); if (b) { dsel = b.dataset.d; renderList(); } };
 function go(id) {   // उपयोगकर्ता के टैप पर: ऑडियो इसी टैप में शुरू करना (ब्राउज़र स्वतः-चलाना रोकते हैं)
   const it = item(id), has = hasAudio(id);
