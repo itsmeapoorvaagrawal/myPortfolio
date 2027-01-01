@@ -147,7 +147,7 @@
   .js-note { color:#c9a589; font-size:12.5px; margin:14px 0 0; } .js-ok { font:600 22px var(--font-body); color:#8fe08f; margin-top:28px; } .js-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 
   /* टैप से जप: माला, उपकरण, शुरुआत की स्क्रीन */
-  #jsBeads { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); } #jsBeads .bd { fill:#5a2a1f; } #jsBeads .bd.d { fill:#F28C28; } #jsBeads .bd.cur { fill:#FFE08A; filter:drop-shadow(0 0 5px #FFE08A); }
+  #jsBeads { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); } #jsBeads .bd { fill:#7d4a38; } #jsBeads .bd.d { fill:#F28C28; } #jsBeads .bd.cur { fill:#FFE08A; filter:drop-shadow(0 0 5px #FFE08A); }
   #japaScreen.tap #jsRun { touch-action:manipulation; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } #japaScreen.tap .js-ring { width:min(78vw,300px); } #japaScreen.tap #jsBig { font-size:clamp(54px,18vw,80px); }
   .js-tools { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px auto 0; } .js-tools button { min-height:40px; padding:0 13px; border-radius:999px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:700 13px var(--font-body); cursor:pointer; } .js-tools button[aria-pressed="true"] { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
   #jaapSetup { position:fixed; inset:0; z-index:61; background:#2b0f09; color:#fff; overflow:auto; padding:max(var(--safe-t,0px), env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px)); } #jaapSetup[hidden] { display:none; }
@@ -1192,7 +1192,7 @@ function japaScreenUpdate() {
   if (!japa || $('japaScreen').hidden) return;
   const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : (japa.paused ? japa.remaining : 0), act = activeMs(), avg = japa.count >= 1 ? act / japa.count : 0, total = japa.minutes * 60000;
   $('jsTitle').textContent = japa.it.title; $('jsText').textContent = japa.it.text; $('jsMode').textContent = japa.target ? 'गिनती' : 'समय'; $('jsPaused').hidden = !japa.paused; $('jsPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
-  $('jsArcSvg').hidden = !!japa.tap; $('jsBeads').hidden = !japa.tap; $('jsTools').hidden = !japa.tap; $('jsTapHint').hidden = !japa.tap; $('japaScreen').classList.toggle('tap', !!japa.tap);
+  $('jsArcSvg').toggleAttribute('hidden', !!japa.tap); $('jsBeads').toggleAttribute('hidden', !japa.tap); $('jsTools').hidden = !japa.tap; $('jsTapHint').hidden = !japa.tap; $('japaScreen').classList.toggle('tap', !!japa.tap);
   let prog, big, unit, low;
   if (japa.tap) {
     const ring = tapRing(), c = japa.count, inm = c === 0 ? 0 : ((c - 1) % ring) + 1, malas = Math.max(1, Math.ceil(japa.target / ring)), cur = c === 0 ? 1 : Math.floor((c - 1) / ring) + 1, rem = Math.max(0, japa.target - c);
