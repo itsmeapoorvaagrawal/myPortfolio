@@ -89,8 +89,7 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .mini[data-off] .pbtn{opacity:.45}
 .player.off{opacity:.5}.row .go.dim{opacity:.45}
 .hint{margin:var(--space-3) 0 0;padding:var(--space-2) var(--space-3);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);font-size:12px;line-height:18px;color:var(--ink-soft);text-align:left;overflow-wrap:anywhere}
-.szFab{position:absolute;right:0;top:4px;z-index:3;display:flex;gap:6px}
-#detail .hd{position:relative}
+.szFab{position:fixed;right:16px;bottom:calc(164px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:6px}
 .szFab .sh-btn{background:var(--surface-200);box-shadow:0 2px 10px rgba(58,19,12,.22);font-weight:700}
 .szFab[hidden]{display:none}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
@@ -135,7 +134,7 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 <footer class="sh-foot" lang="en"><div class="box"><p>© 2026 AcharyaJi. All rights reserved.</p><div class="sh-links" role="navigation" aria-label="Legal"><a href="/privacy">Privacy Policy</a><i aria-hidden="true">·</i><a href="/terms">Terms of Service</a><i aria-hidden="true">·</i><a href="/account/support">Contact Us</a></div></div></footer>
 
 <section id="detail" aria-live="off">
-  <div class="hd"><div class="szFab" id="szBtn" role="group" aria-label="Text size" data-i18n-attr="aria-label:a.size" hidden><button class="sh-btn" type="button" id="szM" aria-label="A−">A−</button><button class="sh-btn" type="button" id="szP" aria-label="A+">A+</button></div><span class="av" id="dAv" aria-hidden="true"></span><small id="dDeity"></small></div>
+  <div class="hd"><span class="av" id="dAv" aria-hidden="true"></span><small id="dDeity"></small></div>
   <p class="note2" id="noAudio" data-i18n="a.noaudio" hidden>No recording added yet. You can read the lyrics and sing along yourself.</p>
   <div class="lyr" id="lyr"></div>
   <div class="ctl syncbar" id="syncbar" hidden>
@@ -149,6 +148,7 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 <div class="mini" id="mini"><span class="av" id="mAv" aria-hidden="true"></span><div class="t" id="mT" role="button" tabindex="0"><b id="mTitle"></b><small id="mSub"></small><div class="bar"><i id="mBar"></i></div></div><button class="mb" id="mPrev" type="button" aria-label="Previous" data-i18n-attr="aria-label:a.prev"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="pbtn" id="mPP" type="button" aria-label="Play or pause"></button><button class="mb" id="mNext" type="button" aria-label="Next" data-i18n-attr="aria-label:a.next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 </div>
 
+<div class="szFab" id="szBtn" role="group" aria-label="Text size" data-i18n-attr="aria-label:a.size" hidden><button class="sh-btn" type="button" id="szM" aria-label="A−">A−</button><button class="sh-btn" type="button" id="szP" aria-label="A+">A+</button></div>
 <div class="player plcard" id="player" hidden>
     <button class="pbtn" id="pp" type="button" aria-label="Play or pause"></button>
     <div class="pm"><b id="plTitle"></b><div class="pr"><span id="tCur">0:00</span><input id="seekr" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="tTot">0:00</span></div></div>
