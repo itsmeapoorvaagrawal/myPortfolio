@@ -136,6 +136,19 @@
   .js-btns { display:flex; gap:10px; max-width:440px; margin:22px auto 0; width:100%; } .js-btns button { flex:1; min-height:52px; border-radius:999px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:600 16px var(--font-body); cursor:pointer; } .js-btns button.p { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
   .js-sec { color:#d9b9a2; font:14px var(--font-body); margin-top:4px; min-height:1.4em; } .js-sec b { color:#fff; font-weight:600; }
   .js-note { color:#c9a589; font-size:12.5px; margin:14px 0 0; } .js-ok { font:600 22px var(--font-body); color:#8fe08f; margin-top:28px; } .js-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* टैप से जप: माला, उपकरण, शुरुआत की स्क्रीन */
+  #jsBeads { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); } #jsBeads .bd { fill:#5a2a1f; } #jsBeads .bd.d { fill:#F28C28; } #jsBeads .bd.cur { fill:#FFE08A; filter:drop-shadow(0 0 5px #FFE08A); }
+  #japaScreen.tap #jsRun { touch-action:manipulation; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } #japaScreen.tap .js-ring { width:min(78vw,300px); } #japaScreen.tap #jsBig { font-size:clamp(54px,18vw,80px); }
+  .js-tools { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px auto 0; } .js-tools button { min-height:40px; padding:0 13px; border-radius:999px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:700 13px var(--font-body); cursor:pointer; } .js-tools button[aria-pressed="true"] { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
+  #jaapSetup { position:fixed; inset:0; z-index:61; background:#2b0f09; color:#fff; overflow:auto; padding:max(var(--safe-t,0px), env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px)); } #jaapSetup[hidden] { display:none; }
+  #jaapSetup .su-in { max-width:480px; margin:0 auto; } .su-lab { margin:16px 2px 6px; font:700 12.5px var(--font-body); color:#d9b28f; }
+  .su-opt { display:flex; gap:12px; align-items:center; width:100%; text-align:left; margin:0 0 10px; padding:12px 14px; border-radius:18px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; cursor:pointer; font:inherit; } .su-opt[aria-pressed="true"] { border-color:var(--saffron); box-shadow:0 0 0 2px rgba(242,140,40,.4); } .su-opt .ic { font-size:26px; } .su-opt b { display:block; font:600 16px var(--font-body); } .su-opt small { display:block; color:#d9b28f; font-size:12.5px; line-height:18px; }
+  .su-chips { display:flex; flex-wrap:wrap; gap:8px; } .su-chips button { flex:1 1 calc(33% - 8px); min-width:92px; min-height:46px; border-radius:14px; border:1px solid #5a2a1f; background:#3d1a12; color:#fff; font:700 14px var(--font-body); cursor:pointer; } .su-chips button[aria-pressed="true"] { background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
+  .su-go { display:block; width:100%; min-height:54px; margin:22px 0 0; border:0; border-radius:999px; background:var(--saffron); color:var(--ink); font:700 17px var(--font-body); cursor:pointer; } .su-alt { display:block; width:100%; min-height:48px; margin:10px 0 0; border:1px solid #5a2a1f; border-radius:999px; background:#3d1a12; color:#fff; font:600 15px var(--font-body); cursor:pointer; }
+  #suCustom { position:fixed; inset:0; z-index:62; background:rgba(0,0,0,.55); display:flex; align-items:flex-end; justify-content:center; } #suCustom[hidden] { display:none; } #suCustom .bx { width:min(100%,520px); background:#3d1a12; border-radius:22px 22px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px)); border-top:2px solid #5a2a1f; }
+  .su-seg { display:flex; background:#2b0f09; border-radius:12px; padding:3px; margin:10px 0; } .su-seg button { flex:1; min-height:40px; border:0; border-radius:9px; background:transparent; color:#fff; font:700 14px var(--font-body); cursor:pointer; } .su-seg button[aria-pressed="true"] { background:var(--saffron); color:var(--ink); }
+  .su-step { display:flex; align-items:center; justify-content:center; gap:16px; margin:12px 0; } .su-step button { width:52px; height:52px; border-radius:50%; border:1px solid #5a2a1f; background:#2b0f09; color:#fff; font-size:26px; cursor:pointer; } .su-step input { width:120px; text-align:center; background:transparent; border:0; border-bottom:2px solid #5a2a1f; color:#fff; font:400 48px var(--font-display); } .su-eq { text-align:center; color:#FFD9A0; font-weight:700; min-height:1.6em; } .su-err { text-align:center; color:#ff8a78; font-size:13px; min-height:1.4em; }
   #japaBar { display:none; position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom,0px)); z-index:58; align-items:center; gap:var(--space-2); padding:8px 12px; background:#2b0f09; color:#fff; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,.35); font-size:.9375rem; flex-wrap:wrap; max-width:744px; margin:0 auto; }
   #japaBar > b { flex:1; min-width:120px; } #japaInfo { color:#FFD9A0; } #jiN { color:#fff; } #japaBar button { min-height:var(--touch-min); border:0; border-radius:999px; padding:0 var(--space-3); cursor:pointer; font:600 14px var(--font-body); background:var(--saffron); color:var(--ink); } #japaBar #japaStop { background:#3d1a12; color:#fff; }
   label.opt { font-size:.875rem; color:var(--muted); display:flex; gap:var(--space-2); align-items:center; min-height:var(--touch-min); }
@@ -178,17 +191,37 @@
 </aside>
 <header class="sh-top"><div class="sh-in"><a class="sh-btn" id="backHome" href="/" aria-label="Back to home" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" id="logoBtn" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" id="pageTitle" data-i18n="tile.pooja">पूजन</h1></div></header>
 <div id="japaBar"><b id="japaTitle"></b><span id="japaInfo"><b id="jiN"></b> <span id="jiU"></span><span id="jiS"> · </span><span id="jiP"></span> <span id="jiPU"></span><span id="jiPaused"></span></span><button id="japaFull">पूरी स्क्रीन</button><button id="japaPause">रोकें</button><button id="japaStop">समाप्त</button></div>
+<div id="jaapSetup" role="dialog" aria-modal="true" aria-labelledby="suTitle" hidden>
+  <div class="su-in">
+    <div class="js-top"><button type="button" id="suBack" aria-label="वापस"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>जप</b></div>
+    <div id="suTitle" class="js-title"></div><div id="suText" class="js-text"></div>
+    <div class="su-lab">जप कैसे करना है?</div>
+    <button type="button" class="su-opt" id="suTap" aria-pressed="true"><span class="ic">👆</span><span><b>खुद गिनें (टैप)</b><small>हर बार स्क्रीन पर टैप करें, गिनती बढ़ती है। आप मन में या बोलकर जप करें।</small></span></button>
+    <button type="button" class="su-opt" id="suListen" aria-pressed="false"><span class="ic">🎙️</span><span><b>आचार्य जी से सुनें</b><small>आवाज़ अपने आप मंत्र दोहराएगी और गिनती बढ़ेगी।</small></span></button>
+    <div class="su-lab">कितना जप?</div><div class="su-chips" id="suCounts"></div>
+    <div id="suTimeWrap" hidden><div class="su-lab">या समय के अनुसार</div><div class="su-chips" id="suTimes"></div></div>
+    <button type="button" class="su-go" id="suGo">शुरू करें</button><button type="button" class="su-alt" id="suResume" hidden></button>
+  </div>
+  <div id="suCustom" hidden><div class="bx"><b style="font:600 17px var(--font-body)">अपनी संख्या</b>
+    <div class="su-seg"><button type="button" id="cuMala" aria-pressed="true">माला में</button><button type="button" id="cuBar" aria-pressed="false">बार में</button></div>
+    <div class="su-step"><button type="button" id="cuMinus" aria-label="घटाएँ">−</button><input id="cuVal" type="number" inputmode="numeric" min="1" value="1" aria-label="संख्या"><button type="button" id="cuPlus" aria-label="बढ़ाएँ">+</button></div>
+    <div class="su-eq" id="cuEq"></div><div class="su-err" id="cuErr"></div>
+    <button type="button" class="su-go" id="cuOk" style="margin-top:6px">ठीक है</button></div></div>
+</div>
 <div id="japaScreen" role="dialog" aria-modal="true" aria-labelledby="jsTitle" hidden>
   <div class="js-top"><button type="button" id="jsMin" aria-label="वापस"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>जप</b><span id="jsMode" class="js-chip"></span></div>
   <div id="jsRun">
     <div id="jsTitle" class="js-title"></div><div id="jsText" class="js-text"></div>
-    <div class="js-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5a2a1f" stroke-width="9"/><circle id="jsArc" cx="60" cy="60" r="52" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+    <div class="js-ring"><svg id="jsArcSvg" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5a2a1f" stroke-width="9"/><circle id="jsArc" cx="60" cy="60" r="52" fill="none" stroke="#F28C28" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+      <svg id="jsBeads" viewBox="0 0 300 300" aria-hidden="true" hidden></svg>
       <div class="js-c"><div id="jsBig">0</div><div id="jsUnit">बार शेष</div><div class="js-sec"><span id="jsSecL"></span> <b id="jsSecV"></b> <span id="jsSecU"></span></div><span id="jsPaused" class="js-chip" hidden>रुका है</span></div></div>
+    <div class="js-tools" id="jsTools" hidden><button type="button" id="jsVib" aria-pressed="true">📳 कंपन</button><button type="button" id="jsTick" aria-pressed="false">🔔 टिक आवाज़</button><button type="button" id="jsUndo">↩ पिछला हटाएँ</button></div>
     <div class="js-btns"><button type="button" id="jsPause">रोकें</button><button type="button" id="jsStop" class="p">समाप्त</button></div>
+    <p class="js-note" id="jsTapHint" hidden>पूरी स्क्रीन पर कहीं भी टैप कर सकते हैं; एक हाथ से आराम से</p>
   </div>
   <div id="jsDone" hidden>
     <div class="js-ok">✔ जप संपन्न</div><div id="jsDoneTitle" class="js-title"></div>
-    <div class="js-stats"><div><small>पूर्ण</small><b><span id="jsDoneN"></span> <span>बार</span></b></div><div><small>कुल समय</small><b id="jsDoneT"></b></div></div>
+    <div class="js-stats"><div><small>पूर्ण</small><b><span id="jsDoneN"></span> <span>बार</span></b></div><div><small>माला</small><b id="jsDoneM"></b></div><div><small>कुल समय</small><b id="jsDoneT"></b></div><div><small>आज कुल</small><b id="jsDoneDay"></b></div></div>
     <p class="js-text">ॐ शांतिः शांतिः शांतिः</p>
     <div class="js-btns"><button type="button" id="jsAgain" class="p">फिर से करें</button><button type="button" id="jsClose">बंद करें</button></div>
   </div>
@@ -1121,14 +1154,8 @@ function mantraCard(it, deityName) {
   d.querySelector('.m').textContent = 'अर्थ: ' + it.meaning;
   d.querySelector('[data-a=play]').onclick = () => playMantra(it);
   d.querySelector('[data-a=stop]').onclick = () => { stopJapa(); interrupt(); markPlaying(null); };
-  // जप के विकल्प: शुभ संख्याएँ और समय। लंबे पाठ (स्तोत्र, आरती) के लिए छोटी संख्याएँ
-  const long = it.text.length > 260;
-  const addRow = (sel, label, vals, mk) => {
-    const row = d.querySelector(sel); row.append(label);
-    vals.forEach((n) => { const b = document.createElement('button'); b.textContent = mk.text(n); b.onclick = () => startJapa(it, mk.opt(n)); row.appendChild(b); });
-  };
-  addRow('[data-k=c]', 'जप (बार): ', long ? [3, 5, 11] : [11, 21, 51, 108], { text: (n) => n, opt: (n) => ({ count: n }) });
-  addRow('[data-k=m]', 'समय: ', long ? [10, 15] : [5, 10, 15, 30], { text: (n) => n + ' मिनट', opt: (n) => ({ minutes: n }) });
+  d.querySelector('[data-k=c]').innerHTML = '<button type="button" class="jstart" style="min-height:46px;padding:0 20px;font-weight:700;background:var(--saffron);border-color:var(--saffron);color:var(--ink)">🕉 जप शुरू करें</button>'; d.querySelector('[data-k=m]').remove();
+  d.querySelector('.jstart').onclick = () => openJaapSetup(it);
   return d;
 }
 function markPlaying(id) { document.querySelectorAll('.mcard').forEach((c) => c.classList.toggle('playing', c.dataset.mid === id)); }
@@ -1149,7 +1176,7 @@ async function jsKeepAwake() { try { if ('wakeLock' in navigator && !jsWake) { j
 function jsRelease() { try { if (jsWake) jsWake.release(); } catch (e) { /* ignore */ } jsWake = null; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && japa && !$('japaScreen').hidden) jsKeepAwake(); });
 let jsPushed = false;
-function openJapaScreen() { if (!jsPushed) { try { history.pushState({ jaapScreen: 1 }, ''); jsPushed = true; } catch (e) { /* पुरानी सीमाएँ */ } } $('jsRun').hidden = false; $('jsDone').hidden = true; $('japaScreen').hidden = false; document.body.style.overflow = 'hidden'; jsKeepAwake(); jsMilestone = -1; japaUpdate(); setTimeout(() => $('jsPause').focus(), 50); }
+function openJapaScreen() { if (!jsPushed) { try { history.pushState({ jaapScreen: 1 }, ''); jsPushed = true; } catch (e) { /* पुरानी सीमाएँ */ } } $('jsRun').hidden = false; $('jsDone').hidden = true; $('japaScreen').hidden = false; document.body.style.overflow = 'hidden'; jsKeepAwake(); jsMilestone = -1; japaUpdate(); setTimeout(() => { if (japa && japa.tap) { $('japaScreen').tabIndex = -1; $('japaScreen').focus(); } else $('jsPause').focus(); }, 50); }
 function closeJapaScreen(fromPop) { $('japaScreen').hidden = true; document.body.style.overflow = ''; if (!japa) jsRelease(); if (jsPushed) { jsPushed = false; if (fromPop !== true) { try { history.back(); } catch (e) { /* कुछ नहीं */ } } } }
 window.addEventListener('popstate', () => { if (!$('japaScreen').hidden) closeJapaScreen(true); });
 const mins = (ms) => { const m = Math.ceil(ms / 60000); return m; };
@@ -1157,7 +1184,16 @@ function japaScreenUpdate() {
   if (!japa || $('japaScreen').hidden) return;
   const left = japa.endAt ? (japa.paused ? japa.remaining : japa.endAt - Date.now()) : (japa.paused ? japa.remaining : 0), act = activeMs(), avg = japa.count >= 1 ? act / japa.count : 0, total = japa.minutes * 60000;
   $('jsTitle').textContent = japa.it.title; $('jsText').textContent = japa.it.text; $('jsMode').textContent = japa.target ? 'गिनती' : 'समय'; $('jsPaused').hidden = !japa.paused; $('jsPause').textContent = japa.paused ? 'आगे बढ़ें' : 'रोकें';
+  $('jsArcSvg').hidden = !!japa.tap; $('jsBeads').hidden = !japa.tap; $('jsTools').hidden = !japa.tap; $('jsTapHint').hidden = !japa.tap; $('japaScreen').classList.toggle('tap', !!japa.tap);
   let prog, big, unit, low;
+  if (japa.tap) {
+    const ring = tapRing(), c = japa.count, inm = c === 0 ? 0 : ((c - 1) % ring) + 1, malas = Math.max(1, Math.ceil(japa.target / ring)), cur = c === 0 ? 1 : Math.floor((c - 1) / ring) + 1, rem = Math.max(0, japa.target - c);
+    $('jsMode').textContent = 'टैप'; $('jsBig').textContent = String(inm); $('jsBig').classList.remove('low'); $('jsUnit').textContent = '/ ' + ring + ' · टैप करें';
+    $('jsSecL').textContent = ''; $('jsSecV').textContent = malas > 1 ? 'माला ' + cur + ' / ' + malas + ' · ' + rem + ' शेष' : rem + ' शेष'; $('jsSecU').textContent = '';
+    paintBeads(inm, ring);
+    const ms0 = Math.floor(c / 10); if (ms0 !== jsMilestone) { jsMilestone = ms0; $('jsLiveN').textContent = String(rem); $('jsLiveU').textContent = 'बार शेष'; }
+    return;
+  }
   if (japa.target) {
     const rem = Math.max(0, japa.target - japa.count); prog = japa.count / japa.target; big = String(rem); unit = 'बार शेष'; low = rem <= 5;
     $('jsSecL').textContent = 'पूर्ण'; $('jsSecV').textContent = japa.count + ' / ' + japa.target; $('jsSecU').textContent = '';
@@ -1184,7 +1220,9 @@ function japaUpdate() {
 function japaDone() { return japa.target ? japa.count >= japa.target : Date.now() >= japa.endAt; }
 function stopJapa(keepScreen) { japa = null; clearInterval(japaTick); $('japaBar').style.display = 'none'; markPlaying(null); if (!keepScreen && !$('japaScreen').hidden) closeJapaScreen(); else if (!keepScreen) jsRelease(); }
 function showJapaDone(s) {
+  const day = addDayTotal(s.count);
   if ($('japaScreen').hidden) { jsRelease(); return; }
+  $('jsDoneM').textContent = String(Math.floor(s.count / 108) || '—'); $('jsDoneDay').textContent = String(day); $('japaScreen').classList.remove('tap');
   $('jsRun').hidden = true; $('jsDone').hidden = false; $('jsDoneTitle').textContent = s.title; $('jsDoneN').textContent = String(s.count);
   const m = Math.floor(s.ms / 60000), sec = Math.round((s.ms % 60000) / 1000); $('jsDoneT').textContent = m + ':' + String(sec).padStart(2, '0');
   jsRelease();
@@ -1217,17 +1255,120 @@ async function startJapa(it, { count, minutes }) {
   if (!await say(tok, what + ' का जप आरंभ करते हैं।')) { if (japa && japa.it === it && japa.count === 0) stopJapa(); return; }
   japaLoop();
 }
+
+// ---------- टैप से जप: माला, टैप, शुरुआत की स्क्रीन ----------
+const JK = 'acharya.jaap.';
+const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(JK + k)); return v == null ? d : v; } catch (e) { return d; } };
+const jset = (k, v) => { try { localStorage.setItem(JK + k, JSON.stringify(v)); } catch (e) { /* निजी ब्राउज़िंग */ } };
+const tapRing = () => Math.max(1, Math.min(japa.target, 108));   // घेरे में मनके: लक्ष्य 108 से कम हो तो उतने ही
+function addDayTotal(n) { const d = new Date(), k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), t = jget('day', {}); const total = (t.d === k ? t.n : 0) + (n || 0); jset('day', { d: k, n: total }); return total; }
+function jaapSave() { if (japa && japa.tap && japa.count > 0 && !japaDoneTap()) jset('tap', { id: japa.it.id, title: japa.it.title, text: japa.it.text, count: japa.count, target: japa.target, active: activeMs(), at: Date.now() }); }
+function jaapClearSaved() { try { localStorage.removeItem(JK + 'tap'); } catch (e) { /* ignore */ } }
+const japaDoneTap = () => japa.count >= japa.target;
+function buildBeads(n) {
+  const svg = $('jsBeads'), NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = ''; japa.beads = [];
+  const R = 128, r = n <= 30 ? 9 : n <= 60 ? 6 : 4.6;
+  for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI, c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', (150 + R * Math.cos(a)).toFixed(1)); c.setAttribute('cy', (150 + R * Math.sin(a)).toFixed(1)); c.setAttribute('r', r); c.setAttribute('class', 'bd'); svg.appendChild(c); japa.beads.push(c); }
+}
+function paintBeads(inm, ring) { if (!japa.beads || japa.beads.length !== ring) buildBeads(ring); japa.beads.forEach((c, i) => { c.setAttribute('class', 'bd' + (i < inm ? ' d' : i === inm ? ' cur' : '')); }); }
+let jAudio = null;
+function jTick() { try { jAudio = jAudio || new (window.AudioContext || window.webkitAudioContext)(); const o = jAudio.createOscillator(), g = jAudio.createGain(); o.frequency.value = 1100; g.gain.value = 0.06; o.connect(g); g.connect(jAudio.destination); o.start(); o.stop(jAudio.currentTime + 0.03); } catch (e) { /* आवाज़ न चले तो कोई बात नहीं */ } }
+const jPref = () => jget('prefs', { vib: true, tick: false });
+function tapJapa() {
+  if (!japa || !japa.tap || japa.paused || japa.count >= japa.target) return;
+  if (!japa.since) japa.since = Date.now();
+  japa.count++; const P = jPref(), ring = tapRing(), done = japa.count >= japa.target, ringEnd = japa.count % ring === 0;
+  try { if (P.vib && navigator.vibrate) navigator.vibrate(done ? [120, 60, 120] : ringEnd ? [50, 40, 50] : 12); } catch (e) { /* ignore */ }
+  if (P.tick) jTick();
+  japaUpdate(); jaapSave();
+  if (done) finishTap();
+}
+function undoTap() { if (!japa || !japa.tap || japa.count <= 0) return; japa.count--; japaUpdate(); jaapSave(); }
+function finishTap() {
+  const t = japa.it.title, sum = { title: t, count: japa.count, ms: activeMs() }; jaapClearSaved(); stopJapa(true);
+  setTimeout(() => { showJapaDone(sum); try { if (window.AcharyaNotify && AcharyaNotify.getPrefs().jaap.on) AcharyaNotify.push({ id: 'jaapdone:' + Date.now(), cat: 'jaap', title: I18N.t('nm.jaap.done'), body: t + ' · ' + I18N.t('nm.jaap.done.b', { n: sum.count }), href: 'index.html#library' }, { silent: !document.hidden }); } catch (e) { /* सूचना कभी जप नहीं रोकती */ } }, 350);
+}
+function startTapJapa(it, { count, resume }) {
+  if (S.echo) S.echo.finish('interrupted'); if (S.ask) S.ask.finish('interrupted');
+  if (S.phase === 'running') { S.phase = 'paused'; setStatus('पूजा रुकी है। जप के बाद "आगे बढ़ें" दबाइए।'); }
+  stopJapa(); S.token++; synth.cancel();
+  japa = { it, count: resume ? resume.count : 0, target: count, minutes: 0, endAt: 0, remaining: 0, paused: false, loop: 0, tok: 0, active: resume ? resume.active : 0, since: 0, tap: true, beads: null }; lastJapa = { it, count, minutes: 0, tap: true };
+  $('japaBar').style.display = 'flex'; markPlaying(it.id); jsMilestone = -1; openJapaScreen();
+  clearInterval(japaTick); japaTick = setInterval(() => { japaUpdate(); }, 1000); japaUpdate();
+  add('acharya', it.title + ': ' + count + ' बार, टैप से जप आरंभ।');
+}
+document.addEventListener('pointerdown', (e) => {
+  if (!japa || !japa.tap || $('japaScreen').hidden || $('jsRun').hidden) return;
+  if (e.target.closest('button, .js-top, .js-text, .js-tools, a, input')) return; if (e.button > 0) return;
+  e.preventDefault(); tapJapa();
+});
+document.addEventListener('keydown', (e) => {
+  if (!japa || !japa.tap || $('japaScreen').hidden || $('jsRun').hidden) return;
+  if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button, input')) { e.preventDefault(); tapJapa(); }
+});
+$('jsUndo').onclick = undoTap;
+const jsSetPref = (k, btn) => { const P = jPref(); P[k] = !P[k]; jset('prefs', P); btn.setAttribute('aria-pressed', String(P[k])); if (k === 'tick' && P.tick) jTick(); if (k === 'vib' && P.vib) { try { navigator.vibrate && navigator.vibrate(15); } catch (e) { /* ignore */ } } };
+$('jsVib').onclick = () => jsSetPref('vib', $('jsVib')); $('jsTick').onclick = () => jsSetPref('tick', $('jsTick'));
+(function () { const P = jPref(); $('jsVib').setAttribute('aria-pressed', String(!!P.vib)); $('jsTick').setAttribute('aria-pressed', String(!!P.tick)); })();
+
+// शुरुआत की स्क्रीन: तरीका (टैप / सुनें) और कितना जप
+const SU = { it: null, mode: 'tap', count: 108, custom: null, minutes: 0, pushed: false };
+const malaText = (n) => (n % 108 === 0 ? (n / 108) + ' माला · ' + n : n + ' बार');
+function suChips() {
+  const long = SU.it.text.length > 260, vals = long ? [3, 5, 11] : [11, 21, 108, 216, 540];
+  const box = $('suCounts'); box.innerHTML = '';
+  const add = (label, on, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(on)); b.onclick = fn; box.appendChild(b); };
+  vals.forEach((n) => add(long ? n + ' बार' : malaText(n), !SU.minutes && SU.count === n && SU.custom == null, () => { SU.count = n; SU.custom = null; SU.minutes = 0; suChips(); }));
+  add(SU.custom != null ? 'अपना · ' + malaText(SU.custom) : 'अपना', SU.custom != null && !SU.minutes, () => openCustom());
+  const tw = $('suTimeWrap'), tb = $('suTimes'); tw.hidden = SU.mode !== 'listen'; tb.innerHTML = '';
+  (long ? [10, 15] : [5, 10, 15, 30]).forEach((m) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = m + ' मिनट'; b.setAttribute('aria-pressed', String(SU.minutes === m)); b.onclick = () => { SU.minutes = SU.minutes === m ? 0 : m; suChips(); }; tb.appendChild(b); });
+  $('suTap').setAttribute('aria-pressed', String(SU.mode === 'tap')); $('suListen').setAttribute('aria-pressed', String(SU.mode === 'listen'));
+}
+function openJaapSetup(it) {
+  SU.it = it; const last = jget('last', {}); SU.mode = last.mode || 'tap'; SU.count = last.custom == null ? (last.count || (it.text.length > 260 ? 5 : 108)) : 108; SU.custom = last.custom == null ? null : last.custom; SU.minutes = 0;
+  $('suTitle').textContent = it.title; $('suText').textContent = it.text; suChips();
+  const sv = jget('tap', null), rs = $('suResume');
+  if (sv && sv.id === it.id && Date.now() - sv.at < 864e5 && sv.count < sv.target) { rs.hidden = false; rs.textContent = 'जारी रखें · ' + sv.count + ' / ' + sv.target; rs.onclick = () => { closeJaapSetup(true); startTapJapa(it, { count: sv.target, resume: { count: sv.count, active: sv.active || 0 } }); }; } else rs.hidden = true;
+  if (!SU.pushed) { try { history.pushState({ jaapSetup: 1 }, ''); SU.pushed = true; } catch (e) { /* पुरानी सीमाएँ */ } }
+  $('jaapSetup').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeJaapSetup(fromPop) { $('jaapSetup').hidden = true; $('suCustom').hidden = true; if (!japa || $('japaScreen').hidden) document.body.style.overflow = ''; if (SU.pushed) { SU.pushed = false; if (fromPop !== true) { try { history.back(); } catch (e) { /* ignore */ } } } }
+window.addEventListener('popstate', () => { if (!$('jaapSetup').hidden && $('japaScreen').hidden) closeJaapSetup(true); });
+$('suBack').onclick = () => closeJaapSetup();
+$('suTap').onclick = () => { SU.mode = 'tap'; SU.minutes = 0; suChips(); }; $('suListen').onclick = () => { SU.mode = 'listen'; suChips(); };
+$('suGo').onclick = () => {
+  const it = SU.it, n = SU.custom != null ? SU.custom : SU.count; jset('last', { mode: SU.mode, count: SU.count, custom: SU.custom });
+  closeJaapSetup(true);
+  if (SU.mode === 'tap') { jaapClearSaved(); startTapJapa(it, { count: n }); } else startJapa(it, SU.minutes ? { minutes: SU.minutes } : { count: n });
+};
+// "अपना": माला या बार, − / + या सीधे टाइप; सीमा 1 से 100 माला / 1 से 10,800 बार
+const CU = { unit: 'mala' };
+function cuVal() { const v = parseInt($('cuVal').value, 10); return Number.isFinite(v) ? v : 0; }
+function cuTotal() { return CU.unit === 'mala' ? cuVal() * 108 : cuVal(); }
+function cuPaint() {
+  const max = CU.unit === 'mala' ? 100 : 10800, v = cuVal(), t = cuTotal(); $('cuMala').setAttribute('aria-pressed', String(CU.unit === 'mala')); $('cuBar').setAttribute('aria-pressed', String(CU.unit === 'bar'));
+  $('cuErr').textContent = v < 1 ? 'कम से कम 1' : v > max ? 'अधिकतम ' + max : ''; $('cuOk').disabled = v < 1 || v > max;
+  $('cuEq').textContent = v < 1 || v > max ? '' : CU.unit === 'mala' ? v + ' माला = ' + t + ' बार' : (t >= 108 ? (Math.floor(t / 108) + ' माला' + (t % 108 ? ' ' + (t % 108) + ' बार' : '') + ' = ') : '') + t + ' बार';
+}
+function openCustom() { const c = SU.custom != null ? SU.custom : jget('last', {}).custom; CU.unit = c && c % 108 !== 0 ? 'bar' : 'mala'; $('cuVal').value = c ? (CU.unit === 'mala' ? c / 108 : c) : 1; cuPaint(); $('suCustom').hidden = false; }
+$('cuMala').onclick = () => { if (CU.unit !== 'mala') { const t = cuTotal(); CU.unit = 'mala'; $('cuVal').value = Math.max(1, Math.round(t / 108)); cuPaint(); } };
+$('cuBar').onclick = () => { if (CU.unit !== 'bar') { const t = cuTotal(); CU.unit = 'bar'; $('cuVal').value = Math.max(1, t); cuPaint(); } };
+$('cuMinus').onclick = () => { $('cuVal').value = Math.max(1, cuVal() - 1); cuPaint(); }; $('cuPlus').onclick = () => { $('cuVal').value = cuVal() + 1; cuPaint(); };
+$('cuVal').oninput = cuPaint;
+$('cuOk').onclick = () => { SU.custom = cuTotal(); SU.minutes = 0; $('suCustom').hidden = true; suChips(); };
+$('suCustom').onclick = (e) => { if (e.target === $('suCustom')) $('suCustom').hidden = true; };
 function toggleJapa() {
   if (!japa) return;
+  if (japa.tap) { if (japa.paused) { japa.paused = false; japa.since = Date.now(); } else { japa.active = activeMs(); japa.since = 0; japa.paused = true; } japaUpdate(); return; }
   if (japa.paused) { japa.paused = false; japa.endAt = japa.minutes ? Date.now() + japa.remaining : 0; if (!japa.minutes) japa.endAt = 0; japaUpdate(); japaLoop(); }
   else { japa.active = activeMs(); japa.since = 0; japa.paused = true; japa.remaining = japa.minutes ? Math.max(0, japa.endAt - Date.now()) : 0; japa.endAt = 0; S.token++; synth.cancel(); japaUpdate(); }
 }
 $('japaPause').onclick = toggleJapa; $('jsPause').onclick = toggleJapa;
 $('japaFull').onclick = openJapaScreen; $('jsMin').onclick = () => closeJapaScreen();
-$('jsStop').onclick = () => { stopJapa(); interrupt(); };
+$('jsStop').onclick = () => { jaapClearSaved(); stopJapa(); interrupt(); };
 $('jsClose').onclick = closeJapaScreen; $('jsAgain').onclick = () => { const l = lastJapa; closeJapaScreen(); if (l) startJapa(l.it, { count: l.count, minutes: l.minutes }); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('japaScreen').hidden) { closeJapaScreen(); e.stopImmediatePropagation(); } });   // Esc से केवल जप की पूरी स्क्रीन बंद हो, पीछे का मंत्र-संग्रह नहीं
-$('japaStop').onclick = () => { stopJapa(); interrupt(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('jaapSetup').hidden && $('japaScreen').hidden) { if (!$('suCustom').hidden) $('suCustom').hidden = true; else closeJaapSetup(); e.stopImmediatePropagation(); return; } if (e.key === 'Escape' && !$('japaScreen').hidden) { closeJapaScreen(); e.stopImmediatePropagation(); } });   // Esc से केवल जप की पूरी स्क्रीन बंद हो, पीछे का मंत्र-संग्रह नहीं
+$('japaStop').onclick = () => { jaapClearSaved(); stopJapa(); interrupt(); };
 
 function renderLibrary() {
   const body = $('libBody');

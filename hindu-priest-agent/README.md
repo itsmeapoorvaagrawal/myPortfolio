@@ -315,3 +315,13 @@ Katha voice: katha pages have a "Listen" player that reads the shown text (Hindi
 ### Temple photo speed
 
 Static images and fonts are now served with `Cache-Control: public, max-age=604800` and an ETag (304 on revalidate); before, everything was `no-store`, so every visit re-downloaded the photos. `/api/darshan` tells the page which temples really have a photo (`photo: {full, thumb}`), so missing photos no longer cause 404 requests. Tiles use a small copy in `public/img/temples/thumb/` (480 px wide, about 30 KB); the temple page keeps the full photo. After adding photos run `python tools/make-thumbs.py` (needs Pillow) and commit the thumbs too.
+
+## Tap jaap (खुद गिनें)
+
+Mantra cards have one "जप शुरू करें" button. The setup screen lets the user pick
+**tap mode** (tap anywhere to count; optional vibration and tick sound; undo last)
+or **listen mode** (Acharya Ji recites, count advances automatically), and a target:
+11 / 21 / 1, 2, 5 mala (108 each) / custom (1–100 mala or 1–10,800 counts).
+Mala math: completed malas = floor(count/108); bead in current mala = ((count-1)%108)+1;
+remaining = target − count. Progress is kept in localStorage under `acharya.jaap.*`
+(`last`, `tap` for resume, `day` for today's total, `prefs`).
