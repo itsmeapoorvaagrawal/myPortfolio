@@ -286,11 +286,9 @@ $('chips').addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(
 $('chL').onclick = () => $('chips').scrollBy({ left: -240, behavior: 'smooth' }); $('chR').onclick = () => $('chips').scrollBy({ left: 240, behavior: 'smooth' });
 new MutationObserver(() => setTimeout(chipArrows, 0)).observe($('chips'), { childList: true });
 $('chips').onclick = (e) => { const b = e.target.closest('button[data-d]'); if (b) { dsel = b.dataset.d; renderList(); } };
-function go(id) {   // उपयोगकर्ता के टैप पर: ऑडियो इसी टैप में शुरू करना (ब्राउज़र स्वतः-चलाना रोकते हैं)
-  const it = item(id), has = hasAudio(id);
-  if (has && !(cur && cur.id === id)) { au.src = AUD[id].audio; au.playbackRate = +($('spd').dataset.r || 1); au.play().catch(() => {}); }
-  else if (has && au.paused) au.play().catch(() => {});
-  cur = it; location.hash = id;
+function go(id) {
+  const it = item(id);
+  cur = it; location.hash = id;   // खोलने पर अपने आप नहीं बजता; प्ले दबाने पर बजेगा
 }
 $('list').onclick = (e) => { const b = e.target.closest('button[data-id]'); if (b) go(b.dataset.id); };
 $('today').onclick = () => go($('today').dataset.id);
