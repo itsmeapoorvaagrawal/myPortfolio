@@ -85,7 +85,8 @@ main{width:100%;min-width:0;max-width:760px;margin:0 auto;padding:0 var(--space-
 .mini[data-off] .pbtn{opacity:.45}
 .player.off{opacity:.5}.row .go.dim{opacity:.45}
 .hint{margin:var(--space-3) 0 0;padding:var(--space-2) var(--space-3);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);font-size:12px;line-height:18px;color:var(--ink-soft);text-align:left;overflow-wrap:anywhere}
-.szFab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:26;background:var(--surface-200);box-shadow:0 2px 10px rgba(58,19,12,.22)}
+.szFab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:26;display:flex;gap:6px}
+.szFab .sh-btn{background:var(--surface-200);box-shadow:0 2px 10px rgba(58,19,12,.22);font-weight:700}
 .szFab[hidden]{display:none}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,760px);z-index:25;background:var(--surface-200);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(58,19,12,.08)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--touch-min);padding:4px 2px;color:var(--ink-soft);text-decoration:none;font:600 12px/1.2 var(--font-body);border-radius:var(--radius-sm);text-align:center}
@@ -141,7 +142,7 @@ body{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 <div class="mini" id="mini"><span class="av" id="mAv" aria-hidden="true"></span><div class="t" id="mT" role="button" tabindex="0"><b id="mTitle"></b><small id="mSub"></small><div class="bar"><i id="mBar"></i></div></div><button class="mb" id="mPrev" type="button" aria-label="Previous" data-i18n-attr="aria-label:a.prev"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="pbtn" id="mPP" type="button" aria-label="Play or pause"></button><button class="mb" id="mNext" type="button" aria-label="Next" data-i18n-attr="aria-label:a.next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
 </div>
 
-<button class="sh-btn szFab" id="szBtn" type="button" aria-label="Text size" data-i18n-attr="aria-label:a.size" hidden>Aa</button>
+<div class="szFab" id="szBtn" role="group" aria-label="Text size" data-i18n-attr="aria-label:a.size" hidden><button class="sh-btn" type="button" id="szM" aria-label="A−">A−</button><button class="sh-btn" type="button" id="szP" aria-label="A+">A+</button></div>
 <nav class="nav" aria-label="Main sections" data-i18n-attr="aria-label:nav.sections">
   <a href="poojan.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3.500 4 4.800 4 7.500a4 4 0 0 1-8 0C8 7.800 10 6.500 12 3z"/><path d="M4 19h16M6 15.500h12"/></svg></span><span data-i18n="tile.pooja">Poojan</span></a>
   <a href="panchang.html"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span data-i18n="tile.panchang">Panchang</span></a>
@@ -258,7 +259,8 @@ $('mPrev').onclick = () => stepItem(-1); $('mNext').onclick = () => stepItem(1);
 $('seekr').oninput = () => { if (au.duration) au.currentTime = (au.duration * $('seekr').value) / 100; };
 $('loop').onclick = () => { au.loop = !au.loop; $('loop').setAttribute('aria-pressed', String(au.loop)); };
 $('spd').onclick = () => { const R = [0.75, 1, 1.25], n = R[(R.indexOf(+($('spd').dataset.r || 1)) + 1) % R.length]; $('spd').dataset.r = n; $('spd').textContent = n + 'x'; au.playbackRate = n; };
-$('szBtn').onclick = () => { sz = (sz + 1) % SZ.length; localStorage.setItem('acharya.aartiSz', sz); $('lyr').style.setProperty('--lsz', SZ[sz] + 'px'); };
+const szSet = (d) => { sz = Math.min(SZ.length - 1, Math.max(0, sz + d)); localStorage.setItem('acharya.aartiSz', sz); $('lyr').style.setProperty('--lsz', SZ[sz] + 'px'); };
+$('szM').onclick = () => szSet(-1); $('szP').onclick = () => szSet(1);
 $('lyr').onclick = (e) => { const p = e.target.closest('p[data-i]'); if (!p || SYNC) return; if (TIMES && TIMES[+p.dataset.i] != null && au.src) { au.currentTime = TIMES[+p.dataset.i]; au.play().catch(() => {}); } };
 
 // ---- सूची के बटन ----
