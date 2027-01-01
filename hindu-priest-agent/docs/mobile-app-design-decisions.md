@@ -6,7 +6,7 @@ Design stage only. No app code changes come from this file.
 - Bottom tabs (5): Poojan, Panchang, Aarti-Bhajan, Mantra-Jaap, Darshan.
 - "Aaj" (home) is the first screen on launch and via the logo; it is not a tab.
 - Acharya Ji chat: a floating round button with the Acharya Ji logo replaces the header "help" button.
-  - It is hidden on reading screens (pooja vidhi/samagri/katha, aarti/bhajan text, jaap) so it never covers
+  - It is hidden on reading screens (pooja vidhi/samagri/katha, aarti/bhajan text, mantra library text pages, jaap) so it never covers
     the A-/A+ text-size buttons or the player. It shows on all other screens.
 - While the user is scrolling, the floating chat button slides out of the way and comes back when scrolling stops,
   so it never covers text, times or list rows.

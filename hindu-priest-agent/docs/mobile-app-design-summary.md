@@ -7,7 +7,7 @@ No app code was changed for the mobile design itself.
 - Bottom tabs (5): Poojan, Panchang, Aarti-Bhajan, Mantra-Jaap, Darshan.
 - "Aaj" (home): first screen on launch and via the logo (not a tab).
 - Header: back, logo, title, search, bell (+ hamburger on home).
-- Floating Acharya Ji chat button (logo). Hidden on reading screens (pooja vidhi/samagri/katha, aarti/bhajan text, jaap),
+- Floating Acharya Ji chat button (logo). Hidden on reading screens (pooja vidhi/samagri/katha, aarti/bhajan text, mantra library text pages, jaap),
   slides away while scrolling, sits above the mini-player when one is showing.
 - 39 screens in 6 groups: first launch (5), home and chat (6), Poojan (10), Panchang and alerts (5), Aarti/Bhajan/Jaap (9), Darshan and other (4+).
 
@@ -40,7 +40,6 @@ No app code was changed for the mobile design itself.
 8. Google voice key is invalid on the server, so the Acharya Ji voice falls back to the phone voice until the key is fixed.
 
 ## 5. Open questions for the owner
-- Hide the chat button on the mantra text pages too (mantra library)? (recommended: yes)
 - Home: add the "upcoming vrat" list and a "Namaste, <name>" greeting? (suggested earlier, no answer yet)
 - Use the volume buttons to count taps in tap jaap (optional idea)?
 
