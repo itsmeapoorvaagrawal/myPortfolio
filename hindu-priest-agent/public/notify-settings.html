@@ -19,7 +19,7 @@
 <header class="sh-top"><div class="sh-in"><a class="sh-btn" href="notifications.html" aria-label="Back" data-i18n-attr="aria-label:back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sh-logo" href="/" title="AcharyaJi"><img src="icons/logo.png" srcset="icons/logo-96.png 1x, icons/logo.png 2x" width="40" height="40" alt="AcharyaJi, home"></a><h1 class="sh-title" data-i18n="ns.title">Notification settings</h1></div></header>
 <main class="sh-fill">
   <div id="perm"></div>
-  <p class="help" data-i18n="ns.note">On the web, alerts appear while the app is open, and missed ones show up here when you return. The phone app will deliver them in the background.</p>
+  <p class="help web-only" data-i18n="ns.note">On the web, alerts appear while the app is open, and missed ones show up here when you return. The phone app will deliver them in the background.</p>
   <div class="row" style="margin:var(--space-3) 0"><button type="button" class="btn primary" id="rec" data-i18n="ns.rec">Turn on recommended: vrat and festivals</button></div>
   <div id="groups"></div>
   <div class="hd" data-i18n="ns.g.quiet">Quiet hours</div>
@@ -48,7 +48,7 @@ function paintPerm() {
   const p = AN.permission(), box = $('perm');
   if (p === 'granted') { box.innerHTML = ''; return; }
   box.innerHTML = p === 'default' ? '<div class="banner"><span aria-hidden="true">🔕</span><div><b>' + esc(t('ns.perm.off.h')) + '</b><br>' + esc(t('ns.perm.off.b')) + '<div><button type="button" class="btn primary" id="allow" style="margin-top:8px;min-height:40px">' + esc(t('ns.perm.btn')) + '</button></div></div></div>'
-    : '<div class="banner"><span aria-hidden="true">🔕</span><div>' + esc(t(p === 'denied' ? 'ns.perm.blocked' : 'ns.perm.unsup')) + '</div></div>';
+    : '<div class="banner web-only"><span aria-hidden="true">🔕</span><div>' + esc(t(p === 'denied' ? 'ns.perm.blocked' : 'ns.perm.unsup')) + '</div></div>';
   const a = $('allow'); if (a) a.onclick = () => AN.askPermission().then(paintPerm);
 }
 function paint() {

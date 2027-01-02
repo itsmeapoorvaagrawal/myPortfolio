@@ -82,6 +82,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:70;background:#3A130C;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px}
 
 .sh-title{font-size:19px;line-height:25px}
+@media (max-width:480px){.sh-top .sh-logo{display:none}.sh-title{font-size:17px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 body.has-fs .pj{padding-bottom:76px}
 @media (max-width:560px){body.has-lt .sh-act>:not(#topact){display:none}}
 .kh{margin:0;font:400 19px/26px var(--font-display)}

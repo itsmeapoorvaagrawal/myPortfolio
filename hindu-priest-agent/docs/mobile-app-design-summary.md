@@ -29,15 +29,19 @@ No app code was changed for the mobile design itself.
 - Intro card 1 uses the Acharya Ji logo (not a diya).
 - Chat button is the real Acharya Ji logo. Logo is used wherever Acharya Ji is referred to.
 
-## 4. Fixes still to do in the design/app
-1. Guided pooja step card: the mantra box is half hidden behind the control buttons.
-2. Pooja page header: long titles wrap to two lines (e.g. "Shri Satyanarayan Pooja").
-3. Darshan page has English words on the Hindi screen: "Live Now", "Upcoming Events", "All Temples", "LIVE".
-4. Jaap setup screen: the back button is a bright white square on the dark background.
-5. Only one temple has a photo (Ram Janmabhoomi); the other 13 show a placeholder.
-6. Notification settings show web-only lines ("blocked in browser", "only when app is open"): remove in the native app.
-7. Mini-player and floating chat button stack on top of each other on aarti/bhajan lists: chat button goes above the mini-player.
-8. Google voice key is invalid on the server, so the Acharya Ji voice falls back to the phone voice until the key is fixed.
+## 4. Fixes (status)
+Done in the web app:
+1. Guided pooja step card: compact button bar (pause/resume as one button, repeat, next, a full-width red "samapt"),
+   and the whole step including the mantra is scrolled into view.
+2. Pooja page header: logo hidden on phones, smaller title, two lines max.
+3. Darshan page words now come from the language files ("Ab live", "Aane wale karyakram", "Sabhi mandir", "Live").
+4. Jaap setup back button matches the jaap screen.
+5. Notification settings: web-only lines carry a `web-only` class; a native build adds `body.native` to hide them.
+Design rule only (nothing to code in the web app):
+6. Mini-player and chat button: the chat button sits just above the mini-player when one is showing.
+Waiting on the owner:
+7. Photos for 13 temples (only Ram Janmabhoomi has one).
+8. Google voice key (invalid): set with `node tools/set-key.js GOOGLE_TTS_API_KEY` in your own terminal.
 
 ## 5. Open questions for the owner
 - Home: add the "upcoming vrat" list and a "Namaste, <name>" greeting? (suggested earlier, no answer yet)

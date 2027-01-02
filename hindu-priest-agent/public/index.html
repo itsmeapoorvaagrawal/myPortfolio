@@ -79,7 +79,14 @@
   .ctrl button, #inputbar button { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--touch-min); border:1.5px solid var(--border-strong); background:var(--card); color:var(--ink); border-radius:var(--radius-sm); padding:0 var(--space-3); cursor:pointer; font:600 15px/22px var(--font-body); }
   .primary { background:var(--saffron) !important; color:var(--on-saffron) !important; border-color:var(--saffron) !important; }
   #stage > .ctrl:last-child { position:sticky; bottom:calc(-1 * var(--space-4)); margin:var(--space-3) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding:var(--space-3) var(--space-4); background:var(--card); border-top:1px solid var(--line); border-radius:0 0 var(--radius-md) var(--radius-md); }
-  @media (max-width:520px) { #stage > .ctrl:last-child button { flex:1 1 calc(50% - var(--space-2)); } #stage > .ctrl:last-child label.opt { flex:1 1 100%; } }
+  @media (max-width:520px) {
+    #stage > .ctrl:last-child { gap:6px; padding-top:8px; padding-bottom:8px; }
+    #stage > .ctrl:last-child button { flex:1 1 0; min-width:0; padding:0 6px; }
+    #stage > .ctrl:last-child #bPause, #stage > .ctrl:last-child #bResume { flex:1.5 1 0; background:var(--saffron); border-color:var(--saffron); color:var(--on-saffron); }
+    #stage > .ctrl:last-child #bReady { flex:1 1 100%; }
+    #stage > .ctrl:last-child #bStop { flex:1 1 100%; order:5; color:var(--kumkum); border-color:var(--kumkum); }
+    #stage > .ctrl:last-child label.opt { flex:1 1 100%; order:6; min-height:36px; }
+  }
   #inputbar { flex:none; display:flex; gap:var(--space-2); padding:var(--space-2) max(var(--space-4), var(--safe-r)) calc(var(--space-2) + var(--safe-b)) max(var(--space-4), var(--safe-l)); border-top:1px solid var(--line); background:var(--surface-200); max-width:820px; width:100%; margin:0 auto; align-items:center; }
   #inputbar input[type=text] { flex:1; min-width:0; min-height:var(--touch-min); padding:0 var(--space-4); border:1px solid var(--border-strong); border-radius:var(--radius-full); font:400 16px/24px var(--font-body); background:var(--card); color:var(--ink); }
   #inputbar input[type=text]::placeholder { color:var(--ink-soft); opacity:1; }
@@ -136,7 +143,7 @@
   .chips button { min-height:var(--touch-min); min-width:var(--touch-min); border:1px solid var(--border-strong); background:var(--bg); color:var(--ink); border-radius:var(--radius-full); padding:0 var(--space-3); cursor:pointer; font:inherit; }
   .chips button:hover { background:var(--surface-300); }
   #japaScreen { position:fixed; inset:0; z-index:60; background:#2b0f09; color:#fff; display:flex; flex-direction:column; padding:max(var(--safe-t,0px), env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px)); overflow:auto; text-align:center; } #japaScreen[hidden] { display:none; }
-  .js-top { display:flex; align-items:center; gap:10px; min-height:56px; text-align:left; } .js-top b { flex:1; font:400 20px var(--font-display); } #jsMin { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; padding:0; }
+  .js-top { display:flex; align-items:center; gap:10px; min-height:56px; text-align:left; } .js-top b { flex:1; font:400 20px var(--font-display); } #jsMin { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; padding:0; } #suBack { width:44px; height:44px; border:1px solid #5a2a1f; border-radius:10px; background:#3d1a12; color:#fff; font-size:22px; cursor:pointer; display:grid; place-items:center; padding:0; }
   .js-chip { font:700 11px/1 var(--font-body); letter-spacing:.05em; color:#FFD9A0; border:1px solid #5a2a1f; border-radius:999px; padding:4px 10px; }
   .js-title { font:400 24px/1.4 var(--font-display); margin-top:8px; } .js-text { color:#FFE6CC; font:400 clamp(19px,5vw,26px)/1.75 var(--font-display); margin:8px auto 0; max-width:480px; max-height:24vh; overflow-y:auto; -webkit-overflow-scrolling:touch; white-space:pre-line; } @media (max-height:700px) { .js-ring { width:min(56vw,200px); margin-top:10px; } .js-text { max-height:20vh; } }
   .js-ring { position:relative; width:min(70vw,260px); aspect-ratio:1; margin:18px auto 8px; } .js-ring svg { width:100%; height:100%; transform:rotate(-90deg); } #jsArc { transition:stroke-dashoffset .5s linear; }
@@ -320,6 +327,9 @@ function deityPic(id){
 }
 const IC = {"camera": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"3.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "check": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M5 12.500l4.500 4.500L19 7.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "speaker": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><path d=\"M4 9.500h3.500L12 6v12l-4.500-3.500H4z\" fill=\"currentColor\"/><path d=\"M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "stop": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" ><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\" fill=\"currentColor\"/></svg>"};   // छोटे आइकन, जो स्क्रिप्ट बटनों में डालती है
 const S = { intro: false, asked: -1, ask: null, yajman: { name: '', gotra: '', place: '' }, pooja: null, pending: null, step: 0, phase: 'idle', hist: [], token: 0, req: 0, image: null, done: [], echo: null };
+// रोकें / आगे बढ़ें एक ही बटन की तरह: रुके हों तो "आगे बढ़ें", चलते हुए "रोकें"
+function syncPauseToggle() { const bp = document.getElementById('bPause'), br = document.getElementById('bResume'), rd = document.getElementById('bReady'); if (!bp || !br || (rd && rd.style.display !== 'none')) return; const paused = S.phase === 'paused'; bp.style.display = paused ? 'none' : ''; br.style.display = paused ? '' : 'none'; }
+{ let _ph = S.phase; Object.defineProperty(S, 'phase', { get() { return _ph; }, set(v) { _ph = v; syncPauseToggle(); }, enumerable: true }); }
 // प्रोफ़ाइल पेज में भरा नाम, गोत्र, नगर पूजा में पहले से मिल जाएँ (इसी डिवाइस का localStorage)
 (() => { ['name', 'gotra', 'place'].forEach((k) => { const v = PROFILE.local(k); if (v) S.yajman[k] = v; }); })();   // चुनी लिपि वाली वर्तनी (प्रोफ़ाइल में बनी हो तो)
 const synth = window.speechSynthesis;
@@ -845,6 +855,7 @@ function stageMode(mode) {
   $('bReady').style.display = sam ? '' : 'none';
   ['bPause', 'bResume', 'bRepeat', 'bNext'].forEach((id) => { $(id).style.display = sam ? 'none' : ''; });
   $('sloka').style.display = $('meaning').style.display = sam ? 'none' : '';
+  syncPauseToggle();
 }
 function renderStep() {
   const p = S.pooja, st = p.steps[S.step];
@@ -854,6 +865,7 @@ function renderStep() {
   $('stInstr').textContent = fill(st.instruction);
   $('sloka').textContent = fill(st.sloka);
   $('meaning').textContent = st.meaning ? 'अर्थ: ' + st.meaning : '';
+  $('stage').scrollIntoView({ block: 'start' });   // सामग्री भर जाने के बाद दोबारा: पूरा चरण, मंत्र सहित, सामने आए
 }
 
 // ---------- सामग्री एकत्र करवाना ----------

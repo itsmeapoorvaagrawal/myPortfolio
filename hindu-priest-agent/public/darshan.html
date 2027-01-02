@@ -110,7 +110,7 @@ function nextLine(x) {
   if (hasAarti(x)) return t('dd.nonext');
   return x.timings ? t('dd.hours') + ': ' + x.timings : t('dd.nosched');
 }
-const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + 'LIVE' + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : s ? '<span class="nl">' + esc(t('dd.unchecked')) + '</span>' : '<span class="nl">' + esc(t('dd.checking')) + '</span>'; };
+const badge = (x) => { const s = STATUS[x.id]; return s && s.live === true ? '<span class="lv">' + esc(t('dd.live')) + '</span>' : s && s.live === false ? '<span class="nl">' + esc(t('dd.notlive')) + '</span>' : s ? '<span class="nl">' + esc(t('dd.unchecked')) + '</span>' : '<span class="nl">' + esc(t('dd.checking')) + '</span>'; };
 const thumb = (x) => '<span class="th" aria-hidden="true">🛕' + (x.photo ? '<img src="' + thumbOf(x) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '</span>';
 function bestNext(list) {
   let best = null;
@@ -121,7 +121,7 @@ function bestNext(list) {
 function paintLive(live) {   // "Live Now": फ़ोन जैसी कार्ड-पट्टी (स्नैप), कंप्यूटर पर तीर, नीचे बिंदु
   const box = $('livestrip'), prev = box.querySelector('.lvrow'), keep = prev ? prev.scrollLeft : 0;
   if (!live.length) { box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="hd2">🔴 Live Now · ' + live.length + '</div><div class="lvcs"><div class="lvrow" id="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="lv">LIVE</span><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small></button>').join('') + '</div><button type="button" class="lvar l" id="lvl" aria-label="Previous" hidden>‹</button><button type="button" class="lvar r" id="lvr" aria-label="Next">›</button></div><div class="lvdots" id="lvd">' + live.map(() => '<i></i>').join('') + '</div>';
+  box.innerHTML = '<div class="hd2">🔴 ' + esc(t('dd.livesec')) + ' · ' + live.length + '</div><div class="lvcs"><div class="lvrow" id="lvrow">' + live.map((x) => '<button type="button" class="lvc" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="lv">' + esc(t('dd.live')) + '</span><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small></button>').join('') + '</div><button type="button" class="lvar l" id="lvl" aria-label="Previous" hidden>‹</button><button type="button" class="lvar r" id="lvr" aria-label="Next">›</button></div><div class="lvdots" id="lvd">' + live.map(() => '<i></i>').join('') + '</div>';
   const row = $('lvrow'), cards = [...row.children], dots = [...$('lvd').children], l = $('lvl'), r = $('lvr');
   const upd = () => { const c = row.scrollLeft + row.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((el, i) => { const m = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (m < bd) { bd = m; best = i; } }); dots.forEach((d, i) => d.classList.toggle('on', i === best)); l.hidden = row.scrollLeft < 8; r.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8; $('lvd').hidden = cards.length < 2; };
   const step = () => (cards[0] ? cards[0].offsetWidth + 12 : 240);
@@ -135,10 +135,10 @@ function renderList() {
   const nLive = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true).length, nFol = TEMPLES.filter((x) => F.includes(x.id)).length;
   const rows = base.filter((x) => (filt === 'live' ? STATUS[x.id] && STATUS[x.id].live === true : filt === 'fol' ? F.includes(x.id) : true));
   const scopeFol = F.length > 0, best = bestNext(scopeFol ? TEMPLES.filter((x) => F.includes(x.id)) : TEMPLES);
-  $('nextcard').innerHTML = best ? '<div class="hd2">Upcoming Events</div><button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
+  $('nextcard').innerHTML = best ? '<div class="hd2">' + esc(t('dd.upcoming')) + '</div><button type="button" class="nxt" data-open="' + esc(best.x.id) + '"><span><b>' + esc(tname(best.x) + ' · ' + aname(best.n.item)) + '</b><small>' + esc(DT.fmt(best.n.item.start)) + '</small></span><span class="cd">' + esc(best.n.state === 'now' ? t('dd.now') : t('dd.in', { t: cd(best.n.in) })) + '</span></button>' : '';
   const live = TEMPLES.filter((x) => STATUS[x.id] && STATUS[x.id].live === true);
   paintLive(live);
-  $('allhd').textContent = TEMPLES.length ? 'All Temples' : '';
+  $('allhd').textContent = TEMPLES.length ? t('dd.all') : '';
   $('list').innerHTML = rows.map((x) => '<div class="tc2"><button type="button" class="tmain" data-open="' + esc(x.id) + '">' + thumb(x) + '<span class="tx"><b>' + esc(tname(x)) + '</b><small>' + esc(sub(x)) + '</small></span></button></div>').join('');
   $('empty').hidden = TEMPLES.length > 0;
   if (TEMPLES.length && !rows.length) $('list').innerHTML = '<p class="meta">' + esc(t(filt === 'fol' && !nFol ? 'dd.empty.fol' : 'dr.none')) + '</p>';
@@ -194,7 +194,7 @@ async function showPoster(x) {
   f.innerHTML = bg + esc(t('dd.checking')) + '</div>';
   const st = await ensureStatus(x); if (cur !== x) return;
   if (st.live === false) f.innerHTML = bg + esc(t('dd.notlive')) + '</div>';
-  else { f.innerHTML = bg + '<button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(st.live === true ? 'LIVE' : CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; }
+  else { f.innerHTML = bg + '<button type="button" class="pbtn" id="play">▶ ' + esc(t('dr.watch')) + '</button><small>' + esc(st.live === true ? t('dd.live') : CHECKED ? '' : t('dr.unknown')) + '</small></div>'; $('play').onclick = play; }
 }
 async function play() {
   const x = cur, f = $('vframe'); f.innerHTML = '<div class="vposter">' + esc(t('dr.checking')) + '</div>';

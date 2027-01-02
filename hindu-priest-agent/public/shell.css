@@ -86,3 +86,6 @@ body.sr-open{overflow:hidden}
 
 /* सूचना-घंटी (notify.js) */
 .sh-btn.ntBell{position:relative}.nt-dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--kumkum,#A4161A);color:#fff;font:700 11px/18px var(--font-body,sans-serif);text-align:center}.nt-dot[hidden]{display:none}
+
+/* वेब-विशेष पंक्तियाँ: नेटिव ऐप में body.native लगने पर छिपती हैं */
+body.native .web-only{display:none !important}
